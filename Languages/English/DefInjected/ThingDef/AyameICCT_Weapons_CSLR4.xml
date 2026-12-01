@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_CSLR4_Bullet.label>CS/LR4 sniper rifle bullet</AyameICCT_CSLR4_Bullet.label>
+  <AyameICCT_CSLR4_SniperRifle.label>CS/LR4 sniper rifle</AyameICCT_CSLR4_SniperRifle.label>
+  <AyameICCT_CSLR4_SniperRifle.description><![CDATA[An ancient military sniper rifle design with a free-floating barrel, bolt action and detachable box magazine.
+It was initially nicknamed the "Type 26" after rumors that the complete weapon system cost around 260,000 RMB. Legend has it that the rifle even went viral online after a public security chief chose it in a certain television drama.
+
+A transitional design, it had already performed well in law-enforcement and competitive shooting before the PLA formally adopted the Type 20 weapon family. Tempered by millennia of interstellar colonial history, common present-day versions have been cost-optimized to the extreme. Adapted to rimworld realities, a special polymer stock reduces combat weight while a simple electro-optical fire-control system preserves baseline accuracy. The age of the Wild West gunslinger does not quite seem to be over here; people more often use it as a scout rifle.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#7BE88C>Fire Mode Switch</color>: Toggle between <color=#7BE88C>Scout shot</color> (0.7 s aiming, range 37) and <color=#E8685A>Precision shot</color> (3.75 s aiming, range 52).
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#E6B85C>Precision Machinery</color>: Durability below 80% reduces accuracy; select a colonist and right-click the damaged rifle for free manual maintenance.]]></AyameICCT_CSLR4_SniperRifle.description>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_CSLR4_Bullet.label>CS/LR4狙击步枪弹</AyameICCT_CSLR4_Bullet.label>
+  <AyameICCT_CSLR4_SniperRifle.label>CS/LR4狙击步枪</AyameICCT_CSLR4_SniperRifle.label>
+  <AyameICCT_CSLR4_SniperRifle.description><![CDATA[一种古老的军用狙击步枪设计，采用浮动式枪管、栓动式、弹匣供弹设计。
+它最初被戏称为「26式」，因传言称这套武器系统的总造价在26万人民币左右。据说曾经这把枪因在某部电视剧中，被一位公安厅长选用，而在互联网上火了起来。
+
+作为一种过渡性的设计，在解放军正式列装20式枪族前它在治安和竞赛领域已有良好的表现。经过数千年星际殖民史的磨砺，如今的常见版本已将成本压缩到极致，结合边缘世界的实际，使用特种聚合物枪身减轻战斗全重，简易的光电火控系统保证其基础精度。在这里西部快枪手的年代似乎还没有结束，人们更常把它当作某种侦察步枪使用。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#7BE88C>射击模式切换</color>：可在<color=#7BE88C>侦察射击</color>（瞄准0.7秒，射程37）与<color=#E8685A>精确射击</color>（瞄准3.75秒，射程52）间切换。
+· <color=#87F6F6>精益求精</color>：溢出的武器精度可按25%直接转化为最终命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#E6B85C>精密设备</color>：耐久度低于80%时影响武器精度；选中小人右键受损的这把武器时可进行免费维护。]]></AyameICCT_CSLR4_SniperRifle.description>
+</LanguageData>

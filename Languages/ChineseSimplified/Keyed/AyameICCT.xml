@@ -43,4 +43,14 @@
   <AyameICCT_ShopInvalidPrice>这些物品的当前市场价值无法用于结算。</AyameICCT_ShopInvalidPrice>
   <AyameICCT_ShopNoDropSpot>没有安全的空投位置，未扣除白银。</AyameICCT_ShopNoDropSpot>
   <AyameICCT_ShopPurchased>已支付 {0} 白银，货物已装舱空投。</AyameICCT_ShopPurchased>
+  <AyameICCT_CSLR4_ScoutShot>侦察射击</AyameICCT_CSLR4_ScoutShot>
+  <AyameICCT_CSLR4_PrecisionShot>精确射击</AyameICCT_CSLR4_PrecisionShot>
+  <AyameICCT_CSLR4_ScoutGizmoDesc>当前为侦察射击：精度80%／85%／90%／80%，瞄准0.7秒，射程37。点击切换为精确射击：精度80%／91%／92%／93%，瞄准3.75秒，射程52。切换会取消此武器正在进行的瞄准。</AyameICCT_CSLR4_ScoutGizmoDesc>
+  <AyameICCT_CSLR4_PrecisionGizmoDesc>当前为精确射击：精度80%／91%／92%／93%，瞄准3.75秒，射程52。点击切换为侦察射击：精度80%／85%／90%／80%，瞄准0.7秒，射程37。切换会取消此武器正在进行的瞄准。</AyameICCT_CSLR4_PrecisionGizmoDesc>
+  <AyameICCT_CSLR4_PrecisionOverflow>精益求精</AyameICCT_CSLR4_PrecisionOverflow>
+  <AyameICCT_CSLR4_ModeAccuracyOffset>{0}精度调整：{1}</AyameICCT_CSLR4_ModeAccuracyOffset>
+  <AyameICCT_CSLR4_DurabilityAccuracyFactor>精密设备：精度×{0}（当前耐久{1}）</AyameICCT_CSLR4_DurabilityAccuracyFactor>
+  <AyameICCT_CSLR4_ModeStatFactor>{0}：×{1}</AyameICCT_CSLR4_ModeStatFactor>
+  <AyameICCT_CSLR4_Maintain>维护 {0}</AyameICCT_CSLR4_Maintain>
+  <AyameICCT_CSLR4_MaintenanceNotNeeded>无需维护</AyameICCT_CSLR4_MaintenanceNotNeeded>
 </LanguageData>

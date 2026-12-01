@@ -38,6 +38,7 @@ namespace AyameICCT
             harmony.Patch(AccessTools.Method(typeof(Bill_Production), nameof(Bill_Production.Notify_IterationCompleted)),
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(SynthesisCompleted)));
             PlasteelSaveCompatibility.Install(harmony);
+            CSLR4Integration.Install(harmony);
             installed = true;
         }
 
@@ -69,6 +70,7 @@ namespace AyameICCT
         {
             ChangfenIntegration.Apply();
             PackagingFoodFilter.Apply(AyameICCTMod.Settings);
+            CSLR4Integration.ApplyStatParts();
         }
 
         private static void ChangfenTraderPurchase(ThingDef thingDef, ref bool __result)

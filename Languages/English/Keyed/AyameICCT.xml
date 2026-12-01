@@ -43,4 +43,14 @@
   <AyameICCT_ShopInvalidPrice>The current market values cannot be used to price this order.</AyameICCT_ShopInvalidPrice>
   <AyameICCT_ShopNoDropSpot>No safe drop spot is available. No silver was consumed.</AyameICCT_ShopNoDropSpot>
   <AyameICCT_ShopPurchased>Paid {0} silver. Your order has been dispatched by drop pod.</AyameICCT_ShopPurchased>
+  <AyameICCT_CSLR4_ScoutShot>Scout shot</AyameICCT_CSLR4_ScoutShot>
+  <AyameICCT_CSLR4_PrecisionShot>Precision shot</AyameICCT_CSLR4_PrecisionShot>
+  <AyameICCT_CSLR4_ScoutGizmoDesc>Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Click for Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Switching cancels this weapon's current warmup.</AyameICCT_CSLR4_ScoutGizmoDesc>
+  <AyameICCT_CSLR4_PrecisionGizmoDesc>Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Click for Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Switching cancels this weapon's current warmup.</AyameICCT_CSLR4_PrecisionGizmoDesc>
+  <AyameICCT_CSLR4_PrecisionOverflow>Precision overflow</AyameICCT_CSLR4_PrecisionOverflow>
+  <AyameICCT_CSLR4_ModeAccuracyOffset>{0} accuracy adjustment: {1}</AyameICCT_CSLR4_ModeAccuracyOffset>
+  <AyameICCT_CSLR4_DurabilityAccuracyFactor>Precision machinery: accuracy x{0} (durability {1})</AyameICCT_CSLR4_DurabilityAccuracyFactor>
+  <AyameICCT_CSLR4_ModeStatFactor>{0}: x{1}</AyameICCT_CSLR4_ModeStatFactor>
+  <AyameICCT_CSLR4_Maintain>Maintain {0}</AyameICCT_CSLR4_Maintain>
+  <AyameICCT_CSLR4_MaintenanceNotNeeded>maintenance not needed</AyameICCT_CSLR4_MaintenanceNotNeeded>
 </LanguageData>

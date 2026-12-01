@@ -6,4 +6,9 @@
     <reportString>reprogramming TargetA.</reportString>
     <suspendable>false</suspendable>
   </JobDef>
+  <JobDef>
+    <defName>AyameICCT_MaintainCSLR4</defName>
+    <driverClass>AyameICCT.JobDriver_MaintainCSLR4</driverClass>
+    <reportString>maintaining TargetA.</reportString>
+  </JobDef>
 </Defs>

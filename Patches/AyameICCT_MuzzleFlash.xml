@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_CSLR4_SniperRifle"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR4_SniperRifle"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(1.5,1)</drawSize>
+            <offsets>
+              <li>(0.62,0.02)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR4_SniperRifle"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(1.5,1)</drawSize>
+              <offsets>
+                <li>(0.62,0.02)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,515 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.Sound;
+
+namespace AyameICCT
+{
+    public enum CSLR4FireMode
+    {
+        Scout = 0,
+        Precision = 1
+    }
+
+    public sealed class CompProperties_CSLR4 : CompProperties
+    {
+        public CompProperties_CSLR4()
+        {
+            compClass = typeof(CompCSLR4);
+        }
+    }
+
+    public sealed class CompCSLR4 : ThingComp
+    {
+        public const float ScoutWarmupSeconds = 0.7f;
+        public const float PrecisionWarmupSeconds = 3.75f;
+        public const float ScoutRange = 37f;
+        public const float PrecisionRange = 52f;
+        public const float MaximumOverflowBonus = 0.05f;
+
+        private CSLR4FireMode mode;
+
+        public CSLR4FireMode Mode => mode;
+
+        public string ModeLabel => (mode == CSLR4FireMode.Precision
+            ? "AyameICCT_CSLR4_PrecisionShot"
+            : "AyameICCT_CSLR4_ScoutShot").Translate();
+
+        public string ModeIconPath => mode == CSLR4FireMode.Precision
+            ? "UI/Icons/CSLR4_Mode_Precision"
+            : "UI/Icons/CSLR4_Mode_Scout";
+
+        public float RangeMultiplier => mode == CSLR4FireMode.Precision ? PrecisionRange / ScoutRange : 1f;
+
+        public float WarmupMultiplier => mode == CSLR4FireMode.Precision
+            ? PrecisionWarmupSeconds / ScoutWarmupSeconds
+            : 1f;
+
+        public float DurabilityFactor
+        {
+            get
+            {
+                if (parent == null || parent.MaxHitPoints <= 0)
+                {
+                    return 1f;
+                }
+                float hpRatio = parent.HitPoints / (float)parent.MaxHitPoints;
+                return hpRatio >= 0.80f ? 1f : 0.50f + 0.50f * (Mathf.Max(0f, hpRatio) / 0.80f);
+            }
+        }
+
+        public override void PostExposeData()
+        {
+            Scribe_Values.Look(ref mode, "AyameICCT_cslr4Mode", CSLR4FireMode.Scout);
+        }
+
+        public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            ClearStatCaches();
+        }
+
+        public float AccuracyOffset(StatDef stat)
+        {
+            if (mode != CSLR4FireMode.Precision)
+            {
+                return 0f;
+            }
+            if (stat == StatDefOf.AccuracyShort)
+            {
+                return 0.06f;
+            }
+            if (stat == StatDefOf.AccuracyMedium)
+            {
+                return 0.02f;
+            }
+            if (stat == StatDefOf.AccuracyLong)
+            {
+                return 0.13f;
+            }
+            return 0f;
+        }
+
+        public void ToggleMode(Pawn pawn)
+        {
+            mode = mode == CSLR4FireMode.Scout ? CSLR4FireMode.Precision : CSLR4FireMode.Scout;
+            ClearStatCaches();
+            if (pawn == null)
+            {
+                return;
+            }
+            if (pawn.stances?.curStance is Stance_Warmup warmup && warmup.verb?.EquipmentSource == parent)
+            {
+                pawn.stances.CancelBusyStanceSoft();
+            }
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+
+        public void ClearStatCaches()
+        {
+            if (parent == null)
+            {
+                return;
+            }
+            foreach (StatDef stat in CSLR4Integration.AffectedStats)
+            {
+                stat?.Worker.ClearCacheForThing(parent);
+            }
+        }
+
+        public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
+        {
+            if (selPawn == null || selPawn.Faction != Faction.OfPlayer
+                || parent == null || !parent.Spawned || parent.HitPoints >= parent.MaxHitPoints)
+            {
+                yield break;
+            }
+            string label = "AyameICCT_CSLR4_Maintain".Translate(parent.LabelCap);
+            string failure = MaintenanceFailure(selPawn);
+            if (failure != null)
+            {
+                yield return new FloatMenuOption(label + ": " + failure.CapitalizeFirst(), null);
+                yield break;
+            }
+            yield return new FloatMenuOption(label, () =>
+            {
+                string currentFailure = MaintenanceFailure(selPawn);
+                if (currentFailure != null)
+                {
+                    Messages.Message(currentFailure.CapitalizeFirst(), parent,
+                        MessageTypeDefOf.RejectInput, historical: false);
+                    return;
+                }
+                JobDef jobDef = DefDatabase<JobDef>.GetNamed(CSLR4Integration.MaintenanceJobDefName);
+                selPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef, parent), JobTag.Misc);
+            })
+            {
+                revalidateClickTarget = parent
+            };
+        }
+
+        private string MaintenanceFailure(Pawn selPawn)
+        {
+            if (parent == null || !parent.Spawned || parent.HitPoints >= parent.MaxHitPoints)
+            {
+                return "AyameICCT_CSLR4_MaintenanceNotNeeded".Translate();
+            }
+            if (parent.IsForbidden(selPawn))
+            {
+                return "ForbiddenLower".Translate();
+            }
+            if (selPawn.health?.capacities == null
+                || !selPawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+            {
+                return "IncapableOfCapacity".Translate(PawnCapacityDefOf.Manipulation.label);
+            }
+            if (!selPawn.CanReach(parent, PathEndMode.Touch, Danger.Some))
+            {
+                return "NoPath".Translate();
+            }
+            if (!selPawn.CanReserve(parent))
+            {
+                Pawn reserver = selPawn.Map?.reservationManager.FirstRespectedReserver(parent, selPawn);
+                return reserver == null
+                    ? "Reserved".Translate()
+                    : "ReservedBy".Translate(reserver.LabelShort, reserver);
+            }
+            return null;
+        }
+
+        public static float UnclampedAccuracy(ThingWithComps equipment, float distance)
+        {
+            // RimWorld 1.7's non-immutable Thing overload drops applyPostProcess; use StatWorker directly.
+            float touch = UnclampedStat(equipment, StatDefOf.AccuracyTouch);
+            float shortRange = UnclampedStat(equipment, StatDefOf.AccuracyShort);
+            float medium = UnclampedStat(equipment, StatDefOf.AccuracyMedium);
+            float longRange = UnclampedStat(equipment, StatDefOf.AccuracyLong);
+            if (distance <= 3f)
+            {
+                return touch;
+            }
+            if (distance <= 12f)
+            {
+                return Mathf.Lerp(touch, shortRange, (distance - 3f) / 9f);
+            }
+            if (distance <= 25f)
+            {
+                return Mathf.Lerp(shortRange, medium, (distance - 12f) / 13f);
+            }
+            return distance <= 40f
+                ? Mathf.Lerp(medium, longRange, (distance - 25f) / 15f)
+                : longRange;
+        }
+
+        private static float UnclampedStat(ThingWithComps equipment, StatDef stat)
+        {
+            return stat.Worker.GetValue(StatRequest.For(equipment), applyPostProcess: false);
+        }
+
+        public static float PrecisionOverflowBonus(ThingWithComps equipment, float distance)
+        {
+            if (equipment == null)
+            {
+                return 0f;
+            }
+            float overflow = Mathf.Max(0f, UnclampedAccuracy(equipment, distance) - 1f);
+            return Mathf.Min(MaximumOverflowBonus, overflow * 0.25f);
+        }
+    }
+
+    public sealed class StatPart_CSLR4 : StatPart
+    {
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            CompCSLR4 comp = CompFor(req);
+            if (comp == null)
+            {
+                return;
+            }
+            if (IsAccuracy(parentStat))
+            {
+                // Injected before StatPart_Quality: durability and mode affect the quality-multiplied base.
+                val += comp.AccuracyOffset(parentStat);
+                val *= comp.DurabilityFactor;
+            }
+            else if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier)
+            {
+                val *= comp.RangeMultiplier;
+            }
+            else if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier)
+            {
+                val *= comp.WarmupMultiplier;
+            }
+        }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            CompCSLR4 comp = CompFor(req);
+            if (comp == null)
+            {
+                return null;
+            }
+            if (IsAccuracy(parentStat))
+            {
+                string modeLine = null;
+                float offset = comp.AccuracyOffset(parentStat);
+                if (offset != 0f)
+                {
+                    modeLine = "AyameICCT_CSLR4_ModeAccuracyOffset".Translate(
+                        comp.ModeLabel, offset.ToString("+0.##%;-0.##%;0.##%"));
+                }
+                string durabilityLine = null;
+                if (comp.DurabilityFactor < 0.9999f)
+                {
+                    float hpRatio = parentStat == null || comp.parent.MaxHitPoints <= 0
+                        ? 1f
+                        : comp.parent.HitPoints / (float)comp.parent.MaxHitPoints;
+                    durabilityLine = "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
+                        comp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
+                }
+                if (modeLine != null && durabilityLine != null)
+                {
+                    return modeLine + "\n" + durabilityLine;
+                }
+                return modeLine ?? durabilityLine;
+            }
+            if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier && comp.RangeMultiplier != 1f)
+            {
+                return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                    comp.RangeMultiplier.ToStringPercent());
+            }
+            if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier && comp.WarmupMultiplier != 1f)
+            {
+                return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                    comp.WarmupMultiplier.ToStringPercent());
+            }
+            return null;
+        }
+
+        private static CompCSLR4 CompFor(StatRequest req)
+        {
+            return req.HasThing && req.Thing is ThingWithComps thing ? thing.GetComp<CompCSLR4>() : null;
+        }
+
+        private static bool IsAccuracy(StatDef stat)
+        {
+            return stat == StatDefOf.AccuracyTouch || stat == StatDefOf.AccuracyShort
+                || stat == StatDefOf.AccuracyMedium || stat == StatDefOf.AccuracyLong;
+        }
+    }
+
+    internal static class CSLR4Integration
+    {
+        internal const string MaintenanceJobDefName = "AyameICCT_MaintainCSLR4";
+
+        private const int GizmoGroupKeyBase = 814207;
+
+        private static readonly AccessTools.StructFieldRef<ShotReport, float> OffsetFromDarknessField =
+            AccessTools.StructFieldRefAccess<ShotReport, float>("offsetFromDarkness");
+        private static readonly AccessTools.StructFieldRef<ShotReport, float> DistanceField =
+            AccessTools.StructFieldRefAccess<ShotReport, float>("distance");
+        private static readonly AccessTools.StructFieldRef<ShotReport, float> EquipmentFactorField =
+            AccessTools.StructFieldRefAccess<ShotReport, float>("factorFromEquipment");
+        private static readonly AccessTools.StructFieldRef<ShotReport, TargetInfo> TargetField =
+            AccessTools.StructFieldRefAccess<ShotReport, TargetInfo>("target");
+
+        [ThreadStatic]
+        private static ReportMetadata lastReport;
+        [ThreadStatic]
+        private static ReadoutMetadata activeReadout;
+
+        internal static IEnumerable<StatDef> AffectedStats
+        {
+            get
+            {
+                yield return StatDefOf.AccuracyTouch;
+                yield return StatDefOf.AccuracyShort;
+                yield return StatDefOf.AccuracyMedium;
+                yield return StatDefOf.AccuracyLong;
+                yield return StatDefOf.RangedWeapon_RangeMultiplier;
+                yield return StatDefOf.RangedWeapon_WarmupMultiplier;
+            }
+        }
+
+        internal static void Install(Harmony harmony)
+        {
+            harmony.Patch(AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.GetGizmos)),
+                postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(EquipmentGizmos)));
+            harmony.Patch(AccessTools.Method(typeof(ShotReport), nameof(ShotReport.HitReportFor)),
+                postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(AddPrecisionOverflow)));
+            MethodInfo readout = AccessTools.Method(typeof(ShotReport), nameof(ShotReport.GetTextReadout));
+            harmony.Patch(readout,
+                prefix: new HarmonyMethod(typeof(CSLR4Integration), nameof(SeparateReadoutDarkness)),
+                postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(RestoreReadoutOverflow)));
+        }
+
+        internal static void ApplyStatParts()
+        {
+            foreach (StatDef stat in AffectedStats)
+            {
+                if (stat == null)
+                {
+                    continue;
+                }
+                stat.parts ??= new List<StatPart>();
+                bool found = false;
+                for (int i = 0; i < stat.parts.Count; i++)
+                {
+                    if (stat.parts[i] is StatPart_CSLR4)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    stat.parts.Insert(0, new StatPart_CSLR4 { parentStat = stat });
+                }
+                stat.immutable = stat.IsImmutable();
+                stat.Worker.SetCacheability(stat.immutable);
+            }
+        }
+
+        private static IEnumerable<Gizmo> EquipmentGizmos(IEnumerable<Gizmo> __result,
+            Pawn_EquipmentTracker __instance)
+        {
+            foreach (Gizmo gizmo in __result)
+            {
+                yield return gizmo;
+            }
+            CompCSLR4 comp = __instance.Primary?.GetComp<CompCSLR4>();
+            Pawn pawn = __instance.pawn;
+            if (comp == null || pawn == null || pawn.Faction != Faction.OfPlayer)
+            {
+                yield break;
+            }
+            yield return new Command_Action
+            {
+                defaultLabel = comp.ModeLabel,
+                defaultDesc = (comp.Mode == CSLR4FireMode.Precision
+                    ? "AyameICCT_CSLR4_PrecisionGizmoDesc"
+                    : "AyameICCT_CSLR4_ScoutGizmoDesc").Translate(),
+                icon = ContentFinder<Texture2D>.Get(comp.ModeIconPath, false) ?? BaseContent.BadTex,
+                groupKey = GizmoGroupKeyBase + (int)comp.Mode,
+                action = () => comp.ToggleMode(pawn)
+            };
+        }
+
+        private static void AddPrecisionOverflow(Verb verb, ref ShotReport __result)
+        {
+            lastReport = null;
+            ThingWithComps equipment = verb?.EquipmentSource;
+            if (equipment == null || equipment.GetComp<CompCSLR4>() == null)
+            {
+                return;
+            }
+            float distance = DistanceField(ref __result);
+            float bonus = CompCSLR4.PrecisionOverflowBonus(equipment, distance);
+            if (bonus <= 0f)
+            {
+                return;
+            }
+            float pureDarkness = OffsetFromDarknessField(ref __result);
+            float combinedOffset = pureDarkness + bonus;
+            OffsetFromDarknessField(ref __result) = combinedOffset;
+            lastReport = new ReportMetadata(TargetField(ref __result), distance,
+                EquipmentFactorField(ref __result), combinedOffset, pureDarkness, bonus);
+        }
+
+        private static void SeparateReadoutDarkness(ref ShotReport __instance)
+        {
+            activeReadout = null;
+            ReportMetadata report = lastReport;
+            if (report == null || !report.Matches(ref __instance))
+            {
+                return;
+            }
+            activeReadout = new ReadoutMetadata(report.CombinedOffset,
+                report.Bonus, __instance.TotalEstimatedHitChance);
+            OffsetFromDarknessField(ref __instance) = report.PureDarkness;
+        }
+
+        private static void RestoreReadoutOverflow(ref ShotReport __instance, ref string __result)
+        {
+            ReadoutMetadata readout = activeReadout;
+            activeReadout = null;
+            if (readout == null)
+            {
+                return;
+            }
+            OffsetFromDarknessField(ref __instance) = readout.CombinedOffset;
+            if (string.IsNullOrEmpty(__result))
+            {
+                return;
+            }
+            int firstBreak = __result.IndexOf("\r\n", StringComparison.Ordinal);
+            if (firstBreak < 0)
+            {
+                firstBreak = __result.IndexOf('\n');
+            }
+            __result = readout.TotalEstimatedHitChance.ToStringPercent()
+                + (firstBreak >= 0 ? __result.Substring(firstBreak) : string.Empty);
+            string overflowLine = "   " + "AyameICCT_CSLR4_PrecisionOverflow".Translate()
+                + ": " + readout.Bonus.ToString("+0.0%;-0.0%;0.0%");
+            string weaponLine = "   " + "ShootReportWeapon".Translate();
+            int weaponStart = __result.IndexOf(weaponLine, StringComparison.Ordinal);
+            if (weaponStart < 0)
+            {
+                __result = __result.TrimEnd('\r', '\n') + Environment.NewLine + overflowLine + Environment.NewLine;
+                return;
+            }
+            int weaponEnd = __result.IndexOf('\n', weaponStart);
+            __result = weaponEnd < 0
+                ? __result + Environment.NewLine + overflowLine
+                : __result.Insert(weaponEnd + 1, overflowLine + Environment.NewLine);
+        }
+
+        private sealed class ReportMetadata
+        {
+            internal readonly TargetInfo Target;
+            internal readonly float Distance;
+            internal readonly float EquipmentFactor;
+            internal readonly float CombinedOffset;
+            internal readonly float PureDarkness;
+            internal readonly float Bonus;
+
+            internal ReportMetadata(TargetInfo target, float distance, float equipmentFactor,
+                float combinedOffset, float pureDarkness, float bonus)
+            {
+                Target = target;
+                Distance = distance;
+                EquipmentFactor = equipmentFactor;
+                CombinedOffset = combinedOffset;
+                PureDarkness = pureDarkness;
+                Bonus = bonus;
+            }
+
+            internal bool Matches(ref ShotReport report)
+            {
+                return Target.Equals(TargetField(ref report)) && Distance == DistanceField(ref report)
+                    && EquipmentFactor == EquipmentFactorField(ref report)
+                    && CombinedOffset == OffsetFromDarknessField(ref report) && Bonus > 0f;
+            }
+        }
+
+        private sealed class ReadoutMetadata
+        {
+            internal readonly float CombinedOffset;
+            internal readonly float Bonus;
+            internal readonly float TotalEstimatedHitChance;
+
+            internal ReadoutMetadata(float combinedOffset, float bonus,
+                float totalEstimatedHitChance)
+            {
+                CombinedOffset = combinedOffset;
+                Bonus = bonus;
+                TotalEstimatedHitChance = totalEstimatedHitChance;
+            }
+        }
+    }
+}

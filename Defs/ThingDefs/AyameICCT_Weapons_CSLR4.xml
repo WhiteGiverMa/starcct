@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>AyameICCT_CSLR4_Bullet</defName>
+    <label>CS/LR4 sniper rifle bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <armorPenetrationBase>0.40</armorPenetrationBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>100</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>AyameICCT_CSLR4_SniperRifle</defName>
+    <label>CS/LR4 sniper rifle</label>
+    <description><![CDATA[An ancient military sniper rifle design with a free-floating barrel, bolt action and detachable box magazine.
+It was initially nicknamed the "Type 26" after rumors that the complete weapon system cost around 260,000 RMB. Legend has it that the rifle even went viral online after a public security chief chose it in a certain television drama.
+
+A transitional design, it had already performed well in law-enforcement and competitive shooting before the PLA formally adopted the Type 20 weapon family. Tempered by millennia of interstellar colonial history, common present-day versions have been cost-optimized to the extreme. Adapted to rimworld realities, a special polymer stock reduces combat weight while a simple electro-optical fire-control system preserves baseline accuracy. The age of the Wild West gunslinger does not quite seem to be over here; people more often use it as a scout rifle.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#7BE88C>Fire Mode Switch</color>: Toggle between <color=#7BE88C>Scout shot</color> (0.7 s aiming, range 37) and <color=#E8685A>Precision shot</color> (3.75 s aiming, range 52).
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#E6B85C>Precision Machinery</color>: Durability below 80% reduces accuracy; select a colonist and right-click the damaged rifle for free manual maintenance.]]></description>
+    <possessionCount>1</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/CSLR4</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.35</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <comps>
+      <li Class="AyameICCT.CompProperties_CSLR4" />
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>426</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>75000</WorkToMake>
+      <Mass>3.25</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <SellPriceFactor>0.8</SellPriceFactor>
+      <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.80</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.90</AccuracyMedium>
+      <AccuracyLong>0.80</AccuracyLong>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>11</ComponentIndustrial>
+      <AyameICCT_PlasticGranule>320</AyameICCT_PlasticGranule>
+      <Chemfuel>10</Chemfuel>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>AyameICCT_CSLR4_Bullet</defaultProjectile>
+        <warmupTime>0.7</warmupTime>
+        <range>37</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <weaponTags Inherit="False">
+      <li>SniperRifle</li>
+    </weaponTags>
+  </ThingDef>
+</Defs>
