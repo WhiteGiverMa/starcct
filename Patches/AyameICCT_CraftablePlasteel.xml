@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Craftable Plasteel 1.6</li><li>Craftable Plasteel</li></mods>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ResearchProjectDef[defName="TechPlasteelCrafting"] | Defs/RecipeDef[defName="MakePlasteelFromMachining" or defName="MakePlasteelFromMachining_5" or defName="MakePlasteelFromMachining_10" or defName="MakePlasteelFromRefining" or defName="MakePlasteelFromRefining_5"]</xpath>
+    </match>
+  </Operation>
+</Patch>

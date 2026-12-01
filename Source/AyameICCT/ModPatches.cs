@@ -33,7 +33,25 @@ namespace AyameICCT
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(CommsConsoleOptions)));
             harmony.Patch(AccessTools.Method(typeof(PawnNamingUtility), nameof(PawnNamingUtility.NamePawnDialog)),
                 prefix: new HarmonyMethod(typeof(ModPatches), nameof(NamePawnDialog)));
+            harmony.Patch(AccessTools.Method(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts)),
+                postfix: new HarmonyMethod(typeof(ModPatches), nameof(SynthesisProducts)));
+            harmony.Patch(AccessTools.Method(typeof(Bill_Production), nameof(Bill_Production.Notify_IterationCompleted)),
+                postfix: new HarmonyMethod(typeof(ModPatches), nameof(SynthesisCompleted)));
+            PlasteelSaveCompatibility.Install(harmony);
             installed = true;
+        }
+
+        private static void SynthesisProducts(RecipeDef recipeDef, ref IEnumerable<Thing> __result)
+        {
+            if (PlasteelSynthesis.IsSynthesis(recipeDef))
+            {
+                __result = PlasteelSynthesis.LegalStacks(__result);
+            }
+        }
+
+        private static void SynthesisCompleted(Bill_Production __instance, Pawn billDoer)
+        {
+            PlasteelSynthesis.Completed(__instance, billDoer);
         }
 
         private static IEnumerable<FloatMenuOption> CommsConsoleOptions(IEnumerable<FloatMenuOption> __result,

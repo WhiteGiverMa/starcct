@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_PlasteelSynthesis.label>玻璃钢合成</AyameICCT_PlasteelSynthesis.label>
+  <AyameICCT_PlasteelSynthesis.description>在电熔炼器中用钢铁与化合燃料合成玻璃钢。启用 Biotech 后，可将有毒垃圾与工程塑料共熔以回收玻璃钢，部分废料会泄露到周围环境。</AyameICCT_PlasteelSynthesis.description>
+</LanguageData>

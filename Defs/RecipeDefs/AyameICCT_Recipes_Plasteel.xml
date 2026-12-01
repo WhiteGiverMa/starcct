@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>AyameICCT_Make_Plasteel</defName>
+    <label>synthesize plasteel x25</label>
+    <description>Smelt 60 steel and 60 chemfuel into 25 plasteel.</description>
+    <jobString>Synthesizing plasteel.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>AyameICCT_PlasteelSynthesis</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricSmelter</li>
+      <li MayRequire="Ancot.MiliraRace">Milira_SunBlastFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>60</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>60</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products><Plasteel>25</Plasteel></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>AyameICCT_Make_Plasteel_Bulk</defName>
+    <label>synthesize plasteel x100</label>
+    <description>Smelt 240 steel and 240 chemfuel into 100 plasteel.</description>
+    <jobString>Synthesizing plasteel in bulk.</jobString>
+    <workAmount>8000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>AyameICCT_PlasteelSynthesis</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricSmelter</li>
+      <li MayRequire="Ancot.MiliraRace">Milira_SunBlastFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>240</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>240</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products><Plasteel>100</Plasteel></products>
+  </RecipeDef>
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Process_Wastepack_Plasteel</defName>
+    <label>co-smelt wastepacks into plasteel</label>
+    <description>Smelt 15 toxic wastepacks, 70 steel, 70 plastic granules and 60 chemfuel into 25 plasteel, 5 intact wastepacks and 2 steel slag chunks. Another 5 wastepacks dissolve on completion, polluting 30 nearby terrain cells and carrying the usual infestation risk and away-from-home faction penalties.</description>
+    <jobString>Co-smelting toxic wastepacks.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>AyameICCT_PlasteelSynthesis</researchPrerequisite>
+    <uiIconThing>Plasteel</uiIconThing>
+    <workerCounterClass>AyameICCT.RecipeWorkerCounter_FirstProduct</workerCounterClass>
+    <recipeUsers>
+      <li>ElectricSmelter</li>
+      <li MayRequire="Ancot.MiliraRace">Milira_SunBlastFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>Wastepack</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>70</count></li>
+      <li><filter><thingDefs><li>AyameICCT_PlasticGranule</li></thingDefs></filter><count>70</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>60</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Wastepack</li><li>Steel</li><li>AyameICCT_PlasticGranule</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products>
+      <Plasteel>25</Plasteel>
+      <Wastepack>5</Wastepack>
+      <ChunkSlagSteel>2</ChunkSlagSteel>
+    </products>
+  </RecipeDef>
+</Defs>

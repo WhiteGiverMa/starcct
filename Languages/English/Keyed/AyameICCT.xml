@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AyameICCT_ModName>Interstellar Cha Chaan Teng</AyameICCT_ModName>
-  <AyameICCT_ModDescription>Produce food-grade polypropylene granules and sheets to Interstellar Cha Chaan Teng standards, and package prepared food into packaged survival meals. Includes plastic conversion, engineering-plastic component recipes, and refactor keys for reclaiming mechanoid corpses with Biotech.</AyameICCT_ModDescription>
+  <AyameICCT_ModDescription>Produce food-grade polypropylene granules and sheets to Interstellar Cha Chaan Teng standards, and package prepared food into packaged survival meals. Includes plastic conversion, engineering-plastic components, plasteel synthesis, and a wholesale service for plastics and keys. With Biotech, reclaim mechanoid corpses using refactor keys and co-smelt toxic wastepacks into plasteel, releasing some waste nearby.</AyameICCT_ModDescription>
   <AyameICCT_IncludeNutrientPaste>Packable foods include nutrient paste</AyameICCT_IncludeNutrientPaste>
   <AyameICCT_IncludeNutrientPasteTip>Allow nutrient paste meals as ingredients in the three food-packaging recipes.</AyameICCT_IncludeNutrientPasteTip>
   <AyameICCT_IncludeKibble>Packable foods include kibble</AyameICCT_IncludeKibble>

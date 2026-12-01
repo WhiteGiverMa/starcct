@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Make_Plasteel.label>synthesize plasteel x25</AyameICCT_Make_Plasteel.label>
+  <AyameICCT_Make_Plasteel.description>Smelt 60 steel and 60 chemfuel into 25 plasteel.</AyameICCT_Make_Plasteel.description>
+  <AyameICCT_Make_Plasteel.jobString>Synthesizing plasteel.</AyameICCT_Make_Plasteel.jobString>
+  <AyameICCT_Make_Plasteel_Bulk.label>synthesize plasteel x100</AyameICCT_Make_Plasteel_Bulk.label>
+  <AyameICCT_Make_Plasteel_Bulk.description>Smelt 240 steel and 240 chemfuel into 100 plasteel.</AyameICCT_Make_Plasteel_Bulk.description>
+  <AyameICCT_Make_Plasteel_Bulk.jobString>Synthesizing plasteel in bulk.</AyameICCT_Make_Plasteel_Bulk.jobString>
+  <AyameICCT_Process_Wastepack_Plasteel.label>co-smelt wastepacks into plasteel</AyameICCT_Process_Wastepack_Plasteel.label>
+  <AyameICCT_Process_Wastepack_Plasteel.description>Smelt 15 toxic wastepacks, 70 steel, 70 plastic granules and 60 chemfuel into 25 plasteel, 5 intact wastepacks and 2 steel slag chunks. Another 5 wastepacks dissolve on completion, polluting 30 nearby terrain cells and carrying the usual infestation risk and away-from-home faction penalties.</AyameICCT_Process_Wastepack_Plasteel.description>
+  <AyameICCT_Process_Wastepack_Plasteel.jobString>Co-smelting toxic wastepacks.</AyameICCT_Process_Wastepack_Plasteel.jobString>
+</LanguageData>

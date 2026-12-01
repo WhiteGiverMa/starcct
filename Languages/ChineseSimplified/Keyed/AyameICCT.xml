@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AyameICCT_ModName>星际茶餐厅</AyameICCT_ModName>
-  <AyameICCT_ModDescription>依照星际茶餐厅企业标准生产食品级聚丙烯塑料颗粒与片材，将加工过的食品封装为包装生存食品。支持塑料形态转换与工程塑料零部件制造，并在启用 Biotech 时提供收编机械体尸体的重构密钥。</AyameICCT_ModDescription>
+  <AyameICCT_ModDescription>依照星际茶餐厅企业标准生产食品级聚丙烯塑料颗粒与片材，将加工过的食品封装为包装生存食品。支持塑料形态转换、工程塑料零部件制造、玻璃钢合成，以及塑料与密钥批发。启用 Biotech 后可用重构密钥收编机械体尸体，也可将有毒垃圾共熔制成玻璃钢，部分废料会泄露在附近。</AyameICCT_ModDescription>
   <AyameICCT_IncludeNutrientPaste>可包装的食品包括营养膏</AyameICCT_IncludeNutrientPaste>
   <AyameICCT_IncludeNutrientPasteTip>允许三种食品包装配方使用营养膏作为原料。</AyameICCT_IncludeNutrientPasteTip>
   <AyameICCT_IncludeKibble>可包装的食品包括粗饲料</AyameICCT_IncludeKibble>

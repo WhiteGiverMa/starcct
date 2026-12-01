@@ -13,5 +13,11 @@
       <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
     </li>
   </modDependencies>
-  <description>Produce food-grade polypropylene granules and sheets to Interstellar Cha Chaan Teng standards, and package prepared food into packaged survival meals. Includes plastic conversion, engineering-plastic component recipes, refactor keys for reclaiming mechanoid corpses with Biotech, and a comms-console wholesale service for plastics and keys.</description>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>godlyannihilator.CraftablePlasteel</li>
+    <li>torann.CraftablePlasteel</li>
+    <li>Ancot.MiliraRace</li>
+  </loadAfter>
+  <description>Produce food-grade polypropylene granules and sheets to Interstellar Cha Chaan Teng standards, and package prepared food into packaged survival meals. Includes plastic conversion, engineering-plastic components, plasteel synthesis, and a wholesale service for plastics and keys. With Biotech, reclaim mechanoid corpses using refactor keys and co-smelt toxic wastepacks into plasteel, releasing some waste nearby.</description>
 </ModMetaData>
