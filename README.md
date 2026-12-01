@@ -316,3 +316,15 @@ dotnet build Source/AyameICCT/AyameICCT.csproj -c Release
 
 旧档兼容修复（2026-11-16）：读档时登记退役的一项研究与五条配方，在反序列化创建账单前清理旧研究字典、旧账单、自动工作台活动引用与半成品绑定。新研究保持未研究、零进度，其他研究进度与正常账单原样保留；旧半成品仍可取消并按原生规则返还材料。真实 Scribe 全链路覆盖原模组启用／卸载、模组列表相同／改变等 16 组组合，均零红字、零黄字。当前回归为 **1,912 项通过（原 1,648 项顺序与文本保持一致＋264 项旧档检查）**；全部 74 个运行文件已通过同卷 `File.Replace` 部署至 `Mods/starcct` 并逐文件核对 SHA256（DLL SHA256 `BC603961E5A38947D649D9816278894D1F9BD5511ED7A39F05A2910FB7AA3973`），下次正常启动加载。
 
+### CS/LR4 狙击步枪（2026-12-01）
+
+新增 `AyameICCT_CSLR4_SniperRifle`（弹丸 `AyameICCT_CSLR4_Bullet`）：60 钢铁＋11 工业零部件＋320 食品级塑料粒＋10 化合燃料（无高级零部件），精准步枪研究、机械加工台 Crafting 7，工作量 1250（XML `WorkToMake=75000`）。弹丸伤害 24、穿甲 40%、抑止 1.5，重量 3.25 kg、耐久 100、远程冷却 1.3 s。
+
+* **双模式共用一个 primary verb**：默认「侦察射击」精度 80%／85%／90%／80%、瞄准 0.7 s、射程 37；「精确射击」精度 80%／91%／92%／93%、瞄准 3.75 s、射程 52。装备己方小人时出现切换按钮，切换会取消本武器正在进行的瞄准，不能先用侦察瞄准再零代价切到精确射击；模式随物品 Scribe 保存。
+* **精益求精**：按目标距离插值未封顶精度，超过 100% 的部分以 1/4 转为最终命中率加成，最多 +5%。模式偏移先于品质倍率，最终命中判定和悬浮读数共用同一加成；读数将纯黑暗战斗偏移与「精益求精」分行显示，不依赖 Ideology。
+* **精密设备**：射击不额外耗耐久；耐久低于 80% 后精度线性下降，0% 时为 50%。选中己方小人右键地面受损步枪可零材料维护，使用 Crafting、ConstructMetal 火花与音效，满耐久自动完成；没有自动 WorkGiver。
+* **软兼容**：安装 Muzzle Flash 时添加对应枪口火光参数，`About.xml` 仅软 `loadAfter`，不新增硬依赖。三张贴图路径为 `Things/Item/Equipment/WeaponRanged/CSLR4`、`UI/Icons/CSLR4_Mode_Scout`、`UI/Icons/CSLR4_Mode_Precision`。
+
+中英文 DefInjected／Keyed 已同步。验证入口为 `pwsh -NoProfile -File Tools/CSLR4/run-qa.ps1`，详见 [CS/LR4 离线回归说明](Tools/CSLR4/README.md)。当前独立真实 DLL 回归为 **205 项通过**（含原生 `ThingDef.ConfigErrors()` 校验），Debug／Release `-warnaserror` 均零警告、零错误；覆盖模式与存档、品质顺序、Ideology 开关及黑暗偏移、精度溢出读数、维护 toil 和 Muzzle Flash 补丁。历史 1,912 项基线的临时源项目在本机已缺失，入口明确警告并回退独立套件，**不宣称本轮复跑了那 1,912 项**；恢复源项目后同一入口会自动先验证其顺序和文本，再追加本套件。真实界面、音画与完整游戏内调度仍需正常启动后浅测。
+
+本轮 14 个 CS/LR4 相关运行文件已非破坏性同步至 `Mods/starcct`，逐项 SHA256 与仓库一致；被替换文件备份在 `Temp/opencode/starcct-cslr4-20261201-backup`，运行中 DLL 使用同卷 `File.Replace`（旧映像另存 `A:/RimWorldBackups/starcct-cslr4-20261201/AyameICCT.dll`），未修改 `ModsConfig`、玩家设置或存档。部署 DLL SHA256 为 `EBAAC7246BDD4BB94EA0C527DB1FF1FD8EE1BBDFF561BC339E1A829830026B23`；未终止游戏进程，新内容于下次正常启动加载。
