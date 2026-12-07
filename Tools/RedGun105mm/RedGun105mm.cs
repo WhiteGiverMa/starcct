@@ -1126,12 +1126,15 @@ internal static class RedGunQa
         try { Projectile_RedGunHEAT.ApplyAftereffect(map, new IntVec3(0, 0, 0), Vector3.back, launcher, weaponDef, heatDef, null, null); }
         catch { boundarySafe = false; }
         Assert(boundarySafe, "HEAT aftereffect clamps safely at map boundaries");
-        Assert(Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(2f, 0f, 0f), Vector3.right), "cone geometry includes a point straight ahead");
+        Assert(Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(5f, 0f, 0f), Vector3.right), "cone geometry includes a point straight ahead at radius 5");
         Assert(!Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(-2f, 0f, 0f), Vector3.right), "cone geometry excludes a point behind the impact");
-        Assert(Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(2f, 0f, 0.8284271f), Vector3.right), "cone geometry includes the 22.5-degree half-angle boundary of the 45-degree cone");
-        Assert(!Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(1f, 0f, 1f), Vector3.right), "cone geometry excludes points outside the 22.5-degree half-angle");
-        Assert(!Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(4f, 0f, 0f), Vector3.right), "cone geometry excludes points beyond radius 3");
+        Assert(Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(3f, 0f, 1.7320508f), Vector3.right), "cone geometry includes the 30-degree half-angle boundary of the 60-degree cone");
+        Assert(!Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(1f, 0f, 1f), Vector3.right), "cone geometry excludes points outside the 30-degree half-angle");
+        Assert(!Projectile_RedGunHEAT.IsInCone(Vector3.zero, new Vector3(5.5f, 0f, 0f), Vector3.right), "cone geometry excludes points beyond radius 5");
         IntVec3 coneCenter = new IntVec3(20, 0, 20);
+        List<IntVec3> eastCone = Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, Vector3.right);
+        Assert(eastCone.Contains(new IntVec3(25, 0, 20)) && eastCone.Contains(new IntVec3(21, 0, 21)) && eastCone.Contains(new IntVec3(24, 0, 22)), "permissive 5-cell 60-degree cone includes full 5-cell reach and edge-intersected shoulder cells");
+        Assert(!eastCone.Contains(new IntVec3(20, 0, 21)) && !eastCone.Contains(new IntVec3(19, 0, 20)), "permissive cone does not bleed laterally onto the impact line or behind the impact");
         Assert(Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(1f, 0f, -.1f)).Contains(new IntVec3(22, 0, 19)), "override-cell cone includes the east-forward sector");
         Assert(Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(-1f, 0f, -.1f)).Contains(new IntVec3(18, 0, 19)) && Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(-1f, 0f, .1f)).Contains(new IntVec3(18, 0, 21)), "override-cell cone keeps both halves when firing west across the +/-180-degree seam");
         Assert(Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(-.1f, 0f, -1f)).Contains(new IntVec3(19, 0, 18)), "override-cell cone includes the north-forward sector");
@@ -1177,7 +1180,7 @@ internal static class RedGunQa
         TickExplosions(map);
         Assert(primary.HitPoints == primary.MaxHitPoints, label + " directly hit primary target is excluded from HEAT aftereffect damage");
         Assert(frontTargets.All(x => x.HitPoints == x.MaxHitPoints), label + " targets in front of the impact receive no HEAT aftereffect damage");
-        Assert(behindTargets.All(x => x.HitPoints < x.MaxHitPoints), label + " targets behind the impact inside the 45-degree cone receive HEAT aftereffect damage");
+        Assert(behindTargets.All(x => x.HitPoints < x.MaxHitPoints), label + " targets behind the impact inside the 60-degree cone receive HEAT aftereffect damage");
     }
 
     private static void TickExplosions(Map map)

@@ -429,8 +429,9 @@ namespace AyameICCT
 
     public sealed class Projectile_RedGunHEAT : Bullet
     {
-        public const float ConeRadius = 3f;
-        public const float ConeHalfAngle = 22.5f;
+        public const float ConeRadius = 5f;
+        public const float ConeHalfAngle = 30f;
+        public const float CellHalfExtent = 0.45f;
         public const int ConeDamage = 52;
         public const float ConeArmorPenetration = 0.65f;
 
@@ -502,7 +503,10 @@ namespace AyameICCT
                 forward = Vector3.forward;
             }
             forward.Normalize();
-            float minimumDot = Mathf.Cos(ConeHalfAngle * Mathf.Deg2Rad);
+            float halfAngleRad = ConeHalfAngle * Mathf.Deg2Rad;
+            float minimumDot = Mathf.Cos(halfAngleRad);
+            float sinHalf = Mathf.Sin(halfAngleRad);
+            float maxRadiusSq = ConeRadius * ConeRadius + 0.0001f;
             int radius = Mathf.CeilToInt(ConeRadius);
             int minX = Mathf.Max(0, center.x - radius);
             int maxX = Mathf.Min(map.Size.x - 1, center.x + radius);
@@ -517,14 +521,14 @@ namespace AyameICCT
                     {
                         continue;
                     }
-                    Vector3 offset = cell.ToVector3Shifted() - center.ToVector3Shifted();
-                    offset.y = 0f;
-                    float distance = offset.magnitude;
-                    if (distance > ConeRadius || distance <= 0.0001f)
+                    float dx = x - center.x;
+                    float dz = z - center.z;
+                    float distSq = dx * dx + dz * dz;
+                    if (distSq > maxRadiusSq || distSq <= 0.0001f)
                     {
                         continue;
                     }
-                    if (Vector3.Dot(offset / distance, forward) < minimumDot)
+                    if (!CellIntersectsCone(dx, dz, distSq, forward.x, forward.z, minimumDot, sinHalf))
                     {
                         continue;
                     }
@@ -536,6 +540,104 @@ namespace AyameICCT
                 }
             }
             return cells;
+        }
+
+        private static bool CellIntersectsCone(float dx, float dz, float distSq,
+            float fx, float fz, float cosHalf, float sinHalf)
+        {
+            // Keep strictly forward of the impact plane so flanking/rear cells never bleed in.
+            float centerForward = dx * fx + dz * fz;
+            if (centerForward <= 0.0001f)
+            {
+                return false;
+            }
+            float dist = Mathf.Sqrt(distSq);
+            if (centerForward / dist >= cosHalf - 0.0001f)
+            {
+                return true;
+            }
+            // Permissive grid rasterization: include the cell if the 60-degree wedge touches
+            // any corner or edge of the cell's square footprint [dx-h, dx+h] x [dz-h, dz+h].
+            const float h = CellHalfExtent;
+            for (int sx = -1; sx <= 1; sx += 2)
+            {
+                float px = dx + sx * h;
+                for (int sz = -1; sz <= 1; sz += 2)
+                {
+                    float pz = dz + sz * h;
+                    float cornerDistSq = px * px + pz * pz;
+                    if (cornerDistSq <= 0.0001f)
+                    {
+                        return true;
+                    }
+                    if ((px * fx + pz * fz) / Mathf.Sqrt(cornerDistSq) >= cosHalf - 0.0001f)
+                    {
+                        return true;
+                    }
+                }
+            }
+            float rayMax = ConeRadius + h * 1.5f;
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                float s = sign * sinHalf;
+                float rx = fx * cosHalf - fz * s;
+                float rz = fx * s + fz * cosHalf;
+                if (RayIntersectsCellBox(rx, rz, dx - h, dx + h, dz - h, dz + h, rayMax))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool RayIntersectsCellBox(float rx, float rz,
+            float minX, float maxX, float minZ, float maxZ, float maxT)
+        {
+            float tMin = 0f;
+            float tMax = maxT;
+            if (Mathf.Abs(rx) < 1e-6f)
+            {
+                if (0f < minX || 0f > maxX)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                float inv = 1f / rx;
+                float t1 = minX * inv;
+                float t2 = maxX * inv;
+                if (t1 > t2)
+                {
+                    float tmp = t1;
+                    t1 = t2;
+                    t2 = tmp;
+                }
+                if (t1 > tMin) tMin = t1;
+                if (t2 < tMax) tMax = t2;
+            }
+            if (Mathf.Abs(rz) < 1e-6f)
+            {
+                if (0f < minZ || 0f > maxZ)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                float inv = 1f / rz;
+                float t1 = minZ * inv;
+                float t2 = maxZ * inv;
+                if (t1 > t2)
+                {
+                    float tmp = t1;
+                    t1 = t2;
+                    t2 = tmp;
+                }
+                if (t1 > tMin) tMin = t1;
+                if (t2 < tMax) tMax = t2;
+            }
+            return tMax >= tMin;
         }
 
         public static bool IsInCone(Vector3 center, Vector3 point, Vector3 direction)
