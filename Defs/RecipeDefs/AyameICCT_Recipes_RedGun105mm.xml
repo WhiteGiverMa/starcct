@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>AyameICCT_Make_RedCannon105mm</defName>
+    <label>make 105mm "Red Cannon"</label>
+    <description>Fabricate a 105mm smoothbore cannon from aerospace-grade steel and advanced components.</description>
+    <jobString>Making 105mm Red Cannon.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+    </skillRequirements>
+    <workAmount>141000</workAmount>
+    <recipeUsers>
+      <li>FabricationBench</li>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>280</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>17</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ReinforcedBarrel</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>ComponentIndustrial</li>
+        <li>ReinforcedBarrel</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>ComponentIndustrial</li>
+        <li>ReinforcedBarrel</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_RedCannon105mm>1</AyameICCT_RedCannon105mm>
+    </products>
+  </RecipeDef>
+</Defs>

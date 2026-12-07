@@ -39,6 +39,7 @@ namespace AyameICCT
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(SynthesisCompleted)));
             PlasteelSaveCompatibility.Install(harmony);
             CSLR4Integration.Install(harmony);
+            RedGunIntegration.Install(harmony);
             installed = true;
         }
 

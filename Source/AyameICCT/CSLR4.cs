@@ -34,6 +34,9 @@ namespace AyameICCT
         public const float MaximumOverflowBonus = 0.05f;
 
         private CSLR4FireMode mode;
+        private Command_Action cachedModeGizmo;
+        private CSLR4FireMode cachedModeGizmoMode;
+        private Pawn cachedModeGizmoHolder;
 
         public CSLR4FireMode Mode => mode;
 
@@ -108,6 +111,28 @@ namespace AyameICCT
                 pawn.stances.CancelBusyStanceSoft();
             }
             SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+
+        internal Command_Action GetModeGizmo(Pawn pawn)
+        {
+            if (cachedModeGizmo != null && ReferenceEquals(cachedModeGizmoHolder, pawn)
+                && cachedModeGizmoMode == mode)
+            {
+                return cachedModeGizmo;
+            }
+            cachedModeGizmo = new Command_Action
+            {
+                defaultLabel = ModeLabel,
+                defaultDesc = (mode == CSLR4FireMode.Precision
+                    ? "AyameICCT_CSLR4_PrecisionGizmoDesc"
+                    : "AyameICCT_CSLR4_ScoutGizmoDesc").Translate(),
+                icon = ContentFinder<Texture2D>.Get(ModeIconPath, false) ?? BaseContent.BadTex,
+                groupKey = 814207 + (int)mode,
+                action = () => ToggleMode(pawn)
+            };
+            cachedModeGizmoMode = mode;
+            cachedModeGizmoHolder = pawn;
+            return cachedModeGizmo;
         }
 
         public void ClearStatCaches()
@@ -307,8 +332,6 @@ namespace AyameICCT
     {
         internal const string MaintenanceJobDefName = "AyameICCT_MaintainCSLR4";
 
-        private const int GizmoGroupKeyBase = 814207;
-
         private static readonly AccessTools.StructFieldRef<ShotReport, float> OffsetFromDarknessField =
             AccessTools.StructFieldRefAccess<ShotReport, float>("offsetFromDarkness");
         private static readonly AccessTools.StructFieldRef<ShotReport, float> DistanceField =
@@ -341,7 +364,7 @@ namespace AyameICCT
             harmony.Patch(AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.GetGizmos)),
                 postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(EquipmentGizmos)));
             harmony.Patch(AccessTools.Method(typeof(ShotReport), nameof(ShotReport.HitReportFor)),
-                postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(AddPrecisionOverflow)));
+                postfix: new HarmonyMethod(typeof(CSLR4Integration), nameof(AddFireControlOffsets)));
             MethodInfo readout = AccessTools.Method(typeof(ShotReport), nameof(ShotReport.GetTextReadout));
             harmony.Patch(readout,
                 prefix: new HarmonyMethod(typeof(CSLR4Integration), nameof(SeparateReadoutDarkness)),
@@ -384,41 +407,42 @@ namespace AyameICCT
             }
             CompCSLR4 comp = __instance.Primary?.GetComp<CompCSLR4>();
             Pawn pawn = __instance.pawn;
-            if (comp == null || pawn == null || pawn.Faction != Faction.OfPlayer)
+            if (comp != null && pawn != null && pawn.Faction == Faction.OfPlayer)
             {
-                yield break;
+                yield return comp.GetModeGizmo(pawn);
             }
-            yield return new Command_Action
+            foreach (Gizmo gizmo in RedGunIntegration.AppendGizmos(__instance))
             {
-                defaultLabel = comp.ModeLabel,
-                defaultDesc = (comp.Mode == CSLR4FireMode.Precision
-                    ? "AyameICCT_CSLR4_PrecisionGizmoDesc"
-                    : "AyameICCT_CSLR4_ScoutGizmoDesc").Translate(),
-                icon = ContentFinder<Texture2D>.Get(comp.ModeIconPath, false) ?? BaseContent.BadTex,
-                groupKey = GizmoGroupKeyBase + (int)comp.Mode,
-                action = () => comp.ToggleMode(pawn)
-            };
+                yield return gizmo;
+            }
         }
 
-        private static void AddPrecisionOverflow(Verb verb, ref ShotReport __result)
+        private static void AddFireControlOffsets(Thing caster, Verb verb, LocalTargetInfo target, ref ShotReport __result)
         {
             lastReport = null;
             ThingWithComps equipment = verb?.EquipmentSource;
-            if (equipment == null || equipment.GetComp<CompCSLR4>() == null)
+            if (equipment == null || !InformationFireControl.HasNetworkWeapon(equipment))
             {
                 return;
             }
+
             float distance = DistanceField(ref __result);
-            float bonus = CompCSLR4.PrecisionOverflowBonus(equipment, distance);
-            if (bonus <= 0f)
+            float precisionBonus = equipment.GetComp<CompCSLR4>() != null
+                ? CompCSLR4.PrecisionOverflowBonus(equipment, distance)
+                : 0f;
+            float networkBonus = InformationFireControl.GetBonus(caster as Pawn, target, out int providerCount);
+            float totalBonus = precisionBonus + networkBonus;
+            if (totalBonus <= 0f)
             {
                 return;
             }
+
             float pureDarkness = OffsetFromDarknessField(ref __result);
-            float combinedOffset = pureDarkness + bonus;
+            float combinedOffset = pureDarkness + totalBonus;
             OffsetFromDarknessField(ref __result) = combinedOffset;
             lastReport = new ReportMetadata(TargetField(ref __result), distance,
-                EquipmentFactorField(ref __result), combinedOffset, pureDarkness, bonus);
+                EquipmentFactorField(ref __result), combinedOffset, pureDarkness,
+                precisionBonus, networkBonus, providerCount);
         }
 
         private static void SeparateReadoutDarkness(ref ShotReport __instance)
@@ -430,7 +454,8 @@ namespace AyameICCT
                 return;
             }
             activeReadout = new ReadoutMetadata(report.CombinedOffset,
-                report.Bonus, __instance.TotalEstimatedHitChance);
+                report.PrecisionBonus, report.NetworkBonus, report.ProviderCount,
+                __instance.TotalEstimatedHitChance);
             OffsetFromDarknessField(ref __instance) = report.PureDarkness;
         }
 
@@ -454,19 +479,31 @@ namespace AyameICCT
             }
             __result = readout.TotalEstimatedHitChance.ToStringPercent()
                 + (firstBreak >= 0 ? __result.Substring(firstBreak) : string.Empty);
-            string overflowLine = "   " + "AyameICCT_CSLR4_PrecisionOverflow".Translate()
-                + ": " + readout.Bonus.ToString("+0.0%;-0.0%;0.0%");
+            string bonusLines = string.Empty;
+            if (readout.PrecisionBonus > 0f)
+            {
+                bonusLines += "   " + "AyameICCT_CSLR4_PrecisionOverflow".Translate()
+                    + ": " + readout.PrecisionBonus.ToString("+0.0%;-0.0%;0.0%")
+                    + Environment.NewLine;
+            }
+            if (readout.NetworkBonus > 0f)
+            {
+                bonusLines += "   " + "AyameICCT_InformationFireControl".Translate()
+                    + ": " + readout.NetworkBonus.ToString("+0.0%;-0.0%;0.0%")
+                    + " (" + readout.ProviderCount + ")" + Environment.NewLine;
+            }
             string weaponLine = "   " + "ShootReportWeapon".Translate();
             int weaponStart = __result.IndexOf(weaponLine, StringComparison.Ordinal);
             if (weaponStart < 0)
             {
-                __result = __result.TrimEnd('\r', '\n') + Environment.NewLine + overflowLine + Environment.NewLine;
+                __result = __result.TrimEnd('\r', '\n') + Environment.NewLine
+                    + bonusLines.TrimEnd('\r', '\n') + Environment.NewLine;
                 return;
             }
             int weaponEnd = __result.IndexOf('\n', weaponStart);
             __result = weaponEnd < 0
-                ? __result + Environment.NewLine + overflowLine
-                : __result.Insert(weaponEnd + 1, overflowLine + Environment.NewLine);
+                ? __result + Environment.NewLine + bonusLines.TrimEnd('\r', '\n')
+                : __result.Insert(weaponEnd + 1, bonusLines);
         }
 
         private sealed class ReportMetadata
@@ -476,38 +513,48 @@ namespace AyameICCT
             internal readonly float EquipmentFactor;
             internal readonly float CombinedOffset;
             internal readonly float PureDarkness;
-            internal readonly float Bonus;
+            internal readonly float PrecisionBonus;
+            internal readonly float NetworkBonus;
+            internal readonly int ProviderCount;
 
             internal ReportMetadata(TargetInfo target, float distance, float equipmentFactor,
-                float combinedOffset, float pureDarkness, float bonus)
+                float combinedOffset, float pureDarkness, float precisionBonus,
+                float networkBonus, int providerCount)
             {
                 Target = target;
                 Distance = distance;
                 EquipmentFactor = equipmentFactor;
                 CombinedOffset = combinedOffset;
                 PureDarkness = pureDarkness;
-                Bonus = bonus;
+                PrecisionBonus = precisionBonus;
+                NetworkBonus = networkBonus;
+                ProviderCount = providerCount;
             }
 
             internal bool Matches(ref ShotReport report)
             {
                 return Target.Equals(TargetField(ref report)) && Distance == DistanceField(ref report)
                     && EquipmentFactor == EquipmentFactorField(ref report)
-                    && CombinedOffset == OffsetFromDarknessField(ref report) && Bonus > 0f;
+                    && CombinedOffset == OffsetFromDarknessField(ref report)
+                    && (PrecisionBonus > 0f || NetworkBonus > 0f);
             }
         }
 
         private sealed class ReadoutMetadata
         {
             internal readonly float CombinedOffset;
-            internal readonly float Bonus;
+            internal readonly float PrecisionBonus;
+            internal readonly float NetworkBonus;
+            internal readonly int ProviderCount;
             internal readonly float TotalEstimatedHitChance;
 
-            internal ReadoutMetadata(float combinedOffset, float bonus,
-                float totalEstimatedHitChance)
+            internal ReadoutMetadata(float combinedOffset, float precisionBonus,
+                float networkBonus, int providerCount, float totalEstimatedHitChance)
             {
                 CombinedOffset = combinedOffset;
-                Bonus = bonus;
+                PrecisionBonus = precisionBonus;
+                NetworkBonus = networkBonus;
+                ProviderCount = providerCount;
                 TotalEstimatedHitChance = totalEstimatedHitChance;
             }
         }

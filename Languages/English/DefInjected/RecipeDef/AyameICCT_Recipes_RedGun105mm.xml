@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Make_RedCannon105mm.label>make 105mm "Red Cannon"</AyameICCT_Make_RedCannon105mm.label>
+  <AyameICCT_Make_RedCannon105mm.description>Fabricate a 105mm smoothbore cannon from aerospace-grade steel and advanced components.</AyameICCT_Make_RedCannon105mm.description>
+  <AyameICCT_Make_RedCannon105mm.jobString>Making 105mm Red Cannon.</AyameICCT_Make_RedCannon105mm.jobString>
+  <AyameICCT_Make_RedCannon105mm.ingredients.0.filter.customSummary>aerospace-grade steel</AyameICCT_Make_RedCannon105mm.ingredients.0.filter.customSummary>
+</LanguageData>

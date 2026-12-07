@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef ParentName="Bullet">
+    <defName>AyameICCT_RedCannonCone</defName>
+    <label>Red Cannon high-explosive anti-tank aftereffect</label>
+    <defaultDamage>52</defaultDamage>
+    <defaultStoppingPower>4.0</defaultStoppingPower>
+    <defaultArmorPenetration>0.65</defaultArmorPenetration>
+  </DamageDef>
+
+  <DamageDef ParentName="Bomb">
+    <defName>AyameICCT_RedCannonHE</defName>
+    <label>Red Cannon high-explosive shell</label>
+    <defaultDamage>65</defaultDamage>
+    <defaultStoppingPower>5.0</defaultStoppingPower>
+    <defaultArmorPenetration>0.65</defaultArmorPenetration>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>AyameICCT_RedCannon_HEAT</defName>
+    <label>105mm HEAT round</label>
+    <thingClass>AyameICCT.Projectile_RedGunHEAT</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <flyOverhead>false</flyOverhead>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>105</damageAmountBase>
+      <armorPenetrationBase>1.30</armorPenetrationBase>
+      <stoppingPower>8.0</stoppingPower>
+      <speed>110</speed>
+      <arcHeightFactor>0.10</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>AyameICCT_RedCannon_HE</defName>
+    <label>105mm high-explosive round</label>
+    <thingClass>AyameICCT.Projectile_RedGunHE</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <flyOverhead>false</flyOverhead>
+      <damageDef>AyameICCT_RedCannonHE</damageDef>
+      <damageAmountBase>65</damageAmountBase>
+      <armorPenetrationBase>0.65</armorPenetrationBase>
+      <stoppingPower>5.0</stoppingPower>
+      <explosionRadius>3</explosionRadius>
+      <explosionDamageFalloff>false</explosionDamageFalloff>
+      <soundExplode>Explosion_Bomb</soundExplode>
+      <screenShakeFactor>0.6</screenShakeFactor>
+      <speed>90</speed>
+      <arcHeightFactor>0.15</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>AyameICCT_RedCannon105mm</defName>
+    <thingClass>AyameICCT.Thing_RedGun</thingClass>
+    <label>105mm "Red Cannon"</label>
+    <description><![CDATA[A 105mm smoothbore cannon designed for highly intelligent unmanned turret tanks. It was first shown to the world alongside the Type 100 tank at the commemorative parade marking the 80th anniversary of victory in the War of Resistance against Japan and the Global War against Fascism.
+
+As drones have reshaped modern warfare, the arms race between armor and anti-armor weapons has given way to information-driven combat. Once dismissed as merely adequate for a main battle tank, this cannon has proved its worth as mobile forces in developing countries use medium tanks as highly maneuverable battlefield information nodes.
+
+The current pattern remains deliberately light so heavy mechanoids can deploy it worldwide within twelve hours of a shuttle launch. Its restrained profile supports a wide range of tactics, and medium guns suit regional forces well. On the Rimworld, it can penetrate <color=#E6E64D>the vast majority</color> of armor.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#7BE88C>Ammunition Switch</color>: Default <color=#E6B85C>HEAT</color> deals 105 direct damage, 8.0 stopping power and 130% armor penetration. A 3-cell, 45-degree cone behind the impact point deals 52 damage, 4.0 stopping power and 65% armor penetration; the directly hit target is excluded from this aftereffect. <color=#E8685A>HE</color> deals 65 damage, 5.0 stopping power and 65% armor penetration in a 3-cell circular explosion.
+- <color=#87F6F6>Heavy Equipment Requirement</color>: Equip if <color=#7BE88C>Manipulation >=150% and Moving >=150%</color>, or caravan capacity >= weapon mass, or body size >= <color=#E6E64D>2.75</color>. The requirement is rechecked and the weapon is safely dropped if the holder later loses qualification.
+- <color=#E6B85C>High-Pressure Components</color>: At durability <=80%, firing may cause a <color=#E8685A>barrel burst</color>. Risk rises from 2% at 80% durability to 50% near destruction, damaging the shooter and weapon.
+- <color=#87F6F6>Information Fire Control</color>: Enemies aimed at by friendly network-weapon holders gain a shared accuracy bonus for friendly network-weapon shooters. One provider gives up to +5%, two up to +8%, three or more up to +10%, scaled from a 0% bonus at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#7BE88C>Ground Selection Gizmos</color>: Select the weapon on the ground to cycle black iron, forest digital camouflage and parade digital camouflage. With Ideology, a second gizmo switches between the baked red star and the player culture logo. Both choices are saved with the weapon.]]></description>
+    <possessionCount>1</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4.4</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <comps>
+      <li Class="AyameICCT.CompProperties_RedGun" />
+    </comps>
+    <recipeMaker Inherit="False" IsNull="True" />
+    <statBases>
+      <WorkToMake>141000</WorkToMake>
+      <Mass>126</Mass>
+      <MaxHitPoints>325</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <SellPriceFactor>1.0</SellPriceFactor>
+      <RangedWeapon_Cooldown>4.2</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>1.00</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>1.00</AccuracyLong>
+    </statBases>
+    <costList>
+      <Plasteel>280</Plasteel>
+      <ComponentIndustrial>17</ComponentIndustrial>
+      <ReinforcedBarrel>3</ReinforcedBarrel>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>AyameICCT.Verb_RedGunShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>AyameICCT_RedCannon_HEAT</defaultProjectile>
+        <warmupTime>2.3</warmupTime>
+        <minRange>5</minRange>
+        <range>56</range>
+        <soundCast>AyameICCT_RedCannon105mm_Shot</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>20</muzzleFlashScale>
+        <ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+    </tools>
+    <weaponTags>
+      <li>Gun</li>
+      <li>AyameICCT_RedCannon105mm</li>
+      <li>DMS_MechWeaponTransHeavy</li>
+      <li>DMS_MechWeaponHeavy</li>
+      <li>DMS_MechWeaponUltraHeavy</li>
+      <li>DMS_MechWeaponTankGun</li>
+    </weaponTags>
+    <generateCommonality>0</generateCommonality>
+    <destroyOnDrop>false</destroyOnDrop>
+    <relicChance>0</relicChance>
+  </ThingDef>
+</Defs>

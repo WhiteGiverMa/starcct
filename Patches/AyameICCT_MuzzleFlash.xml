@@ -36,4 +36,40 @@
       </nomatch>
     </match>
   </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_RedCannon105mm"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_RedCannon105mm"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(5,5)</drawSize>
+            <offsets>
+              <li>(2.1,0)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_RedCannon105mm"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(5,5)</drawSize>
+              <offsets>
+                <li>(2.1,0)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
 </Patch>

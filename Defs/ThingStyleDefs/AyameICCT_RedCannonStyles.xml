@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingStyleDef>
+    <defName>AyameICCT_RedCannon_BlackIron</defName>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4.4</drawSize>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <uiIconPath>UI/Icons/RedGun_Style_BlackIron</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+  </ThingStyleDef>
+  <ThingStyleDef>
+    <defName>AyameICCT_RedCannon_GreenCamo</defName>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4.4</drawSize>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <uiIconPath>UI/Icons/RedGun_Style_GreenCamo</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+  </ThingStyleDef>
+  <ThingStyleDef>
+    <defName>AyameICCT_RedCannon_ParadeCamo</defName>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4.4</drawSize>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <uiIconPath>UI/Icons/RedGun_Style_ParadeCamo</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+  </ThingStyleDef>
+</Defs>

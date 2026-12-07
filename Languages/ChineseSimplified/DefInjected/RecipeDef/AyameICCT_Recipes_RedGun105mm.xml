@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Make_RedCannon105mm.label>制造105毫米「红炮」</AyameICCT_Make_RedCannon105mm.label>
+  <AyameICCT_Make_RedCannon105mm.description>使用航天级钢材与高级组件制造105毫米滑膛炮。</AyameICCT_Make_RedCannon105mm.description>
+  <AyameICCT_Make_RedCannon105mm.jobString>正在制造105毫米「红炮」。</AyameICCT_Make_RedCannon105mm.jobString>
+  <AyameICCT_Make_RedCannon105mm.ingredients.0.filter.customSummary>航天级钢材</AyameICCT_Make_RedCannon105mm.ingredients.0.filter.customSummary>
+</LanguageData>
