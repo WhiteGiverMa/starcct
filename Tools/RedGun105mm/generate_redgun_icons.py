@@ -604,6 +604,81 @@ def build_style_icon(
     return finalize_with_outline(canvas, sil, outline_w=5.2)
 
 
+def star5_pts(
+    cx: float, cy: float, r_outer: float, r_inner: float, angle_deg: float = -90.0
+):
+    pts = []
+    for i in range(10):
+        ang = math.radians(angle_deg + i * 36.0)
+        r = r_outer if i % 2 == 0 else r_inner
+        pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    return pts
+
+
+def build_emblem_redstar() -> Image.Image:
+    """Dedicated 256x256 tactical `=⭐=` Red Star emblem gizmo icon matching CS/LR4 / RedGun icon grade."""
+    canvas = np.zeros((SS, SS, 3), dtype=np.float32)
+    sil = np.zeros((SS, SS), dtype=np.uint8)
+
+    # Diagonal tactical HUD brackets in crimson-gold
+    add_hud_corners(canvas, sil, (238, 198, 92), (186, 134, 42))
+
+    cx, cy = 128.0, 128.0
+    # Left and right double military wing-bars (`= ⭐ =`)
+    bar_h = 13.0
+    bar_gap = 10.5
+    bar_in_x = 46.0
+    bar_out_x = 106.0
+    for side in (-1.0, 1.0):
+        for dy in (-bar_gap - bar_h * 0.5, bar_gap + bar_h * 0.5):
+            yt = cy + dy - bar_h * 0.5
+            yb = cy + dy + bar_h * 0.5
+            if side < 0:
+                pts = [
+                    (cx - bar_out_x + 8.0, yt),
+                    (cx - bar_in_x, yt),
+                    (cx - bar_in_x + 5.0, yb),
+                    (cx - bar_out_x, yb),
+                ]
+            else:
+                pts = [
+                    (cx + bar_in_x, yt),
+                    (cx + bar_out_x, yt),
+                    (cx + bar_out_x - 8.0, yb),
+                    (cx + bar_in_x - 5.0, yb),
+                ]
+            m_b = poly_mask(pts)
+            sil = np.maximum(sil, m_b)
+            paint_layer(
+                canvas, linear_grad_v(yt, yb, (226, 62, 54), (168, 34, 34)), m_b
+            )
+            stroke_poly(
+                canvas,
+                [pts[0], pts[1]],
+                (242, 206, 98),
+                2.8,
+                closed=False,
+                clip_mask=m_b,
+            )
+
+    # Bold centered five-pointed red star with faceted bevel & crisp gold trim
+    s_pts = star5_pts(cx, cy + 3.0, 62.0, 24.5, angle_deg=-90.0)
+    m_star = poly_mask(s_pts)
+    sil = np.maximum(sil, m_star)
+    paint_layer(
+        canvas, linear_grad_v(cy - 60, cy + 60, (232, 66, 56), (164, 32, 32)), m_star
+    )
+    # Upper-left subtle facet highlight for crisp metallic enamel look
+    top_facet = [s_pts[0], s_pts[1], s_pts[2], (cx, cy + 3.0), s_pts[8], s_pts[9]]
+    paint_layer(
+        canvas, (248, 102, 82), np.minimum(poly_mask(top_facet), m_star), opacity=0.45
+    )
+    # Crisp gold rim outline around the star
+    stroke_poly(canvas, s_pts, (242, 204, 94), 4.2, closed=True, clip_mask=m_star)
+
+    return finalize_with_outline(canvas, sil, outline_w=5.2)
+
+
 def inspect_icon(im: Image.Image, name: str):
     arr = np.array(im)
     rgb, a = arr[:, :, :3], arr[:, :, 3]
@@ -682,6 +757,7 @@ def main() -> None:
     specs = [
         ("RedGun_Ammo_HEAT.png", build_ammo_heat()),
         ("RedGun_Ammo_HE.png", build_ammo_he()),
+        ("RedGun_Emblem_RedStar.png", build_emblem_redstar()),
         (
             "RedGun_Style_BlackIron.png",
             build_style_icon(

@@ -92,6 +92,7 @@ cases = [
     (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo_NoEmblem.png", (1024, 1024), "F23815253B3223F4B93319CD57E86F7C0D69D7EF2B7CB82EA8F64B04558B4CF0"),
     (root / "Textures/UI/Icons/RedGun_Ammo_HEAT.png", (256, 256), "FFCD152566A287676A6A11CA852799243664A4F08E6D202476C040115A627726"),
     (root / "Textures/UI/Icons/RedGun_Ammo_HE.png", (256, 256), "559DDEF58179AF08CB46EB59A839CF0561CDEE453B7DD01D7363B26893F17966"),
+    (root / "Textures/UI/Icons/RedGun_Emblem_RedStar.png", (256, 256), "B8D370FE46B1E83B15189F2E2DCB02C8B816EA69816D1EB63B36902698A555FA"),
     (root / "Textures/UI/Icons/RedGun_Style_BlackIron.png", (256, 256), "DE2BCBD4EB4CD9D43EEC6AEFF22233B357E2BE16E9EACA3D68FA6DAD58E37F52"),
     (root / "Textures/UI/Icons/RedGun_Style_GreenCamo.png", (256, 256), "B65CB442E5437F7D6C69ED3A9039189B03CA86CF69800768E32F1A2D74F5C5E9"),
     (root / "Textures/UI/Icons/RedGun_Style_ParadeCamo.png", (256, 256), "8079503F75BEDCA3FF5322D4EED837F18E7EB08BF0F3B2AAA657AE2592DB8B93"),
@@ -131,5 +132,5 @@ $textureResult | Set-Content (Join-Path $WorkDir 'textures.log') -Encoding utf8
 $textureResult | Write-Output
 if ($LASTEXITCODE -ne 0) { throw 'Red Cannon texture QA failed' }
 $texturePass = @($textureResult | ForEach-Object { "$_" } | Where-Object { $_.StartsWith('PASS: ') })
-if ($texturePass.Count -ne 36) { throw "Expected 36 texture checks, got $($texturePass.Count)" }
+if ($texturePass.Count -ne 39) { throw "Expected 39 texture checks, got $($texturePass.Count)" }
 Write-Output "REDGUN QA TOTAL: $($csharpPass.Count + $texturePass.Count) PASS ($($csharpPass.Count) C# + $($texturePass.Count) texture)."

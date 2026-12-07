@@ -101,6 +101,8 @@ namespace AyameICCT
             ? "UI/Icons/RedGun_Ammo_HE"
             : "UI/Icons/RedGun_Ammo_HEAT";
 
+        public string EmblemIconPath => "UI/Icons/RedGun_Emblem_RedStar";
+
         public string PaintIconPath => paint == RedGunPaint.GreenCamo
             ? "UI/Icons/RedGun_Style_GreenCamo"
             : paint == RedGunPaint.ParadeCamo
@@ -285,7 +287,8 @@ namespace AyameICCT
                     defaultDesc = "AyameICCT_RedCannon_EmblemGizmoDesc".Translate(EmblemLabel),
                     icon = emblem == RedGunEmblemMode.PlayerIdeo
                         ? ideo.Icon
-                        : ContentFinder<Texture2D>.Get(PaintIconPath, false) ?? BaseContent.BadTex,
+                        : ContentFinder<Texture2D>.Get(EmblemIconPath, false) ?? BaseContent.BadTex,
+                    defaultIconColor = emblem == RedGunEmblemMode.PlayerIdeo ? ideo.Color : Color.white,
                     groupKey = 814370 + (int)emblem,
                     action = ToggleEmblem
                 });
