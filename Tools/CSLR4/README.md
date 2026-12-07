@@ -6,7 +6,7 @@
 pwsh -NoProfile -File Tools/CSLR4/run-qa.ps1
 ```
 
-脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行 CS/LR4 的真实 RimWorld 1.7.5021 DLL 离线回归和 9 项 PNG 检查。当前独立结果为 **202 项通过（193 项 C#＋9 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志均写入：
+脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行 CS/LR4 的真实 RimWorld 1.7.5021 DLL 离线回归和 9 项 PNG 检查。当前独立结果为 **205 项通过（196 项 C#＋9 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志均写入：
 
 `C:\Users\A1337\AppData\Local\Temp\opencode\starcct-cslr4-20261201\qa`
 
@@ -32,6 +32,7 @@ pwsh -NoProfile -File Tools/CSLR4/run-qa.ps1 -Standalone
 - 1.7.5021 特别边界：非 immutable 的 `Thing.GetStatValue(stat, applyPostProcess: false)` 会丢失该参数。精益求精改用 `stat.Worker.GetValue(StatRequest.For(equipment), false)` 获取真正的未封顶精度，避免高品质溢出被吞掉。
 - 真实 Harmony 挂载、gizmo 可见性／分组、42／225 tick 瞄准、切换取消当前武器瞄准、Scribe 字段往返。
 - 精益求精插值、1/4 转化和 +5% 上限；`ShotReport` 全部原生命中率 getter、重复 readout，以及 Ideology 关闭、开启零偏移、+25%、−20% 时的独立黑暗与精益求精文本；非 CS/LR4 对照不变。
+- 信息化火控共享网络：仅主手网络武器、同地图友好阵营、未倒地且持续瞄准同一目标的信息提供者计数；按提供者与目标距离处的武器精度从原版 89% 基线起算，单人 +5%、两人 +8%、三人及以上 +10% 封顶，并与精益求精在同一条 `ShotReport` 加成链和读数中共存。
 - 精密设备耐久曲线（100／80／79／40／0 HP）、耐久在品质前生效、Info Card 模式／耐久／品质说明。
 - 手动右键菜单的可用、禁用、不可达、已预约、操作能力、非玩家、未生成和满耐久分支；无 WorkGiverDef、零材料。
 - 实际 `JobDriver_MaintainCSLR4` 两个 toil、预约、Crafting XP、50→100 HP 共 295 tick（100% GeneralLaborSpeed）、成功结束、进度条和 `ConstructMetal` 的 Spawn／Trigger／EffectTick 生命周期。

@@ -120,7 +120,7 @@ internal static class CSLR4Qa
         Assert(weapon.Element("recipeMaker").Element("researchPrerequisite").Value == "PrecisionRifling" && weapon.Element("recipeMaker").Element("displayPriority").Value == "426" && weapon.Element("recipeMaker").Element("skillRequirements").Element("Crafting").Value == "7", "research, display priority and Crafting 7 requirement");
         Assert(weapon.Element("recipeMaker").Element("recipeUsers") == null, "machining-table recipe user is inherited rather than duplicated");
         XElement verb = weapon.Element("verbs").Element("li");
-        var verbExpected = new Dictionary<string, string> { ["verbClass"] = "Verb_Shoot", ["hasStandardCommand"] = "true", ["defaultProjectile"] = BulletName, ["warmupTime"] = "0.7", ["range"] = "37", ["soundCast"] = "Shot_SniperRifle", ["soundCastTail"] = "GunTail_Heavy", ["muzzleFlashScale"] = "9" };
+        var verbExpected = new Dictionary<string, string> { ["verbClass"] = "Verb_Shoot", ["hasStandardCommand"] = "true", ["defaultProjectile"] = BulletName, ["warmupTime"] = "0.7", ["range"] = "37", ["soundCast"] = "AyameICCT_CSLR4_ScoutShot", ["soundCastTail"] = "GunTail_Heavy", ["muzzleFlashScale"] = "9" };
         foreach (var pair in verbExpected) Assert(verb.Element(pair.Key)?.Value == pair.Value, "primary verb " + pair.Key + " = " + pair.Value);
         Assert(weapon.Element("verbs").Elements("li").Count() == 1, "one persistent primary verb; mode switching never swaps verbProps");
         var tools = weapon.Element("tools").Elements("li").ToList();
@@ -326,7 +326,7 @@ internal static class CSLR4Qa
         {
             if (DefDatabase<ThingDef>.GetNamedSilentFail(name) == null) DefDatabase<ThingDef>.Add(new ThingDef { defName = name, label = name, thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false });
         }
-        foreach (string name in new[] { "Interact_Rifle", "Shot_SniperRifle", "GunTail_Heavy" }) if (DefDatabase<SoundDef>.GetNamedSilentFail(name) == null) DefDatabase<SoundDef>.Add(new SoundDef { defName = name, isUndefined = false });
+        foreach (string name in new[] { "Interact_Rifle", "Shot_SniperRifle", "AyameICCT_CSLR4_ScoutShot", "GunTail_Heavy" }) if (DefDatabase<SoundDef>.GetNamedSilentFail(name) == null) DefDatabase<SoundDef>.Add(new SoundDef { defName = name, isUndefined = false });
         XmlInheritance.Clear();
         var nodes = new List<XmlNode>();
         foreach (string file in new[] { Path.Combine(GameRoot, @"Data\Core\Defs\ThingDefs_Misc\Weapons\BaseWeapons.xml"), Path.Combine(Root, @"Defs\ThingDefs\AyameICCT_Weapons_CSLR4.xml") })
