@@ -18,7 +18,7 @@ pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 - 破甲后效：原版 `GenExplosion.DoExplosion` 特效＋`overrideCells` 精确 45° 锥形格点，顶点严格为命中点，主目标通过 `ignoredThings` 排除，52 伤害／65% 穿甲／4.0 抑止；东、西、南、北、斜向的前方排除与身后受伤均有真实爆炸回归。
 - 高爆：3 格圆形爆炸、65 伤害／65% 穿甲／5.0 抑止，圈内受伤、圈外不受影响。
 - 显式配方：ThingDef 用 `IsNull=True` 抑制继承的自动 `recipeMaker`；RecipeDef 保留 `GeneralLaborSpeed`、Crafting 10、`UnfinishedGun`、PrecisionRifling 与 Smith 工作效果。无 DMS 时仅 Plasteel；有 DMS 时 Plasteel/Tungsteel 同槽任意比例混用，默认与固定滤器均放行，DMS 机械打印机为可选工位。
-- 装备条件：操作>=150% 且移动>=150%、载重>=126、体型>=2.75 三选一及 1.49/1.50/2.74/2.75 边界；原生 `EquipmentUtility.CanEquip`、实际 `AddEquipment` 拒绝落地、事后失去资格自动卸下。
+- 装备条件：操作>=150% 且移动>=150%、载重>=126、体型>=2.75 三选一及 1.49/1.50/2.74/2.75 边界；原生 `EquipmentUtility.CanEquip`、实际 `AddEquipment` 拒绝落地，仅装备时检查、持有期间不因受伤掉落。
 - 高压构件：80% 以上零风险、80% 起 2%、40% 为 14%、接近损毁 50%，触发后武器扣耐久并可损毁。
 - 信息化火控：自增益排除、同地图/友好/主手/目标专注 stance 判定、1/2/4 提供者封顶、距离插值精度、89% 基线零加成、ShotReport 与 CS/LR4 精益求精共同显示。
 - Gizmo 缓存：地面涂装/徽标指令按状态缓存；装备态弹药与炼狱魔王卸炮 `Command_Action` 按弹药/持有者/种族状态缓存，CS/LR4 模式指令同样缓存。

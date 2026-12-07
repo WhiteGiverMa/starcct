@@ -830,13 +830,11 @@ internal static class RedGunQa
         SetCapacities(qualified, 1f, 1f);
         ThingWithComps equipped = NewWeapon();
         qualified.equipment.AddEquipment(equipped);
-        qualified.equipment.Notify_EquipmentAdded(equipped);
         diabolusDef.race.baseBodySize = 1f;
         SetCapacities(qualified, 1f, 1f);
-        qualified.thingIDNumber = Find.TickManager.TicksGame % 30;
-        Type integration = typeof(CompRedGun).Assembly.GetType("AyameICCT.RedGunIntegration");
-        AccessTools.Method(integration, "AfterEquipmentTick").Invoke(null, new object[] { qualified.equipment });
-        Assert(qualified.equipment.Primary == null && equipped.Spawned, "a holder that later loses every qualification safely drops the Red Cannon");
+        qualified.equipment.EquipmentTrackerTick();
+        Assert(qualified.equipment.Primary == equipped && !equipped.Spawned, "equip qualification is checked on equip only; losing qualification mid-combat does not drop the Red Cannon");
+        Assert(Harmony.GetPatchInfo(AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.EquipmentTrackerTick))) == null, "no EquipmentTrackerTick postfix is installed for Red Cannon");
         diabolusDef.race.baseBodySize = 4f;
         pawnDef.race.baseBodySize = 1f;
     }

@@ -628,8 +628,6 @@ namespace AyameICCT
                 postfix: new HarmonyMethod(typeof(RedGunIntegration), nameof(AfterCanEquip)));
             harmony.Patch(AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.AddEquipment)),
                 prefix: new HarmonyMethod(typeof(RedGunIntegration), nameof(BeforeAddEquipment)));
-            harmony.Patch(AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.EquipmentTrackerTick)),
-                postfix: new HarmonyMethod(typeof(RedGunIntegration), nameof(AfterEquipmentTick)));
             harmony.Patch(AccessTools.Method(typeof(JobDriver_Equip), nameof(JobDriver_Equip.TryMakePreToilReservations)),
                 prefix: new HarmonyMethod(typeof(RedGunIntegration), nameof(BeforeEquipReservations)));
             harmony.Patch(AccessTools.Method(typeof(PawnWeaponGenerator), "GetCommonality"),
@@ -722,20 +720,6 @@ namespace AyameICCT
                 return false;
             }
             return true;
-        }
-
-        private static void AfterEquipmentTick(Pawn_EquipmentTracker __instance)
-        {
-            Pawn pawn = __instance.pawn;
-            if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.equipment?.Primary?.def?.defName != "AyameICCT_RedCannon105mm"
-                || Find.TickManager.TicksGame % 30 != pawn.thingIDNumber % 30)
-            {
-                return;
-            }
-            if (!RedGunEquipmentRules.CanEquip(pawn, pawn.equipment.Primary))
-            {
-                pawn.equipment.TryDropEquipment(pawn.equipment.Primary, out _, pawn.Position, forbid: false);
-            }
         }
 
         private static void AfterWeaponCommonality(Pawn pawn, ThingStuffPair pair, ref float __result)
