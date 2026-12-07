@@ -328,3 +328,11 @@ dotnet build Source/AyameICCT/AyameICCT.csproj -c Release
 中英文 DefInjected／Keyed 已同步。验证入口为 `pwsh -NoProfile -File Tools/CSLR4/run-qa.ps1`，详见 [CS/LR4 离线回归说明](Tools/CSLR4/README.md)。当前独立真实 DLL 回归为 **205 项通过**（含原生 `ThingDef.ConfigErrors()` 校验），Debug／Release `-warnaserror` 均零警告、零错误；覆盖模式与存档、品质顺序、Ideology 开关及黑暗偏移、精度溢出读数、维护 toil 和 Muzzle Flash 补丁。历史 1,912 项基线的临时源项目在本机已缺失，入口明确警告并回退独立套件，**不宣称本轮复跑了那 1,912 项**；恢复源项目后同一入口会自动先验证其顺序和文本，再追加本套件。真实界面、音画与完整游戏内调度仍需正常启动后浅测。
 
 本轮 14 个 CS/LR4 相关运行文件已非破坏性同步至 `Mods/starcct`，逐项 SHA256 与仓库一致；被替换文件备份在 `Temp/opencode/starcct-cslr4-20261201-backup`，运行中 DLL 使用同卷 `File.Replace`（旧映像另存 `A:/RimWorldBackups/starcct-cslr4-20261201/AyameICCT.dll`），未修改 `ModsConfig`、玩家设置或存档。部署 DLL SHA256 为 `EBAAC7246BDD4BB94EA0C527DB1FF1FD8EE1BBDFF561BC339E1A829830026B23`；未终止游戏进程，新内容于下次正常启动加载。
+
+## 许可与知识产权声明
+
+本模组为非营利、不开设任何打赏或收费渠道的 RimWorld 社区模组，采用代码与原创资产分层许可：
+
+* **代码与工程定义**：[MIT License](LICENSE)（涵盖 `Source/`、`Assemblies/`、`Defs/`、`Patches/`、`Tools/`）。
+* **原创美术、文案与文档**：[CC BY 4.0](LICENSE-ASSETS.md)（涵盖 `Textures/`、`Languages/`、`README.md`、`Docs/` 中的原创内容）。
+* **明确排除项**：`Sounds/AyameICCT/RedCannon105mm/` 与 `Sounds/AyameICCT/CSLR4/` 下的两组第三方武器开火音频取自免费分享站转载素材（原站标明仅供学习与参考），明确排除在 MIT 与 CC BY 4.0 之外；来源链接与声明见 [LICENSE-ASSETS.md](LICENSE-ASSETS.md) 与 [Sounds/SOURCES.md](Sounds/SOURCES.md)。
