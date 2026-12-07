@@ -12,7 +12,7 @@
 
 - `Textures/` 下的全部程序化生成贴图与 UI 图标
 - `Languages/` 下的中英文原创文案与本地化文本
-- `README.md`、`Docs/` 下的原创说明与设定文档
+- `README.md`、`Wiki/`、`Docs/` 下的原创说明与设定文档
 
 均采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 许可协议授权：
 
