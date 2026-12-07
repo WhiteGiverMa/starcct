@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 105mm Red Cannon: two loudness-matched, de-harshed mono firing clips. -->
+  <SoundDef>
+    <defName>AyameICCT_RedCannon105mm_Shot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>AyameICCT/RedCannon105mm</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>45~50</volumeRange>
+        <pitchRange>0.96~1.02</pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- CS/LR4 Scout shot: three loudness-matched, de-harshed mono firing clips. -->
+  <SoundDef>
+    <defName>AyameICCT_CSLR4_ScoutShot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>AyameICCT/CSLR4</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>52~57</volumeRange>
+        <pitchRange>0.98~1.03</pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
