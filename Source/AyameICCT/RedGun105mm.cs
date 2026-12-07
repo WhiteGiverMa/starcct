@@ -430,7 +430,7 @@ namespace AyameICCT
     public sealed class Projectile_RedGunHEAT : Bullet
     {
         public const float ConeRadius = 5f;
-        public const float ConeHalfAngle = 30f;
+        public const float ConeHalfAngle = 22.5f;
         public const float CellHalfExtent = 0.45f;
         public const int ConeDamage = 52;
         public const float ConeArmorPenetration = 0.65f;
@@ -556,7 +556,7 @@ namespace AyameICCT
             {
                 return true;
             }
-            // Permissive grid rasterization: include the cell if the 60-degree wedge touches
+            // Permissive grid rasterization: include the cell if the 45-degree wedge touches
             // any corner or edge of the cell's square footprint [dx-h, dx+h] x [dz-h, dz+h].
             const float h = CellHalfExtent;
             for (int sx = -1; sx <= 1; sx += 2)

@@ -16,7 +16,7 @@ pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 - 尺寸与品质：武器、三套 StyleDef 与文化徽标合成图形统一 `drawSize=3.5`；Muzzle Flash 同步为 `(4,4)`、偏移 `(1.68,0)`。红炮直接继承 `BaseGun`，原生解析与运行时实例均不含 `CompQuality`，保留 `WeaponRanged` 交易标签且不添加 `CompBiocodable`，`ConfigErrors()` 为空。
 - 原生数值：`WorkToMake=141000` 显示 `2350`，Mass 126、MaxHitPoints 325、Beauty 5、SellPriceFactor 1.0、精度 85/100/100/100、冷却 4.2 秒、瞄准 2.3 秒、射程 56。
 - 弹药：同一 primary verb 的逐实例 HEAT/HE 切换、默认 HEAT、切换取消瞄准、Scribe 往返；HEAT 为自定义 `Bullet`，`forcedMissRadius=0` 且 `CausesExplosion=false`；HE 为自定义 `Projectile`。
-- 破甲后效：DamageDef 显式声明 `isExplosive`、`BlastDry`、橙红爆炸颜色、每格热量与爆炸声，原版 `GenExplosion.DoExplosion` 会在 5 格半径、60° 扇形（格点方框与扇形边相交即计入的宽松光栅化）每格绘制火焰波纹；`overrideCells` 精确格点以命中点为顶点，主目标通过 `ignoredThings` 排除，52 伤害／65% 穿甲／4.0 抑止。`Verb_RedGunShoot.DrawHighlight` 为 HEAT 绘制同一组锥形预览格点，为 HE 回退原版圆形预览；东、西、南、北、斜向均有真实爆炸回归。
+- 破甲后效：DamageDef 显式声明 `isExplosive`、`BlastDry`、橙红爆炸颜色、每格热量与爆炸声，原版 `GenExplosion.DoExplosion` 会在 5 格半径、45° 扇形（格点方框与扇形边相交即计入的宽松光栅化）每格绘制火焰波纹；`overrideCells` 精确格点以命中点为顶点，主目标通过 `ignoredThings` 排除，52 伤害／65% 穿甲／4.0 抑止。`Verb_RedGunShoot.DrawHighlight` 为 HEAT 绘制同一组锥形预览格点，为 HE 回退原版圆形预览；东、西、南、北、斜向均有真实爆炸回归。
 - 高爆：3 格圆形爆炸、65 伤害／65% 穿甲／5.0 抑止，圈内受伤、圈外不受影响。
 - 显式配方：`BaseGun` 本身不提供 `recipeMaker`，ThingDef 无需再写 `IsNull=True`；RecipeDef 保留 `GeneralLaborSpeed`、Crafting 10、`UnfinishedGun`、PrecisionRifling 与 Smith 工作效果。无 DMS 时仅 Plasteel；有 DMS 时 Plasteel/Tungsteel 同槽任意比例混用，默认与固定滤器均放行，DMS 机械打印机为可选工位。
 - 装备条件：操作>=150% 且移动>=150%、载重>=126、体型>=2.75 三选一及 1.49/1.50/2.74/2.75 边界；原生 `EquipmentUtility.CanEquip`、实际 `AddEquipment` 拒绝落地，仅装备时检查、持有期间不因受伤掉落。
