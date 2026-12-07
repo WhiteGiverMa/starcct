@@ -69,7 +69,7 @@ namespace AyameICCT
                         return composed;
                     }
                 }
-                return parent.Graphic;
+                return parent is Thing_RedGun redGun ? redGun.BaseGraphic : parent.DefaultGraphic;
             }
         }
 

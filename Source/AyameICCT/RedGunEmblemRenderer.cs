@@ -16,7 +16,11 @@ namespace AyameICCT
 
     public sealed class Thing_RedGun : ThingWithComps
     {
-        public override Graphic Graphic => GetComp<CompRedGun>()?.CurrentGraphic ?? base.Graphic;
+        // Non-virtual escape hatch for CompRedGun's fallback. Calling parent.Graphic
+        // from CurrentGraphic would re-enter this override and overflow the stack.
+        internal Graphic BaseGraphic => base.Graphic;
+
+        public override Graphic Graphic => GetComp<CompRedGun>()?.CurrentGraphic ?? BaseGraphic;
     }
 
     /// <summary>

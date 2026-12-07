@@ -76,6 +76,7 @@ internal static class RedGunQa
         check = assertion;
         TestXmlAndLocalization();
         PrepareNativeEnvironment();
+        TestGraphicResolution();
         TestNativeDefsAndStats();
         TestAmmoPaintGizmosAndScribe();
         TestEquipmentRules();
@@ -467,6 +468,7 @@ internal static class RedGunQa
         heDef.PostLoad();
         cslr4Def.PostLoad();
         cslr4Def.Verbs[0].defaultProjectile.PostLoad();
+        InstallGraphicStandIns();
         vanillaRecipe = LoadRecipeVariant(includeDms: false);
         dmsRecipe = LoadRecipeVariant(includeDms: true);
         Assert(weaponDef != null && weaponDef.thingClass == typeof(Thing_RedGun) && weaponDef.Verbs.Count == 1, "native XML inheritance produces one complete Red Cannon with the graphic-override thing class");
@@ -593,6 +595,130 @@ internal static class RedGunQa
         var weapon = (ThingWithComps)ThingMaker.MakeThing(def ?? weaponDef);
         weapon.HitPoints = weapon.MaxHitPoints;
         return weapon;
+    }
+
+    private static void InstallGraphicStandIns()
+    {
+        // The standalone runner has no renderer or shader asset pack. Cache inert
+        // graphics so vanilla Thing.Graphic resolution itself is still exercised.
+        Field(typeof(GraphicData), "cachedGraphic").SetValue(weaponDef.graphicData, new Graphic_Single());
+        foreach (ThingStyleDef style in DefDatabase<ThingStyleDef>.AllDefsListForReading
+            .Where(x => x.defName.StartsWith("AyameICCT_RedCannon_", StringComparison.Ordinal)))
+        {
+            var graphic = new Graphic_Single();
+            Field(typeof(GraphicData), "cachedGraphic").SetValue(style.graphicData, graphic);
+            Field(typeof(ThingStyleDef), "graphic").SetValue(style, graphic);
+        }
+    }
+
+    private static Graphic SeedCulturalGraphicStandIn(RedGunPaint paint, Ideo ideo)
+    {
+        var graphic = new Graphic_Single();
+        object tint = AccessTools.Method(typeof(RedGunEmblemRenderer), "MatteTint")
+            .Invoke(null, new object[] { ideo.Color });
+        FieldInfo cacheField = Field(typeof(RedGunEmblemRenderer), "Cache");
+        Type keyType = cacheField.FieldType.GetGenericArguments()[0];
+        object key = Activator.CreateInstance(keyType, BindingFlags.Instance | BindingFlags.NonPublic,
+            binder: null, args: new[] { paint, ideo.iconDef.defName, tint }, culture: null);
+        var cache = (IDictionary)cacheField.GetValue(null);
+        cache.Remove(key);
+        cache.Add(key, graphic);
+        return graphic;
+    }
+
+    private static void AssertGraphicPair(Thing_RedGun weapon, CompRedGun comp, string context)
+    {
+        Graphic thingGraphic = weapon.Graphic;
+        Graphic compGraphic = comp.CurrentGraphic;
+        Assert(thingGraphic != null && compGraphic != null,
+            context + " resolves both Thing_RedGun.Graphic and CompRedGun.CurrentGraphic without recursion or null");
+    }
+
+    private static void TestGraphicResolution()
+    {
+        bool previousIdeology = ModsConfig.IdeologyActive;
+        try
+        {
+            Field(typeof(ModsConfig), "ideologyActive").SetValue(null, false);
+            var unspawned = (Thing_RedGun)NewWeapon();
+            CompRedGun comp = unspawned.GetComp<CompRedGun>();
+            Assert(!unspawned.Spawned && unspawned.Map == null && unspawned.StyleDef == null,
+                "CharacterEditor-style ThingMaker weapon starts unspawned with no map or selected style");
+            Assert(comp.Emblem == RedGunEmblemMode.RedStar,
+                "fresh unspawned weapon uses the default red-star emblem mode");
+            AssertGraphicPair(unspawned, comp, "fresh unspawned red-star default");
+
+            comp.ApplyPaint();
+            Assert(unspawned.StyleDef?.defName == "AyameICCT_RedCannon_BlackIron",
+                "ApplyPaint is safe before spawn and selects the black-iron style");
+            AssertGraphicPair(unspawned, comp, "unspawned black-iron ApplyPaint");
+
+            var paints = new[] { RedGunPaint.BlackIron, RedGunPaint.GreenCamo, RedGunPaint.ParadeCamo };
+            var styles = new[] { "BlackIron", "GreenCamo", "ParadeCamo" };
+            for (int i = 0; i < paints.Length; i++)
+            {
+                if (i > 0) comp.CyclePaint(null);
+                Assert(comp.Paint == paints[i] && unspawned.StyleDef?.defName == "AyameICCT_RedCannon_" + styles[i],
+                    "unspawned paint cycle selects " + styles[i]);
+                AssertGraphicPair(unspawned, comp, "unspawned " + styles[i] + " red-star graphic");
+            }
+
+            Ideo ideo = SetupTestIdeo();
+            Field(typeof(ModsConfig), "ideologyActive").SetValue(null, true);
+            comp.ToggleEmblem();
+            Graphic composed = SeedCulturalGraphicStandIn(comp.Paint, ideo);
+            Assert(comp.Emblem == RedGunEmblemMode.PlayerIdeo
+                && ReferenceEquals(RedGunEmblemRenderer.GetGraphic(comp.Paint, ideo), composed)
+                && ReferenceEquals(unspawned.Graphic, composed) && ReferenceEquals(comp.CurrentGraphic, composed),
+                "unspawned PlayerIdeo mode returns the composed cultural graphic through both entry points");
+
+            var fallbackIdeo = (Ideo)RuntimeHelpers.GetUninitializedObject(typeof(Ideo));
+            Field(typeof(FactionIdeosTracker), "primaryIdeo").SetValue(player.ideos, fallbackIdeo);
+            AssertGraphicPair(unspawned, comp, "unspawned PlayerIdeo composition-null fallback");
+
+            Field(typeof(ModsConfig), "ideologyActive").SetValue(null, false);
+            AssertGraphicPair(unspawned, comp, "unspawned PlayerIdeo Ideology-disabled fallback");
+            Field(typeof(ModsConfig), "ideologyActive").SetValue(null, true);
+            Field(typeof(FactionIdeosTracker), "primaryIdeo").SetValue(player.ideos, null);
+            AssertGraphicPair(unspawned, comp, "unspawned PlayerIdeo no-primary-ideo fallback");
+            Field(typeof(FactionIdeosTracker), "primaryIdeo").SetValue(player.ideos, ideo);
+
+            Map map = NewMap();
+            GenSpawn.Spawn(unspawned, new IntVec3(2, 0, 2), map);
+            Assert(unspawned.Spawned && unspawned.Map == map,
+                "the same weapon spawns safely after unspawned graphic and paint access");
+            AssertGraphicPair(unspawned, comp, "spawned PlayerIdeo cultural graphic");
+            comp.ToggleEmblem();
+            Assert(comp.Emblem == RedGunEmblemMode.RedStar,
+                "spawned weapon toggles back to the red-star emblem mode");
+            AssertGraphicPair(unspawned, comp, "spawned red-star graphic");
+
+            RedGunPaint expectedPaint = comp.Paint;
+            for (int i = 0; i < paints.Length; i++)
+            {
+                expectedPaint = expectedPaint == RedGunPaint.BlackIron
+                    ? RedGunPaint.GreenCamo
+                    : expectedPaint == RedGunPaint.GreenCamo
+                        ? RedGunPaint.ParadeCamo
+                        : RedGunPaint.BlackIron;
+                comp.CyclePaint(null);
+                Assert(comp.Paint == expectedPaint,
+                    "spawned paint cycle advances through all three schemes");
+                AssertGraphicPair(unspawned, comp, "spawned " + comp.Paint + " red-star graphic");
+            }
+
+            var freshSpawned = (Thing_RedGun)NewWeapon();
+            GenSpawn.Spawn(freshSpawned, new IntVec3(4, 0, 4), map);
+            CompRedGun freshComp = freshSpawned.GetComp<CompRedGun>();
+            Assert(freshComp.Paint == RedGunPaint.BlackIron && freshComp.Emblem == RedGunEmblemMode.RedStar
+                && freshSpawned.StyleDef?.defName == "AyameICCT_RedCannon_BlackIron",
+                "fresh spawned weapon applies black-iron paint and keeps the red-star default");
+            AssertGraphicPair(freshSpawned, freshComp, "fresh spawned red-star default");
+        }
+        finally
+        {
+            Field(typeof(ModsConfig), "ideologyActive").SetValue(null, previousIdeology);
+        }
     }
 
     private static Pawn NewPawn(Map map, IntVec3 cell, Faction faction = null, ThingDef def = null, PawnKindDef kind = null, bool register = false)

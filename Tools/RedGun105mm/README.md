@@ -6,7 +6,7 @@
 pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 ```
 
-脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行真实 RimWorld 1.7 DLL 的独立回归与 PNG 检查。当前结果为 **283 项通过（247 项 C#＋36 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志写入：
+脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行真实 RimWorld 1.7 DLL 的独立回归与 PNG 检查。当前结果为 **314 项通过（278 项 C#＋36 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志写入：
 
 `C:\Users\A1337\AppData\Local\Temp\opencode\starcct-redgun105mm\qa`
 
@@ -22,6 +22,7 @@ pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 - 高压构件：80% 以上零风险、80% 起 2%、40% 为 14%、接近损毁 50%，触发后武器扣耐久并可损毁。
 - 信息化火控：自增益排除、同地图/友好/主手/目标专注 stance 判定、1/2/4 提供者封顶、距离插值精度、89% 基线零加成、ShotReport 与 CS/LR4 精益求精共同显示。
 - Gizmo 缓存：地面涂装/徽标指令按状态缓存；装备态弹药与炼狱魔王卸炮 `Command_Action` 按弹药/持有者/种族状态缓存，CS/LR4 模式指令同样缓存。
+- 图标解析：直接读取刚 `ThingMaker.MakeThing`、尚未 Spawn 且 `StyleDef` 未设置的红炮，以及 Spawn 后的 `Graphic`／`CurrentGraphic`；覆盖 RedStar 默认、三套涂装、PlayerIdeo 成功覆盖、合成失败与禁用 Ideology 回退，锁定虚调用递归爆栈事故。
 - 文化徽标：三张无星底图离线生成；`GetPixels32` 的底部原点已实测，Logo 从图像坐标 `(304,506)` 转换到 Unity 坐标 `(304,517)`，与三张红星重心误差 <=1px，并用非对称 icon 验证未上下颠倒；Texture2D/Graphic 按 `(涂装, iconDef, Color32)` 缓存。
 - 炼狱魔王：玩家阵营拥有原生右键 Equip 入口，FFF 分支不会重复弹选项；原版业火炮销毁/重生只通知一次；死亡、倒地、拆解均只完整掉落红炮，不额外重生业火炮；敌方不重生，弹药/涂装状态保留。
 - 贴图：3 张红星 1024×1024、3 张无星 1024×1024、5 张 256×256 UI 图标，全部 RGBA、透明与半透明边缘黑垫、SHA256 固定，并逐张校验红星重心。
@@ -35,6 +36,6 @@ pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 
 ## 隔离与未覆盖边界
 
-QA 只修改临时输出目录中的 `Assembly-CSharp.dll` 副本（清空 `ModsConfig`/`ModLister` 配置扫描静态构造），不修改游戏 DLL、玩家配置或真实存档。测试使用真实原生 StatWorker、Harmony、Verb、ShotReport、Scribe、FloatMenuOptionProvider、EquipmentUtility、GenExplosion 与 Waylith Texture2D。
+QA 只修改临时输出目录中的 `Assembly-CSharp.dll` 副本（清空 `ModsConfig`/`ModLister` 配置扫描静态构造），不修改游戏 DLL、玩家配置或真实存档。测试使用真实原生 StatWorker、Harmony、Verb、ShotReport、Scribe、FloatMenuOptionProvider、EquipmentUtility、GenExplosion 与 Waylith Texture2D。图标递归回归使用惰性 `Graphic_Single` 占位绕过无头环境缺失的材质创建，但仍走真实 `Thing.Graphic`、`StyleDef` 与 `CompRedGun` 分发路径。
 
 无头环境不初始化 Waylith ShaderRegistry，因此文化 Logo 的 Texture2D 合成、坐标、朝向与缓存已实测，`GraphicDatabase` 材质创建留待正常游戏启动；真实右键菜单绘制、手持渲染、Muzzle Flash 游戏内视觉位置、完整殖民地存读档与 FFF/DMS 同装实机菜单仍需浅测。正在运行的 RimWorld 不由脚本启动、关闭或重启。
