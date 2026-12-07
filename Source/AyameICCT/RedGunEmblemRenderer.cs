@@ -31,6 +31,7 @@ namespace AyameICCT
     /// </summary>
     public static class RedGunEmblemRenderer
     {
+        public const float DrawSize = 3.5f;
         private const int TextureSize = 1024;
         private const int EmblemSize = 52;
         private const int EmblemCenterX = 304;
@@ -82,7 +83,7 @@ namespace AyameICCT
                 return null;
             }
             Graphic graphic = GraphicDatabase.Get<Graphic_Single>(texture, ShaderDatabase.Cutout,
-                new Vector2(4.4f, 4.4f), Color.white, 0);
+                new Vector2(DrawSize, DrawSize), Color.white, 0);
             Cache[key] = graphic;
             return graphic;
         }

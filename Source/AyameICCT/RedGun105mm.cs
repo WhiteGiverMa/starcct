@@ -384,6 +384,35 @@ namespace AyameICCT
         public override ThingDef Projectile => EquipmentSource?.GetComp<CompRedGun>()?.ProjectileDef
             ?? base.Projectile;
 
+        public override void DrawHighlight(LocalTargetInfo target)
+        {
+            CompRedGun comp = EquipmentSource?.GetComp<CompRedGun>();
+            if (comp == null || comp.Ammo == RedGunAmmo.HE)
+            {
+                base.DrawHighlight(target);
+                return;
+            }
+
+            verbProps.DrawRadiusRing(caster.Position, this);
+            if (!target.IsValid)
+            {
+                return;
+            }
+            GenDraw.DrawTargetHighlight(target);
+            if (!TryFindShootLineFromTo(caster.Position, target, out ShootLine line))
+            {
+                return;
+            }
+            List<IntVec3> coneCells = BuildPreviewConeCells(caster.Map, caster.Position, line.Dest);
+            GenDraw.DrawFieldEdges(coneCells, verbProps.explosionRadiusRingColor);
+        }
+
+        public static List<IntVec3> BuildPreviewConeCells(Map map, IntVec3 casterPosition, IntVec3 impactPosition)
+        {
+            Vector3 direction = (impactPosition - casterPosition).ToVector3();
+            return Projectile_RedGunHEAT.BuildConeCells(map, impactPosition, direction);
+        }
+
         protected override bool TryCastShot()
         {
             CompRedGun comp = EquipmentSource?.GetComp<CompRedGun>();

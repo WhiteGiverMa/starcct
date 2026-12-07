@@ -5,7 +5,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4.4</drawSize>
+      <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
     <uiIconPath>UI/Icons/RedGun_Style_BlackIron</uiIconPath>
@@ -16,7 +16,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4.4</drawSize>
+      <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
     <uiIconPath>UI/Icons/RedGun_Style_GreenCamo</uiIconPath>
@@ -27,7 +27,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4.4</drawSize>
+      <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
     <uiIconPath>UI/Icons/RedGun_Style_ParadeCamo</uiIconPath>

@@ -6,6 +6,12 @@
     <defaultDamage>52</defaultDamage>
     <defaultStoppingPower>4.0</defaultStoppingPower>
     <defaultArmorPenetration>0.65</defaultArmorPenetration>
+    <isExplosive>true</isExplosive>
+    <explosionHeatEnergyPerCell>5</explosionHeatEnergyPerCell>
+    <explosionCellFleck>BlastDry</explosionCellFleck>
+    <explosionColorCenter>(1, 0.5, 0.3)</explosionColorCenter>
+    <explosionColorEdge>(0.6, 0.5, 0.4)</explosionColorEdge>
+    <soundExplosion>Explosion_Bomb</soundExplosion>
   </DamageDef>
 
   <DamageDef ParentName="Bomb">
@@ -62,7 +68,7 @@
     </projectile>
   </ThingDef>
 
-  <ThingDef ParentName="BaseHumanMakeableGun">
+  <ThingDef ParentName="BaseGun">
     <defName>AyameICCT_RedCannon105mm</defName>
     <thingClass>AyameICCT.Thing_RedGun</thingClass>
     <label>105mm "Red Cannon"</label>
@@ -82,7 +88,7 @@ The current pattern remains deliberately light so heavy mechanoids can deploy it
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4.4</drawSize>
+      <drawSize>3.5</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <weaponClasses>
@@ -92,7 +98,9 @@ The current pattern remains deliberately light so heavy mechanoids can deploy it
     <comps>
       <li Class="AyameICCT.CompProperties_RedGun" />
     </comps>
-    <recipeMaker Inherit="False" IsNull="True" />
+    <tradeTags>
+      <li>WeaponRanged</li>
+    </tradeTags>
     <statBases>
       <WorkToMake>141000</WorkToMake>
       <Mass>126</Mass>

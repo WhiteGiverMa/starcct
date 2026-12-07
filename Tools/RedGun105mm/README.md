@@ -6,18 +6,19 @@
 pwsh -NoProfile -File Tools/RedGun105mm/run-qa.ps1
 ```
 
-脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行真实 RimWorld 1.7 DLL 的独立回归与 PNG 检查。当前结果为 **314 项通过（278 项 C#＋36 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志写入：
+脚本先以 `Release -warnaserror` 构建 `Assemblies/AyameICCT.dll`，再运行真实 RimWorld 1.7 DLL 的独立回归与 PNG 检查。当前结果为 **329 项通过（293 项 C#＋36 项贴图）**。临时项目、DLL 副本、Scribe 片段与日志写入：
 
 `C:\Users\A1337\AppData\Local\Temp\opencode\starcct-redgun105mm\qa`
 
 ## 覆盖范围
 
 - XML/本地化：武器、HEAT/HE 两种弹药、两种 DamageDef、三套涂装、显式 RecipeDef、DMS `MayRequire` 原料与工位、Muzzle Flash 可选补丁、中英文键与占位符一致性。
+- 尺寸与品质：武器、三套 StyleDef 与文化徽标合成图形统一 `drawSize=3.5`；Muzzle Flash 同步为 `(4,4)`、偏移 `(1.68,0)`。红炮直接继承 `BaseGun`，原生解析与运行时实例均不含 `CompQuality`，保留 `WeaponRanged` 交易标签且不添加 `CompBiocodable`，`ConfigErrors()` 为空。
 - 原生数值：`WorkToMake=141000` 显示 `2350`，Mass 126、MaxHitPoints 325、Beauty 5、SellPriceFactor 1.0、精度 85/100/100/100、冷却 4.2 秒、瞄准 2.3 秒、射程 56。
 - 弹药：同一 primary verb 的逐实例 HEAT/HE 切换、默认 HEAT、切换取消瞄准、Scribe 往返；HEAT 为自定义 `Bullet`，`forcedMissRadius=0` 且 `CausesExplosion=false`；HE 为自定义 `Projectile`。
-- 破甲后效：原版 `GenExplosion.DoExplosion` 特效＋`overrideCells` 精确 45° 锥形格点，顶点严格为命中点，主目标通过 `ignoredThings` 排除，52 伤害／65% 穿甲／4.0 抑止；东、西、南、北、斜向的前方排除与身后受伤均有真实爆炸回归。
+- 破甲后效：DamageDef 显式声明 `isExplosive`、`BlastDry`、橙红爆炸颜色、每格热量与爆炸声，原版 `GenExplosion.DoExplosion` 会在 45° 扇形每格绘制火焰波纹；`overrideCells` 精确格点以命中点为顶点，主目标通过 `ignoredThings` 排除，52 伤害／65% 穿甲／4.0 抑止。`Verb_RedGunShoot.DrawHighlight` 为 HEAT 绘制同一组锥形预览格点，为 HE 回退原版圆形预览；东、西、南、北、斜向均有真实爆炸回归。
 - 高爆：3 格圆形爆炸、65 伤害／65% 穿甲／5.0 抑止，圈内受伤、圈外不受影响。
-- 显式配方：ThingDef 用 `IsNull=True` 抑制继承的自动 `recipeMaker`；RecipeDef 保留 `GeneralLaborSpeed`、Crafting 10、`UnfinishedGun`、PrecisionRifling 与 Smith 工作效果。无 DMS 时仅 Plasteel；有 DMS 时 Plasteel/Tungsteel 同槽任意比例混用，默认与固定滤器均放行，DMS 机械打印机为可选工位。
+- 显式配方：`BaseGun` 本身不提供 `recipeMaker`，ThingDef 无需再写 `IsNull=True`；RecipeDef 保留 `GeneralLaborSpeed`、Crafting 10、`UnfinishedGun`、PrecisionRifling 与 Smith 工作效果。无 DMS 时仅 Plasteel；有 DMS 时 Plasteel/Tungsteel 同槽任意比例混用，默认与固定滤器均放行，DMS 机械打印机为可选工位。
 - 装备条件：操作>=150% 且移动>=150%、载重>=126、体型>=2.75 三选一及 1.49/1.50/2.74/2.75 边界；原生 `EquipmentUtility.CanEquip`、实际 `AddEquipment` 拒绝落地，仅装备时检查、持有期间不因受伤掉落。
 - 高压构件：80% 以上零风险、80% 起 2%、40% 为 14%、接近损毁 50%，触发后武器扣耐久并可损毁。
 - 信息化火控：自增益排除、同地图/友好/主手/目标专注 stance 判定、1/2/4 提供者封顶、距离插值精度、89% 基线零加成、ShotReport 与 CS/LR4 精益求精共同显示。

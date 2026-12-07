@@ -102,11 +102,13 @@ internal static class RedGunQa
         XElement weapon = root.Elements("ThingDef").Single(x => x.Element("defName")?.Value == WeaponName);
         XElement heat = root.Elements("ThingDef").Single(x => x.Element("defName")?.Value == HEATName);
         XElement he = root.Elements("ThingDef").Single(x => x.Element("defName")?.Value == HEName);
-        Assert(weapon.Attribute("ParentName")?.Value == "BaseHumanMakeableGun", "weapon inherits BaseHumanMakeableGun");
-        Assert(weapon.Element("graphicData").Element("drawSize").Value == "4.4", "drawSize 4.4 matches the accepted 1024px sprite bbox");
+        Assert(weapon.Attribute("ParentName")?.Value == "BaseGun", "weapon inherits BaseGun without the quality inheritance chain");
+        Assert(weapon.Element("graphicData").Element("drawSize").Value == "3.5", "drawSize 3.5 keeps the 105mm cannon shorter than the 125mm reference");
         Assert(weapon.Element("destroyOnDrop").Value == "false", "Red Cannon never destroys on drop");
         Assert(weapon.Element("generateCommonality").Value == "0", "Red Cannon is excluded from ordinary random pawn weapon generation");
         Assert(weapon.Element("comps").Elements("li").Single().Attribute("Class")?.Value == "AyameICCT.CompProperties_RedGun", "self-contained Red Cannon comp has no external mod class dependency");
+        Assert(weapon.Element("comps").Descendants("compClass").All(x => x.Value != "CompQuality") && !weapon.Element("comps").Elements("li").Any(x => x.Attribute("Class")?.Value == "CompQuality"), "Red Cannon XML declares no CompQuality");
+        Assert(weapon.Element("tradeTags").Elements("li").Single().Value == "WeaponRanged", "Red Cannon retains the trader ranged-weapon tag without biocoding");
         Assert(!root.Descendants("modExtensions").Any(x => x.Value.Contains("Fortified.")), "base defs do not hard-reference FFF extension classes");
 
         var expectedStats = new Dictionary<string, string>
@@ -128,7 +130,7 @@ internal static class RedGunQa
         foreach (var pair in costs)
             Assert(weapon.Element("costList").Element(pair.Key)?.Value == pair.Value, "recipe cost " + pair.Key + " = " + pair.Value);
         Assert(weapon.Element("costList").Element("Steel") == null && weapon.Element("costList").Element("WoodLog") == null, "ordinary steel and wood are never accepted");
-        Assert(weapon.Element("recipeMaker").Attribute("Inherit")?.Value == "False" && weapon.Element("recipeMaker").Attribute("IsNull")?.Value == "True", "ThingDef explicitly nulls the inherited auto-generated recipeMaker");
+        Assert(weapon.Element("recipeMaker") == null, "BaseGun provides no inherited recipeMaker; only the explicit RecipeDef generates the weapon");
         Assert(!File.Exists(Path.Combine(Root, @"Patches\AyameICCT_RedCannon_DMS.xml")), "obsolete DMS replacement patch is removed");
         XElement recipe = XDocument.Load(Path.Combine(Root, @"Defs\RecipeDefs\AyameICCT_Recipes_RedGun105mm.xml")).Root.Element("RecipeDef");
         Assert(recipe.Element("defName").Value == "AyameICCT_Make_RedCannon105mm" && recipe.Element("workAmount").Value == "141000", "explicit recipe has the expected defName and 141000 work amount");
@@ -174,12 +176,16 @@ internal static class RedGunQa
         XElement coneDamage = root.Elements("DamageDef").Single(x => x.Element("defName")?.Value == "AyameICCT_RedCannonCone");
         XElement heDamage = root.Elements("DamageDef").Single(x => x.Element("defName")?.Value == "AyameICCT_RedCannonHE");
         Assert(coneDamage.Element("defaultDamage").Value == "52" && coneDamage.Element("defaultStoppingPower").Value == "4.0" && coneDamage.Element("defaultArmorPenetration").Value == "0.65", "cone aftereffect is 52 damage / 4.0 stopping / 65% penetration");
+        Assert(coneDamage.Element("isExplosive").Value == "true" && coneDamage.Element("explosionCellFleck").Value == "BlastDry", "HEAT cone damage is explosive and uses the vanilla BlastDry cell fleck");
+        Assert(coneDamage.Element("explosionColorCenter").Value == "(1, 0.5, 0.3)" && coneDamage.Element("explosionColorEdge").Value == "(0.6, 0.5, 0.4)", "HEAT cone damage defines orange-center and dry-edge explosion colors");
+        Assert(coneDamage.Element("explosionHeatEnergyPerCell").Value == "5" && coneDamage.Element("soundExplosion").Value == "Explosion_Bomb", "HEAT cone damage keeps standard bomb heat and sound");
         Assert(heDamage.Element("defaultDamage").Value == "65" && heDamage.Element("defaultStoppingPower").Value == "5.0" && heDamage.Element("defaultArmorPenetration").Value == "0.65", "HE damage type is 65 damage / 5.0 stopping / 65% penetration");
 
         XElement styles = XDocument.Load(Path.Combine(Root, @"Defs\ThingStyleDefs\AyameICCT_RedCannonStyles.xml")).Root;
         Assert(styles.Elements("ThingStyleDef").Count() == 3, "three saved paint styles are defined");
         Assert(styles.Elements("ThingStyleDef").All(x => x.Element("overrideLabel") == null), "paint styles never override the weapon's own label");
-        Assert(styles.Elements("ThingStyleDef").All(x => x.Element("graphicData").Element("drawSize").Value == "4.4"), "all paint graphics share the weapon drawSize");
+        Assert(styles.Elements("ThingStyleDef").All(x => x.Element("graphicData").Element("drawSize").Value == "3.5"), "all paint graphics share the 3.5 weapon drawSize");
+        Assert(RedGunEmblemRenderer.DrawSize == 3.5f, "composed cultural graphics use the same 3.5 drawSize");
         Assert(weapon.Element("weaponTags").Elements("li").Any(x => x.Value == "DMS_MechWeaponTankGun") && weapon.Element("weaponTags").Elements("li").Any(x => x.Value == "AyameICCT_RedCannon105mm"), "DMS tank-gun tags and a unique Red Cannon tag are present");
 
         XElement about = XDocument.Load(Path.Combine(Root, @"About\About.xml")).Root;
@@ -429,23 +435,26 @@ internal static class RedGunQa
             if (name == CSLR4Name) cslr4Def = def;
         }
 
-        var redgunDoc = new XmlDocument();
-        redgunDoc.Load(Path.Combine(Root, @"Defs\ThingDefs\AyameICCT_Weapons_RedGun105mm.xml"));
-        foreach (XmlNode node in redgunDoc.DocumentElement.SelectNodes("DamageDef"))
+        XmlInheritance.Clear();
+        var damageNodes = new List<XmlNode>();
+        foreach (string file in Directory.EnumerateFiles(Path.Combine(GameRoot, @"Data\Core\Defs\DamageDefs"), "*.xml", SearchOption.AllDirectories)
+            .Append(Path.Combine(Root, @"Defs\ThingDefs\AyameICCT_Weapons_RedGun105mm.xml")))
         {
-            DamageDef def = DirectXmlToObject.ObjectFromXml<DamageDef>(node, false);
-            DamageDef parent = DefDatabase<DamageDef>.GetNamedSilentFail(node.Attributes["ParentName"]?.Value);
-            if (parent != null)
+            var doc = new XmlDocument();
+            doc.Load(file);
+            foreach (XmlNode node in doc.DocumentElement.ChildNodes)
             {
-                def.armorCategory ??= parent.armorCategory;
-                def.workerClass ??= parent.workerClass;
-                def.harmAllLayersUntilOutside = parent.harmAllLayersUntilOutside;
-                def.explosionAffectOutsidePartsOnly = parent.explosionAffectOutsidePartsOnly;
-                def.explosionCellFleck ??= parent.explosionCellFleck;
-                def.explosionColorCenter = parent.explosionColorCenter;
-                def.explosionColorEdge = parent.explosionColorEdge;
-                def.soundExplosion ??= parent.soundExplosion;
+                if (node.NodeType != XmlNodeType.Element || node.Name != "DamageDef") continue;
+                XmlInheritance.TryRegister(node, null);
+                damageNodes.Add(node);
             }
+        }
+        XmlInheritance.Resolve();
+        foreach (XmlNode node in damageNodes)
+        {
+            string name = node["defName"]?.InnerText;
+            if (name != "AyameICCT_RedCannonCone" && name != "AyameICCT_RedCannonHE") continue;
+            DamageDef def = DirectXmlToObject.ObjectFromXml<DamageDef>(XmlInheritance.GetResolvedNodeFor(node), false);
             DefDatabase<DamageDef>.Add(def);
         }
         heatDef.ResolveReferences();
@@ -472,12 +481,14 @@ internal static class RedGunQa
         vanillaRecipe = LoadRecipeVariant(includeDms: false);
         dmsRecipe = LoadRecipeVariant(includeDms: true);
         Assert(weaponDef != null && weaponDef.thingClass == typeof(Thing_RedGun) && weaponDef.Verbs.Count == 1, "native XML inheritance produces one complete Red Cannon with the graphic-override thing class");
-        Assert(weaponDef.comps.Any(x => x.compClass == typeof(CompRedGun)) && weaponDef.comps.Any(x => x.compClass == typeof(CompEquippable)) && weaponDef.comps.Any(x => x.compClass == typeof(CompQuality)), "resolved comps include Red Cannon, equippable and quality");
+        Assert(weaponDef.comps.Any(x => x.compClass == typeof(CompRedGun)) && weaponDef.comps.Any(x => x.compClass == typeof(CompEquippable)) && weaponDef.comps.All(x => x.compClass != typeof(CompQuality)), "resolved comps include Red Cannon and equippable but no quality");
+        Assert(NewWeapon().GetComp<CompQuality>() == null, "runtime Red Cannon instances have no CompQuality and cannot roll quality");
+        Assert(weaponDef.tradeTags.SequenceEqual(new[] { "WeaponRanged" }) && weaponDef.comps.All(x => x.compClass != typeof(CompBiocodable)), "native Red Cannon keeps trader identification without CompBiocodable");
         Assert(weaponDef.Verbs[0].verbClass == typeof(Verb_RedGunShoot), "native verb class resolves to Verb_RedGunShoot");
         Assert(Near(weaponDef.Verbs[0].ForcedMissRadius, 0f) && !weaponDef.Verbs[0].CausesExplosion, "default HEAT has zero forced-miss radius and is not classified as explosive");
         Assert(heDef.thingClass == typeof(Projectile_RedGunHE), "HE uses a custom non-Projectile_Explosive runtime projectile");
         Assert(weaponDef.Verbs[0].defaultProjectile == heatDef, "native default projectile reference resolves to HEAT");
-        Assert(weaponDef.recipeMaker == null, "native inherited recipeMaker is suppressed so only the explicit RecipeDef can generate the weapon");
+        Assert(weaponDef.recipeMaker == null, "native BaseGun has no recipeMaker so only the explicit RecipeDef can generate the weapon");
         Assert(vanillaRecipe.recipeUsers.Select(x => x.defName).OrderBy(x => x).SequenceEqual(new[] { "FabricationBench", "TableMachining" }), "native explicit recipe users resolve without DMS: " + string.Join(",", vanillaRecipe.recipeUsers.Select(x => x.defName)));
         Assert(dmsRecipe.recipeUsers.Select(x => x.defName).OrderBy(x => x).SequenceEqual(new[] { "DMS_TableMachinePrinter", "FabricationBench", "TableMachining" }), "native explicit recipe users resolve with DMS Core");
         Assert(weaponDef.GetStatValueAbstract(StatDefOf.MaxHitPoints) == 325f && weaponDef.GetStatValueAbstract(StatDefOf.Mass) == 126f, "native MaxHitPoints and Mass are exact and not stuff-scaled");
@@ -588,6 +599,12 @@ internal static class RedGunQa
         Assert(DefDatabase<ThingStyleDef>.GetNamedSilentFail("AyameICCT_RedCannon_BlackIron") != null && DefDatabase<ThingStyleDef>.GetNamedSilentFail("AyameICCT_RedCannon_GreenCamo") != null && DefDatabase<ThingStyleDef>.GetNamedSilentFail("AyameICCT_RedCannon_ParadeCamo") != null, "all three native paint defs load");
         Assert(DefDatabase<ThingStyleDef>.AllDefsListForReading.Where(x => x.defName.StartsWith("AyameICCT_RedCannon_")).All(x => string.IsNullOrEmpty(x.overrideLabel)), "native paint styles do not override the weapon label");
         Assert(DefDatabase<DamageDef>.GetNamedSilentFail("AyameICCT_RedCannonCone").defaultStoppingPower == 4f && DefDatabase<DamageDef>.GetNamedSilentFail("AyameICCT_RedCannonHE").defaultStoppingPower == 5f, "native custom damage types retain 4.0 and 5.0 stopping power");
+        DamageDef cone = DefDatabase<DamageDef>.GetNamed("AyameICCT_RedCannonCone");
+        Assert(cone.isExplosive && cone.explosionCellFleck == DefDatabase<FleckDef>.GetNamed("BlastDry"), "native HEAT cone resolves isExplosive and BlastDry");
+        Assert(cone.explosionColorCenter == new Color(1f, .5f, .3f) && cone.explosionColorEdge == new Color(.6f, .5f, .4f), "native HEAT cone resolves the orange explosion color ramp");
+        Assert(Near(cone.explosionHeatEnergyPerCell, 5f) && cone.soundExplosion == DefDatabase<SoundDef>.GetNamed("Explosion_Bomb"), "native HEAT cone resolves bomb heat and explosion sound");
+        Assert(Near(weaponDef.graphicData.drawSize.x, 3.5f) && Near(weaponDef.graphicData.drawSize.y, 3.5f), "native weapon graphic drawSize resolves to 3.5");
+        Assert(DefDatabase<ThingStyleDef>.AllDefsListForReading.Where(x => x.defName.StartsWith("AyameICCT_RedCannon_")).All(x => Near(x.graphicData.drawSize.x, 3.5f) && Near(x.graphicData.drawSize.y, 3.5f)), "native paint graphics all resolve to drawSize 3.5");
     }
 
     private static ThingWithComps NewWeapon(ThingDef def = null)
@@ -1120,6 +1137,14 @@ internal static class RedGunQa
         Assert(Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(-.1f, 0f, -1f)).Contains(new IntVec3(19, 0, 18)), "override-cell cone includes the north-forward sector");
         Assert(Projectile_RedGunHEAT.BuildConeCells(map, coneCenter, new Vector3(-.1f, 0f, 1f)).Contains(new IntVec3(19, 0, 22)), "override-cell cone includes the south-forward sector");
 
+        MethodInfo drawHighlight = typeof(Verb_RedGunShoot).GetMethod(nameof(Verb.DrawHighlight), BindingFlags.Instance | BindingFlags.Public);
+        Assert(drawHighlight != null && drawHighlight.DeclaringType == typeof(Verb_RedGunShoot), "Verb_RedGunShoot overrides native DrawHighlight for ammo-specific targeting previews");
+        IntVec3 previewCaster = new IntVec3(20, 0, 10);
+        IntVec3 previewImpact = new IntVec3(25, 0, 15);
+        List<IntVec3> previewCells = Verb_RedGunShoot.BuildPreviewConeCells(map, previewCaster, previewImpact);
+        List<IntVec3> explosionCells = Projectile_RedGunHEAT.BuildConeCells(map, previewImpact, (previewImpact - previewCaster).ToVector3());
+        Assert(previewCells.SequenceEqual(explosionCells) && previewCells.Contains(previewImpact), "HEAT targeting preview uses the exact same cone cells as the live aftereffect");
+
         Thing heInside = MakeTarget(map, new IntVec3(45, 0, 10));
         Thing heOutside = MakeTarget(map, new IntVec3(49, 0, 49));
         DamageDef heDamage = DefDatabase<DamageDef>.GetNamed("AyameICCT_RedCannonHE");
@@ -1284,7 +1309,7 @@ internal static class RedGunQa
         XmlNode redGunMuzzle = XmlFile(Path.Combine(Root, @"Patches\AyameICCT_MuzzleFlash.xml")).SelectSingleNode("Patch/Operation[2]");
         Assert(DirectXmlToObject.ObjectFromXml<PatchOperation>(redGunMuzzle, false).Apply(muzzle), "Red Cannon Muzzle Flash patch applies when the optional mod is present");
         XmlNode props = muzzle.SelectSingleNode("Defs/ThingDef/modExtensions/li[@Class='MuzzleFlash.MuzzleFlashProps']");
-        Assert(props != null && props["drawSize"].InnerText == "(5,5)" && props["offsets"].FirstChild.InnerText == "(2.1,0)", "Red Cannon Muzzle Flash size and offset match the accepted sprite");
+        Assert(props != null && props["drawSize"].InnerText == "(4,4)" && props["offsets"].FirstChild.InnerText == "(1.68,0)", "Red Cannon Muzzle Flash scales to (4,4) with the 3.5-size muzzle offset (1.68,0)");
         SetMod("issaczhuang.muzzleflash", "Muzzle Flash", false);
     }
 

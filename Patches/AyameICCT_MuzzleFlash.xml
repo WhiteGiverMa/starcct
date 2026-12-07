@@ -48,9 +48,9 @@
           <li Class="MuzzleFlash.MuzzleFlashProps">
             <type>All</type>
             <def>MF_StandardMuzzleFalsh</def>
-            <drawSize>(5,5)</drawSize>
+            <drawSize>(4,4)</drawSize>
             <offsets>
-              <li>(2.1,0)</li>
+              <li>(1.68,0)</li>
             </offsets>
           </li>
         </value>
@@ -62,9 +62,9 @@
             <li Class="MuzzleFlash.MuzzleFlashProps">
               <type>All</type>
               <def>MF_StandardMuzzleFalsh</def>
-              <drawSize>(5,5)</drawSize>
+              <drawSize>(4,4)</drawSize>
               <offsets>
-                <li>(2.1,0)</li>
+                <li>(1.68,0)</li>
               </offsets>
             </li>
           </modExtensions>
