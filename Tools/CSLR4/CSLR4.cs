@@ -106,7 +106,7 @@ internal static class CSLR4Qa
         foreach (var pair in projectileExpected) Assert(bullet.Element("projectile").Element(pair.Key)?.Value == pair.Value, "projectile " + pair.Key + " = " + pair.Value);
         Assert(weapon.Element("label").Value == "CS/LR4 sniper rifle", "English base label is exact");
         Assert(weapon.Element("description").Value.Contains("free-floating barrel") && weapon.Element("description").Value.Contains("public security chief") && weapon.Element("description").Value.Contains("Precision Overflow") && weapon.Element("description").Value.Contains("<color=#"), "English description includes faithful flavor, drama reference, and highlighted special mechanics");
-        Assert(weapon.Element("graphicData").Element("texPath").Value == "Things/Item/Equipment/WeaponRanged/CSLR4" && weapon.Element("graphicData").Element("graphicClass").Value == "Graphic_Single" && weapon.Element("graphicData").Element("drawSize").Value == "1.35", "weapon graphic path, class and draw size");
+        Assert(weapon.Element("graphicData").Element("texPath").Value == "Things/Item/Equipment/WeaponRanged/CSLR4" && weapon.Element("graphicData").Element("graphicClass").Value == "Graphic_Single" && weapon.Element("graphicData").Element("drawSize").Value == "1.42", "weapon graphic path, class and draw size");
         Assert(weapon.Element("soundInteract").Value == "Interact_Rifle", "rifle interaction sound");
         Assert(weapon.Element("weaponClasses").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "LongShots", "RangedHeavy" }), "long-shot heavy weapon classes");
         Assert(weapon.Element("weaponTags").Attribute("Inherit")?.Value == "False" && weapon.Element("weaponTags").Elements("li").Single().Value == "SniperRifle", "weapon tags replace inherited Gun tag with SniperRifle only");
@@ -795,7 +795,7 @@ internal static class CSLR4Qa
             PatchOperation patch = DirectXmlToObject.ObjectFromXml<PatchOperation>(operation, false);
             Assert(patch.Apply(doc), "Muzzle Flash FindMod patch applies with modExtensions " + (existing ? "present" : "absent"));
             XmlNode props = doc.SelectSingleNode("Defs/ThingDef/modExtensions/li[@Class='MuzzleFlash.MuzzleFlashProps']");
-            Assert(props != null && props["type"].InnerText == "All" && props["def"].InnerText == "MF_StandardMuzzleFalsh" && props["drawSize"].InnerText == "(1.5,1)" && props["offsets"].FirstChild.InnerText == "(0.62,0.02)", "Muzzle Flash props, size and barrel offset are exact with modExtensions " + (existing ? "present" : "absent"));
+            Assert(props != null && props["type"].InnerText == "All" && props["def"].InnerText == "MF_StandardMuzzleFalsh" && props["drawSize"].InnerText == "(1.5,1)" && props["offsets"].FirstChild.InnerText == "(0.65,0.02)", "Muzzle Flash props, size and barrel offset are exact with modExtensions " + (existing ? "present" : "absent"));
             Assert(!existing || doc.SelectSingleNode("Defs/ThingDef/modExtensions/li[@Class='QA.Existing']") != null, "existing third-party modExtensions entries are preserved");
         }
         var absent = new XmlDocument(); absent.LoadXml("<Defs><ThingDef><defName>AyameICCT_CSLR4_SniperRifle</defName></ThingDef></Defs>");

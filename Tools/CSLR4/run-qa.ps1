@@ -1,16 +1,24 @@
 param(
     [string]$BaselineQa = 'C:\Users\A1337\AppData\Local\Temp\opencode\starcct-holosignboard-20261111\qa',
     [string]$WorkDir = 'C:\Users\A1337\AppData\Local\Temp\opencode\starcct-cslr4-20261201\qa',
-    [switch]$Standalone
+    [switch]$Standalone,
+    [switch]$SkipModBuild
 )
 $ErrorActionPreference = 'Stop'
-$allowed = [IO.Path]::GetFullPath('C:\Users\A1337\AppData\Local\Temp\opencode\starcct-cslr4-20261201\')
+$allowedRoots = @(
+    [IO.Path]::GetFullPath('C:\Users\A1337\AppData\Local\Temp\opencode\starcct-cslr4-20261201\'),
+    [IO.Path]::GetFullPath('C:\Users\A1337\AppData\Local\Temp\opencode\starcct-matte-opt\')
+)
 $WorkDir = [IO.Path]::GetFullPath($WorkDir)
-if (!$WorkDir.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase)) { throw "WorkDir must be under $allowed" }
+if (!($allowedRoots | Where-Object { $WorkDir.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })) {
+    throw "WorkDir must be under $($allowedRoots -join ' or ')"
+}
 New-Item -ItemType Directory -Force $WorkDir | Out-Null
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-dotnet build (Join-Path $root 'Source\AyameICCT\AyameICCT.csproj') -c Release -warnaserror
-if ($LASTEXITCODE -ne 0) { throw 'Mod Release build failed' }
+if (!$SkipModBuild) {
+    dotnet build (Join-Path $root 'Source\AyameICCT\AyameICCT.csproj') -c Release -warnaserror
+    if ($LASTEXITCODE -ne 0) { throw 'Mod Release build failed' }
+}
 $project = Join-Path $WorkDir 'QA.csproj'
 $oldPass = @()
 if (!$Standalone) {
@@ -81,13 +89,12 @@ else {
 '@
     $cs = $cs.Replace('__CS__', (Join-Path $PSScriptRoot 'CSLR4.cs')).Replace('__GAME__', $game).Replace('__HARMONY__', $harmony).Replace('__MOD__', (Join-Path $root 'Assemblies\AyameICCT.dll')).Replace('__CECIL__', $cecil)
     Set-Content $project $cs -Encoding utf8
-    $build = @(dotnet build $project -c Release -warnaserror 2>&1)
+    $build = @(dotnet build $project -c Release -warnaserror -nr:false /p:UseSharedCompilation=false 2>&1)
     $build | Set-Content (Join-Path $WorkDir 'standalone-build.log') -Encoding utf8
     if ($LASTEXITCODE -ne 0) { $build | Write-Output; throw 'Standalone CS/LR4 QA build failed' }
     $output = Join-Path $WorkDir 'bin\Release\net10.0'
-    Copy-Item (Join-Path $game '*.dll') $output -Force
     # The game's private runtime host must not shadow the installed .NET 10 shared framework.
-    Remove-Item (Join-Path $output 'hostfxr.dll'), (Join-Path $output 'hostpolicy.dll'), (Join-Path $output 'coreclr.dll'), (Join-Path $output 'clrjit.dll') -Force -ErrorAction SilentlyContinue
+    Copy-Item (Join-Path $game '*.dll') $output -Exclude 'hostfxr.dll', 'hostpolicy.dll', 'coreclr.dll', 'clrjit.dll' -Force
     Add-Type -Path $cecil
     $reader = New-Object Mono.Cecil.ReaderParameters
     $reader.ReadWrite = $true
@@ -131,7 +138,7 @@ from PIL import Image
 import hashlib
 root = Path(r"G:\dev\starcct")
 cases = [
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png", (512, 512), "5363B59F537FA9A114E4E521C36C8F03C85A2179263746AF83DFCFD58413E88A"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png", (512, 512), "7C6E80E30526C1C8FEB9C1E4EE5C164E53D2ECAD7BF0F35505BBFD567091BC29"),
     (root / "Textures/UI/Icons/CSLR4_Mode_Scout.png", (256, 256), "7AD1F94FBE55EAB963F695DF3784C681A3EDB0238E09813F3BD7CBAC7E609FC8"),
     (root / "Textures/UI/Icons/CSLR4_Mode_Precision.png", (256, 256), "1272B8DAD8251BAC15458338B8F2578F8B4917DDD9BC7C258F0D287CC9BB0CCB"),
 ]

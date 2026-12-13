@@ -33,7 +33,7 @@ A transitional design, it had already performed well in law-enforcement and comp
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/CSLR4</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.35</drawSize>
+      <drawSize>1.42</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <weaponClasses>
