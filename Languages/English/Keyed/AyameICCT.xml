@@ -53,4 +53,7 @@
   <AyameICCT_CSLR4_ModeStatFactor>{0}: x{1}</AyameICCT_CSLR4_ModeStatFactor>
   <AyameICCT_CSLR4_Maintain>Maintain {0}</AyameICCT_CSLR4_Maintain>
   <AyameICCT_CSLR4_MaintenanceNotNeeded>maintenance not needed</AyameICCT_CSLR4_MaintenanceNotNeeded>
+  <AyameICCT_LingxingBR_SemiAuto>Semi-auto</AyameICCT_LingxingBR_SemiAuto>
+  <AyameICCT_LingxingBR_SemiAutoDesc>Semi-auto mode: low-recoil 5.8mm heavy AP rounds allow rapid single shots (0.65 s aiming, 0.55 s cooldown, range 34). The fire selector is marked with a full-auto position, yet for some reason you cannot switch it on.</AyameICCT_LingxingBR_SemiAutoDesc>
+  <AyameICCT_LingxingBR_FullAutoLocked>Full-auto mode cannot be engaged</AyameICCT_LingxingBR_FullAutoLocked>
 </LanguageData>

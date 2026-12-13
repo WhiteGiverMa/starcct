@@ -1,18 +1,18 @@
 """Deterministic procedural texture generator for AyameICCT Lingxing Battle Rifle (QBU-88 LingYun Short-Barrel).
 
-Iteration v2 — RimWorld / DMS / starcct unified industrial blockwork edition:
-- Absorbs CS/LR4 (8x SSAA 4096->512 vector geometry, restrained cylinder/bevel shading, fine-silhouette trigger)
-  and 105mm Red Cannon (Lanczos RGB + Euclidean distance-field outer/cutout outlines, clean tonal grey-value
-  seams with zero tiny screw/pin clutter, strict black-matted AA invariants).
+Iteration v2.1 — Restrained Matte Anodized Metal & Stippled Polymer Refinement:
+- Preserves 100% of v2 QBU-88 LingYun Short-Barrel geometry, silhouette, cutouts, and Titanium-Taupe / Burnt-Bronze /
+  Charcoal-Slate color harmony while removing localized tubular specular streaks (LPVO scope tube, muzzle brake,
+  cheek rest top edge, upper chamfer sheen) in favor of broad, dry diffuse roll-offs and subtle anodized/mold micro-grain.
 - Preserves all signature QBU-88 LingYun Short-Barrel landmarks (flipped to RimWorld muzzle-right standard,
   all watermarks removed):
   1. Compact bullpup silhouette with rear ribbed 5.8mm box magazine, sculpted cheek saddle & rubber buttpad;
   2. Titanium-taupe anodized monolithic upper with continuous top Picatinny rail, large transparent carry-handle
      cutout window, front cooling slots, and restrained micro red/white geometric index mark;
-  3. Short heavy barrel, gas block/regulator & brushed-steel dual-chamber industrial muzzle brake;
+  3. Short heavy barrel, gas block/regulator & bead-blasted matte dual-chamber industrial muzzle brake;
   4. Matte charcoal-slate polymer lower, integrated trigger guard, angled pistol grip, stubby vertical foregrip,
      and side metallic sling D-ring;
-  5. Deep burnt-bronze anodized LPVO scope on high dual-ring cantilever unimount with top elevation turret.
+  5. Deep burnt-bronze matte anodized LPVO scope on high dual-ring cantilever unimount with top elevation turret.
 
 Outputs:
 - Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png  (512x512 RGBA, black-matted AA)
@@ -163,22 +163,26 @@ def cylinder_shader_v(
     base_rgb,
     hi_rgb,
     shadow_rgb,
-    hi_pos: float = 0.28,
-    hi_width: float = 0.18,
+    hi_pos: float = 0.27,
+    hi_width: float = 0.33,
 ) -> np.ndarray:
+    """Wide, soft matte anodized diffuse cylinder roll-off (eliminates narrow glossy specular bands)."""
     ys = np.arange(SS, dtype=np.float32) / K
     t = np.clip((ys - y_top) / max(0.5, y_bot - y_top), 0.0, 1.0)
-    body_w = np.maximum(0.0, np.sin(np.pi * t)) ** 0.68
-    hi_w = np.exp(-0.5 * ((t - hi_pos) / hi_width) ** 2)
-    sh_w = np.clip((t - 0.64) / 0.36, 0.0, 1.0) ** 1.25
+    body_w = np.maximum(0.0, np.sin(np.pi * t)) ** 0.42
+    hi_w = 0.76 * np.exp(-0.5 * ((t - hi_pos) / max(0.26, hi_width)) ** 2)
+    sh_w = np.clip((t - 0.58) / 0.42, 0.0, 1.0) ** 1.28
+    top_edge_soft = 0.16 * (1.0 - np.clip(t / 0.11, 0.0, 1.0))
 
     base = np.array(base_rgb, dtype=np.float32)
     hi = np.array(hi_rgb, dtype=np.float32)
     sh = np.array(shadow_rgb, dtype=np.float32)
 
-    row_rgb = sh[None, :] * (1.0 - body_w[:, None]) + base[None, :] * body_w[:, None]
-    row_rgb = row_rgb * (1.0 - 0.50 * sh_w[:, None]) + sh[None, :] * (0.50 * sh_w[:, None])
+    row_rgb = sh[None, :] * (1.0 - 0.72 * (1.0 - body_w[:, None]) - 0.28)
+    row_rgb = sh[None, :] * (0.28 * (1.0 - body_w[:, None])) + base[None, :] * (1.0 - 0.28 * (1.0 - body_w[:, None]))
+    row_rgb = row_rgb * (1.0 - 0.58 * sh_w[:, None]) + sh[None, :] * (0.58 * sh_w[:, None])
     row_rgb = row_rgb * (1.0 - hi_w[:, None]) + hi[None, :] * hi_w[:, None]
+    row_rgb = row_rgb * (1.0 - top_edge_soft[:, None]) + base[None, :] * top_edge_soft[:, None]
     return row_rgb[:, None, :]
 
 
@@ -198,6 +202,20 @@ def linear_shader_v(y_top: float, y_bot: float, top_rgb, mid_rgb, bot_rgb, split
     return row_rgb[:, None, :]
 
 
+def make_band_grain(seed: int, grid_size: int, strength: float) -> np.ndarray:
+    """Deterministic micro-grain generated directly on the active Y-band [DT_Y0:DT_Y1]."""
+    rng = np.random.default_rng(seed)
+    bh = DT_Y1 - DT_Y0
+    gh = max(32, int(round(grid_size * (bh / SS))))
+    small = np.clip(
+        rng.normal(0.0, strength, size=(gh, grid_size)).astype(np.float32),
+        -strength * 1.9,
+        strength * 1.9,
+    )
+    up = cv2.resize(small, (SS, bh), interpolation=cv2.INTER_LINEAR)
+    return up[:, :, None]
+
+
 # ---------------------------------------------------------------------------
 # Main Weapon Sprite Synthesis: Lingxing Battle Rifle (512x512 RGBA)
 # ---------------------------------------------------------------------------
@@ -205,63 +223,81 @@ def linear_shader_v(y_top: float, y_bot: float, top_rgb, mid_rgb, bot_rgb, split
 
 def build_lingxing_br() -> Image.Image:
     # Tonal seams calibrated to CSLR4 & ZTZ100_105mm_BlackIron (crisp part joins, zero micro-noise)
-    PART_JOIN = (24, 26, 31)
-    POLY_SEAM = (38, 41, 47)
-    TAUPE_SEAM = (72, 67, 64)
-    SLOT_VOID = (22, 24, 28)
+    PART_JOIN = (19, 21, 26)
+    POLY_SEAM = (27, 30, 36)
+    TAUPE_SEAM = (60, 55, 52)
+    SLOT_VOID = (16, 18, 22)
 
-    # Matte Charcoal-Slate Polymer (lifted for crisp RimWorld 1x/64px legibility on dark soil)
-    POLY_TOP = (92, 96, 104)
-    POLY_MID = (72, 76, 83)
-    POLY_BOT = (53, 56, 63)
-    POLY_RECESS = (54, 58, 65)
-    POLY_RIM_HI = (110, 115, 124)
+    # Matte Charcoal-Slate Polymer (rich multi-tier dark charcoal with clear top-lit bevel separation)
+    POLY_TOP = (72, 77, 86)
+    POLY_MID = (52, 56, 64)
+    POLY_BOT = (36, 39, 46)
+    POLY_RECESS = (32, 35, 42)
+    POLY_RIM_HI = (94, 100, 110)
 
-    # Soft-touch Cheek Rest & Matte Rubber Buttpad
-    CHEEK_PAD_HI = (114, 119, 129)
-    CHEEK_PAD_MID = (86, 90, 99)
-    CHEEK_SKIRT_TOP = (86, 90, 98)
-    CHEEK_SKIRT_MID = (70, 74, 82)
-    RUBBER_TOP = (62, 65, 71)
-    RUBBER_MID = (46, 48, 53)
-    RUBBER_BOT = (32, 34, 38)
+    # Soft-touch Cheek Rest & Matte Rubber Buttpad (crisp lit saddle top vs deep obsidian rubber)
+    CHEEK_PAD_HI = (96, 102, 112)
+    CHEEK_PAD_MID = (68, 72, 80)
+    CHEEK_SKIRT_TOP = (64, 68, 76)
+    CHEEK_SKIRT_MID = (48, 52, 59)
+    RUBBER_TOP = (42, 44, 50)
+    RUBBER_MID = (30, 32, 36)
+    RUBBER_BOT = (21, 23, 27)
 
     # Titanium-Taupe / Grey-Brown Anodized Upper Receiver & Hollow Carry-Rail Handguard
-    TAUPE_HI = (156, 145, 136)
+    TAUPE_HI = (154, 144, 136)
     TAUPE_TOP = (142, 132, 124)
-    TAUPE_MID = (122, 113, 107)
-    TAUPE_BOT = (96, 89, 84)
-    TAUPE_RECESS = (82, 76, 72)
+    TAUPE_MID = (118, 109, 103)
+    TAUPE_BOT = (86, 79, 74)
+    TAUPE_RECESS = (66, 61, 57)
 
-    # Short Heavy Barrel Steel & Brushed Stainless Industrial Muzzle Brake
-    BARREL_BASE = (78, 82, 89)
-    BARREL_HI = (138, 144, 153)
-    BARREL_SHAD = (42, 45, 51)
+    # Short Heavy Barrel Steel & Bead-Blasted Matte Industrial Muzzle Brake
+    BARREL_BASE = (74, 78, 85)
+    BARREL_HI = (104, 109, 118)
+    BARREL_SHAD = (38, 41, 47)
 
-    BRAKE_MID = (162, 168, 178)
-    BRAKE_HI = (222, 228, 236)
-    BRAKE_SHAD = (92, 97, 106)
+    BRAKE_MID = (138, 143, 152)
+    BRAKE_HI = (166, 172, 182)
+    BRAKE_SHAD = (80, 85, 93)
 
-    # Deep Burnt-Bronze / Dark-Brown Anodized LPVO Optic (signature contrast highlight)
-    BRONZE_BASE = (114, 78, 62)
-    BRONZE_HI = (162, 118, 96)
-    BRONZE_SHAD = (58, 39, 31)
-    BRONZE_RIM = (182, 138, 114)
+    # Deep Burnt-Bronze / Dark-Brown Matte Anodized LPVO Optic (rich bronze hue with deeper underside roll-off)
+    BRONZE_BASE = (112, 76, 60)
+    BRONZE_HI = (142, 100, 80)
+    BRONZE_SHAD = (50, 33, 26)
+    BRONZE_RIM = (156, 115, 93)
 
-    # Matte Black Anodized Unimount & Magnification Collar
-    MOUNT_TOP = (76, 80, 88)
-    MOUNT_MID = (56, 59, 66)
-    MOUNT_BOT = (38, 41, 47)
+    # Matte Black Anodized Unimount & Magnification Collar (deep dark slate-black contrasting against bronze scope)
+    MOUNT_TOP = (74, 79, 87)
+    MOUNT_MID = (46, 50, 57)
+    MOUNT_BOT = (26, 29, 34)
 
     canvas = np.zeros((SS, SS, 3), dtype=np.float32)
     sil_mask = np.zeros((SS, SS), dtype=np.uint8)
     fine_sil_mask = np.zeros((SS, SS), dtype=np.uint8)
     hole_mask = np.zeros((SS, SS), dtype=np.uint8)
+    metal_mask = np.zeros((SS, SS), dtype=np.uint8)
+    polymer_mask = np.zeros((SS, SS), dtype=np.uint8)
 
-    def add_part(pts, fill, seam_w: float = 1.05, seam_col=PART_JOIN, in_sil: bool = True):
+    def add_part(
+        pts,
+        fill,
+        seam_w: float = 1.05,
+        seam_col=PART_JOIN,
+        in_sil: bool = True,
+        material: str = "metal",
+    ):
         m = poly_mask(pts)
         if in_sil:
             np.maximum(sil_mask, m, out=sil_mask)
+        if material == "metal":
+            np.maximum(metal_mask, m, out=metal_mask)
+            polymer_mask[m > 127] = 0
+        elif material == "polymer":
+            np.maximum(polymer_mask, m, out=polymer_mask)
+            metal_mask[m > 127] = 0
+        else:
+            metal_mask[m > 127] = 0
+            polymer_mask[m > 127] = 0
         paint_layer(canvas, fill, m)
         if seam_w > 0:
             stroke_poly(canvas, pts, seam_col, seam_w, closed=True)
@@ -276,13 +312,13 @@ def build_lingxing_br() -> Image.Image:
         d_sh = int(round(1.1 * K))
         sh_shift[d_sh:, d_sh // 2 :] = pm[:-d_sh, : -(d_sh // 2)]
         top_sh = np.minimum(pm, 255 - sh_shift)
-        paint_layer(canvas, (34, 37, 43), top_sh, opacity=0.60)
+        paint_layer(canvas, (22, 25, 30), top_sh, opacity=0.66)
 
         hi_shift = np.zeros_like(pm)
         d_hi = int(round(1.0 * K))
         hi_shift[:-d_hi, : -(d_hi // 2)] = pm[d_hi:, d_hi // 2 :]
         bot_hi = np.minimum(pm, 255 - hi_shift)
-        paint_layer(canvas, rim_hi_color, bot_hi, opacity=0.52)
+        paint_layer(canvas, rim_hi_color, bot_hi, opacity=0.42)
         if seam_w > 0:
             stroke_poly(canvas, pts, seam_color, seam_w, closed=True, clip_mask=clip)
 
@@ -293,26 +329,26 @@ def build_lingxing_br() -> Image.Image:
     # 1. Short Heavy Barrel, Gas Block & Dual-Chamber Industrial Muzzle Brake
     # -----------------------------------------------------------------------
     barrel_pts = rrect_pts(430.0, 247.0, 460.0, 259.8, 0.8)
-    barrel_grad = cylinder_shader_v(247.0, 259.8, BARREL_BASE, BARREL_HI, BARREL_SHAD, hi_pos=0.28, hi_width=0.18)
-    m_barrel = add_part(barrel_pts, barrel_grad, seam_w=1.0)
+    barrel_grad = cylinder_shader_v(247.0, 259.8, BARREL_BASE, BARREL_HI, BARREL_SHAD, hi_pos=0.27, hi_width=0.34)
+    m_barrel = add_part(barrel_pts, barrel_grad, seam_w=1.0, material="metal")
 
     # Clean machined oval recess on gas sleeve & barrel shoulder collar
     gas_flute = rrect_pts(437.5, 249.8, 447.5, 256.8, 2.0)
-    draw_pocket(gas_flute, (54, 58, 65), seam_color=POLY_SEAM, rim_hi_color=(122, 128, 136), seam_w=0.75, clip=m_barrel)
+    draw_pocket(gas_flute, (54, 58, 65), seam_color=POLY_SEAM, rim_hi_color=(104, 109, 117), seam_w=0.75, clip=m_barrel)
 
     collar_pts = rrect_pts(456.2, 246.0, 460.4, 260.8, 0.7)
-    add_part(collar_pts, barrel_grad, seam_w=0.95)
+    add_part(collar_pts, barrel_grad, seam_w=0.95, material="metal")
 
     # Flush gas block & compact stainless gas regulator plug (no narrow air gap that fills with black outline)
     gas_block_pts = rrect_pts(431.5, 240.0, 442.2, 247.6, 0.8)
-    add_part(gas_block_pts, linear_shader_v(240.0, 247.6, POLY_TOP, BARREL_BASE, BARREL_SHAD), seam_w=0.95)
+    add_part(gas_block_pts, linear_shader_v(240.0, 247.6, POLY_TOP, BARREL_BASE, BARREL_SHAD), seam_w=0.95, material="metal")
     reg_pin_pts = rrect_pts(441.6, 241.2, 446.6, 246.4, 0.7)
-    add_part(reg_pin_pts, cylinder_shader_v(241.2, 246.4, BRAKE_MID, BRAKE_HI, BRAKE_SHAD), seam_w=0.85)
+    add_part(reg_pin_pts, cylinder_shader_v(241.2, 246.4, BRAKE_MID, BRAKE_HI, BRAKE_SHAD), seam_w=0.85, material="metal")
 
-    # Dual-Chamber Industrial Muzzle Brake (clean brushed steel facets + 2 bold blast ports)
-    brake_grad = cylinder_shader_v(245.2, 261.6, BRAKE_MID, BRAKE_HI, BRAKE_SHAD, hi_pos=0.28, hi_width=0.18)
+    # Dual-Chamber Industrial Muzzle Brake (clean bead-blasted matte steel + 2 bold blast ports)
+    brake_grad = cylinder_shader_v(245.2, 261.6, BRAKE_MID, BRAKE_HI, BRAKE_SHAD, hi_pos=0.27, hi_width=0.34)
     brake_rear_pts = rrect_pts(460.0, 246.2, 468.8, 260.6, 0.7)
-    m_brake_r = add_part(brake_rear_pts, brake_grad, seam_w=0.95)
+    m_brake_r = add_part(brake_rear_pts, brake_grad, seam_w=0.95, material="metal")
     for gx in (463.0, 465.8):
         stroke_poly(canvas, [(gx, 247.0), (gx, 259.8)], (96, 102, 112), 1.0, closed=False, clip_mask=m_brake_r)
 
@@ -320,11 +356,11 @@ def build_lingxing_br() -> Image.Image:
         [(468.4, 245.2), (484.2, 245.2), (485.6, 246.6), (485.6, 260.2), (484.2, 261.6), (468.4, 261.6)],
         [0.6, 0.8, 0.8, 0.8, 0.8, 0.6],
     )
-    m_brake_b = add_part(brake_body_pts, brake_grad, seam_w=1.05)
+    m_brake_b = add_part(brake_body_pts, brake_grad, seam_w=1.05, material="metal")
     for px0, px1 in ((471.0, 476.0), (478.6, 483.0)):
         port_pts = rrect_pts(px0, 248.3, px1, 258.5, 0.9)
         paint_layer(canvas, SLOT_VOID, poly_mask(port_pts))
-        stroke_poly(canvas, [(px1 + 0.4, 248.8), (px1 + 0.4, 258.0)], BRAKE_HI, 0.8, closed=False, clip_mask=m_brake_b)
+        stroke_poly(canvas, [(px1 + 0.4, 248.8), (px1 + 0.4, 258.0)], BRAKE_HI, 0.8, closed=False, clip_mask=m_brake_b, opacity=0.62)
 
     # -----------------------------------------------------------------------
     # 2. Rear Bullpup Box Magazine (5.8mm Heavy AP Ribbed Polymer Mag)
@@ -335,38 +371,38 @@ def build_lingxing_br() -> Image.Image:
         (171.2, 340.5),
         (122.4, 340.5),
     ]
-    mag_grad = linear_shader_v(270.0, 341.0, (80, 84, 92), (68, 72, 80), (54, 58, 65))
-    m_mag = add_part(mag_body_pts, mag_grad, seam_w=1.15)
+    mag_grad = linear_shader_v(270.0, 341.0, (58, 62, 70), (45, 49, 56), (33, 36, 42))
+    m_mag = add_part(mag_body_pts, mag_grad, seam_w=1.15, material="polymer")
 
     # Upper magwell cast shadow
     paint_layer(
         canvas,
-        (36, 39, 45),
+        (20, 22, 27),
         np.minimum(m_mag, poly_mask(rrect_pts(122.0, 270.0, 173.5, 277.2, 0.4))),
-        opacity=0.65,
+        opacity=0.72,
     )
 
     # Clean 3-bay horizontal waffle pockets + vertical rear spine rib (zero watermark)
     for wy0, wy1 in ((280.5, 294.0), (298.2, 312.4), (316.6, 331.8)):
         w_pts = rrect_pts(128.2, wy0, 151.2, wy1, 1.3)
-        draw_pocket(w_pts, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(98, 103, 112), seam_w=0.8, clip=m_mag)
+        draw_pocket(w_pts, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(86, 91, 100), seam_w=0.8, clip=m_mag)
 
     spine_pts = rounded_poly(
         [(156.0, 280.8), (166.8, 279.6), (165.8, 332.2), (155.0, 332.2)],
         1.2,
     )
-    draw_pocket(spine_pts, (56, 60, 68), seam_color=POLY_SEAM, rim_hi_color=(98, 103, 112), seam_w=0.8, clip=m_mag)
+    draw_pocket(spine_pts, (38, 41, 48), seam_color=POLY_SEAM, rim_hi_color=(86, 91, 100), seam_w=0.8, clip=m_mag)
 
     # Flared magazine baseplate
     mag_base_pts = rounded_poly(
         [(120.8, 338.8), (172.8, 338.8), (172.5, 344.2), (121.0, 344.2)],
         1.2,
     )
-    add_part(mag_base_pts, linear_shader_v(338.8, 344.2, POLY_TOP, RUBBER_MID, RUBBER_BOT), seam_w=1.1)
+    add_part(mag_base_pts, linear_shader_v(338.8, 344.2, (74, 78, 85), RUBBER_MID, RUBBER_BOT), seam_w=1.1, material="rubber")
 
     # Rear magazine catch tab
     paddle_pts = rounded_poly([(116.5, 275.5), (122.8, 275.5), (121.5, 285.8), (117.0, 284.8)], 0.8)
-    add_part(paddle_pts, POLY_MID, seam_w=0.95)
+    add_part(paddle_pts, POLY_MID, seam_w=0.95, material="polymer")
 
     # -----------------------------------------------------------------------
     # 3. Bullpup Polymer Buttstock, Rubber Buttpad & Sculpted Cheek Rest
@@ -383,11 +419,11 @@ def build_lingxing_br() -> Image.Image:
         ],
         [0.5, 0.5, 1.0, 1.5, 2.0, 2.2, 0.8],
     )
-    m_stock = add_part(stock_pts, linear_shader_v(233.5, 298.5, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15)
+    m_stock = add_part(stock_pts, linear_shader_v(233.5, 298.5, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15, material="polymer")
 
     # Stock toe rail block (clean silhouette block without micro-dots)
     toe_rail_pts = rrect_pts(41.5, 297.8, 63.5, 301.8, 0.9)
-    add_part(toe_rail_pts, RUBBER_MID, seam_w=0.95)
+    add_part(toe_rail_pts, RUBBER_MID, seam_w=0.95, material="rubber")
 
     # Restrained tonal panel division & horizontal sling slot on stock
     stroke_poly(canvas, [(46.2, 234.2), (46.2, 297.8)], POLY_SEAM, 1.1, closed=False, clip_mask=m_stock)
@@ -400,7 +436,7 @@ def build_lingxing_br() -> Image.Image:
         [(28.2, 233.2), (37.2, 233.2), (37.2, 298.8), (29.2, 298.8), (27.0, 286.0), (27.0, 246.0)],
         [1.4, 0.6, 0.6, 1.6, 2.0, 2.0],
     )
-    m_butt = add_part(buttpad_pts, linear_shader_v(233.2, 298.8, RUBBER_TOP, RUBBER_MID, RUBBER_BOT), seam_w=1.15)
+    m_butt = add_part(buttpad_pts, linear_shader_v(233.2, 298.8, RUBBER_TOP, RUBBER_MID, RUBBER_BOT), seam_w=1.15, material="rubber")
     for ry in np.linspace(242.0, 290.0, 5):
         stroke_poly(canvas, [(27.4, ry), (31.5, ry)], (24, 26, 30), 1.1, closed=False, clip_mask=m_butt)
 
@@ -420,8 +456,9 @@ def build_lingxing_br() -> Image.Image:
     )
     m_cheek = add_part(
         cheek_skirt_pts,
-        linear_shader_v(224.8, 266.8, CHEEK_SKIRT_TOP, CHEEK_SKIRT_MID, (52, 55, 62)),
+        linear_shader_v(224.8, 266.8, CHEEK_SKIRT_TOP, CHEEK_SKIRT_MID, (36, 39, 45)),
         seam_w=1.15,
+        material="polymer",
     )
 
     cheek_pad_pts = rounded_poly(
@@ -430,17 +467,17 @@ def build_lingxing_br() -> Image.Image:
     )
     paint_layer(
         canvas,
-        linear_shader_v(225.2, 235.0, CHEEK_PAD_HI, CHEEK_PAD_MID, (64, 68, 76)),
+        linear_shader_v(225.2, 235.0, CHEEK_PAD_HI, CHEEK_PAD_MID, (48, 52, 59)),
         np.minimum(m_cheek, poly_mask(cheek_pad_pts)),
     )
-    stroke_poly(canvas, [(73.5, 226.8), (166.5, 226.8)], (138, 144, 156), 0.95, closed=False, clip_mask=m_cheek)
+    stroke_poly(canvas, [(73.5, 226.8), (166.5, 226.8)], (114, 120, 130), 0.95, closed=False, clip_mask=m_cheek, opacity=0.55)
     stroke_poly(canvas, [(79.0, 235.2), (172.0, 235.2)], POLY_SEAM, 1.0, closed=False, clip_mask=m_cheek)
 
     cheek_recess_pts = rounded_poly(
         [(124.5, 239.8), (170.8, 239.8), (162.5, 257.0), (131.0, 257.0)],
         1.6,
     )
-    draw_pocket(cheek_recess_pts, (56, 60, 68), seam_color=POLY_SEAM, rim_hi_color=(104, 109, 118), seam_w=0.85, clip=m_cheek)
+    draw_pocket(cheek_recess_pts, (34, 37, 44), seam_color=POLY_SEAM, rim_hi_color=(90, 96, 106), seam_w=0.85, clip=m_cheek)
 
     # -----------------------------------------------------------------------
     # 4. Matte Charcoal Lower Receiver, Grips, Trigger Guard & Sling D-Ring
@@ -450,7 +487,7 @@ def build_lingxing_br() -> Image.Image:
         [(226.5, 266.5), (279.0, 266.5), (271.5, 294.2), (234.5, 295.2), (227.5, 286.5)],
         [1.0, 1.2, 2.8, 2.8, 2.0],
     )
-    add_part(tguard_outer, linear_shader_v(266.5, 295.2, POLY_MID, POLY_BOT, (40, 43, 49)), seam_w=1.1)
+    add_part(tguard_outer, linear_shader_v(266.5, 295.2, POLY_MID, POLY_BOT, (44, 47, 53)), seam_w=1.1, material="polymer")
 
     tguard_hole = rounded_poly(
         [(235.0, 270.8), (270.5, 270.8), (265.2, 289.2), (237.5, 289.8)],
@@ -471,23 +508,23 @@ def build_lingxing_br() -> Image.Image:
         ],
         [1.2, 1.2, 2.4, 2.0, 1.8, 1.8, 3.5],
     )
-    m_pgrip = add_part(pgrip_pts, linear_shader_v(266.5, 336.0, POLY_TOP, POLY_MID, (46, 49, 56)), seam_w=1.15)
+    m_pgrip = add_part(pgrip_pts, linear_shader_v(266.5, 336.0, (62, 66, 74), (46, 50, 57), (32, 35, 41)), seam_w=1.15, material="polymer")
     pgrip_panel = rounded_poly(
         [(205.5, 288.5), (223.8, 290.2), (217.5, 326.8), (199.2, 324.6)],
         1.8,
     )
-    draw_pocket(pgrip_panel, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(98, 103, 112), seam_w=0.8, clip=m_pgrip)
+    draw_pocket(pgrip_panel, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(86, 91, 100), seam_w=0.8, clip=m_pgrip)
 
     # Front Short Vertical Foregrip
     vfg_clamp = rrect_pts(301.0, 266.8, 337.5, 273.0, 1.4)
-    add_part(vfg_clamp, RUBBER_TOP, seam_w=1.0)
+    add_part(vfg_clamp, RUBBER_TOP, seam_w=1.0, material="rubber")
     vfg_body = rounded_poly(
         [(305.5, 272.2), (332.5, 272.2), (333.2, 306.8), (306.2, 306.8)],
         [1.0, 1.0, 2.6, 2.6],
     )
-    m_vfg = add_part(vfg_body, linear_shader_v(272.2, 306.8, POLY_TOP, (64, 68, 76), (46, 49, 56)), seam_w=1.15)
+    m_vfg = add_part(vfg_body, linear_shader_v(272.2, 306.8, (60, 64, 72), (46, 50, 57), (32, 35, 41)), seam_w=1.15, material="polymer")
     vfg_panel = rrect_pts(310.5, 277.0, 327.8, 301.5, 1.6)
-    draw_pocket(vfg_panel, (52, 55, 62), seam_color=POLY_SEAM, rim_hi_color=(94, 98, 108), seam_w=0.75, clip=m_vfg)
+    draw_pocket(vfg_panel, (30, 33, 40), seam_color=POLY_SEAM, rim_hi_color=(84, 89, 98), seam_w=0.75, clip=m_vfg)
 
     # Lower Receiver & Forward Polymer Handguard Chassis (zero screw/pin clutter)
     lower_pts = rounded_poly(
@@ -503,27 +540,29 @@ def build_lingxing_br() -> Image.Image:
         ],
         [0.8, 1.0, 1.4, 1.0, 1.2, 1.5, 1.2, 0.8],
     )
-    m_lower = add_part(lower_pts, linear_shader_v(247.2, 270.5, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15)
-    stroke_poly(canvas, [(185.0, 248.6), (430.5, 248.6)], POLY_RIM_HI, 0.9, closed=False, clip_mask=m_lower, opacity=0.72)
+    m_lower = add_part(lower_pts, linear_shader_v(247.2, 270.5, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15, material="polymer")
+    stroke_poly(canvas, [(185.0, 248.6), (430.5, 248.6)], POLY_RIM_HI, 0.9, closed=False, clip_mask=m_lower, opacity=0.52)
     stroke_poly(canvas, [(281.0, 247.5), (281.0, 268.0)], POLY_SEAM, 1.15, closed=False, clip_mask=m_lower)
 
     # Clean recessed fire-control & forward handguard panels
     fcs_pocket = rounded_poly([(202.0, 251.0), (275.0, 251.0), (272.0, 262.8), (204.5, 262.8)], 1.8)
-    draw_pocket(fcs_pocket, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(98, 103, 112), seam_w=0.8, clip=m_lower)
+    draw_pocket(fcs_pocket, POLY_RECESS, seam_color=POLY_SEAM, rim_hi_color=(86, 92, 102), seam_w=0.8, clip=m_lower)
 
     hg_grip_panel = rrect_pts(286.5, 251.0, 360.0, 261.2, 1.6)
-    draw_pocket(hg_grip_panel, (52, 56, 63), seam_color=POLY_SEAM, rim_hi_color=(96, 101, 110), seam_w=0.8, clip=m_lower)
+    draw_pocket(hg_grip_panel, (30, 33, 40), seam_color=POLY_SEAM, rim_hi_color=(84, 90, 100), seam_w=0.8, clip=m_lower)
     stroke_poly(canvas, [(286.0, 264.5), (430.0, 264.5)], POLY_SEAM, 0.9, closed=False, clip_mask=m_lower)
 
     # Forward M-LOK slot on lower handguard
     slot_p = rrect_pts(398.5, 252.6, 424.5, 258.0, 1.1)
     paint_layer(canvas, SLOT_VOID, poly_mask(slot_p))
 
-    # Side Metallic Sling Loop / D-Ring (bold brushed steel landmark)
+    # Side Metallic Sling Loop / D-Ring (matte brushed steel landmark, zero chrome glare)
     sling_outer = rrect_pts(369.5, 253.0, 392.5, 265.8, 5.2)
     sling_inner = rrect_pts(372.6, 255.8, 389.4, 262.8, 3.0)
     m_sling_ring = np.minimum(poly_mask(sling_outer), 255 - poly_mask(sling_inner))
-    paint_layer(canvas, linear_shader_v(253.0, 265.8, (220, 226, 234), (162, 168, 178), (104, 110, 120)), m_sling_ring)
+    np.maximum(metal_mask, m_sling_ring, out=metal_mask)
+    polymer_mask[m_sling_ring > 127] = 0
+    paint_layer(canvas, linear_shader_v(253.0, 265.8, (166, 171, 179), (138, 143, 151), (104, 109, 117)), m_sling_ring)
     stroke_poly(canvas, sling_outer, PART_JOIN, 0.9, closed=True)
     swivel_boss = rrect_pts(376.0, 250.4, 386.0, 256.8, 1.4)
     paint_layer(canvas, RUBBER_TOP, poly_mask(swivel_boss))
@@ -533,7 +572,7 @@ def build_lingxing_br() -> Image.Image:
     # 5. Titanium-Taupe Anodized Upper Receiver & Hollow Carry-Rail Handguard
     # -----------------------------------------------------------------------
     collar_back = rrect_pts(173.5, 233.5, 185.5, 247.5, 0.6)
-    add_part(collar_back, linear_shader_v(233.5, 247.5, (112, 116, 124), (88, 92, 100), (66, 70, 77)), seam_w=1.0)
+    add_part(collar_back, linear_shader_v(233.5, 247.5, (104, 108, 116), (86, 90, 98), (66, 70, 77)), seam_w=1.0, material="metal")
 
     upper_pts = rounded_poly(
         [
@@ -548,25 +587,27 @@ def build_lingxing_br() -> Image.Image:
         [1.0, 0.6, 0.8, 0.8, 1.0, 0.8, 0.8],
     )
     upper_grad = linear_shader_v(223.0, 247.6, TAUPE_TOP, TAUPE_MID, TAUPE_BOT, split=0.52)
-    m_upper = add_part(upper_pts, upper_grad, seam_w=1.15)
+    m_upper = add_part(upper_pts, upper_grad, seam_w=1.15, material="metal")
 
     # Continuous Top Picatinny Rail Teeth (tonal blockwork without noisy black vertical strokes!)
     rail_spine = rrect_pts(193.5, 221.4, 439.5, 224.0, 0.5)
     m_rspine = poly_mask(rail_spine)
     np.maximum(sil_mask, m_rspine, out=sil_mask)
+    np.maximum(metal_mask, m_rspine, out=metal_mask)
     paint_layer(canvas, TAUPE_BOT, m_rspine)
 
     for tx in np.linspace(195.0, 432.5, 25):
         tooth_pts = rrect_pts(tx, 219.0, tx + 5.6, 223.0, 0.4)
         mt = poly_mask(tooth_pts)
         np.maximum(sil_mask, mt, out=sil_mask)
+        np.maximum(metal_mask, mt, out=metal_mask)
         paint_layer(canvas, TAUPE_HI, mt)
 
-    # Crisp upper chamfer specular line & lower CNC bevel plane
-    stroke_poly(canvas, [(195.0, 224.3), (438.5, 224.3)], TAUPE_HI, 1.05, closed=False, clip_mask=m_upper)
+    # Restrained matte upper chamfer & lower CNC bevel plane
+    stroke_poly(canvas, [(195.0, 224.3), (438.5, 224.3)], TAUPE_HI, 0.95, closed=False, clip_mask=m_upper, opacity=0.55)
     lower_bevel_strip = [(185.0, 241.6), (433.8, 241.6), (433.8, 247.4), (185.0, 247.4)]
     paint_layer(canvas, TAUPE_BOT, np.minimum(m_upper, poly_mask(lower_bevel_strip)), opacity=0.78)
-    stroke_poly(canvas, [(185.5, 241.5), (433.5, 241.5)], TAUPE_HI, 0.85, closed=False, clip_mask=m_upper, opacity=0.68)
+    stroke_poly(canvas, [(185.5, 241.5), (433.5, 241.5)], TAUPE_HI, 0.85, closed=False, clip_mask=m_upper, opacity=0.48)
 
     # Rear Upper Charging-Handle Track
     ch_slot = rrect_pts(224.5, 226.8, 275.5, 232.0, 1.2)
@@ -577,8 +618,8 @@ def build_lingxing_br() -> Image.Image:
     # Restrained Micro Tactical Red-White Geometric Accent (clean emblem accent, zero watermark letters)
     red_chev = [(208.5, 232.2), (212.0, 232.2), (210.0, 238.0), (206.6, 238.0)]
     white_dot = rrect_pts(212.6, 235.2, 215.4, 238.0, 0.4)
-    paint_layer(canvas, (214, 56, 44), poly_mask(red_chev))
-    paint_layer(canvas, (238, 236, 232), poly_mask(white_dot))
+    paint_layer(canvas, (206, 56, 45), poly_mask(red_chev))
+    paint_layer(canvas, (226, 224, 220), poly_mask(white_dot))
 
     # Front Handguard Side Cooling / Weight-Reduction Slots
     hg_upper_fuller = rounded_poly(
@@ -606,11 +647,11 @@ def build_lingxing_br() -> Image.Image:
     np.maximum(hole_mask, poly_mask(carry_hole_pts), out=hole_mask)
 
     # -----------------------------------------------------------------------
-    # 6. Deep Burnt-Bronze Anodized LPVO Scope & High Dual-Ring Unimount
+    # 6. Deep Burnt-Bronze Matte Anodized LPVO Scope & High Dual-Ring Unimount
     # -----------------------------------------------------------------------
     # High Dual-Ring Cantilever Unimount Base (clean solid blockwork, zero tiny bolt dots)
     mount_rail_clamp = rrect_pts(199.5, 213.4, 257.5, 219.8, 1.0)
-    m_mclamp = add_part(mount_rail_clamp, linear_shader_v(213.4, 219.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.05)
+    m_mclamp = add_part(mount_rail_clamp, linear_shader_v(213.4, 219.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.05, material="metal")
     stroke_poly(canvas, [(204.0, 216.6), (253.0, 216.6)], POLY_SEAM, 1.1, closed=False, clip_mask=m_mclamp)
 
     cantilever_pts = rounded_poly(
@@ -624,14 +665,14 @@ def build_lingxing_br() -> Image.Image:
         ],
         1.2,
     )
-    add_part(cantilever_pts, linear_shader_v(200.5, 215.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.1)
-    stroke_poly(canvas, [(264.0, 212.4), (285.0, 212.4)], (146, 152, 160), 0.9, closed=False)
+    add_part(cantilever_pts, linear_shader_v(200.5, 215.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.1, material="metal")
+    stroke_poly(canvas, [(264.0, 212.4), (285.0, 212.4)], (112, 117, 125), 0.85, closed=False, opacity=0.75)
 
     # Tall, clean transparent window between LPVO tube bottom (201.2) and cantilever bridge (210.4)
     scope_bridge_hole = rrect_pts(256.8, 201.4, 291.8, 210.4, 1.3)
     np.maximum(hole_mask, poly_mask(scope_bridge_hole), out=hole_mask)
 
-    # LPVO Main Optic Body (centered at y = 190.2, Deep Burnt-Bronze Anodized Aluminum)
+    # LPVO Main Optic Body (centered at y = 190.2, Deep Burnt-Bronze Matte Anodized Aluminum)
     lpvo_pts = [
         (186.5, 177.0),
         (235.5, 177.0),
@@ -642,55 +683,58 @@ def build_lingxing_br() -> Image.Image:
         (235.5, 203.4),
         (186.5, 203.4),
     ]
-    ocular_grad = cylinder_shader_v(177.0, 203.4, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.28, hi_width=0.17)
-    tube_grad = cylinder_shader_v(179.2, 201.2, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.28, hi_width=0.17)
+    ocular_grad = cylinder_shader_v(177.0, 203.4, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.27, hi_width=0.35)
+    tube_grad = cylinder_shader_v(179.2, 201.2, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.27, hi_width=0.35)
     xs_grid = np.arange(SS, dtype=np.float32) / K
     taper_w = np.clip((xs_grid - 235.5) / 7.5, 0.0, 1.0)[None, :, None]
-    m_lpvo = add_part(lpvo_pts, ocular_grad * (1.0 - taper_w) + tube_grad * taper_w, seam_w=1.2)
+    m_lpvo = add_part(lpvo_pts, ocular_grad * (1.0 - taper_w) + tube_grad * taper_w, seam_w=1.2, material="metal")
 
-    # Crisp bronze-gold optical trim bands at ocular diopter & objective bezel
-    stroke_poly(canvas, [(196.0, 177.5), (196.0, 202.9)], BRONZE_RIM, 1.2, closed=False, clip_mask=m_lpvo)
-    stroke_poly(canvas, [(322.2, 179.7), (322.2, 200.7)], BRONZE_RIM, 1.2, closed=False, clip_mask=m_lpvo)
+    # Restrained matte bronze optical trim bands at ocular diopter & objective bezel
+    stroke_poly(canvas, [(196.0, 177.5), (196.0, 202.9)], BRONZE_RIM, 1.15, closed=False, clip_mask=m_lpvo, opacity=0.72)
+    stroke_poly(canvas, [(322.2, 179.7), (322.2, 200.7)], BRONZE_RIM, 1.15, closed=False, clip_mask=m_lpvo, opacity=0.72)
 
-    # Matte-Black Magnification Collar on Ocular Bell (clean ribbed block, zero dots)
+    # Matte-Black Magnification Collar on Ocular Bell (clean ribbed block, zero glossy highlight)
     mag_ring_pts = rrect_pts(199.0, 176.4, 227.0, 204.0, 1.1)
     m_mring = add_part(
         mag_ring_pts,
-        cylinder_shader_v(176.4, 204.0, MOUNT_MID, (96, 101, 110), (30, 32, 37), hi_pos=0.28, hi_width=0.18),
+        cylinder_shader_v(176.4, 204.0, MOUNT_MID, (74, 79, 87), (26, 29, 34), hi_pos=0.27, hi_width=0.34),
         seam_w=1.05,
+        material="metal",
     )
     for ky in (182.0, 187.5, 193.0, 198.5):
-        stroke_poly(canvas, [(201.5, ky), (215.0, ky)], (32, 34, 40), 0.9, closed=False, clip_mask=m_mring)
+        stroke_poly(canvas, [(201.5, ky), (215.0, ky)], (22, 24, 29), 0.9, closed=False, clip_mask=m_mring)
 
-    # Dual High Scope Rings (clean architectural straps, zero tiny Torx bolt noise)
+    # Dual High Scope Rings (clean architectural straps, wide matte roll-off)
     for rx0, rx1 in ((242.5, 255.5), (292.8, 305.8)):
-        ring_grad = cylinder_shader_v(175.8, 204.6, MOUNT_MID, (94, 99, 108), (30, 33, 38), hi_pos=0.28, hi_width=0.18)
-        m_ring = add_part(rrect_pts(rx0, 175.8, rx1, 204.6, 1.1), ring_grad, seam_w=1.05)
-        add_part(rrect_pts(rx0 + 1.0, 173.4, rx0 + 4.8, 176.5, 0.6), MOUNT_TOP, seam_w=0.85)
-        add_part(rrect_pts(rx1 - 4.8, 173.4, rx1 - 1.0, 176.5, 0.6), MOUNT_TOP, seam_w=0.85)
+        ring_grad = cylinder_shader_v(175.8, 204.6, MOUNT_MID, (74, 79, 87), (26, 29, 34), hi_pos=0.27, hi_width=0.34)
+        m_ring = add_part(rrect_pts(rx0, 175.8, rx1, 204.6, 1.1), ring_grad, seam_w=1.05, material="metal")
+        add_part(rrect_pts(rx0 + 1.0, 173.4, rx0 + 4.8, 176.5, 0.6), MOUNT_TOP, seam_w=0.85, material="metal")
+        add_part(rrect_pts(rx1 - 4.8, 173.4, rx1 - 1.0, 176.5, 0.6), MOUNT_TOP, seam_w=0.85, material="metal")
         stroke_poly(canvas, [(rx0 + 1.5, 199.2), (rx1 - 1.5, 199.2)], POLY_SEAM, 0.95, closed=False, clip_mask=m_ring)
 
     # Top Elevation Turret & Center Saddle
     turret_pts = rrect_pts(265.8, 167.2, 282.5, 179.8, 1.5)
-    turret_grad = cylinder_shader_v(167.2, 179.8, (88, 62, 50), (138, 100, 82), (44, 31, 25), hi_pos=0.35, hi_width=0.22)
-    add_part(turret_pts, turret_grad, seam_w=1.1)
+    turret_grad = cylinder_shader_v(167.2, 179.8, (88, 62, 50), (114, 81, 66), (52, 36, 29), hi_pos=0.32, hi_width=0.35)
+    add_part(turret_pts, turret_grad, seam_w=1.1, material="metal")
 
-    # Crisp Silver Graduation Vernier Band
+    # Matte Laser-Etched Graduation Vernier Band
     scale_band = rrect_pts(267.0, 174.8, 281.3, 178.5, 0.4)
-    paint_layer(canvas, (198, 202, 210), poly_mask(scale_band))
+    paint_layer(canvas, (172, 176, 184), poly_mask(scale_band))
     for tx in (269.5, 272.5, 275.5, 278.5):
         stroke_poly(canvas, [(tx, 175.0), (tx, 178.3)], PART_JOIN, 0.7, closed=False)
 
-    # Center Turret Saddle & Signature Silver-Rimmed Circular Windage Dial
+    # Center Turret Saddle & Matte Steel-Rimmed Circular Windage Dial
     saddle_pts = rrect_pts(264.0, 178.5, 284.2, 202.0, 2.0)
-    paint_layer(canvas, (76, 52, 42), poly_mask(saddle_pts))
+    m_sad = poly_mask(saddle_pts)
+    np.maximum(metal_mask, m_sad, out=metal_mask)
+    paint_layer(canvas, (76, 52, 42), m_sad)
     stroke_poly(canvas, saddle_pts, PART_JOIN, 1.0, closed=True)
 
     knob_outer = circle_pts(274.1, 190.2, 7.5)
     knob_ring = circle_pts(274.1, 190.2, 6.1)
     knob_core = circle_pts(274.1, 190.2, 4.5)
     paint_layer(canvas, (36, 28, 25), poly_mask(knob_outer))
-    paint_layer(canvas, (208, 214, 222), poly_mask(knob_ring))
+    paint_layer(canvas, (176, 181, 189), poly_mask(knob_ring))
     paint_layer(canvas, (68, 48, 40), poly_mask(knob_core))
 
     # -----------------------------------------------------------------------
@@ -699,6 +743,8 @@ def build_lingxing_br() -> Image.Image:
     hole_bin = hole_mask >= 128
     canvas[hole_bin] = 0.0
     sil_mask = np.minimum(sil_mask, 255 - hole_mask)
+    metal_mask[hole_bin] = 0
+    polymer_mask[hole_bin] = 0
 
     # Curved steel trigger blade (uses fine_sil_mask like CSLR4 so guard hole stays 1 connected U-window!)
     trig_pts = (
@@ -709,8 +755,22 @@ def build_lingxing_br() -> Image.Image:
     )
     m_trig = poly_mask(trig_pts)
     np.maximum(fine_sil_mask, m_trig, out=fine_sil_mask)
-    paint_layer(canvas, linear_shader_v(270.0, 282.8, (148, 154, 164), (104, 110, 118), (64, 68, 75)), m_trig)
+    np.maximum(metal_mask, m_trig, out=metal_mask)
+    paint_layer(canvas, linear_shader_v(270.0, 282.8, (134, 139, 148), (102, 107, 115), (66, 70, 77)), m_trig)
     stroke_poly(canvas, trig_pts, PART_JOIN, 0.8, closed=True)
+
+    # -----------------------------------------------------------------------
+    # 7B. Restrained Anodized Metal & Stippled Polymer Micro-Grain
+    # -----------------------------------------------------------------------
+    metal_grain = make_band_grain(seed=88105, grid_size=512, strength=1.25)
+    poly_grain = make_band_grain(seed=88209, grid_size=896, strength=1.35)
+    m_met_f = (metal_mask[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
+    m_pol_f = (polymer_mask[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
+    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
+        canvas[DT_Y0:DT_Y1, :, :] + metal_grain * m_met_f + poly_grain * m_pol_f,
+        0.0,
+        255.0,
+    )
 
     # -----------------------------------------------------------------------
     # 8. Euclidean Distance-Field Outlines & Black-Matted 8x8 Downsample
@@ -723,7 +783,6 @@ def build_lingxing_br() -> Image.Image:
     solid_band = sil_mask[DT_Y0:DT_Y1, :] >= 128
     fine_band = fine_sil_mask[DT_Y0:DT_Y1, :] >= 128
     all_inside = solid_band | fine_band
-    hole_band = (hole_mask[DT_Y0:DT_Y1, :] >= 128) & (~all_inside)
     filled_band = solid_band | (hole_mask[DT_Y0:DT_Y1, :] >= 128)
 
     dist_in_all = distance_transform_edt(all_inside) / K

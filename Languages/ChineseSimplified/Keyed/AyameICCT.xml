@@ -53,4 +53,7 @@
   <AyameICCT_CSLR4_ModeStatFactor>{0}：×{1}</AyameICCT_CSLR4_ModeStatFactor>
   <AyameICCT_CSLR4_Maintain>维护 {0}</AyameICCT_CSLR4_Maintain>
   <AyameICCT_CSLR4_MaintenanceNotNeeded>无需维护</AyameICCT_CSLR4_MaintenanceNotNeeded>
+  <AyameICCT_LingxingBR_SemiAuto>半自动</AyameICCT_LingxingBR_SemiAuto>
+  <AyameICCT_LingxingBR_SemiAutoDesc>当前为半自动模式：低后坐力5.8mm重弹可快速单发点射（瞄准0.65秒，冷却0.55秒，射程34）。快慢机上确实刻有全自动档位，但不知道为什么你打不开它。</AyameICCT_LingxingBR_SemiAutoDesc>
+  <AyameICCT_LingxingBR_FullAutoLocked>全自动模式无法开启</AyameICCT_LingxingBR_FullAutoLocked>
 </LanguageData>

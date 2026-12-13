@@ -20,7 +20,9 @@ namespace AyameICCT
         public static bool HasNetworkWeapon(ThingWithComps equipment)
         {
             return equipment != null
-                && (equipment.GetComp<CompRedGun>() != null || equipment.GetComp<CompCSLR4>() != null);
+                && (equipment.GetComp<CompRedGun>() != null
+                    || equipment.GetComp<CompCSLR4>() != null
+                    || equipment.GetComp<CompLingxingBR>() != null);
         }
 
         public static bool IsProviding(Pawn provider, Pawn shooter, LocalTargetInfo target)

@@ -415,6 +415,10 @@ namespace AyameICCT
             {
                 yield return gizmo;
             }
+            foreach (Gizmo gizmo in LingxingBRIntegration.AppendGizmos(__instance))
+            {
+                yield return gizmo;
+            }
         }
 
         private static void AddFireControlOffsets(Thing caster, Verb verb, LocalTargetInfo target, ref ShotReport __result)

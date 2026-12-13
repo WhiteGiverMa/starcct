@@ -14,7 +14,7 @@
             <def>MF_StandardMuzzleFalsh</def>
             <drawSize>(1.5,1)</drawSize>
             <offsets>
-              <li>(0.62,0.02)</li>
+              <li>(0.65,0.02)</li>
             </offsets>
           </li>
         </value>
@@ -28,7 +28,7 @@
               <def>MF_StandardMuzzleFalsh</def>
               <drawSize>(1.5,1)</drawSize>
               <offsets>
-                <li>(0.62,0.02)</li>
+                <li>(0.65,0.02)</li>
               </offsets>
             </li>
           </modExtensions>
@@ -65,6 +65,42 @@
               <drawSize>(4,4)</drawSize>
               <offsets>
                 <li>(1.68,0)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_LingxingBR"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_LingxingBR"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(1.2,0.9)</drawSize>
+            <offsets>
+              <li>(0.45,0.01)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_LingxingBR"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(1.2,0.9)</drawSize>
+              <offsets>
+                <li>(0.45,0.01)</li>
               </offsets>
             </li>
           </modExtensions>
