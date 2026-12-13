@@ -7,7 +7,7 @@ $WorkDir = [IO.Path]::GetFullPath($WorkDir)
 if (!$WorkDir.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase)) { throw "WorkDir must be under $allowed" }
 New-Item -ItemType Directory -Force $WorkDir | Out-Null
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-dotnet build (Join-Path $root 'Source\AyameICCT\AyameICCT.csproj') -c Release -warnaserror
+dotnet build (Join-Path $root 'Source\AyameICCT\AyameICCT.csproj') -c Release -warnaserror -nr:false /p:UseSharedCompilation=false
 if ($LASTEXITCODE -ne 0) { throw 'Mod Release build failed' }
 
 $game = 'A:\SteamLibrary\steamapps\common\RimWorld'
@@ -37,13 +37,12 @@ $cs = @'
 '@
 $cs = $cs.Replace('__CS__', (Join-Path $PSScriptRoot 'RedGun105mm.cs')).Replace('__GAME__', $game).Replace('__HARMONY__', $harmony).Replace('__MOD__', (Join-Path $root 'Assemblies\AyameICCT.dll')).Replace('__CECIL__', $cecil)
 Set-Content $project $cs -Encoding utf8
-$build = @(dotnet build $project -c Release -warnaserror 2>&1)
+$build = @(dotnet build $project -c Release -warnaserror -nr:false /p:UseSharedCompilation=false 2>&1)
 $build | Set-Content (Join-Path $WorkDir 'standalone-build.log') -Encoding utf8
 if ($LASTEXITCODE -ne 0) { $build | Write-Output; throw 'Standalone Red Cannon QA build failed' }
 
 $output = Join-Path $WorkDir 'bin\Release\net10.0'
-Copy-Item (Join-Path $game '*.dll') $output -Force
-Remove-Item (Join-Path $output 'hostfxr.dll'), (Join-Path $output 'hostpolicy.dll'), (Join-Path $output 'coreclr.dll'), (Join-Path $output 'clrjit.dll') -Force -ErrorAction SilentlyContinue
+Copy-Item (Join-Path $game '*.dll') $output -Exclude 'hostfxr.dll', 'hostpolicy.dll', 'coreclr.dll', 'clrjit.dll' -Force
 Add-Type -Path $cecil
 $reader = New-Object Mono.Cecil.ReaderParameters
 $reader.ReadWrite = $true
@@ -84,14 +83,15 @@ from PIL import Image
 import hashlib
 root = Path(r"G:\dev\starcct")
 cases = [
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron.png", (1024, 1024), "C73E43511CC9823C61DCB09C7EAF796238FA415E771994E885B8BA7B0EFB4E32"),
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo.png", (1024, 1024), "E7727938B608C4881FD6A0AA6C6014CFED5575AD2C865F128D878283C7C3F5DD"),
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo.png", (1024, 1024), "A4910BA15275776AF2182A571D74D398E2B1E1B724130C615E53D60A07F502DF"),
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron_NoEmblem.png", (1024, 1024), "B18C377F6918B8E5C1E9B8BF318601BB8E2221AD105AD608F9975314D5BAC116"),
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo_NoEmblem.png", (1024, 1024), "85375A8B7760B3100B16A00FCD5A8B1D0AC9F08A89E413A8F927115FB6483578"),
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo_NoEmblem.png", (1024, 1024), "F23815253B3223F4B93319CD57E86F7C0D69D7EF2B7CB82EA8F64B04558B4CF0"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron.png", (1024, 1024), "5E7D1A35CF569F9C544865EE1A9EF65CE3A1D97C0BF7D8568D648FAB51355F77"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo.png", (1024, 1024), "EC27F26C4BD78F43C6B96C151BE421B37354F4582F0323148310095F4CB39FE4"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo.png", (1024, 1024), "F4DE8EB6414318EC595B60E984063A5298C22D5B2CB89BE2384F6AC6EDAEFE8F"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron_NoEmblem.png", (1024, 1024), "BC683442298698EA7F6896B4867C141FCE0DB7C501E1E722A4A40BDF5AF3CDB0"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo_NoEmblem.png", (1024, 1024), "0FBC03BE46A2EAEF2BCC10F2A2B6DBF9BBCA5250B5BADE53A4C0F1FFBC3E54E5"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo_NoEmblem.png", (1024, 1024), "88B9B04C690F484C1FDC78C616126A6A2B70A30845657C4CD0B48F78D06BC369"),
     (root / "Textures/UI/Icons/RedGun_Ammo_HEAT.png", (256, 256), "FFCD152566A287676A6A11CA852799243664A4F08E6D202476C040115A627726"),
     (root / "Textures/UI/Icons/RedGun_Ammo_HE.png", (256, 256), "559DDEF58179AF08CB46EB59A839CF0561CDEE453B7DD01D7363B26893F17966"),
+    (root / "Textures/UI/Icons/RedGun_Emblem_None.png", (256, 256), "6D5D6390BF01349A5C9C0976139BC919B176AA9FF6F48E16D3B039677B5A216E"),
     (root / "Textures/UI/Icons/RedGun_Emblem_RedStar.png", (256, 256), "B8D370FE46B1E83B15189F2E2DCB02C8B816EA69816D1EB63B36902698A555FA"),
     (root / "Textures/UI/Icons/RedGun_Style_BlackIron.png", (256, 256), "DE2BCBD4EB4CD9D43EEC6AEFF22233B357E2BE16E9EACA3D68FA6DAD58E37F52"),
     (root / "Textures/UI/Icons/RedGun_Style_GreenCamo.png", (256, 256), "B65CB442E5437F7D6C69ED3A9039189B03CA86CF69800768E32F1A2D74F5C5E9"),
@@ -132,5 +132,5 @@ $textureResult | Set-Content (Join-Path $WorkDir 'textures.log') -Encoding utf8
 $textureResult | Write-Output
 if ($LASTEXITCODE -ne 0) { throw 'Red Cannon texture QA failed' }
 $texturePass = @($textureResult | ForEach-Object { "$_" } | Where-Object { $_.StartsWith('PASS: ') })
-if ($texturePass.Count -ne 39) { throw "Expected 39 texture checks, got $($texturePass.Count)" }
+if ($texturePass.Count -ne 42) { throw "Expected 42 texture checks, got $($texturePass.Count)" }
 Write-Output "REDGUN QA TOTAL: $($csharpPass.Count + $texturePass.Count) PASS ($($csharpPass.Count) C# + $($texturePass.Count) texture)."

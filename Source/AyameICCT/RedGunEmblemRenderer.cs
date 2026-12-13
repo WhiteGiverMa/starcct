@@ -10,8 +10,9 @@ namespace AyameICCT
 {
     public enum RedGunEmblemMode
     {
-        RedStar = 0,
-        PlayerIdeo = 1
+        None = 0,
+        RedStar = 1,
+        PlayerIdeo = 2
     }
 
     public sealed class Thing_RedGun : ThingWithComps
@@ -41,9 +42,35 @@ namespace AyameICCT
 
         private static readonly Dictionary<EmblemKey, Graphic> Cache = new Dictionary<EmblemKey, Graphic>();
         private static readonly Dictionary<EmblemKey, Texture2D> TextureCache = new Dictionary<EmblemKey, Texture2D>();
+        private static readonly Dictionary<RedGunPaint, Graphic> RedStarCache = new Dictionary<RedGunPaint, Graphic>();
 
         public static int CachedGraphicCount => Cache.Count;
         public static int CachedTextureCount => TextureCache.Count;
+        public static int CachedRedStarGraphicCount => RedStarCache.Count;
+
+        public static string GetRedStarTexPath(RedGunPaint paint)
+        {
+            return paint == RedGunPaint.GreenCamo
+                ? "Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo"
+                : paint == RedGunPaint.ParadeCamo
+                    ? "Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo"
+                    : "Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron";
+        }
+
+        public static Graphic GetRedStarGraphic(RedGunPaint paint)
+        {
+            if (RedStarCache.TryGetValue(paint, out Graphic cached))
+            {
+                return cached;
+            }
+            Graphic graphic = GraphicDatabase.Get<Graphic_Single>(GetRedStarTexPath(paint),
+                ShaderDatabase.Cutout, new Vector2(DrawSize, DrawSize), Color.white);
+            if (graphic != null)
+            {
+                RedStarCache[paint] = graphic;
+            }
+            return graphic;
+        }
 
         public static Texture2D GetComposedTexture(RedGunPaint paint, Ideo ideo)
         {

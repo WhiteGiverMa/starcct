@@ -217,7 +217,10 @@ internal static class RedGunQa
         Assert(File.ReadAllText(Path.Combine(Root, @"Tools\RedGun105mm\generate_ztz100_cannon.py")).Contains("NO_EMBLEM_VARIANTS"), "archived generator emits the three no-emblem cultural base plates");
         foreach (string paint in new[] { "BlackIron", "GreenCamo", "ParadeCamo" })
             Assert(File.Exists(Path.Combine(Root, "Textures", "Things", "Item", "Equipment", "WeaponRanged", "ZTZ100_105mm_" + paint + "_NoEmblem.png")), paint + " no-emblem base plate is present");
+        Assert(weapon.Element("graphicData").Element("texPath").Value.EndsWith("_NoEmblem", StringComparison.Ordinal), "weapon default graphic uses the no-emblem texture");
+        Assert(styles.Elements("ThingStyleDef").All(x => x.Element("graphicData").Element("texPath").Value.EndsWith("_NoEmblem", StringComparison.Ordinal)), "all paint styles default to the no-emblem textures");
         Assert(File.Exists(Path.Combine(Root, @"Tools\RedGun105mm\generate_redgun_icons.py")), "deterministic gizmo icon generator is archived");
+        Assert(File.Exists(Path.Combine(Root, @"Textures\UI\Icons\RedGun_Emblem_None.png")) && File.Exists(Path.Combine(Root, @"Textures\UI\Icons\RedGun_Emblem_RedStar.png")), "dedicated no-emblem and red-star gizmo icons are present");
         Assert(File.Exists(Path.Combine(Root, @"Textures\UI\Icons\RedGun_Ammo_HEAT.png")) && !File.Exists(Path.Combine(Root, @"Textures\UI\Icons\RedGun_Ammo_AP.png")), "HEAT uses the new icon and the legacy AP icon is absent");
     }
 
@@ -628,6 +631,15 @@ internal static class RedGunQa
         }
     }
 
+    private static Graphic SeedRedStarGraphicStandIn(RedGunPaint paint)
+    {
+        var graphic = new Graphic_Single();
+        var cache = (IDictionary)Field(typeof(RedGunEmblemRenderer), "RedStarCache").GetValue(null);
+        cache.Remove(paint);
+        cache.Add(paint, graphic);
+        return graphic;
+    }
+
     private static Graphic SeedCulturalGraphicStandIn(RedGunPaint paint, Ideo ideo)
     {
         var graphic = new Graphic_Single();
@@ -661,9 +673,9 @@ internal static class RedGunQa
             CompRedGun comp = unspawned.GetComp<CompRedGun>();
             Assert(!unspawned.Spawned && unspawned.Map == null && unspawned.StyleDef == null,
                 "CharacterEditor-style ThingMaker weapon starts unspawned with no map or selected style");
-            Assert(comp.Emblem == RedGunEmblemMode.RedStar,
-                "fresh unspawned weapon uses the default red-star emblem mode");
-            AssertGraphicPair(unspawned, comp, "fresh unspawned red-star default");
+            Assert(comp.Emblem == RedGunEmblemMode.None,
+                "fresh unspawned weapon uses the default no-emblem mode");
+            AssertGraphicPair(unspawned, comp, "fresh unspawned no-emblem default");
 
             comp.ApplyPaint();
             Assert(unspawned.StyleDef?.defName == "AyameICCT_RedCannon_BlackIron",
@@ -677,11 +689,19 @@ internal static class RedGunQa
                 if (i > 0) comp.CyclePaint(null);
                 Assert(comp.Paint == paints[i] && unspawned.StyleDef?.defName == "AyameICCT_RedCannon_" + styles[i],
                     "unspawned paint cycle selects " + styles[i]);
-                AssertGraphicPair(unspawned, comp, "unspawned " + styles[i] + " red-star graphic");
+                AssertGraphicPair(unspawned, comp, "unspawned " + styles[i] + " no-emblem graphic");
             }
 
             Ideo ideo = SetupTestIdeo();
             Field(typeof(ModsConfig), "ideologyActive").SetValue(null, true);
+            comp.ToggleEmblem();
+            Graphic redStar = SeedRedStarGraphicStandIn(comp.Paint);
+            Assert(comp.Emblem == RedGunEmblemMode.RedStar
+                && RedGunEmblemRenderer.GetRedStarTexPath(comp.Paint) == "Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo"
+                && ReferenceEquals(RedGunEmblemRenderer.GetRedStarGraphic(comp.Paint), redStar)
+                && ReferenceEquals(unspawned.Graphic, redStar) && ReferenceEquals(comp.CurrentGraphic, redStar),
+                "unspawned RedStar mode returns the cached red-star graphic through both entry points");
+
             comp.ToggleEmblem();
             Graphic composed = SeedCulturalGraphicStandIn(comp.Paint, ideo);
             Assert(comp.Emblem == RedGunEmblemMode.PlayerIdeo
@@ -706,9 +726,9 @@ internal static class RedGunQa
                 "the same weapon spawns safely after unspawned graphic and paint access");
             AssertGraphicPair(unspawned, comp, "spawned PlayerIdeo cultural graphic");
             comp.ToggleEmblem();
-            Assert(comp.Emblem == RedGunEmblemMode.RedStar,
-                "spawned weapon toggles back to the red-star emblem mode");
-            AssertGraphicPair(unspawned, comp, "spawned red-star graphic");
+            Assert(comp.Emblem == RedGunEmblemMode.None,
+                "spawned weapon toggles from PlayerIdeo back to the default no-emblem mode");
+            AssertGraphicPair(unspawned, comp, "spawned no-emblem graphic");
 
             RedGunPaint expectedPaint = comp.Paint;
             for (int i = 0; i < paints.Length; i++)
@@ -721,16 +741,16 @@ internal static class RedGunQa
                 comp.CyclePaint(null);
                 Assert(comp.Paint == expectedPaint,
                     "spawned paint cycle advances through all three schemes");
-                AssertGraphicPair(unspawned, comp, "spawned " + comp.Paint + " red-star graphic");
+                AssertGraphicPair(unspawned, comp, "spawned " + comp.Paint + " no-emblem graphic");
             }
 
             var freshSpawned = (Thing_RedGun)NewWeapon();
             GenSpawn.Spawn(freshSpawned, new IntVec3(4, 0, 4), map);
             CompRedGun freshComp = freshSpawned.GetComp<CompRedGun>();
-            Assert(freshComp.Paint == RedGunPaint.BlackIron && freshComp.Emblem == RedGunEmblemMode.RedStar
+            Assert(freshComp.Paint == RedGunPaint.BlackIron && freshComp.Emblem == RedGunEmblemMode.None
                 && freshSpawned.StyleDef?.defName == "AyameICCT_RedCannon_BlackIron",
-                "fresh spawned weapon applies black-iron paint and keeps the red-star default");
-            AssertGraphicPair(freshSpawned, freshComp, "fresh spawned red-star default");
+                "fresh spawned weapon applies black-iron paint and keeps the no-emblem default");
+            AssertGraphicPair(freshSpawned, freshComp, "fresh spawned no-emblem default");
         }
         finally
         {
@@ -818,28 +838,35 @@ internal static class RedGunQa
         GenSpawn.Spawn(weapon, new IntVec3(2, 0, 2), map);
         CompRedGun comp = weapon.GetComp<CompRedGun>();
         Verb_RedGunShoot verb = (Verb_RedGunShoot)weapon.GetComp<CompEquippable>().PrimaryVerb;
-        Assert(comp.Ammo == RedGunAmmo.HEAT && comp.Paint == RedGunPaint.BlackIron && comp.Emblem == RedGunEmblemMode.RedStar, "new Red Cannon defaults to HEAT, black iron and red star");
+        Assert(comp.Ammo == RedGunAmmo.HEAT && comp.Paint == RedGunPaint.BlackIron && comp.Emblem == RedGunEmblemMode.None, "new Red Cannon defaults to HEAT, black iron and no emblem");
         Assert(verb.Projectile == heatDef, "native primary verb selects HEAT by default");
 
         IEnumerable<Gizmo> groundFirst = comp.CompGetGizmosExtra();
         IEnumerable<Gizmo> groundSecond = comp.CompGetGizmosExtra();
         var ground = groundFirst.OfType<Command_Action>().ToList();
-        Assert(ReferenceEquals(groundFirst, groundSecond) && ground.Count == 1 && ground[0].defaultLabel == comp.PaintLabel, $"ground selection caches one paint gizmo and hides the culture gizmo without Ideology: same={ReferenceEquals(groundFirst, groundSecond)}, count={ground.Count}, spawned={weapon.Spawned}, holder={weapon.ParentHolder}, faction={weapon.Faction}");
+        Assert(ReferenceEquals(groundFirst, groundSecond) && ground.Count == 2 && ground[0].defaultLabel == comp.PaintLabel && ground[1].defaultLabel == comp.EmblemLabel, $"ground selection caches paint and emblem gizmos even without Ideology: same={ReferenceEquals(groundFirst, groundSecond)}, count={ground.Count}, spawned={weapon.Spawned}, holder={weapon.ParentHolder}, faction={weapon.Faction}");
+        Assert(comp.EmblemIconPath == "UI/Icons/RedGun_Emblem_None", "default no-emblem mode uses the dedicated no-emblem icon path");
         ground[0].action();
         Assert(comp.Paint == RedGunPaint.GreenCamo, "ground paint gizmo cycles the selected weapon");
+        ground[1].action();
+        Assert(comp.Emblem == RedGunEmblemMode.RedStar && comp.EmblemIconPath == "UI/Icons/RedGun_Emblem_RedStar", "without Ideology, emblem gizmo switches from no emblem to red star");
+        comp.CompGetGizmosExtra().OfType<Command_Action>().Single(x => x.defaultLabel == comp.EmblemLabel).action();
+        Assert(comp.Emblem == RedGunEmblemMode.None, "without Ideology, emblem gizmo cycles from red star back to no emblem");
 
         Ideo ideo = SetupTestIdeo();
         Field(typeof(ModsConfig), "ideologyActive").SetValue(null, true);
         var cultural = comp.CompGetGizmosExtra().OfType<Command_Action>().ToList();
-        Assert(cultural.Count == 2 && cultural.Any(x => x.defaultLabel == comp.EmblemLabel), "ground selection adds the culture-emblem gizmo when Ideology and a primary culture are active");
+        Assert(cultural.Count == 2 && cultural.Any(x => x.defaultLabel == comp.EmblemLabel), "ground selection keeps paint and emblem gizmos when Ideology and a primary culture are active");
         Command_Action emblemCommand = cultural.Single(x => x.defaultLabel == comp.EmblemLabel);
         emblemCommand.action();
-        Assert(comp.Emblem == RedGunEmblemMode.PlayerIdeo, "emblem gizmo switches from red star to player culture logo");
+        Assert(comp.Emblem == RedGunEmblemMode.RedStar, "with Ideology, emblem gizmo switches from no emblem to red star first");
+        comp.CompGetGizmosExtra().OfType<Command_Action>().Single(x => x.defaultLabel == comp.EmblemLabel).action();
+        Assert(comp.Emblem == RedGunEmblemMode.PlayerIdeo, "with Ideology, emblem gizmo switches from red star to player culture logo");
         object[] baseArgs = { RedGunPaint.GreenCamo, null };
         bool baseRead = (bool)AccessTools.Method(typeof(RedGunEmblemRenderer), "TryReadBasePixels").Invoke(null, baseArgs);
         Color32[] basePixels = baseArgs[1] as Color32[];
         int unitySightRow = 1024 - 1 - 450;
-        Assert(baseRead && basePixels[unitySightRow * 1024 + 304].r == 13 && basePixels[unitySightRow * 1024 + 304].a == 255, "GetPixels32 maps PNG top-down sight row 450 to bottom-up row 573");
+        Assert(baseRead && basePixels[unitySightRow * 1024 + 304].r == 14 && basePixels[unitySightRow * 1024 + 304].a == 255, "GetPixels32 maps PNG top-down sight row 450 to bottom-up row 573");
         int emblemCenterY = (int)Field(typeof(RedGunEmblemRenderer), "EmblemCenterY").GetValue(null);
         int emblemCenterYImage = (int)Field(typeof(RedGunEmblemRenderer), "EmblemCenterYImage").GetValue(null);
         Assert(emblemCenterYImage == 506 && emblemCenterY == 517, "cultural logo anchor converts image (304,506) to Unity (304,517)");
@@ -863,7 +890,7 @@ internal static class RedGunQa
         Assert(textureOne != null && ReferenceEquals(textureOne, textureTwo) && RedGunEmblemRenderer.CachedTextureCount == cacheBefore + 1, "cultural texture composition is cached and reused by paint/icon/color key");
 
         Field(typeof(ModsConfig), "ideologyActive").SetValue(null, false);
-        Assert(comp.CompGetGizmosExtra().OfType<Command_Action>().Count() == 1, "disabling Ideology hides the culture gizmo without errors");
+        Assert(comp.CompGetGizmosExtra().OfType<Command_Action>().Count() == 2, "disabling Ideology keeps the paint and emblem gizmos without errors");
         Field(typeof(ModsConfig), "ideologyActive").SetValue(null, true);
 
         weapon.DeSpawn();
@@ -900,7 +927,7 @@ internal static class RedGunQa
         comp.ToggleAmmo(null);
         comp.CyclePaint(pawn);
         comp.ToggleEmblem();
-        Assert(comp.Ammo == RedGunAmmo.HEAT && comp.Paint == RedGunPaint.BlackIron && comp.Emblem == RedGunEmblemMode.RedStar, "pre-load state differs from saved HE/parade/culture state");
+        Assert(comp.Ammo == RedGunAmmo.HEAT && comp.Paint == RedGunPaint.BlackIron && comp.Emblem == RedGunEmblemMode.None, "pre-load state differs from saved HE/parade/culture state");
         Scribe.loader.InitLoading(path);
         Scribe.EnterNode("comp");
         comp.PostExposeData();

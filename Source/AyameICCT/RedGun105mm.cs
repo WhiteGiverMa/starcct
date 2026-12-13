@@ -60,13 +60,20 @@ namespace AyameICCT
         {
             get
             {
-                if (emblem == RedGunEmblemMode.PlayerIdeo && ModsConfig.IdeologyActive
-                    && Faction.OfPlayer?.ideos?.PrimaryIdeo != null)
+                if (emblem == RedGunEmblemMode.PlayerIdeo && HasPlayerIdeo)
                 {
                     Graphic composed = RedGunEmblemRenderer.GetGraphic(paint, Faction.OfPlayer.ideos.PrimaryIdeo);
                     if (composed != null)
                     {
                         return composed;
+                    }
+                }
+                else if (emblem == RedGunEmblemMode.RedStar)
+                {
+                    Graphic redStar = RedGunEmblemRenderer.GetRedStarGraphic(paint);
+                    if (redStar != null)
+                    {
+                        return redStar;
                     }
                 }
                 return parent is Thing_RedGun redGun ? redGun.BaseGraphic : parent.DefaultGraphic;
@@ -93,15 +100,42 @@ namespace AyameICCT
                 ? "AyameICCT_RedCannon_ParadeCamo"
                 : "AyameICCT_RedCannon_BlackIron").Translate();
 
-        public string EmblemLabel => (emblem == RedGunEmblemMode.PlayerIdeo
-            ? "AyameICCT_RedCannon_CultureEmblem"
-            : "AyameICCT_RedCannon_RedStarEmblem").Translate();
+        private static bool HasPlayerIdeo => ModsConfig.IdeologyActive
+            && Faction.OfPlayer?.ideos?.PrimaryIdeo != null;
+
+        public string EmblemLabel => GetEmblemLabel(emblem);
+
+        public string NextEmblemLabel => GetEmblemLabel(GetNextEmblemMode(HasPlayerIdeo));
+
+        private static string GetEmblemLabel(RedGunEmblemMode mode)
+        {
+            return (mode == RedGunEmblemMode.RedStar
+                ? "AyameICCT_RedCannon_RedStarEmblem"
+                : mode == RedGunEmblemMode.PlayerIdeo
+                    ? "AyameICCT_RedCannon_CultureEmblem"
+                    : "AyameICCT_RedCannon_NoEmblem").Translate();
+        }
+
+        private RedGunEmblemMode GetNextEmblemMode(bool hasPlayerIdeo)
+        {
+            if (emblem == RedGunEmblemMode.None)
+            {
+                return RedGunEmblemMode.RedStar;
+            }
+            if (emblem == RedGunEmblemMode.RedStar && hasPlayerIdeo)
+            {
+                return RedGunEmblemMode.PlayerIdeo;
+            }
+            return RedGunEmblemMode.None;
+        }
 
         public string AmmoIconPath => ammo == RedGunAmmo.HE
             ? "UI/Icons/RedGun_Ammo_HE"
             : "UI/Icons/RedGun_Ammo_HEAT";
 
-        public string EmblemIconPath => "UI/Icons/RedGun_Emblem_RedStar";
+        public string EmblemIconPath => emblem == RedGunEmblemMode.RedStar
+            ? "UI/Icons/RedGun_Emblem_RedStar"
+            : "UI/Icons/RedGun_Emblem_None";
 
         public string PaintIconPath => paint == RedGunPaint.GreenCamo
             ? "UI/Icons/RedGun_Style_GreenCamo"
@@ -139,7 +173,7 @@ namespace AyameICCT
         {
             Scribe_Values.Look(ref ammo, "AyameICCT_redGunAmmo", RedGunAmmo.HEAT);
             Scribe_Values.Look(ref paint, "AyameICCT_redGunPaint", RedGunPaint.BlackIron);
-            Scribe_Values.Look(ref emblem, "AyameICCT_redGunEmblem", RedGunEmblemMode.RedStar);
+            Scribe_Values.Look(ref emblem, "AyameICCT_redGunEmblem", RedGunEmblemMode.None);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 ApplyPaint();
@@ -169,9 +203,7 @@ namespace AyameICCT
 
         public void ToggleEmblem()
         {
-            emblem = emblem == RedGunEmblemMode.RedStar
-                ? RedGunEmblemMode.PlayerIdeo
-                : RedGunEmblemMode.RedStar;
+            emblem = GetNextEmblemMode(HasPlayerIdeo);
             InvalidateGroundGizmos();
             RefreshGraphic();
             SoundDefOf.Click.PlayOneShotOnCamera();
@@ -279,20 +311,19 @@ namespace AyameICCT
                 groupKey = 814360 + (int)paint,
                 action = () => CyclePaint(null)
             });
-            if (ideo != null)
+            bool useCultureIcon = emblem == RedGunEmblemMode.PlayerIdeo && ideo != null;
+            string nextEmblemLabel = GetEmblemLabel(GetNextEmblemMode(ideo != null));
+            gizmos.Add(new Command_Action
             {
-                gizmos.Add(new Command_Action
-                {
-                    defaultLabel = EmblemLabel,
-                    defaultDesc = "AyameICCT_RedCannon_EmblemGizmoDesc".Translate(EmblemLabel),
-                    icon = emblem == RedGunEmblemMode.PlayerIdeo
-                        ? ideo.Icon
-                        : ContentFinder<Texture2D>.Get(EmblemIconPath, false) ?? BaseContent.BadTex,
-                    defaultIconColor = emblem == RedGunEmblemMode.PlayerIdeo ? ideo.Color : Color.white,
-                    groupKey = 814370 + (int)emblem,
-                    action = ToggleEmblem
-                });
-            }
+                defaultLabel = EmblemLabel,
+                defaultDesc = "AyameICCT_RedCannon_EmblemGizmoDesc".Translate(EmblemLabel, nextEmblemLabel),
+                icon = useCultureIcon
+                    ? ideo.Icon
+                    : ContentFinder<Texture2D>.Get(EmblemIconPath, false) ?? BaseContent.BadTex,
+                defaultIconColor = useCultureIcon ? ideo.Color : Color.white,
+                groupKey = 814370 + (int)emblem,
+                action = ToggleEmblem
+            });
             return gizmos;
         }
 

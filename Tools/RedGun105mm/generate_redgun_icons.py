@@ -9,6 +9,8 @@ Style matches Textures/UI/Icons/CSLR4_Mode_Scout.png & CSLR4_Mode_Precision.png:
 Outputs:
 - Textures/UI/Icons/RedGun_Ammo_HEAT.png
 - Textures/UI/Icons/RedGun_Ammo_HE.png
+- Textures/UI/Icons/RedGun_Emblem_None.png
+- Textures/UI/Icons/RedGun_Emblem_RedStar.png
 - Textures/UI/Icons/RedGun_Style_BlackIron.png
 - Textures/UI/Icons/RedGun_Style_GreenCamo.png
 - Textures/UI/Icons/RedGun_Style_ParadeCamo.png
@@ -679,6 +681,17 @@ def build_emblem_redstar() -> Image.Image:
     return finalize_with_outline(canvas, sil, outline_w=5.2)
 
 
+def build_emblem_none() -> Image.Image:
+    """Dedicated 256x256 tactical 'No Emblem' gizmo icon: clean empty HUD corner brackets."""
+    canvas = np.zeros((SS, SS, 3), dtype=np.float32)
+    sil = np.zeros((SS, SS), dtype=np.uint8)
+
+    # Only the top-left and bottom-right HUD brackets with an intentionally empty center
+    add_hud_corners(canvas, sil, (176, 184, 194), (108, 114, 122))
+
+    return finalize_with_outline(canvas, sil, outline_w=5.2)
+
+
 def inspect_icon(im: Image.Image, name: str):
     arr = np.array(im)
     rgb, a = arr[:, :, :3], arr[:, :, 3]
@@ -757,6 +770,7 @@ def main() -> None:
     specs = [
         ("RedGun_Ammo_HEAT.png", build_ammo_heat()),
         ("RedGun_Ammo_HE.png", build_ammo_he()),
+        ("RedGun_Emblem_None.png", build_emblem_none()),
         ("RedGun_Emblem_RedStar.png", build_emblem_redstar()),
         (
             "RedGun_Style_BlackIron.png",

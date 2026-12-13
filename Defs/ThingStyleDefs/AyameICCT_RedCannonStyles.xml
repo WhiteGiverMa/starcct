@@ -3,7 +3,7 @@
   <ThingStyleDef>
     <defName>AyameICCT_RedCannon_BlackIron</defName>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron_NoEmblem</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>
@@ -14,7 +14,7 @@
   <ThingStyleDef>
     <defName>AyameICCT_RedCannon_GreenCamo</defName>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_GreenCamo_NoEmblem</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>
@@ -25,7 +25,7 @@
   <ThingStyleDef>
     <defName>AyameICCT_RedCannon_ParadeCamo</defName>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo_NoEmblem</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.5</drawSize>
       <shaderType>Cutout</shaderType>

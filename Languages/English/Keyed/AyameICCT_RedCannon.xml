@@ -13,11 +13,12 @@
   <AyameICCT_RedCannon_Misfire>{0} burst under pressure and injured {1}. Misfire chance was {2}.</AyameICCT_RedCannon_Misfire>
   <AyameICCT_RedCannon_MisfireRisk>Barrel-burst risk</AyameICCT_RedCannon_MisfireRisk>
   <AyameICCT_RedCannon_MisfireRiskDesc>At or below 80% durability, firing may burst the barrel. Risk rises from 2% at 80% durability to 50% near destruction.</AyameICCT_RedCannon_MisfireRiskDesc>
+  <AyameICCT_RedCannon_NoEmblem>no emblem</AyameICCT_RedCannon_NoEmblem>
   <AyameICCT_RedCannon_RedStarEmblem>red star emblem</AyameICCT_RedCannon_RedStarEmblem>
   <AyameICCT_RedCannon_CultureEmblem>player culture emblem</AyameICCT_RedCannon_CultureEmblem>
   <AyameICCT_RedCannon_Emblem>Emblem</AyameICCT_RedCannon_Emblem>
-  <AyameICCT_RedCannon_EmblemDesc>Choose the baked-in red star or the player culture logo. Culture logos are composed once and cached.</AyameICCT_RedCannon_EmblemDesc>
-  <AyameICCT_RedCannon_EmblemGizmoDesc>Current emblem: {0}. Click to switch. Available only while Ideology and a player culture are active.</AyameICCT_RedCannon_EmblemGizmoDesc>
+  <AyameICCT_RedCannon_EmblemDesc>Defaults to no emblem; also supports the baked-in red star or, when Ideology and a player culture are active, the player culture logo. Culture logos are composed once and cached.</AyameICCT_RedCannon_EmblemDesc>
+  <AyameICCT_RedCannon_EmblemGizmoDesc>Current emblem: {0}. Click to switch to {1}. Emblem is saved with the weapon.</AyameICCT_RedCannon_EmblemGizmoDesc>
   <AyameICCT_RedCannon_Inspect>Ammo: {0}\nPaint: {1}\nEmblem: {2}</AyameICCT_RedCannon_Inspect>
   <AyameICCT_RedCannon_CurrentAmmo>Current round</AyameICCT_RedCannon_CurrentAmmo>
   <AyameICCT_RedCannon_CurrentAmmoDesc>HEAT is the default. HE uses a circular explosion; HEAT adds a cone behind the impact point.</AyameICCT_RedCannon_CurrentAmmoDesc>
