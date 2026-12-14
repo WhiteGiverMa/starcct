@@ -89,7 +89,7 @@ import numpy as np
 
 root = Path(r"G:\dev\starcct")
 cases = [
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png", (512, 512), "26CB8342DE4F789DF1E58BCCCB26092B99EF76CA87465A011A91342EA2D05C39"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png", (512, 512), "E95C0FE78D71712CAE804BF93CA47A32D1E607D78DA30C1576C30B3086EA53F2"),
     (root / "Textures/UI/Icons/LingxingBR_Mode_Semi.png", (256, 256), "26BDBC67AF4278C9B0B4A5C7FC55F8051D476E63B312568FDE18DFD677ADB10F"),
 ]
 for path, size, expected in cases:

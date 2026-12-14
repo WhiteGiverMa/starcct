@@ -1,66 +1,78 @@
-"""Deterministic procedural texture generator for AyameICCT Lingxing Battle Rifle (QBU-88 LingYun Short-Barrel).
+"""Lingxing BR • refined procedural generator for AyameICCT (starcct).
 
-Iteration v2.1 — Restrained Matte Anodized Metal & Stippled Polymer Refinement:
-- Preserves 100% of v2 QBU-88 LingYun Short-Barrel geometry, silhouette, cutouts, and Titanium-Taupe / Burnt-Bronze /
-  Charcoal-Slate color harmony while removing localized tubular specular streaks (LPVO scope tube, muzzle brake,
-  cheek rest top edge, upper chamfer sheen) in favor of broad, dry diffuse roll-offs and subtle anodized/mold micro-grain.
-- Preserves all signature QBU-88 LingYun Short-Barrel landmarks (flipped to RimWorld muzzle-right standard,
-  all watermarks removed):
-  1. Compact bullpup silhouette with rear ribbed 5.8mm box magazine, sculpted cheek saddle & rubber buttpad;
-  2. Titanium-taupe anodized monolithic upper with continuous top Picatinny rail, large transparent carry-handle
-     cutout window, front cooling slots, and restrained micro red/white geometric index mark;
-  3. Short heavy barrel, gas block/regulator & bead-blasted matte dual-chamber industrial muzzle brake;
-  4. Matte charcoal-slate polymer lower, integrated trigger guard, angled pistol grip, stubby vertical foregrip,
-     and side metallic sling D-ring;
-  5. Deep burnt-bronze matte anodized LPVO scope on high dual-ring cantilever unimount with top elevation turret.
+    python -B generate_lingxing_br_refine.py --verify
+    python -B generate_lingxing_br_refine.py --textures-only
 
-Outputs:
-- Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png  (512x512 RGBA, black-matted AA)
-- Tools/LingxingBR/preview_sheet.png                          (multi-bg 1x/4x/in-game + CSLR4 comparison)
-
-Requires host Python 3.12+ with NumPy, SciPy, OpenCV, and Pillow. Zero randomness.
-
-Usage from repo root:
-    py -3.15 Tools/LingxingBR/generate_lingxing_br.py
-    python Tools/LingxingBR/generate_lingxing_br.py
+Geometry is in the original 512 px canvas. Only the proof sheets need other
+artwork or fonts. All output names are fixed and relative to this script.
 """
-
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from functools import lru_cache
+
 import cv2
 import numpy as np
-from scipy.ndimage import distance_transform_edt
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[2]
-WEAPON_OUT = ROOT / "Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png"
-CSLR4_REF = ROOT / "Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png"
-REDGUN_REF = ROOT / "Textures/Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron.png"
-DMS_ASH12_REF = ROOT / "Ref/DMS-AncientCorps/Textures/Things/Weapons/DMS_Weapon_ASh12.png"
-DEFAULT_PREVIEW_OUT = ROOT / "Tools/LingxingBR/preview_sheet.png"
-
-OUT_SIZE = 512
-SS = 4096
-K = SS / OUT_SIZE  # 8.0x supersampling
-
-# Band-restricted distance transform window (y=130..390 in 512 space leaves >35px margin)
-DT_Y0 = int(130 * K)
-DT_Y1 = int(390 * K)
+HERE = Path(__file__).resolve().parent
+SPRITE = "final/LingxingBR_Refined.png"
+METRICS = "texture_metrics.json"
+COMPARE = "LingxingBR_Before_vs_After.png"
+LINEUP = "LingxingBR_Family_DMS_Lineup.png"
+VERIFICATION = "determinism_report.json"
+BEFORE = "Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png"
+SISTER = "assets/draft/lingyue_astra/final/Lingyue_Astra_Standard.png"
+DMS = "ref/DMS-Core/1.7/Textures/Things/Weapons/"
+OUT_SIZE, K = 512, 8
+Y0, Y1 = 144, 368
+OUTLINE, LIP = 4.25, 1.375
+cv2.setNumThreads(1)
 
 
-# ---------------------------------------------------------------------------
-# Supersampled Vector & Tonal Shading Primitives (design space: 0..512)
-# ---------------------------------------------------------------------------
+def output(name):
+    """A fixed allowlist, no arbitrary output CLI and no redirected targets."""
+    if name not in (SPRITE, METRICS, COMPARE, LINEUP, VERIFICATION):
+        raise ValueError(name)
+    dst = HERE / name
+    if dst.resolve() != dst or dst.is_symlink() or (dst.exists() and dst.stat().st_nlink != 1):
+        raise OSError(f"Refusing redirected output: {dst}")
+    dst.parent.mkdir(exist_ok=True)
+    return dst
 
 
-def _S(pts, k: float = K) -> np.ndarray:
-    arr = np.asarray(pts, dtype=np.float64) * k * 16.0
-    return np.round(arr).astype(np.int32)
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_json(name, obj):
+    output(name).write_bytes((json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def save(name, im):
+    path = output(name)
+    im.save(path, format="PNG", compress_level=9)
+    with Image.open(path) as disk:
+        if disk.mode != im.mode or disk.size != im.size or disk.tobytes() != im.tobytes():
+            raise ValueError(f"Lossy readback: {name}")
+        return disk.copy()
+
+
+# Keep the source curves and component outlines. Flat fills use one 8x coverage
+# pass. Half-sample origin avoids shifting the art when an edge is on a pixel.
+def _S(pts) -> np.ndarray:
+    xy = np.asarray(pts, dtype=np.float64).reshape(-1, 2) - (0, Y0)
+    return np.round((xy * K - .5) * 16).astype(np.int32)
 
 
 def bezier_quad(p0, p1, p2, steps: int = 16):
@@ -111,307 +123,149 @@ def circle_pts(cx: float, cy: float, r: float, steps: int = 48):
     return [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in angs]
 
 
-def poly_mask(pts) -> np.ndarray:
-    m = np.zeros((SS, SS), dtype=np.uint8)
-    cv2.fillPoly(m, [_S(pts, K)], 255, lineType=cv2.LINE_AA, shift=4)
-    return m
+def tone(value):
+    """A small cool bias for the charcoal. Bronze, taupe and ink are explicit."""
+    if not isinstance(value, int):
+        return value
+    # Open up the polymer midtones while keeping the slot floors deep.
+    lift = max(0, min(8, (value-30)//3, (115-value)//5))
+    v = value + lift
+    return (v-2, v, v+4)
 
 
-def paint_layer(canvas: np.ndarray, fill, mask_u8: np.ndarray, opacity: float = 1.0):
-    sub_m = mask_u8[DT_Y0:DT_Y1, :]
-    a = ((sub_m.astype(np.float32) / 255.0) * opacity)[:, :, None]
-    dst = canvas[DT_Y0:DT_Y1, :, :]
-    if isinstance(fill, (tuple, list)):
-        col = np.array(fill, dtype=np.float32)[None, None, :]
-        dst[:] = dst * (1.0 - a) + col * a
-    elif fill.shape[0] == SS:
-        dst[:] = dst * (1.0 - a) + fill[DT_Y0:DT_Y1, :, :] * a
-    else:
-        dst[:] = dst * (1.0 - a) + fill * a
+def bevel(x, y, u, v, c):
+    return [(x+c, y), (u-c, y), (u, y+c), (u, v-c),
+            (u-c, v), (x+c, v), (x, v-c), (x, y+c)]
 
 
-def stroke_poly(
-    canvas: np.ndarray,
-    pts,
-    color,
-    width_design: float,
-    closed: bool = True,
-    clip_mask: np.ndarray | None = None,
-    opacity: float = 1.0,
-):
-    if width_design <= 0:
-        return
-    m = np.zeros((SS, SS), dtype=np.uint8)
-    px_w = max(1, int(round(width_design * K)))
-    cv2.polylines(
-        m,
-        [_S(pts, K)],
-        isClosed=closed,
-        color=255,
-        thickness=px_w,
-        lineType=cv2.LINE_AA,
-        shift=4,
-    )
-    if clip_mask is not None:
-        m = np.minimum(m, clip_mask)
-    paint_layer(canvas, color, m, opacity=opacity)
+class Draft:
+    """The last part is a clipping path. Its paint cannot alter the silhouette."""
+    def __init__(self):
+        size = ((Y1 - Y0) * K, OUT_SIZE * K)
+        self.solid = np.zeros(size, np.uint8)
+        self.holes = np.zeros_like(self.solid)
+        self.fine = np.zeros_like(self.solid)
+        self.rgb = np.zeros((*size, 3), np.uint8)
+        self.layer = np.empty_like(self.rgb)
+        self.clip = np.zeros_like(self.solid)
+        self.roi = None
+
+    def flush(self):
+        if self.roi:
+            roi = self.roi
+            cv2.copyTo(self.layer[roi], self.clip[roi], self.rgb[roi])
+            self.clip[roi] = 0
+            self.roi = None
+
+    def part(self, pts, color, *, fine=False):
+        self.flush()
+        path = _S(pts)
+        x, y, w, h = cv2.boundingRect(path // 16)
+        self.roi = np.s_[y-2:y+h+2, x-2:x+w+2]
+        for mask in (self.clip, self.fine if fine else self.solid):
+            cv2.fillPoly(mask, [path], 1, shift=4)
+        cv2.fillPoly(self.layer, [path], tone(color), shift=4)
+
+    def window(self, pts):
+        cv2.fillPoly(self.holes, [_S(pts)], 1, shift=4)
+
+    def fill(self, pts, color):
+        cv2.fillPoly(self.layer, [_S(pts)], tone(color), shift=4)
+
+    def p(self, color, *xy):
+        self.fill(xy, color)
+
+    def r(self, color, x, y, u, v, c=0):
+        self.fill(bevel(x, y, u, v, c) if c else [(x,y),(u,y),(u,v),(x,v)], color)
+
+    def l(self, color, width, *xy):
+        cv2.polylines(self.layer, [_S(xy)], False, tone(color), round(K*width), shift=4)
+
+    def dot(self, color, x, y, radius):
+        self.fill(circle_pts(x, y, radius), color)
 
 
-def cylinder_shader_v(
-    y_top: float,
-    y_bot: float,
-    base_rgb,
-    hi_rgb,
-    shadow_rgb,
-    hi_pos: float = 0.27,
-    hi_width: float = 0.33,
-) -> np.ndarray:
-    """Wide, soft matte anodized diffuse cylinder roll-off (eliminates narrow glossy specular bands)."""
-    ys = np.arange(SS, dtype=np.float32) / K
-    t = np.clip((ys - y_top) / max(0.5, y_bot - y_top), 0.0, 1.0)
-    body_w = np.maximum(0.0, np.sin(np.pi * t)) ** 0.42
-    hi_w = 0.76 * np.exp(-0.5 * ((t - hi_pos) / max(0.26, hi_width)) ** 2)
-    sh_w = np.clip((t - 0.58) / 0.42, 0.0, 1.0) ** 1.28
-    top_edge_soft = 0.16 * (1.0 - np.clip(t / 0.11, 0.0, 1.0))
-
-    base = np.array(base_rgb, dtype=np.float32)
-    hi = np.array(hi_rgb, dtype=np.float32)
-    sh = np.array(shadow_rgb, dtype=np.float32)
-
-    row_rgb = sh[None, :] * (1.0 - 0.72 * (1.0 - body_w[:, None]) - 0.28)
-    row_rgb = sh[None, :] * (0.28 * (1.0 - body_w[:, None])) + base[None, :] * (1.0 - 0.28 * (1.0 - body_w[:, None]))
-    row_rgb = row_rgb * (1.0 - 0.58 * sh_w[:, None]) + sh[None, :] * (0.58 * sh_w[:, None])
-    row_rgb = row_rgb * (1.0 - hi_w[:, None]) + hi[None, :] * hi_w[:, None]
-    row_rgb = row_rgb * (1.0 - top_edge_soft[:, None]) + base[None, :] * top_edge_soft[:, None]
-    return row_rgb[:, None, :]
-
-
-def linear_shader_v(y_top: float, y_bot: float, top_rgb, mid_rgb, bot_rgb, split: float = 0.46) -> np.ndarray:
-    ys = np.arange(SS, dtype=np.float32) / K
-    t = np.clip((ys - y_top) / max(0.5, y_bot - y_top), 0.0, 1.0)
-    top_c = np.array(top_rgb, dtype=np.float32)
-    mid_c = np.array(mid_rgb, dtype=np.float32)
-    bot_c = np.array(bot_rgb, dtype=np.float32)
-    w1 = np.clip(t / split, 0.0, 1.0)[:, None]
-    w2 = np.clip((t - split) / (1.0 - split), 0.0, 1.0)[:, None]
-    row_rgb = np.where(
-        (t < split)[:, None],
-        top_c[None, :] * (1.0 - w1) + mid_c[None, :] * w1,
-        mid_c[None, :] * (1.0 - w2) + bot_c[None, :] * w2,
-    )
-    return row_rgb[:, None, :]
-
-
-def make_band_grain(seed: int, grid_size: int, strength: float) -> np.ndarray:
-    """Deterministic micro-grain generated directly on the active Y-band [DT_Y0:DT_Y1]."""
-    rng = np.random.default_rng(seed)
-    bh = DT_Y1 - DT_Y0
-    gh = max(32, int(round(grid_size * (bh / SS))))
-    small = np.clip(
-        rng.normal(0.0, strength, size=(gh, grid_size)).astype(np.float32),
-        -strength * 1.9,
-        strength * 1.9,
-    )
-    up = cv2.resize(small, (SS, bh), interpolation=cv2.INTER_LINEAR)
-    return up[:, :, None]
-
-
-# ---------------------------------------------------------------------------
-# Main Weapon Sprite Synthesis: Lingxing Battle Rifle (512x512 RGBA)
-# ---------------------------------------------------------------------------
-
-
-def build_lingxing_br() -> Image.Image:
-    # Tonal seams calibrated to CSLR4 & ZTZ100_105mm_BlackIron (crisp part joins, zero micro-noise)
-    PART_JOIN = (19, 21, 26)
-    METAL_SEAM = (27, 30, 36)
-    POLY_SEAM = (35, 38, 43)
-    TAUPE_SEAM = (60, 55, 52)
-    SLOT_VOID = (16, 18, 22)
-
-    # Neutral stock and grips, with a cooler slate lower below the warm titanium upper.
-    POLY_TOP = (92, 93, 96)
-    POLY_MID = (75, 76, 79)
-    POLY_BOT = (58, 60, 64)
-    POLY_RECESS = (54, 57, 62)
-    POLY_RIM_HI = (105, 109, 115)
-    LOWER_TOP = (89, 95, 103)
-    LOWER_MID = (72, 78, 87)
-    LOWER_BOT = (55, 60, 68)
-    LOWER_RECESS = (51, 57, 66)
-
-    # Soft-touch Cheek Rest & Matte Rubber Buttpad
-    CHEEK_PAD_HI = (112, 115, 121)
-    CHEEK_PAD_MID = (86, 89, 94)
-    CHEEK_SKIRT_TOP = (88, 90, 95)
-    CHEEK_SKIRT_MID = (72, 74, 79)
-    RUBBER_TOP = (65, 66, 69)
-    RUBBER_MID = (50, 51, 54)
-    RUBBER_BOT = (40, 41, 44)
-
-    # Titanium-Taupe / Grey-Brown Anodized Upper Receiver & Hollow Carry-Rail Handguard
-    TAUPE_HI = (154, 144, 136)
-    TAUPE_TOP = (142, 132, 124)
-    TAUPE_MID = (118, 109, 103)
-    TAUPE_BOT = (86, 79, 74)
-    TAUPE_RECESS = (66, 61, 57)
-
-    # Short Heavy Barrel Steel & Bead-Blasted Matte Industrial Muzzle Brake
-    BARREL_BASE = (74, 78, 85)
-    BARREL_HI = (104, 109, 118)
-    BARREL_SHAD = (38, 41, 47)
-
-    BRAKE_MID = (138, 143, 152)
-    BRAKE_HI = (166, 172, 182)
-    BRAKE_SHAD = (80, 85, 93)
-
-    # Deep Burnt-Bronze / Dark-Brown Matte Anodized LPVO Optic (rich bronze hue with deeper underside roll-off)
-    BRONZE_BASE = (112, 76, 60)
-    BRONZE_HI = (142, 100, 80)
-    BRONZE_SHAD = (50, 33, 26)
-    BRONZE_RIM = (156, 115, 93)
-
-    # Matte Black Anodized Unimount & Magnification Collar (deep dark slate-black contrasting against bronze scope)
-    MOUNT_TOP = (74, 79, 87)
-    MOUNT_MID = (46, 50, 57)
-    MOUNT_BOT = (26, 29, 34)
-
-    canvas = np.zeros((SS, SS, 3), dtype=np.float32)
-    sil_mask = np.zeros((SS, SS), dtype=np.uint8)
-    fine_sil_mask = np.zeros((SS, SS), dtype=np.uint8)
-    hole_mask = np.zeros((SS, SS), dtype=np.uint8)
-    metal_mask = np.zeros((SS, SS), dtype=np.uint8)
-    polymer_mask = np.zeros((SS, SS), dtype=np.uint8)
-
-    def add_part(
-        pts,
-        fill,
-        seam_w: float = 1.05,
-        seam_col=PART_JOIN,
-        in_sil: bool = True,
-        material: str = "metal",
-    ):
-        m = poly_mask(pts)
-        if in_sil:
-            np.maximum(sil_mask, m, out=sil_mask)
-        if material == "metal":
-            np.maximum(metal_mask, m, out=metal_mask)
-            polymer_mask[m > 127] = 0
-        elif material == "polymer":
-            np.maximum(polymer_mask, m, out=polymer_mask)
-            metal_mask[m > 127] = 0
-        else:
-            metal_mask[m > 127] = 0
-            polymer_mask[m > 127] = 0
-        paint_layer(canvas, fill, m)
-        if seam_w > 0:
-            stroke_poly(canvas, pts, seam_col, seam_w, closed=True)
-        return m
-
-    def draw_pocket(pts, fill_color, seam_color=POLY_SEAM, rim_hi_color=POLY_RIM_HI, seam_w: float = 0.85, clip=None):
-        pm = poly_mask(pts)
-        if clip is not None:
-            pm = np.minimum(pm, clip)
-        paint_layer(canvas, fill_color, pm)
-        sh_shift = np.zeros_like(pm)
-        d_sh = int(round(1.1 * K))
-        sh_shift[d_sh:, d_sh // 2 :] = pm[:-d_sh, : -(d_sh // 2)]
-        top_sh = np.minimum(pm, 255 - sh_shift)
-        paint_layer(canvas, (22, 25, 30), top_sh, opacity=0.66)
-
-        hi_shift = np.zeros_like(pm)
-        d_hi = int(round(1.0 * K))
-        hi_shift[:-d_hi, : -(d_hi // 2)] = pm[d_hi:, d_hi // 2 :]
-        bot_hi = np.minimum(pm, 255 - hi_shift)
-        paint_layer(canvas, rim_hi_color, bot_hi, opacity=0.42)
-        if seam_w > 0:
-            stroke_poly(canvas, pts, seam_color, seam_w, closed=True, clip_mask=clip)
-
-    # Horizontal sleekness span: x = 27.0 (buttpad) .. 485.0 (muzzle brake crown) -> solid width 458px
-    # Bore centerline: y = 253.5 (aligned within 3px of CSLR4.png bore line & 256 canvas center)
-
-    # -----------------------------------------------------------------------
-    # 1. Short Heavy Barrel, Gas Block & Dual-Chamber Industrial Muzzle Brake
-    # -----------------------------------------------------------------------
+def nose(d):
+    p, r, l = d.p, d.r, d.l
     barrel_pts = rrect_pts(430.0, 247.0, 460.0, 259.8, 0.8)
-    barrel_grad = cylinder_shader_v(247.0, 259.8, BARREL_BASE, BARREL_HI, BARREL_SHAD, hi_pos=0.27, hi_width=0.34)
-    m_barrel = add_part(barrel_pts, barrel_grad, seam_w=1.0, material="metal")
-
-    # Clean machined oval recess on gas sleeve & barrel shoulder collar
     gas_flute = rrect_pts(437.5, 249.8, 447.5, 256.8, 2.0)
-    draw_pocket(gas_flute, (54, 58, 65), seam_color=METAL_SEAM, rim_hi_color=(104, 109, 117), seam_w=0.75, clip=m_barrel)
-
     collar_pts = rrect_pts(456.2, 246.0, 460.4, 260.8, 0.7)
-    add_part(collar_pts, barrel_grad, seam_w=0.95, material="metal")
-
-    # Flush gas block & compact stainless gas regulator plug (no narrow air gap that fills with black outline)
     gas_block_pts = rrect_pts(431.5, 240.0, 442.2, 247.6, 0.8)
-    add_part(gas_block_pts, linear_shader_v(240.0, 247.6, (72, 77, 86), BARREL_BASE, BARREL_SHAD), seam_w=0.95, material="metal")
     reg_pin_pts = rrect_pts(441.6, 241.2, 446.6, 246.4, 0.7)
-    add_part(reg_pin_pts, cylinder_shader_v(241.2, 246.4, BRAKE_MID, BRAKE_HI, BRAKE_SHAD), seam_w=0.85, material="metal")
+    d.part(barrel_pts, 69)
+    r(97, 430,247, 460,250.5)
+    r(49, 430,255, 460,260)
+    r(36, 430,258.3, 460,260)
+    d.fill(gas_flute, 38)
+    r(49, 439,251.6, 446.5,256.3, 1.3)
+    l(90, .8, 439,257, 446,257, 448,255)
+    d.part(collar_pts, 52)
+    r(86, 457,246, 460,251)
+    r(37, 456,257.4, 461,261)
+    d.part(gas_block_pts, 49)
+    p(82, 431,240, 443,240, 441,242.5, 431,242.5)
+    r(35, 431,246, 443,248)
+    d.part(reg_pin_pts, 93)
+    r(133, 442,241, 447,243.3)
+    r(63, 442,245.4, 447,247)
 
-    # Dual-Chamber Industrial Muzzle Brake (clean bead-blasted matte steel + 2 bold blast ports)
-    brake_grad = cylinder_shader_v(245.2, 261.6, BRAKE_MID, BRAKE_HI, BRAKE_SHAD, hi_pos=0.27, hi_width=0.34)
+    # The original two dark recesses are painted, never alpha holes.
     brake_rear_pts = rrect_pts(460.0, 246.2, 468.8, 260.6, 0.7)
-    m_brake_r = add_part(brake_rear_pts, brake_grad, seam_w=0.95, material="metal")
-    for gx in (463.0, 465.8):
-        stroke_poly(canvas, [(gx, 247.0), (gx, 259.8)], (96, 102, 112), 1.0, closed=False, clip_mask=m_brake_r)
-
     brake_body_pts = rounded_poly(
-        [(468.4, 245.2), (484.2, 245.2), (485.6, 246.6), (485.6, 260.2), (484.2, 261.6), (468.4, 261.6)],
+        [(468.4, 245.2), (484.2, 245.2), (486.1, 246.6), (486.1, 260.2), (484.2, 261.6), (468.4, 261.6)],
         [0.6, 0.8, 0.8, 0.8, 0.8, 0.6],
     )
-    m_brake_b = add_part(brake_body_pts, brake_grad, seam_w=1.05, material="metal")
-    for px0, px1 in ((471.0, 476.0), (478.6, 483.0)):
-        port_pts = rrect_pts(px0, 248.3, px1, 258.5, 0.9)
-        paint_layer(canvas, SLOT_VOID, poly_mask(port_pts))
-        stroke_poly(canvas, [(px1 + 0.4, 248.8), (px1 + 0.4, 258.0)], BRAKE_HI, 0.8, closed=False, clip_mask=m_brake_b, opacity=0.62)
+    d.part(brake_rear_pts, 106)
+    r(142, 460,246, 469,250)
+    r(79, 460,256, 469,261)
+    for x in (462, 465):
+        r(67, x,246, x+1.2,261)
+    d.part(brake_body_pts, 128)
+    p(157, 468,245, 486,245, 484,248, 470,248)
+    p(90, 468,262, 486,262, 484,259, 470,259)
+    p(104, 484,248, 486.3,246, 486.3,261, 484,259)
+    r(67, 468.4,245, 469.6,262)
+    for x, u in ((470.9,476), (478.4,483.1)):
+        r(158, x,248.3, u+.6,259.3, 1)
+        r(35, x,248, u,258.3, 1)
+        p(53, x,256.5, u,255.4, u,258.3, x,258.3)
 
-    # -----------------------------------------------------------------------
-    # 2. Rear Bullpup Box Magazine (5.8mm Heavy AP Ribbed Polymer Mag)
-    # -----------------------------------------------------------------------
+
+def magazine(d):
+    p, r, l = d.p, d.r, d.l
     mag_body_pts = [
         (124.2, 270.0),
         (172.5, 270.0),
         (171.2, 340.5),
         (122.4, 340.5),
     ]
-    mag_grad = linear_shader_v(270.0, 341.0, (84, 87, 92), (72, 75, 80), (60, 63, 68))
-    m_mag = add_part(mag_body_pts, mag_grad, seam_w=1.15, material="polymer")
-
-    # Upper magwell cast shadow
-    paint_layer(
-        canvas,
-        POLY_SEAM,
-        np.minimum(m_mag, poly_mask(rrect_pts(122.0, 270.0, 173.5, 277.2, 0.4))),
-        opacity=0.58,
-    )
-
-    # Clean 3-bay horizontal waffle pockets + vertical rear spine rib (zero watermark)
-    for wy0, wy1 in ((280.5, 294.0), (298.2, 312.4), (316.6, 331.8)):
-        w_pts = rrect_pts(128.2, wy0, 151.2, wy1, 1.3)
-        draw_pocket(w_pts, POLY_RECESS, seam_w=0.8, clip=m_mag)
-
-    spine_pts = rounded_poly(
-        [(156.0, 280.8), (166.8, 279.6), (165.8, 332.2), (155.0, 332.2)],
-        1.2,
-    )
-    draw_pocket(spine_pts, (58, 61, 67), seam_w=0.8, clip=m_mag)
-
-    # Flared magazine baseplate
     mag_base_pts = rounded_poly(
-        [(120.8, 338.8), (172.8, 338.8), (172.5, 344.2), (121.0, 344.2)],
+        [(120.8, 338.8), (172.8, 338.8), (172.5, 345.0), (121.0, 345.0)],
         1.2,
     )
-    add_part(mag_base_pts, linear_shader_v(338.8, 344.2, (74, 78, 85), RUBBER_MID, RUBBER_BOT), seam_w=1.1, material="rubber")
-
-    # Rear magazine catch tab
     paddle_pts = rounded_poly([(116.5, 275.5), (122.8, 275.5), (121.5, 285.8), (117.0, 284.8)], 0.8)
-    add_part(paddle_pts, POLY_MID, seam_w=0.95, material="polymer")
+    d.part(mag_body_pts, 72)
+    p(47, 122,270, 174,270, 174,277, 126,278, 126,337, 121,341)
+    p(51, 169,274, 173,273, 172,340, 167,340)
+    p(53, 123,333, 127,335, 165,335, 172,332, 172,341, 121,341)
+    # Equal divisions run parallel to the original gently leaning edges.
+    for i, (y, v) in enumerate(((280,294.4), (298.1,312.5), (316.2,331.5))):
+        x = 128.8 - .42*i
+        p(91, x-1,v-1, x+23,v-1, x+21,v+1.25, x+1,v+1.25)
+        r(36, x-.5,y, x+23,v, 1.7)
+        p(54, x+.9,y+2, x+23,y+2, x+22.6,v-1, x+21.6,v,
+          x+1.3,v, x+.4,v-1)
+    p(38, 160,280, 167,280, 165.9,332, 159,332, 154.9,328, 155.8,284)
+    p(57, 161,282, 167,282, 165.9,332, 160,332, 156.4,328, 157.3,285.4)
+    l(89, 1, 155.8,328.8, 159.4,332.5, 165.2,332.5)
+    d.part(mag_base_pts, 40)
+    r(67, 121,339.4, 173,341.3)
+    d.part(paddle_pts, 53)
+    p(78, 116,276, 120,276, 119,284, 117,284)
 
-    # -----------------------------------------------------------------------
-    # 3. Bullpup Polymer Buttstock, Rubber Buttpad & Sculpted Cheek Rest
-    # -----------------------------------------------------------------------
+
+def stock(d):
+    p, r, l = d.p, d.r, d.l
     stock_pts = rounded_poly(
         [
             (36.2, 233.5),
@@ -424,28 +278,12 @@ def build_lingxing_br() -> Image.Image:
         ],
         [0.5, 0.5, 1.0, 1.5, 2.0, 2.2, 0.8],
     )
-    m_stock = add_part(stock_pts, linear_shader_v(233.5, 298.5, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15, material="polymer")
-
-    # Stock toe rail block (clean silhouette block without micro-dots)
     toe_rail_pts = rrect_pts(41.5, 297.8, 63.5, 301.8, 0.9)
-    add_part(toe_rail_pts, RUBBER_MID, seam_w=0.95, material="rubber")
-
-    # Restrained tonal panel division & horizontal sling slot on stock
-    stroke_poly(canvas, [(46.2, 234.2), (46.2, 297.8)], POLY_SEAM, 1.1, closed=False, clip_mask=m_stock)
-    stroke_poly(canvas, [(47.4, 267.8), (173.0, 267.8)], POLY_SEAM, 0.9, closed=False, clip_mask=m_stock)
     stock_slot = rrect_pts(87.5, 260.4, 121.5, 265.0, 1.2)
-    draw_pocket(stock_slot, (42, 45, 51), seam_color=POLY_SEAM, rim_hi_color=POLY_RIM_HI, seam_w=0.8, clip=m_stock)
-
-    # Rubber Buttpad (clean block with 5 bold serration notches instead of 9 tiny lines)
     buttpad_pts = rounded_poly(
-        [(28.2, 233.2), (37.2, 233.2), (37.2, 298.8), (29.2, 298.8), (27.0, 286.0), (27.0, 246.0)],
+        [(28.2, 233.2), (37.2, 233.2), (37.2, 298.8), (29.2, 298.8), (26.0, 286.0), (26.0, 246.0)],
         [1.4, 0.6, 0.6, 1.6, 2.0, 2.0],
     )
-    m_butt = add_part(buttpad_pts, linear_shader_v(233.2, 298.8, RUBBER_TOP, RUBBER_MID, RUBBER_BOT), seam_w=1.15, material="rubber")
-    for ry in np.linspace(242.0, 290.0, 5):
-        stroke_poly(canvas, [(27.4, ry), (31.5, ry)], (24, 26, 30), 1.1, closed=False, clip_mask=m_butt)
-
-    # Thick Streamlined Cheek Rest (top soft pad + sculpted geometric saddle skirt)
     cheek_skirt_pts = rounded_poly(
         [
             (69.5, 224.8),
@@ -459,48 +297,64 @@ def build_lingxing_br() -> Image.Image:
         ],
         [1.8, 2.6, 1.4, 2.0, 2.2, 2.2, 1.8, 1.8],
     )
-    m_cheek = add_part(
-        cheek_skirt_pts,
-        linear_shader_v(224.8, 266.8, CHEEK_SKIRT_TOP, CHEEK_SKIRT_MID, POLY_BOT),
-        seam_w=1.15,
-        material="polymer",
-    )
-
     cheek_pad_pts = rounded_poly(
         [(71.2, 225.2), (168.2, 225.2), (171.8, 235.0), (79.5, 235.0)],
         [1.5, 2.2, 1.2, 1.5],
     )
-    paint_layer(
-        canvas,
-        linear_shader_v(225.2, 235.0, CHEEK_PAD_HI, CHEEK_PAD_MID, (66, 68, 73)),
-        np.minimum(m_cheek, poly_mask(cheek_pad_pts)),
-    )
-    stroke_poly(canvas, [(73.5, 226.8), (166.5, 226.8)], (114, 120, 130), 0.95, closed=False, clip_mask=m_cheek, opacity=0.55)
-    stroke_poly(canvas, [(79.0, 235.2), (172.0, 235.2)], POLY_SEAM, 1.0, closed=False, clip_mask=m_cheek)
+    d.part(stock_pts, 76)
+    # Broad quiet side with a raked facet, swept panel break and inset slot.
+    p(87, 36,233, 185,233, 185,245, 79,245, 73,250, 36,250)
+    p(62, 36,266, 65,266, 82,257, 111,257, 126,266, 186,266, 186,299, 36,299)
+    p(47, 60,298.5, 80,273, 109,273, 118,267, 174,267, 185,264,
+      185,277, 84,277, 65,300)
+    l(41, 1.25, 47,267, 63,267, 82,257.2, 117,257.2, 128,267, 174,267)
+    l(87, .8, 63,268.3, 82.4,258.6, 116,258.6)
+    d.fill(stock_slot, 33)
+    p(47, 90,262, 120,262, 121,265, 88,265)
+    l(92, .9, 88.5,265.4, 120.5,265.4)
+    p(56, 70,233, 150,233, 169,268, 126,268, 113,244.5, 76,241)
+    r(61, 37,233, 45,299)
+    r(42, 44.5,233, 46.5,299)
+    r(87, 46.7,234, 47.8,266)
+    d.part(toe_rail_pts, 43)
+    r(64, 41,298, 64,299.6)
 
-    cheek_recess_pts = rounded_poly(
-        [(124.5, 239.8), (170.8, 239.8), (162.5, 257.0), (131.0, 257.0)],
-        1.6,
-    )
-    draw_pocket(cheek_recess_pts, POLY_RECESS, clip=m_cheek)
+    d.part(buttpad_pts, 48)
+    p(63, 27,233, 38,233, 38,247, 26,247)
+    p(39, 26,277, 37,272, 37,299, 27,299)
+    r(33, 35,232, 38,300)
+    for y in (241, 253, 265, 277, 289):
+        p(32, 26,y-1, 32.7,y-1, 31.5,y+1.4, 26,y+1.4)
+        l(64, .7, 28,y+1.6, 31.2,y+1.6)
 
-    # -----------------------------------------------------------------------
-    # 4. Matte Charcoal Lower Receiver, Grips, Trigger Guard & Sling D-Ring
-    # -----------------------------------------------------------------------
-    # Integrated Trigger Guard with wide single U-shaped transparent aperture
+    # The saddle retains its sloped silhouette and single trapezoidal well.
+    d.part(cheek_skirt_pts, 57)
+    p(74, 71,225, 174,225, 179,245, 169,254, 121,254, 114,241, 76,238)
+    d.fill(cheek_pad_pts, 89)
+    p(108, 71,225, 168,225, 170,228, 80,228, 84,235, 76,235)
+    p(75, 163,228, 169,228, 172,235, 160,235)
+    p(49, 77,234.8, 173,234.8, 173,237.5, 119,237.5, 126,252, 122,252,
+      116,241, 78,238)
+    l(94, 1, 123,238.6, 170.8,238.6)
+    p(36, 122,239, 171.8,239, 171.8,243, 163.2,257.5, 130.2,257.5)
+    p(54, 125,242, 171,242, 162.7,257.4, 131.9,257.4)
+    p(83, 130,257.3, 163,257.3, 171.6,242.5, 171.6,246.5,
+      163.7,259, 131.2,259)
+    p(43, 125,263.5, 162,263.5, 174,248, 178,248, 166,268, 127,268)
+    for x in (137, 142, 147, 152, 157):
+        p(41, x,260.3, x+2.4,260.3, x+.5,263.4, x-1.9,263.4)
+
+
+def grips(d):
+    p, r, l = d.p, d.r, d.l
     tguard_outer = rounded_poly(
         [(226.5, 266.5), (279.0, 266.5), (271.5, 294.2), (234.5, 295.2), (227.5, 286.5)],
         [1.0, 1.2, 2.8, 2.8, 2.0],
     )
-    add_part(tguard_outer, linear_shader_v(266.5, 295.2, POLY_MID, POLY_BOT, (50, 53, 58)), seam_w=1.1, material="polymer")
-
     tguard_hole = rounded_poly(
         [(235.0, 270.8), (270.5, 270.8), (265.2, 289.2), (237.5, 289.8)],
         [2.0, 2.0, 2.4, 2.4],
     )
-    np.maximum(hole_mask, poly_mask(tguard_hole), out=hole_mask)
-
-    # Ergonomic Angled Pistol Grip
     pgrip_pts = rounded_poly(
         [
             (196.5, 266.5),
@@ -513,25 +367,40 @@ def build_lingxing_br() -> Image.Image:
         ],
         [1.2, 1.2, 2.4, 2.0, 1.8, 1.8, 3.5],
     )
-    m_pgrip = add_part(pgrip_pts, linear_shader_v(266.5, 336.0, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15, material="polymer")
-    pgrip_panel = rounded_poly(
-        [(205.5, 288.5), (223.8, 290.2), (217.5, 326.8), (199.2, 324.6)],
-        1.8,
-    )
-    draw_pocket(pgrip_panel, POLY_RECESS, seam_w=0.8, clip=m_pgrip)
-
-    # Front Short Vertical Foregrip
     vfg_clamp = rrect_pts(301.0, 266.8, 337.5, 273.0, 1.4)
-    add_part(vfg_clamp, RUBBER_TOP, seam_w=1.0, material="rubber")
     vfg_body = rounded_poly(
         [(305.5, 272.2), (332.5, 272.2), (333.2, 306.8), (306.2, 306.8)],
         [1.0, 1.0, 2.6, 2.6],
     )
-    m_vfg = add_part(vfg_body, linear_shader_v(272.2, 306.8, POLY_TOP, POLY_MID, POLY_BOT), seam_w=1.15, material="polymer")
-    vfg_panel = rrect_pts(310.5, 277.0, 327.8, 301.5, 1.6)
-    draw_pocket(vfg_panel, POLY_RECESS, seam_w=0.75, clip=m_vfg)
+    d.part(tguard_outer, 55)
+    p(75, 268,270, 277,270, 270,289, 266,293, 244,293, 238,290, 264,288)
+    p(42, 272,270, 279,270, 272,295, 233,296, 234,293, 266,292, 269,289)
+    d.window(tguard_hole)
+    d.part(pgrip_pts, 70)
+    p(48, 196,267, 234,267, 236,285, 230,294, 222,337, 192,334, 194,327,
+      217,330, 225.6,290, 228,286, 227,276, 204,276, 201,280)
+    p(83, 201,283, 209,277, 224,277, 227,285, 223,291, 204,287)
+    p(47, 205,290, 208,288.5, 223.8,292, 217,327.5, 199,325)
+    p(57, 206.4,292.2, 222.9,296, 217.4,327, 200.6,325)
+    p(48, 206,293, 213,294, 207.2,326, 200.6,325)
+    l(87, 1, 199,325.3, 217.2,327.8, 219,325.8)
+    p(62, 194,328, 217,331.2, 221,335, 193,332)
 
-    # Lower Receiver & Forward Polymer Handguard Chassis (zero screw/pin clutter)
+    d.part(vfg_clamp, 45)
+    p(79, 302,269, 337,269, 334,271.7, 305,271.7)
+    d.part(vfg_body, 69)
+    p(49, 305,272, 333,272, 333,307, 306,307, 306,303, 329,303,
+      328,276, 305,276)
+    p(87, 305,277, 309,277, 309.7,302, 306,304)
+    r(39, 310.4,277.5, 327.6,301.2, 2.4)
+    p(54, 312,280, 327.5,280, 327.6,299, 325,301.2, 312,301.2)
+    for y in (284.3, 289.7, 295.1):
+        p(42, 312,y, 324.9,y, 323.5,y+1.9, 312,y+1.9)
+    l(85, .9, 312,301.7, 325,301.7, 327.4,299.3)
+
+
+def lower(d):
+    p, r, l = d.p, d.r, d.l
     lower_pts = rounded_poly(
         [
             (173.5, 247.2),
@@ -545,40 +414,61 @@ def build_lingxing_br() -> Image.Image:
         ],
         [0.8, 1.0, 1.4, 1.0, 1.2, 1.5, 1.2, 0.8],
     )
-    m_lower = add_part(lower_pts, linear_shader_v(247.2, 270.5, LOWER_TOP, LOWER_MID, LOWER_BOT), seam_w=1.15, material="polymer")
-    stroke_poly(canvas, [(185.0, 248.6), (430.5, 248.6)], POLY_RIM_HI, 0.9, closed=False, clip_mask=m_lower, opacity=0.52)
-    stroke_poly(canvas, [(281.0, 247.5), (281.0, 268.0)], POLY_SEAM, 1.15, closed=False, clip_mask=m_lower)
-
-    # Clean recessed fire-control & forward handguard panels
-    fcs_pocket = rounded_poly([(202.0, 251.0), (275.0, 251.0), (272.0, 262.8), (204.5, 262.8)], 1.8)
-    draw_pocket(fcs_pocket, LOWER_RECESS, seam_w=0.8, clip=m_lower)
-
-    hg_grip_panel = rrect_pts(286.5, 251.0, 360.0, 261.2, 1.6)
-    draw_pocket(hg_grip_panel, LOWER_RECESS, seam_w=0.8, clip=m_lower)
-    stroke_poly(canvas, [(286.0, 264.5), (430.0, 264.5)], POLY_SEAM, 0.9, closed=False, clip_mask=m_lower)
-
-    # Forward M-LOK slot on lower handguard
-    slot_p = rrect_pts(398.5, 252.6, 424.5, 258.0, 1.1)
-    paint_layer(canvas, SLOT_VOID, poly_mask(slot_p))
-
-    # Side Metallic Sling Loop / D-Ring (matte brushed steel landmark, zero chrome glare)
     sling_outer = rrect_pts(369.5, 253.0, 392.5, 265.8, 5.2)
     sling_inner = rrect_pts(372.6, 255.8, 389.4, 262.8, 3.0)
-    m_sling_ring = np.minimum(poly_mask(sling_outer), 255 - poly_mask(sling_inner))
-    np.maximum(metal_mask, m_sling_ring, out=metal_mask)
-    polymer_mask[m_sling_ring > 127] = 0
-    paint_layer(canvas, linear_shader_v(253.0, 265.8, (166, 171, 179), (138, 143, 151), (104, 109, 117)), m_sling_ring)
-    stroke_poly(canvas, sling_outer, PART_JOIN, 0.9, closed=True)
     swivel_boss = rrect_pts(376.0, 250.4, 386.0, 256.8, 1.4)
-    paint_layer(canvas, RUBBER_TOP, poly_mask(swivel_boss))
-    stroke_poly(canvas, swivel_boss, PART_JOIN, 0.85, closed=True)
-
-    # -----------------------------------------------------------------------
-    # 5. Titanium-Taupe Anodized Upper Receiver & Hollow Carry-Rail Handguard
-    # -----------------------------------------------------------------------
     collar_back = rrect_pts(173.5, 233.5, 185.5, 247.5, 0.6)
-    add_part(collar_back, linear_shader_v(233.5, 247.5, (104, 108, 116), (86, 90, 98), (66, 70, 77)), seam_w=1.0, material="metal")
+    d.part(lower_pts, 73)
+    p(86, 174,247, 433,247, 431,251, 283,251, 278,253,
+      203,253, 199,251, 174,251)
+    p(55, 173,257, 180,257, 191,264.5, 270,264.5, 279,261,
+      433,261, 433,271, 173,271)
+    p(40, 174,264, 184,264, 194,268, 276,268, 281,265,
+      432,265, 432,271, 173,271)
+    # Keep the two long existing insets. The long planes break only at their ends.
+    p(46, 197,250, 271.8,250, 276,253.3, 272,262.5, 205,262.5, 201,260)
+    p(59, 200.6,252.1, 270.8,252.1, 274.5,254.8, 272,262.5,
+      205.3,262.5, 202.4,260)
+    p(52, 253,252.1, 271,252.1, 274.5,254.8, 272,262.5, 246,262.5)
+    l(86, 1, 205.8,263, 271.6,263, 274.2,260.1)
+    for x, u in ((205,217), (220,226)):
+        r(77, x,253.5, u,255.2, .4)
+    p(86, 176,251, 187,251, 192,256, 181,256)
+    l(40, 1.8, 281,247, 281,262, 276,267)
+    l(84, .8, 282.7,249, 282.7,262)
+    r(37, 286.5,251, 360,261.2, 2)
+    r(58, 288.1,253, 358.8,261, 1.6)
+    l(89, 1, 288.5,261.7, 358.2,261.7)
+    for x in (290, 352.5):
+        r(42, x,253.3, x+4.6,259.5, 1)
+        r(88, x+.8,254.2, x+3.8,258.3, .6)
+    p(97, 283,263, 365,263, 362,264.4, 282,264.4)
+    r(90, 398,252, 425.5,259.4, 1.6)
+    r(33, 397.8,251.7, 425.6,258.4, 1.7)
+    p(47, 400,254.5, 424,254.5, 422,258.4, 400,258.4)
+    p(43, 429,248, 433,248, 433,268, 422,268, 429,261)
 
+    # Steel loop on a dark backing. Its center shows the panel behind it.
+    r(38, 368.3,252, 393.8,267.2, 4.7)
+    d.fill(sling_outer, 120)
+    p(158, 369.6,257, 373.3,253, 388.7,253, 392.5,257,
+      392.5,260, 389.6,259, 387,256, 375,256, 369.6,260)
+    d.fill(sling_inner, 42)
+    r(64, 374.1,258, 388.6,262.6, 1.8)
+    l(149, 1.15, 372.4,262.4, 374.4,264, 388,264, 389.6,262.4)
+    d.fill(swivel_boss, 35)
+    r(72, 377.3,251.1, 384.7,255.5, .7)
+    r(91, 377.3,251.1, 384.7,252.4)
+
+    d.part(collar_back, 58)
+    r(87, 174,234, 184,238)
+    p(71, 174,238, 182,238, 182,244, 178,247, 174,247)
+
+
+def bridge(d):
+    p, r, l = d.p, d.r, d.l
+    top, lit, body = (155,144,134), (132,121,111), (112,103,96)
+    shade, dark, deep = (92,85,80), (73,68,64), (52,48,46)
     upper_pts = rounded_poly(
         [
             (184.5, 228.0),
@@ -591,53 +481,7 @@ def build_lingxing_br() -> Image.Image:
         ],
         [1.0, 0.6, 0.8, 0.8, 1.0, 0.8, 0.8],
     )
-    upper_grad = linear_shader_v(223.0, 247.6, TAUPE_TOP, TAUPE_MID, TAUPE_BOT, split=0.52)
-    m_upper = add_part(upper_pts, upper_grad, seam_w=1.15, material="metal")
-
-    # Continuous Top Picatinny Rail Teeth (tonal blockwork without noisy black vertical strokes!)
     rail_spine = rrect_pts(193.5, 221.4, 439.5, 224.0, 0.5)
-    m_rspine = poly_mask(rail_spine)
-    np.maximum(sil_mask, m_rspine, out=sil_mask)
-    np.maximum(metal_mask, m_rspine, out=metal_mask)
-    paint_layer(canvas, TAUPE_BOT, m_rspine)
-
-    for tx in np.linspace(195.0, 432.5, 25):
-        tooth_pts = rrect_pts(tx, 219.0, tx + 5.6, 223.0, 0.4)
-        mt = poly_mask(tooth_pts)
-        np.maximum(sil_mask, mt, out=sil_mask)
-        np.maximum(metal_mask, mt, out=metal_mask)
-        paint_layer(canvas, TAUPE_HI, mt)
-
-    # Restrained matte upper chamfer & lower CNC bevel plane
-    stroke_poly(canvas, [(195.0, 224.3), (438.5, 224.3)], TAUPE_HI, 0.95, closed=False, clip_mask=m_upper, opacity=0.55)
-    lower_bevel_strip = [(185.0, 241.6), (433.8, 241.6), (433.8, 247.4), (185.0, 247.4)]
-    paint_layer(canvas, TAUPE_BOT, np.minimum(m_upper, poly_mask(lower_bevel_strip)), opacity=0.78)
-    stroke_poly(canvas, [(185.5, 241.5), (433.5, 241.5)], TAUPE_HI, 0.85, closed=False, clip_mask=m_upper, opacity=0.48)
-
-    # Rear Upper Charging-Handle Track
-    ch_slot = rrect_pts(224.5, 226.8, 275.5, 232.0, 1.2)
-    paint_layer(canvas, (42, 40, 43), poly_mask(ch_slot))
-    ch_lug = rrect_pts(226.5, 227.3, 235.5, 231.5, 0.8)
-    paint_layer(canvas, (108, 105, 108), poly_mask(ch_lug))
-
-    # Restrained Micro Tactical Red-White Geometric Accent (clean emblem accent, zero watermark letters)
-    red_chev = [(208.5, 232.2), (212.0, 232.2), (210.0, 238.0), (206.6, 238.0)]
-    white_dot = rrect_pts(212.6, 235.2, 215.4, 238.0, 0.4)
-    paint_layer(canvas, (206, 56, 45), poly_mask(red_chev))
-    paint_layer(canvas, (226, 224, 220), poly_mask(white_dot))
-
-    # Front Handguard Side Cooling / Weight-Reduction Slots
-    hg_upper_fuller = rounded_poly(
-        [(385.5, 227.8), (427.5, 227.8), (425.0, 231.8), (383.5, 231.8)],
-        1.0,
-    )
-    draw_pocket(hg_upper_fuller, TAUPE_RECESS, seam_color=TAUPE_SEAM, rim_hi_color=TAUPE_HI, seam_w=0.75, clip=m_upper)
-
-    for vx0, vx1 in ((384.5, 395.5), (399.0, 412.5), (416.0, 426.5)):
-        vent_pts = rrect_pts(vx0, 235.4, vx1, 239.8, 1.0)
-        paint_layer(canvas, SLOT_VOID, poly_mask(vent_pts))
-
-    # Middle Large Hollow Carry-Handle Cutout Window (wide open even at 64px in-game zoom!)
     carry_hole_pts = rounded_poly(
         [
             (283.5, 226.0),
@@ -649,16 +493,56 @@ def build_lingxing_br() -> Image.Image:
         ],
         [1.4, 1.4, 1.4, 1.8, 1.8, 1.4],
     )
-    np.maximum(hole_mask, poly_mask(carry_hole_pts), out=hole_mask)
+    d.part(upper_pts, body)
+    p(lit, 184,228, 192,228, 194,223, 443,223, 435,231, 384,231,
+      380,236, 274,236, 271,233, 220,233, 215,230, 184,230)
+    p(shade, 184,229, 196,229, 200,233, 200,241, 184,244)
+    p(shade, 185,240.5, 268,240.5, 276,235.5, 381,235.5, 386,241,
+      430,241, 434.5,236.5, 435,248, 184,248)
+    p(dark, 184,245.5, 261,245.5, 266,243.5, 278,243.5,
+      281.5,246, 372,246, 377,243.5, 436,243.5, 436,248, 184,248)
+    l((140,128,118), .9, 200,240.7, 266.5,240.7, 272.8,236.3)
+    # A single inner chamfer follows the original transparent hexagon.
+    p(dark, 281,224, 379,224, 382.5,229, 378,239.5, 375,242,
+      286.5,242, 279.6,230.3)
+    p(top, 283,236.5, 376,236.5, 380.5,231, 376.7,240.4,
+      374.5,241.7, 287,241.7)
+    p((124,114,105), 287,242, 375,242, 371,244.1, 291,244.1)
+    p((133,122,113), 280,230, 287,241.5, 281,246, 276,246, 282.5,241.2)
+    l(dark, 1.2, 282.4,238, 276,245)
+    p(body, 378.4,237.5, 385,243.7, 382,246, 376.4,241.4)
+    d.window(carry_hole_pts)
 
-    # -----------------------------------------------------------------------
-    # 6. Deep Burnt-Bronze Matte Anodized LPVO Scope & High Dual-Ring Unimount
-    # -----------------------------------------------------------------------
-    # High Dual-Ring Cantilever Unimount Base (clean solid blockwork, zero tiny bolt dots)
+    # Track, lip, folded corner and tiny two-color index in the original position.
+    r((149,137,126), 223.2,226.5, 276.6,233.5, 1.6)
+    r((55,51,49), 223.2,226.1, 276.6,232.6, 1.6)
+    r(62, 235,227.7, 275,232.2, .6)
+    r(84, 225,227.4, 235.8,232, .7)
+    r(108, 226,227.6, 235.2,229.1)
+    r(43, 266.3,227.8, 268.6,231.6, .6)
+    p((208,61,48), 208.5,231.9, 212.6,231.9, 210.3,238.2, 206.3,238.2)
+    r((231,226,214), 212.8,235, 216,238.2, .25)
+    # Three separated painted vents below the original long upper groove.
+    p(top, 384,231, 427.5,231, 425.5,232.8, 382.7,232.8)
+    p(dark, 385.7,227.2, 429,227.2, 425,231.7, 382.7,231.7)
+    p(shade, 386,228.7, 427.3,228.7, 425,231.7, 384,231.7)
+    for x, u in ((384.2,395.6), (399,412.5), (415.9,427)):
+        r((141,129,118), x,235, u,240.5, 1.2)
+        r((46,43,42), x,234.4, u,239.5, 1)
+        p(deep, x+1.2,236.6, u-1,236.6, u-2.8,239.4, x+1,239.4)
+    p(dark, 433.7,228.1, 440,223, 443,223, 435,233, 433,245, 430.5,245, 431,232)
+    r(top, 194.5,224, 438,225)
+    d.part(rail_spine, dark)
+    r(body, 193,222.4, 440,223.6)
+    for x in np.linspace(195, 432.5, 25):
+        d.part(rrect_pts(x,219, x+5.6,223,.4), lit)
+        r(top, x,219, x+5.6,220.6)
+        p(shade, x+4.1,220.6, x+5.6,219.6, x+5.6,223, x+4.1,223)
+
+
+def optic(d):
+    p, r, l = d.p, d.r, d.l
     mount_rail_clamp = rrect_pts(199.5, 213.4, 257.5, 219.8, 1.0)
-    m_mclamp = add_part(mount_rail_clamp, linear_shader_v(213.4, 219.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.05, material="metal")
-    stroke_poly(canvas, [(204.0, 216.6), (253.0, 216.6)], METAL_SEAM, 1.1, closed=False, clip_mask=m_mclamp)
-
     cantilever_pts = rounded_poly(
         [
             (236.0, 214.0),
@@ -670,14 +554,7 @@ def build_lingxing_br() -> Image.Image:
         ],
         1.2,
     )
-    add_part(cantilever_pts, linear_shader_v(200.5, 215.8, MOUNT_TOP, MOUNT_MID, MOUNT_BOT), seam_w=1.1, material="metal")
-    stroke_poly(canvas, [(264.0, 212.4), (285.0, 212.4)], (112, 117, 125), 0.85, closed=False, opacity=0.75)
-
-    # Tall, clean transparent window between LPVO tube bottom (201.2) and cantilever bridge (210.4)
     scope_bridge_hole = rrect_pts(256.8, 201.4, 291.8, 210.4, 1.3)
-    np.maximum(hole_mask, poly_mask(scope_bridge_hole), out=hole_mask)
-
-    # LPVO Main Optic Body (centered at y = 190.2, Deep Burnt-Bronze Matte Anodized Aluminum)
     lpvo_pts = [
         (186.5, 177.0),
         (235.5, 177.0),
@@ -688,329 +565,491 @@ def build_lingxing_br() -> Image.Image:
         (235.5, 203.4),
         (186.5, 203.4),
     ]
-    ocular_grad = cylinder_shader_v(177.0, 203.4, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.27, hi_width=0.35)
-    tube_grad = cylinder_shader_v(179.2, 201.2, BRONZE_BASE, BRONZE_HI, BRONZE_SHAD, hi_pos=0.27, hi_width=0.35)
-    xs_grid = np.arange(SS, dtype=np.float32) / K
-    taper_w = np.clip((xs_grid - 235.5) / 7.5, 0.0, 1.0)[None, :, None]
-    m_lpvo = add_part(lpvo_pts, ocular_grad * (1.0 - taper_w) + tube_grad * taper_w, seam_w=1.2, material="metal")
-
-    # Restrained matte bronze optical trim bands at ocular diopter & objective bezel
-    stroke_poly(canvas, [(196.0, 177.5), (196.0, 202.9)], BRONZE_RIM, 1.15, closed=False, clip_mask=m_lpvo, opacity=0.72)
-    stroke_poly(canvas, [(322.2, 179.7), (322.2, 200.7)], BRONZE_RIM, 1.15, closed=False, clip_mask=m_lpvo, opacity=0.72)
-
-    # Matte-Black Magnification Collar on Ocular Bell (clean ribbed block, zero glossy highlight)
     mag_ring_pts = rrect_pts(199.0, 176.4, 227.0, 204.0, 1.1)
-    m_mring = add_part(
-        mag_ring_pts,
-        cylinder_shader_v(176.4, 204.0, MOUNT_MID, (74, 79, 87), (26, 29, 34), hi_pos=0.27, hi_width=0.34),
-        seam_w=1.05,
-        material="metal",
-    )
-    for ky in (182.0, 187.5, 193.0, 198.5):
-        stroke_poly(canvas, [(201.5, ky), (215.0, ky)], (22, 24, 29), 0.9, closed=False, clip_mask=m_mring)
-
-    # Dual High Scope Rings (clean architectural straps, wide matte roll-off)
-    for rx0, rx1 in ((242.5, 255.5), (292.8, 305.8)):
-        ring_grad = cylinder_shader_v(175.8, 204.6, MOUNT_MID, (74, 79, 87), (26, 29, 34), hi_pos=0.27, hi_width=0.34)
-        m_ring = add_part(rrect_pts(rx0, 175.8, rx1, 204.6, 1.1), ring_grad, seam_w=1.05, material="metal")
-        add_part(rrect_pts(rx0 + 1.0, 173.4, rx0 + 4.8, 176.5, 0.6), MOUNT_TOP, seam_w=0.85, material="metal")
-        add_part(rrect_pts(rx1 - 4.8, 173.4, rx1 - 1.0, 176.5, 0.6), MOUNT_TOP, seam_w=0.85, material="metal")
-        stroke_poly(canvas, [(rx0 + 1.5, 199.2), (rx1 - 1.5, 199.2)], METAL_SEAM, 0.95, closed=False, clip_mask=m_ring)
-
-    # Top Elevation Turret & Center Saddle
     turret_pts = rrect_pts(265.8, 167.2, 282.5, 179.8, 1.5)
-    turret_grad = cylinder_shader_v(167.2, 179.8, (88, 62, 50), (114, 81, 66), (52, 36, 29), hi_pos=0.32, hi_width=0.35)
-    add_part(turret_pts, turret_grad, seam_w=1.1, material="metal")
-
-    # Matte Laser-Etched Graduation Vernier Band
     scale_band = rrect_pts(267.0, 174.8, 281.3, 178.5, 0.4)
-    paint_layer(canvas, (172, 176, 184), poly_mask(scale_band))
-    for tx in (269.5, 272.5, 275.5, 278.5):
-        stroke_poly(canvas, [(tx, 175.0), (tx, 178.3)], PART_JOIN, 0.7, closed=False)
-
-    # Center Turret Saddle & Matte Steel-Rimmed Circular Windage Dial
     saddle_pts = rrect_pts(264.0, 178.5, 284.2, 202.0, 2.0)
-    m_sad = poly_mask(saddle_pts)
-    np.maximum(metal_mask, m_sad, out=metal_mask)
-    paint_layer(canvas, (76, 52, 42), m_sad)
-    stroke_poly(canvas, saddle_pts, PART_JOIN, 1.0, closed=True)
+    # A recessed support, articulated feet and a light edge on the underside.
+    d.part(mount_rail_clamp, 41)
+    p(81, 199,213, 256,213, 254,215.8, 202,215.8)
+    r(57, 203,215.8, 235,217.6)
+    for x in (206, 228):
+        r(33, x,215.8, x+2.6,219)
+    d.part(cantilever_pts, 54)
+    p(36, 236,213, 242,200, 256,201, 256,205, 248,205, 242,213)
+    p(79, 236,214, 241,204, 245,204, 240,213, 255,213, 255,214)
+    p(37, 245,212.7, 249,207.3, 254.8,207.3, 254.8,212.7)
+    p(36, 259,214, 293,212.6, 293,205, 307,205, 307,213, 258,216)
+    p(67, 293,211.4, 297,206.8, 305.7,206.8, 305.7,211.4)
+    l(94, 1, 259.6,211.8, 288.5,211.8)
+    d.window(scope_bridge_hole)
 
-    knob_outer = circle_pts(274.1, 190.2, 7.5)
-    knob_ring = circle_pts(274.1, 190.2, 6.1)
-    knob_core = circle_pts(274.1, 190.2, 4.5)
-    paint_layer(canvas, (36, 28, 25), poly_mask(knob_outer))
-    paint_layer(canvas, (176, 181, 189), poly_mask(knob_ring))
-    paint_layer(canvas, (68, 48, 40), poly_mask(knob_core))
+    # Four discrete oxide values follow the taper, with the brightest face short.
+    rim, sun, lit = (173,132,102), (156,112,86), (133,91,70)
+    mid, low, dark = (108,73,57), (86,60,49), (63,45,38)
+    d.part(lpvo_pts, mid)
+    p(lit, 186,177, 237,177, 243,179, 326,179, 326,189, 243,189,
+      236,187.5, 186,187.5)
+    p(sun, 186,177, 235.5,177, 243,179.2, 326,179.2, 326,182.8,
+      243,182.8, 235.5,180.7, 186,180.7)
+    p(low, 186,196.5, 235,196.5, 243,195, 326,195, 326,202, 242,202, 235,204, 186,204)
+    p(dark, 186,201.2, 235,201.2, 243,199.4, 326,199.4, 326,202, 235,204, 186,204)
+    for x, y, v in ((195,177,203.4), (321,179.2,201.2)):
+        r(rim, x,y, x+1.7,190)
+        r(lit, x,190, x+1.7,v-2)
+        r(low, x+1.7,y, x+3.4,v)
+    r(dark, 227,177, 229.3,203.4)
+    p(low, 235.2,196.5, 242.6,193.3, 242.6,197, 235.2,199.9)
+    p(mid, 235.2,181, 242.6,183, 242.6,189, 235.2,187.5)
+    d.fill(saddle_pts, mid)
+    p(lit, 264,179, 284,179, 284,185, 264,185)
+    p(low, 264,195, 284,195, 284,202, 264,202)
+    r(dark, 263.2,179, 264.6,201)
+    r(dark, 283.7,179, 285.1,201)
+    d.dot(dark, 274.1,190.2,8.6)
+    d.dot((183,183,180), 274.1,190.2,6.9)
+    d.dot((73,50,41), 274.1,190.2,4.95)
+    d.dot(mid, 274.1,190.2,3.45)
+    l(rim, 1.35, 272.5,191.7, 275.7,188.7)
 
-    # -----------------------------------------------------------------------
-    # 7. Punch True Transparent Cutouts & Add Fine-Silhouette Curved Trigger
-    # -----------------------------------------------------------------------
-    hole_bin = hole_mask >= 128
-    canvas[hole_bin] = 0.0
-    sil_mask = np.minimum(sil_mask, 255 - hole_mask)
-    metal_mask[hole_bin] = 0
-    polymer_mask[hole_bin] = 0
+    d.part(mag_ring_pts, 53)
+    r(81, 199,176, 227,181)
+    r(68, 199,181, 227,189)
+    r(39, 199,197, 227,204.5)
+    r(32, 199,176, 200.6,204)
+    r(36, 224.7,176, 227,204)
+    for y in (181.8, 187, 192.2, 197.4):
+        r(32, 202,y, 216,y+2.6, .55)
+        l(72 if y < 190 else 55, .7, 202.8,y+2.7, 215,y+2.7)
+    r(61, 218,181, 223.7,195)
 
-    # Curved steel trigger blade (uses fine_sil_mask like CSLR4 so guard hole stays 1 connected U-window!)
+    # Matched straps, paired recesses aligned with the existing cap silhouettes.
+    for x in (242.5, 292.8):
+        d.part(rrect_pts(x,175.8, x+13,204.6, 1.1), 64)
+        r(95, x,176, x+13,179.3)
+        r(80, x,179.3, x+13,187.5)
+        p(52, x,194, x+13,194, x+13,204.7, x,204.7)
+        r(33, x,197.6, x+13,199.6)
+        r(67, x,200.2, x+13,202.1)
+        for k in (3.2, 9.8):
+            r(35, x+k-2.1,181.3, x+k+2.1,186.3, 1.2)
+            l(95, .8, x+k-1.2,186.7, x+k+1.2,186.7)
+        for a in (x+1, x+8.2):
+            d.part(rrect_pts(a,173.4, a+3.8,176.5, .6), 47)
+            r(78, a,173.4, a+3.8,174.8)
+
+    d.part(turret_pts, low)
+    r(lit, 265,167, 283,169.5)
+    r(mid, 268.4,169.5, 279.8,174.5)
+    for a in (269.5, 272.5, 275.5, 278.5):
+        r(dark, a-.55,170.3, a+.55,173.5)
+    d.fill(scale_band, (172,171,168))
+    for a in (269.5, 272.5, 275.5, 278.5):
+        r(42, a-.5,174.9, a+.5,178.5)
+
+
+def trigger(d):
     trig_pts = (
         [(248.5, 270.0), (253.2, 270.0)]
         + bezier_quad((253.2, 270.0), (250.8, 276.5), (253.4, 282.2), steps=10)[1:]
         + [(250.0, 282.8)]
         + bezier_quad((250.0, 282.8), (246.5, 276.8), (248.5, 270.0), steps=10)[1:]
     )
-    m_trig = poly_mask(trig_pts)
-    np.maximum(fine_sil_mask, m_trig, out=fine_sil_mask)
-    np.maximum(metal_mask, m_trig, out=metal_mask)
-    paint_layer(canvas, linear_shader_v(270.0, 282.8, (134, 139, 148), (102, 107, 115), (66, 70, 77)), m_trig)
-    stroke_poly(canvas, trig_pts, PART_JOIN, 0.8, closed=True)
-
-    # -----------------------------------------------------------------------
-    # 7B. Restrained Anodized Metal & Stippled Polymer Micro-Grain
-    # -----------------------------------------------------------------------
-    metal_grain = make_band_grain(seed=88105, grid_size=512, strength=1.25)
-    poly_grain = make_band_grain(seed=88209, grid_size=896, strength=1.35)
-    m_met_f = (metal_mask[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    m_pol_f = (polymer_mask[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
-        canvas[DT_Y0:DT_Y1, :, :] + metal_grain * m_met_f + poly_grain * m_pol_f,
-        0.0,
-        255.0,
-    )
-
-    # -----------------------------------------------------------------------
-    # 8. Euclidean Distance-Field Outlines & Black-Matted 8x8 Downsample
-    # -----------------------------------------------------------------------
-    OUTLINE_OUTER = 4.8  # Bold RimWorld outer black outline (~4.8px @ 512, matching CSLR4 & DMS)
-    OUTLINE_INNER = 1.9  # Crisp inner cutout outline keeping carry-rail & scope windows wide open
-    OUTLINE_FINE = 1.5   # Fine outline on trigger blade inside guard (prevents bridging bottom guard)
-    aa_half = 0.48
-
-    solid_band = sil_mask[DT_Y0:DT_Y1, :] >= 128
-    fine_band = fine_sil_mask[DT_Y0:DT_Y1, :] >= 128
-    all_inside = solid_band | fine_band
-    filled_band = solid_band | (hole_mask[DT_Y0:DT_Y1, :] >= 128)
-
-    dist_in_all = distance_transform_edt(all_inside) / K
-    dist_ext = distance_transform_edt(~filled_band) / K
-    dist_in_hole = distance_transform_edt(hole_mask[DT_Y0:DT_Y1, :] >= 128) / K
-    dist_out_fine = distance_transform_edt(~fine_band) / K
-
-    inner_ink = np.zeros((SS, SS), dtype=np.float32)
-    inner_ink[DT_Y0:DT_Y1, :] = np.clip((dist_in_all - 0.40) / 0.36, 0.0, 1.0)
-
-    alpha_f = np.zeros((SS, SS), dtype=np.float32)
-    alpha_ext = np.clip((OUTLINE_OUTER + aa_half - dist_ext) / (2.0 * aa_half), 0.0, 1.0)
-    alpha_hole = np.clip((OUTLINE_INNER + aa_half - dist_in_hole) / (2.0 * aa_half), 0.0, 1.0)
-    alpha_fine = np.clip((OUTLINE_FINE + aa_half - dist_out_fine) / (2.0 * aa_half), 0.0, 1.0)
-
-    hole_raw = hole_mask[DT_Y0:DT_Y1, :] >= 128
-    alpha_f[DT_Y0:DT_Y1, :] = np.where(hole_raw, np.maximum(alpha_hole, alpha_fine), alpha_ext)
-
-    vis_mask = np.maximum(sil_mask, fine_sil_mask)
-    sil_a = (vis_mask.astype(np.float32) / 255.0) * inner_ink
-    rgb_ss = np.clip(np.round(canvas * sil_a[:, :, None]), 0, 255).astype(np.uint8)
-    a_ss = np.clip(np.round(alpha_f * 255.0), 0, 255).astype(np.uint8)
-
-    out_rgb = np.array(
-        Image.fromarray(rgb_ss, mode="RGB").resize((OUT_SIZE, OUT_SIZE), Image.Resampling.LANCZOS),
-        dtype=np.uint8,
-    )
-    out_a = cv2.resize(a_ss, (OUT_SIZE, OUT_SIZE), interpolation=cv2.INTER_AREA)
-
-    # Strict RimWorld black-matted AA hard invariant: zero non-black pixels where alpha < 255
-    out_rgb[out_a < 255] = 0
-    return Image.fromarray(np.dstack([out_rgb, out_a]), mode="RGBA")
+    d.part(trig_pts, 80, fine=True)
+    d.p(106, 249,271, 253,271, 251.4,278, 253.4,282.2, 251.5,282.2, 249,277)
+    d.r(50, 247,270, 254,272.6)
 
 
-# ---------------------------------------------------------------------------
-# Automated Pixel QA & Multi-Background Comparison Preview Sheet
-# ---------------------------------------------------------------------------
+def distance(mask):
+    return cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
 
 
-def inspect_texture(name: str, im: Image.Image) -> dict:
-    arr = np.array(im)
-    rgb = arr[:, :, :3]
-    a = arr[:, :, 3]
-    w, h = im.size
+def coverage(d, paint):
+    # One distance field from the union, with narrower lips in the three
+    # negative spaces. Taper both open slots out to the normal exterior weight.
+    dist = distance(~paint) / K
+    radius = np.full(dist.shape, OUTLINE, np.float32)
+    radius[d.holes != 0] = LIP
 
-    trans_nz = int(np.any(rgb[a == 0] != 0, axis=-1).sum())
-    semi_nz = int(np.any(rgb[(a > 0) & (a < 255)] != 0, axis=-1).sum())
-    semi_px = int(((a > 0) & (a < 255)).sum())
-    opaque_px = int((a == 255).sum())
+    def slot(x0, x1, y0, y1, stops, widths, straight_rail=False):
+        roi = np.s_[(y0-Y0)*K:(y1-Y0)*K, x0*K:x1*K]
+        x = np.arange(x0*K, x1*K) / K
+        profile = np.interp(x, stops, widths)
+        if straight_rail:
+            # Keep the bottom of the bronze tube level as the support narrows.
+            t = np.clip((np.arange(y0*K, y1*K) / K - 205.5) / 4, 0, 1)
+            profile = OUTLINE + t[:, None] * (profile - OUTLINE)
+            # Follow the rail envelope, so no accidental islands between teeth.
+            height = 219 - np.arange(y0*K, y1*K, dtype=np.float32)[:, None] / K
+            np.minimum(dist[roi], height, out=dist[roi])
+        radius[roi] = np.where(d.holes[roi], LIP, profile)
 
-    ys, xs = np.where(a > 0)
-    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
-    bw, bh = x1 - x0 + 1, y1 - y0 + 1
-
-    yy, xx = np.mgrid[0:h, 0:w]
-    w_sum = float(a.sum())
-    cx = float((xx * a).sum() / w_sum)
-    cy = float((yy * a).sum() / w_sum)
-
-    cc_any, _ = cv2.connectedComponents((a > 0).astype(np.uint8))
-    cc_solid, _ = cv2.connectedComponents((a >= 128).astype(np.uint8))
-    bg_cc, _ = cv2.connectedComponents((a == 0).astype(np.uint8))
-
-    mask_int = (a == 255) & (rgb.max(axis=2) >= 25)
-    p10 = np.percentile(rgb[mask_int], 10, axis=0).astype(int).tolist()
-    p50 = np.percentile(rgb[mask_int], 50, axis=0).astype(int).tolist()
-    p90 = np.percentile(rgb[mask_int], 90, axis=0).astype(int).tolist()
-
-    report = {
-        "name": name,
-        "size": [w, h],
-        "mode": im.mode,
-        "bbox_alpha_gt_0": [x0, y0, x1, y1],
-        "bbox_wh": [bw, bh],
-        "canvas_fill_pct": [round(bw / w * 100.0, 2), round(bh / h * 100.0, 2)],
-        "active_pixel_ratio_pct": round(float((a > 0).sum()) / (w * h) * 100.0, 2),
-        "margins_left_right_top_bottom": [x0, w - 1 - x1, y0, h - 1 - y1],
-        "centroid_xy": [round(cx, 2), round(cy, 2)],
-        "centroid_norm": [round(cx / w, 4), round(cy / h, 4)],
-        "opaque_px": opaque_px,
-        "semi_aa_px": semi_px,
-        "transparent_rgb_nonzero": trans_nz,
-        "semitransparent_nonblack": semi_nz,
-        "connected_components_solid": int(cc_solid - 1),
-        "connected_components_any": int(cc_any - 1),
-        "transparent_regions": int(bg_cc - 1),
-        "interior_rgb_p10_p50_p90": [p10, p50, p90],
-    }
-    if trans_nz != 0 or semi_nz != 0:
-        raise ValueError(f"{name} failed RimWorld black-matted AA invariant: {report}")
-    if int(cc_solid - 1) != 1:
-        raise ValueError(f"{name} has detached solid islands: {report}")
-    return report
+    slot(178,243, 202,216, [178,186,197,236,242], [OUTLINE,3.8,2.2,2.2,OUTLINE])
+    slot(257,336, 203,219, [257,268,300,306,312,324,335],
+         [OUTLINE,1.9,1.65,1.7,2.2,OUTLINE,OUTLINE], straight_rail=True)
+    # The supersample grid supplies antialiasing exactly once.
+    alpha = (dist <= radius).astype(np.uint8) * 255
+    return cv2.resize(alpha,
+                      (OUT_SIZE, Y1-Y0), interpolation=cv2.INTER_AREA)
 
 
-def build_preview_sheet(lingxing: Image.Image, out_path: Path):
-    """Build QA comparison sheet: White / Light-Gray / RimWorld-Soil / Dark backgrounds,
-    1x native, 4x nearest-neighbor detail zoom callouts, in-game zoom thumbnails,
-    and aligned side-by-side comparison against CSLR4.png (& DMS bullpup reference).
-    """
-    cslr4 = Image.open(CSLR4_REF).convert("RGBA") if CSLR4_REF.exists() else None
-    dms_ash = Image.open(DMS_ASH12_REF).convert("RGBA") if DMS_ASH12_REF.exists() else None
+def build_lingxing_br():
+    d = Draft()
+    for draw in (nose, magazine, stock, grips, lower, bridge, optic, trigger):
+        draw(d)
+    d.flush()
+    paint = ((d.solid != 0) & (d.holes == 0)) | (d.fine != 0)
+    d.rgb[~paint] = 0
+    rgb = cv2.resize(d.rgb, (OUT_SIZE, Y1-Y0), interpolation=cv2.INTER_AREA)
+    alpha = coverage(d, paint)
+    rgb[alpha < 255] = 0
+    # Restrict pure black to the boundary. Shaded concave junctions are charcoal.
+    join = ((alpha == 255) & (rgb.max(2) < 26) &
+            ((distance(alpha > 0) > 4) | (distance(alpha == 255) > 3.875)))
+    rgb[join] = (30,32,35)
+    result = np.zeros((OUT_SIZE, OUT_SIZE, 4), np.uint8)
+    result[Y0:Y1, :, :3] = rgb
+    result[Y0:Y1, :, 3] = alpha
+    return Image.fromarray(result)
 
-    W, H = 1600, 1140
-    sheet = Image.new("RGBA", (W, H), (26, 29, 34, 255))
-    d = ImageDraw.Draw(sheet)
 
-    d.text(
-        (24, 14),
-        "AyameICCT LingxingBR (QBU-88 LingYun Short-Barrel) - Procedural Texture QA & CSLR4 Comparison Sheet",
-        fill=(238, 242, 248, 255),
-    )
+# All measurements and proofs use the reopened PNG, never the vector masks.
+SCALES = (144, 96, 64)
+SEEDS = {"sight": (274,206), "bridge": (328,233), "guard": (243,278)}
+CLEAR = {
+    "sight": (259,203,290,209), "bridge": (288,229,373,237),
+    "guard_left": (240,274,246,285), "guard_right": (256,274,263,286),
+    "under_tip": (245,286,256,288), "open_left": (200,207,232,211),
+    "open_right": (291,216,305,217),
+}
 
-    # Row 1: 1x Native 512x512 Cropped Bands across 4 Backgrounds (White, Light Gray, RimWorld Terrain, Dark UI)
-    bgs = [
-        ("1x Native on Pure White (#FFFFFF)", (255, 255, 255, 255), (24, 26, 30, 255)),
-        ("1x Native on Light Gray UI (#D6DADE)", (214, 218, 222, 255), (24, 26, 30, 255)),
-        ("1x Native on RimWorld Soil/Grass (#5C5846)", (92, 88, 70, 255), (242, 240, 230, 255)),
-        ("1x Native on Dark Indoor/UI (#1C1F24)", (28, 31, 36, 255), (230, 235, 242, 255)),
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def thumb(im, size):
+    return im.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def topology(a, threshold, conn):
+    mask = a >= threshold
+    n, _ = cv2.connectedComponents(mask.astype(np.uint8), connectivity=conn)
+    m, ids, stats, _ = cv2.connectedComponentsWithStats(
+        (~mask).astype(np.uint8), connectivity=conn)
+    scale = len(a)
+    where = f"{scale} px / alpha >= {threshold} / {conn}-connected"
+    require((n-1, m-2) == (1, 3), f"{where}: unexpected number of regions {n-1}, {m-2}")
+
+    def at(x, y):
+        return int(ids[y*scale//OUT_SIZE, x*scale//OUT_SIZE])
+
+    # Count a window only at its intended location. Check both sides of the tip.
+    keys = {name: at(*xy) for name, xy in SEEDS.items()}
+    outer = at(0,0)
+    require(len({0, outer, *keys.values()}) == 5 and at(261,278) == keys["guard"],
+            f"{where}: blocked window or split guard")
+    if scale == OUT_SIZE:
+        require(at(219,208) == at(297,216) == outer, f"{where}: enclosed mount slit")
+    windows = {name: dict(bbox_xywh=stats[k,:4].tolist(), pixels=int(stats[k,4]))
+               for name, k in keys.items()}
+    return dict(foreground=n-1, enclosed=m-2, windows=windows)
+
+
+def ink_stats(im):
+    a = np.asarray(im)
+    rgb, alpha = a[:,:,:3], a[:,:,3]
+    value = rgb.max(2)
+    aa = (alpha > 0) & (alpha < 255)
+    opaque = alpha == 255
+    black = opaque & (value == 0)
+    # Four-neighbor ink path to an actual clear pixel, plus two independent
+    # Euclidean depth caps. A black stripe connected to the border still fails.
+    _, label = cv2.connectedComponents((value == 0).astype(np.uint8), connectivity=4)
+    isolated = black & ~np.isin(label, np.unique(label[alpha == 0]))
+    to_clear, to_aa = distance(alpha > 0), distance(opaque)
+    deep = (to_clear > 4) | (to_aa > 3.875)
+    luma = rgb[opaque & (value > 15)] @ [.2126, .7152, .0722]
+    yy, xx = np.indices(alpha.shape)
+    return dict(
+        bbox_ltrb_exclusive=list(im.getbbox()),
+        centroid_xy=[round(float(np.average(v, weights=alpha)), 4) for v in (xx, yy)],
+        fully_opaque=int(opaque.sum()), semi_px=int(aa.sum()),
+        trans_rgb_nonzero=int(np.count_nonzero(value[alpha == 0])),
+        semi_nonblack=int(np.count_nonzero(value[aa])),
+        opaque_black_px=int(black.sum()),
+        isolated_pure_black_px=int(isolated.sum()),
+        black_beyond_4px_from_clear=int((black & (to_clear > 4)).sum()),
+        deep_black_interior_px=int((black & deep).sum()),
+        interior_pure_black=int(((black & deep) | isolated).sum()),
+        max_black_depth_px=round(float(to_aa[black].max()), 5),
+        max_black_to_clear_px=round(float(to_clear[black].max()), 5),
+        luma_p10_p50_p90=np.round(np.percentile(luma, [10,50,90]), 4).tolist())
+
+
+def inspect_texture(im, target_path=None):
+    require(im.mode == "RGBA" and im.size == (OUT_SIZE,OUT_SIZE), "Expected 512x512 RGBA")
+    info = ink_stats(im)
+    for key in ("trans_rgb_nonzero", "semi_nonblack", "interior_pure_black"):
+        require(info[key] == 0, f"{key} = {info[key]}")
+    x, y, u, v = im.getbbox()
+    require((x,y,u,v) == (21,162,491,350), "Framing changed")
+    a = np.asarray(im)[:,:,3]
+    for name, box in CLEAR.items():
+        require(not np.asarray(im.crop(box)).any(), f"Dirty window core: {name}")
+    full = {f"alpha_ge_{t}_conn_{c}": topology(a,t,c) for t in (1,128,255) for c in (4,8)}
+    reduced = {str(n): {f"conn_{c}": topology(np.asarray(thumb(im,n))[:,:,3],128,c)
+                        for c in (4,8)} for n in SCALES}
+    file_path = Path(target_path) if target_path is not None else (HERE / SPRITE)
+    return dict(file=str(file_path), sha256=sha(file_path.read_bytes()),
+                rgba_sha256=sha(im.tobytes()), alpha_sha256=sha(a.tobytes()),
+                size=list(im.size), mode=im.mode, visible_size=[u-x,v-y],
+                margins_lrtb=[x,OUT_SIZE-u,y,OUT_SIZE-v],
+                supersampling=K, exterior_radius_px=OUTLINE, window_radius_px=LIP,
+                depth_test="4-connected ink path to alpha=0, d(alpha=0)<=4, d(alpha<255)<=3.875",
+                luma_sample="Rec.709 on sRGB bytes where alpha=255 and max(RGB)>15",
+                **info, topology=full, verified_all_zero_ltrb_exclusive=CLEAR,
+                thumbnail_filter="Pillow RGBA Lanczos, full canvas, alpha >= 128",
+                thumbnail_topology=reduced)
+
+
+DMS_TITLES = {
+    "Marksman": "精确射手步枪", "Assault": "单兵步枪", "Battle": "战斗步枪",
+    "SemiAuto": "半自动步枪", "AntiMaterial": "反器材步枪",
+}
+
+
+def reference_images(repo):
+    with (repo/"ref/manifest.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        known = {row["refPath"]:row["sha256"].lower() for row in csv.DictReader(f)}
+    paths = {"before": BEFORE, "sister": SISTER}
+    paths.update({k: f"{DMS}DMS_{k}Rifle.png" for k in DMS_TITLES})
+    images, record = {}, {}
+    for key, rel in paths.items():
+        path = repo / rel
+        digest = sha(path.read_bytes())
+        if key in DMS_TITLES:
+            require(digest == known[rel.removeprefix("ref/")], f"Reference hash mismatch: {rel}")
+        with Image.open(path) as source:
+            require(source.size == (512,512), f"Not native 512 px: {rel}")
+            images[key] = source.convert("RGBA")
+        record[key] = dict(file=rel, sha256=digest, bbox_ltrb_exclusive=images[key].getbbox(),
+                           checked_against_manifest=key in DMS_TITLES)
+    return images, record
+
+
+def comparison_stats(before, after, sister):
+    a, b = [np.asarray(im)[:,:,3] for im in (before, after)]
+    require(before.getbbox() == after.getbbox(), "Different framing")
+    mask_iou = {str(t): round(float(((a>=t) & (b>=t)).sum() /
+                                    ((a>=t) | (b>=t)).sum()), 7) for t in (1,128,255)}
+    return dict(before=ink_stats(before), sister=ink_stats(sister),
+                before_vs_refined_alpha_iou=mask_iou,
+                weighted_alpha_iou=round(float(np.minimum(a,b).sum()/np.maximum(a,b).sum()), 7))
+
+
+# Proof sheets use only the final PNGs. Every placement is checked again on disk.
+PAPER, FIELD, LIGHT = "#f3f1eb", "#dfe2e0", "#d6dade"
+INK, MUTED, RED, RULE = "#22292a", "#596460", "#a83e2d", "#b8beb9"
+M, GAP = 44, 24
+FONTS = {"cn": "msyh.ttc", "bold": "msyhbd.ttc", "mono": "consola.ttf",
+         "code": "consolab.ttf"}
+
+
+@lru_cache(None)
+def font(face, size):
+    folder = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    return ImageFont.truetype(str(folder/FONTS[face]), size)
+
+
+def soil(w, h):
+    """A low-contrast stippled *proof background*, reused byte for byte."""
+    z = np.zeros((h,w), np.int16)
+    for cell, amp in ((37,7), (13,5), (4,3), (2,2)):
+        y, x = np.indices((h//cell+2,w//cell+2), dtype=np.int64)
+        hsh = (x*73856093 ^ y*19349663 ^ (x+3)*(y+7)*83492791 ^ cell*4231)
+        v = ((hsh ^ (hsh >> 11)) % (2*amp+1) - amp).astype(np.int16)
+        z += cv2.resize(v, (w,h), interpolation=cv2.INTER_LINEAR)
+    return Image.fromarray((z[:,:,None] + (112,93,71)).astype(np.uint8))
+
+
+class Proof:
+    def __init__(self, col, height, number, title, sub):
+        self.w, self.h = M*2 + col*2 + GAP, height
+        self.xs = (M, M+col+GAP)
+        self.im = Image.new("RGB", (self.w, height), PAPER)
+        self.d = ImageDraw.Draw(self.im)
+        self.tiles = {}
+        # The two-color print mark echoes the small painted index on the bridge.
+        self.d.polygon([(M,76),(M+14,33),(M+31,33),(M+17,76)], fill=RED)
+        self.d.rectangle((M+32,62,M+45,75), fill=INK)
+        self.text(M+65,52,title,36,"bold")
+        self.text(M+65,93,sub,16,"code",MUTED)
+        self.text(self.w-M,52,f"{number:02d}  /  02",24,"code",INK,"rm")
+        self.text(self.w-M,93,"AYAME ICCT     /     LINGXING BR",16,"code",MUTED,"rm")
+        self.rule(121, INK, 2)
+
+    def text(self, x, y, msg, size=18, face="cn", color=INK, anchor="lm"):
+        self.d.text((x,y), msg, font=font(face,size), anchor=anchor, fill=color)
+
+    def rule(self, y, color=RULE, width=1):
+        self.d.line((M,y,self.w-M-1,y),fill=color,width=width)
+
+    def place(self, key, art, x, y):
+        box = (x,y,x+art.width,y+art.height)
+        require(0 <= x and 0 <= y and box[2] <= self.w and box[3] <= self.h, key)
+        bg = self.im.crop(box).convert("RGBA")
+        expected = Image.alpha_composite(bg, art).convert("RGB")
+        self.tiles[key] = box, sha(expected.tobytes())
+        self.im.paste(art, (x,y), art)
+
+    def finish(self, file, note):
+        self.rule(self.h-68,INK,2)
+        self.text(M,self.h-34,note,17,"cn",MUTED)
+        self.text(self.w-M,self.h-34,"512 × 512    /    RGBA",17,"code",INK,"rm")
+        readback = save(file,self.im)
+        boxes = {}
+        for name,(box,digest) in self.tiles.items():
+            require(sha(readback.crop(box).tobytes()) == digest, f"Changed proof tile: {name}")
+            boxes[name] = box
+        return dict(size=self.im.size, verified_pixels_ltrb_exclusive=boxes)
+
+
+DETAILS = (
+    ("棕铜瞄具与悬臂镜座", (154,156,362,228)),
+    ("提把长窗与红白微标", (178,212,386,269)),
+    ("护木三槽、枪带环与短制退器", (286,211,494,277)),
+    ("贴腮、防滑垫与三格直弹匣", (10,212,218,356)),
+    ("扳机护圈、主握把与前握把", (159,242,367,347)),
+)
+
+
+def comparison(before, after):
+    col, panel = 832, 266
+    height = 812 + sum(58 + (v-y)*4 for _,(_,y,_,v) in DETAILS) + 94
+    s = Proof(col,height,1,"凌星 BR    原版与细化版","BEFORE  /  AFTER      ·      NATIVE SIZE     +     THUMBNAILS     +     4× DETAILS")
+    art = (before,after)
+    labels = ("BEFORE","AFTER")
+    colors = (MUTED,RED)
+    for j,x in enumerate(s.xs):
+        s.text(x,153,labels[j],23,"code",colors[j])
+        s.text(x+98,152,("现行原版","细化版")[j],21,"bold",INK)
+        s.text(x+col,153,Path((BEFORE,SPRITE)[j]).name,17,"mono",MUTED,"rm")
+    for row, bg in enumerate((Image.new("RGB",(col,panel),LIGHT), soil(col,panel))):
+        y = 182 + row*(panel+14)
+        fg = (MUTED,"#fff4db")[row]
+        for j,x in enumerate(s.xs):
+            s.im.paste(bg,(x,y))
+            s.text(x+20,y+23,("浅色界面","模拟泥地")[row],16,"bold",fg)
+            s.text(x+526,y+24,"1 : 1",17,"code",fg,"rm")
+            s.d.line((x+545,y+19,x+545,y+panel-20), fill=("#acb4b5","#99856e")[row])
+            # Keep all 512 columns. Remove only unused transparent rows.
+            s.place(f"{labels[j]}_{row}_native",art[j].crop((0,152,512,360)), x+17,y+43)
+            for n,cy in zip(SCALES,(56,141,215)):
+                reduced = thumb(art[j],n)
+                _,t,_,b = reduced.getbbox()
+                s.text(x+574,y+cy,f"{n:3d} px",17,"code",fg)
+                s.place(f"{labels[j]}_{row}_{n}",reduced.crop((0,t,n,b)),
+                        x+732-n//2,y+cy+t-n//2)
+
+    s.rule(762, INK, 2)
+    s.text(M,795,"局部对照",25,"bold")
+    s.text(M+126,796,"4×",27,"code",RED)
+    s.text(s.w-M,795,"两版取景相同，按最近邻放大。右侧标注原图像素范围。",17,"cn",MUTED,"rm")
+    y = 812
+    for i,(title,box) in enumerate(DETAILS,1):
+        left,top,right,bottom = box
+        h = (bottom-top)*4
+        s.text(M,y+31,f"{i:02d}",18,"code",RED)
+        s.text(M+39,y+30,title,19,"bold")
+        s.text(M+col-2,y+31,"BEFORE",17,"code",MUTED,"rm")
+        s.text(s.xs[1],y+31,"AFTER",17,"code",RED)
+        s.text(s.w-M,y+31,f"X  {left:03d}–{right-1:03d}      Y  {top:03d}–{bottom-1:03d}",
+               16,"mono",MUTED,"rm")
+        y += 58
+        for j,x in enumerate(s.xs):
+            crop = art[j].crop(box)
+            zoom = crop.resize((crop.width*4,h), Image.Resampling.NEAREST)
+            s.im.paste(FIELD,(x,y,x+col,y+h))
+            s.place(f"{labels[j]}_4x_{i}",zoom,x+(col-zoom.width)//2,y)
+        y += h
+    result = s.finish(COMPARE,"缩略图按完整画布缩放。浅色界面和泥地均为离线校样背景。")
+    result["details_ltrb_exclusive"] = dict(DETAILS)
+    return result
+
+
+def lineup(images):
+    col, row = 578, 260
+    s = Proof(col,1272,2,"凌星、凌月与 DMS 步枪","FAMILY     /     DMS CORE 1.7      ·      1 : 1    NATIVE PIXELS")
+    items = [
+        ("before", "凌星 BR  ·  现行原版", Path(BEFORE).name),
+        ("after", "凌星 BR  ·  细化版", Path(SPRITE).name),
+        ("sister", "凌月  ·  凌云双色", Path(SISTER).name),
+        *((key,title,f"DMS_{key}Rifle.png") for key,title in DMS_TITLES.items()),
     ]
-    crop_lx = lingxing.crop(lingxing.getbbox())
-    panel_w = 766
-    panel_h = 224
-    for idx, (lbl, bg_col, txt_col) in enumerate(bgs):
-        col = idx % 2
-        row = idx // 2
-        x0 = 24 + col * (panel_w + 20)
-        y0 = 46 + row * (panel_h + 14)
-        d.rounded_rectangle([x0, y0, x0 + panel_w, y0 + panel_h], radius=6, fill=bg_col, outline=(96, 102, 112, 255))
-        d.text((x0 + 12, y0 + 8), lbl, fill=txt_col)
-        px = x0 + (panel_w - crop_lx.width) // 2
-        py = y0 + 26 + (panel_h - 32 - crop_lx.height) // 2
-        sheet.alpha_composite(crop_lx, (px, py))
-
-    # Row 2: Exact 4x Nearest-Neighbor Magnified Detail Callouts (90x54 sub-boxes -> 360x216 @ 4x)
-    y_zoom = 532
-    zoom_specs = [
-        ("4x Zoom: Burnt-Bronze LPVO & High Mount", (208, 164, 298, 218)),
-        ("4x Zoom: Hollow Carry-Rail & Sling D-Ring", (292, 216, 382, 270)),
-        ("4x Zoom: Short Barrel & 2-Chamber Brake", (400, 226, 490, 280)),
-        ("4x Zoom: Cheek Saddle & Waffle Magazine", (104, 234, 194, 288)),
-    ]
-    zw = 374
-    zh = 256
-    for idx, (title, box) in enumerate(zoom_specs):
-        zx0 = 24 + idx * (zw + 18)
-        d.rounded_rectangle([zx0, y_zoom, zx0 + zw, y_zoom + zh], radius=6, fill=(74, 78, 86, 255), outline=(112, 118, 128, 255))
-        d.rectangle([zx0 + zw // 2, y_zoom + 26, zx0 + zw - 2, y_zoom + zh - 2], fill=(212, 216, 222, 255))
-        d.text((zx0 + 10, y_zoom + 7), title, fill=(240, 244, 250, 255))
-        sub = lingxing.crop(box)
-        z_im = sub.resize((sub.width * 4, sub.height * 4), Image.Resampling.NEAREST)
-        sheet.alpha_composite(z_im, (zx0 + (zw - z_im.width) // 2, y_zoom + 28 + (zh - 32 - z_im.height) // 2))
-
-    # Row 3: Side-by-Side 512x512 Canvas & In-Game Thumbnail Comparison with CSLR4.png (& DMS Bullpup)
-    y_cmp = 806
-    cmp_h = 314
-    d.rounded_rectangle([24, y_cmp, 1020, y_cmp + cmp_h], radius=6, fill=(208, 212, 218, 255), outline=(100, 106, 116, 255))
-    d.text(
-        (36, y_cmp + 8),
-        "Aligned 512x512 Canvas Volume & Centering Comparison (Red Box = Full 512 Canvas, Crosshair = 256,256)",
-        fill=(20, 22, 26, 255),
-    )
-
-    cmp_items = [("LingxingBR.png (512x512)", lingxing)]
-    if cslr4 is not None:
-        cmp_items.append(("CSLR4.png (512x512, Sniper Ref)", cslr4))
-    if dms_ash is not None:
-        cmp_items.append(("DMS_ASh12.png (512x512, Bullpup Ref)", dms_ash))
-
-    box_s = 264
-    slot_w = 980 // len(cmp_items)
-    for i, (lbl, im) in enumerate(cmp_items):
-        bx = 34 + i * slot_w + (slot_w - box_s) // 2
-        by = y_cmp + 36
-        d.rectangle([bx + box_s // 2, by, bx + box_s, by + box_s], fill=(88, 84, 68, 255))
-        d.rectangle([bx, by, bx + box_s, by + box_s], outline=(190, 64, 64, 220), width=1)
-        d.line([(bx, by + box_s // 2), (bx + box_s, by + box_s // 2)], fill=(180, 70, 70, 130), width=1)
-        d.line([(bx + box_s // 2, by), (bx + box_s // 2, by + box_s)], fill=(180, 70, 70, 130), width=1)
-        th = im.resize((box_s, box_s), Image.Resampling.LANCZOS)
-        sheet.alpha_composite(th, (bx, by))
-        d.text((bx + 4, by + box_s + 4), lbl, fill=(22, 24, 28, 255))
-
-    # Right block: True RimWorld In-Game Pawn/Ground Zoom Sizes (136px, 92px, 64px)
-    d.rounded_rectangle([1038, y_cmp, 1576, y_cmp + cmp_h], radius=6, fill=(84, 90, 68, 255), outline=(110, 116, 94, 255))
-    d.text((1052, y_cmp + 8), "RimWorld In-Game Zoom Readability Test (Lingxing vs CSLR4)", fill=(242, 240, 228, 255))
-
-    scales = [("Close Zoom (136px)", 136, 40), ("Normal Zoom (92px)", 92, 156), ("Far / UI Icon (64px)", 64, 238)]
-    for lbl, px_s, dy in scales:
-        ry = y_cmp + dy
-        d.text((1054, ry + 10), lbl, fill=(236, 234, 222, 255))
-        lx_s = lingxing.resize((px_s, px_s), Image.Resampling.LANCZOS)
-        lx_c = lx_s.crop(lx_s.getbbox())
-        sheet.alpha_composite(lx_c, (1228, ry + max(0, (56 - lx_c.height) // 2)))
-        if cslr4 is not None:
-            cs_s = cslr4.resize((px_s, px_s), Image.Resampling.LANCZOS)
-            cs_c = cs_s.crop(cs_s.getbbox())
-            sheet.alpha_composite(cs_c, (1392, ry + max(0, (56 - cs_c.height) // 2)))
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    sheet.convert("RGB").save(out_path, format="PNG")
+    for i,(key,title,file) in enumerate(items):
+        r,c = divmod(i,2)
+        x,y = s.xs[c], 139+r*row
+        s.text(x,y+17,f"{i+1:02d}",17,"code",RED)
+        s.text(x+37,y+16,title,20,"bold",RED if key=="after" else INK)
+        s.text(x+col,y+17,file,15,"mono",MUTED,"rm")
+        s.im.paste(FIELD,(x,y+43,x+col,y+250))
+        im = images[key]
+        _,t,_,b = im.getbbox()
+        # No per-model scaling, horizontal shifts, or changes of contrast.
+        s.place(file,im.crop((0,t,512,b)),x+(col-512)//2,y+146-(b-t)//2)
+    return s.finish(LINEUP,"原图均保留横向 512 像素，仅裁去上下透明空白。DMS 原图归 AOBA 等作者所有，仅供本地对照。")
 
 
-def save_png(im: Image.Image, path: Path) -> str:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    im.save(path, format="PNG")
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def verify(repo, references, stats, sheets):
+    """Two complete clean builds and two stand-alone clean builds, all local."""
+    files = (SPRITE, METRICS, COMPARE, LINEUP)
+    original = {name: (HERE/name).read_bytes() for name in files}
+    digests = {name: sha(data) for name,data in original.items()}
+    runs = []
+    for mode, seed in (("full",11), ("full",37), ("textures-only",83), ("textures-only",109)):
+        with tempfile.TemporaryDirectory(dir=HERE, prefix=".check-") as temp:
+            stage = Path(temp).resolve()
+            require(stage.parent == HERE and stage == Path(temp), "Invalid scratch path")
+            entry = stage / Path(__file__).name
+            shutil.copyfile(__file__,entry)
+            require(list(stage.iterdir()) == [entry], "Verification must start from the script alone")
+            args = (["--textures-only"] if mode == "textures-only" else ["--repo",str(repo)])
+            env = dict(os.environ, PYTHONHASHSEED=str(seed), TEMP=temp, TMP=temp)
+            subprocess.run([sys.executable, "-B", entry.name, *args], check=True,
+                           cwd=stage, env=env, stdout=subprocess.PIPE)
+            names = files[:2] if mode == "textures-only" else files
+            emitted = {p.relative_to(stage).as_posix() for p in stage.rglob("*")
+                       if p.is_file() and p != entry}
+            require(emitted == set(names), f"Unexpected output set: {emitted}")
+            actual = {}
+            for name in names:
+                data = (stage/name).read_bytes()
+                actual[name] = sha(data)
+                require(data == original[name] and actual[name] == digests[name],
+                        f"{mode} {seed}: byte mismatch in {name}")
+            runs.append(dict(mode=mode, pythonhashseed=seed, sha256=actual, byte_identical=True))
+    return dict(all_match=True, independent_full_runs=2, independent_textures_only_runs=2,
+                clean_start="fresh subdirectory of the draft containing only the script",
+                environment=dict(python=sys.version.split()[0], numpy=np.__version__,
+                                 pillow=Image.__version__, opencv=cv2.__version__),
+                script_sha256=sha(Path(__file__).read_bytes()), sha256=digests,
+                runs=runs, reference_files=references, comparison=stats, sheet_readback=sheets)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate deterministic LingxingBR RimWorld weapon texture.")
-    parser.add_argument("--out", type=Path, default=WEAPON_OUT, help="Output weapon PNG path")
-    parser.add_argument("--preview", type=Path, default=DEFAULT_PREVIEW_OUT, help="Output preview sheet PNG path")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--out", type=Path, default=None,
+                        help="Output PNG path (default: Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png)")
     args = parser.parse_args()
-
-    weapon = build_lingxing_br()
-    report = inspect_texture("LingxingBR", weapon)
-    report["sha256"] = save_png(weapon, args.out)
-    report["path"] = str(args.out)
-
-    build_preview_sheet(weapon, args.preview)
-    report["preview_path"] = str(args.preview)
-
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    repo = HERE.parents[1]
+    out_path = args.out.resolve() if args.out else (repo / BEFORE)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img = build_lingxing_br()
+    img.save(out_path, "PNG", compress_level=9, optimize=False)
+    metrics = inspect_texture(img, out_path)
+    print(out_path, metrics["sha256"])
 
 
 if __name__ == "__main__":
