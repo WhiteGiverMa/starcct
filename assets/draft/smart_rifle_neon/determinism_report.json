@@ -1,0 +1,20 @@
+{
+  "all_byte_identical": true,
+  "files": {
+    "SmartRifle_SandShow.png": {
+      "run1_sha256": "a2f22496c6afbeb9308e26b8f00cae3db005ab1a773b93ce9f40d88fda1c2a6f",
+      "run2_sha256": "a2f22496c6afbeb9308e26b8f00cae3db005ab1a773b93ce9f40d88fda1c2a6f",
+      "byte_identical": true
+    },
+    "SmartRifle_TacticalBlack.png": {
+      "run1_sha256": "19f2b6a09c003a18327e3ab8aa0190a0cb1264443af6b8cc4e0c6b22761b2b3c",
+      "run2_sha256": "19f2b6a09c003a18327e3ab8aa0190a0cb1264443af6b8cc4e0c6b22761b2b3c",
+      "byte_identical": true
+    },
+    "SmartRifle_FieldCamo.png": {
+      "run1_sha256": "e2e6dce8af1963b044ab822fd0ee86fcbda6167c6870e97acee8204c8e404182",
+      "run2_sha256": "e2e6dce8af1963b044ab822fd0ee86fcbda6167c6870e97acee8204c8e404182",
+      "byte_identical": true
+    }
+  }
+}

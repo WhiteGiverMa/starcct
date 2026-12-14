@@ -1,0 +1,91 @@
+{
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "opencv": "5.1.0",
+  "generator_sha256": "70647416bfb16b300e77a67a75cec3cc3b075acd92a03b2ae08da6bca0b4dd9f",
+  "two_fresh_python_processes": true,
+  "python_hash_seeds": [
+    137,
+    917
+  ],
+  "method": "Compare PNG and JSON files byte for byte and compare SHA-256 digests.",
+  "reference_sha256": {
+    "near/smart_rifle_cctv_0095s.png": "44a03c7f621f7f5766aa771975d04c51de8f28f2989377557334a58e33ffb0d4",
+    "held/03_nextgen_smart_rifle_handheld_scale.png": "5e78cc7a2943ab9f6438be803d3a02ed06a0f2a47d1699d1683f7d0bd0e6bff7",
+    "booth/04_smart_rifles_booth_overview.png": "7df50037d730f7241fc79479e46be954310436e00bd8302b472ced972187ac54",
+    "v1/SmartRifle_Astra_Sand.png": "83bc189f5ebfdadc0a44450d4d7d862a31618a69df044224f020e4bc4bcdd383",
+    "ling/LingxingBR.png": "26cb8342de4f789df1e58bcccb26092b99ef76ca87465a011a91342ea2d05c39",
+    "cslr/CSLR4.png": "9ba28ccc007d24587e0d69bb495d841aa8a51518ca3c924647cd00f6fa566126",
+    "Sand/SmartRifle_SandShow.png": "a2f22496c6afbeb9308e26b8f00cae3db005ab1a773b93ce9f40d88fda1c2a6f",
+    "Iron/SmartRifle_TacticalBlack.png": "19f2b6a09c003a18327e3ab8aa0190a0cb1264443af6b8cc4e0c6b22761b2b3c",
+    "Olive/SmartRifle_FieldCamo.png": "e2e6dce8af1963b044ab822fd0ee86fcbda6167c6870e97acee8204c8e404182"
+  },
+  "files": {
+    "final/SmartRifle_Astra_Sand.png": {
+      "run1_sha256": "eb88de5bb59e0b0af03c107718f0047c697080b7d05f7399a225778eb19f9d54",
+      "run2_sha256": "eb88de5bb59e0b0af03c107718f0047c697080b7d05f7399a225778eb19f9d54",
+      "bytes": 56352,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "final/SmartRifle_Astra_Iron.png": {
+      "run1_sha256": "e156f7885f5ebb9eb8beef38f509f52ede1f561fc778370b51be200086e247f3",
+      "run2_sha256": "e156f7885f5ebb9eb8beef38f509f52ede1f561fc778370b51be200086e247f3",
+      "bytes": 52378,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "final/SmartRifle_Astra_Olive.png": {
+      "run1_sha256": "db7ded2d025e1328636cf65b2dd6d0fd6b231b60698f2c1898af72fc30eef72d",
+      "run2_sha256": "db7ded2d025e1328636cf65b2dd6d0fd6b231b60698f2c1898af72fc30eef72d",
+      "bytes": 55653,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "texture_metrics.json": {
+      "run1_sha256": "745ba9687ec569c0156b10583a3207129857d5963c5671dcb93a64c83bd3ec37",
+      "run2_sha256": "745ba9687ec569c0156b10583a3207129857d5963c5671dcb93a64c83bd3ec37",
+      "bytes": 5083,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "Astra_Showcase.png": {
+      "run1_sha256": "0bc152594112f277a162eaf9d3f2f8420d5e4ad7bf1317f9fc90c9b2bcacfa5b",
+      "run2_sha256": "0bc152594112f277a162eaf9d3f2f8420d5e4ad7bf1317f9fc90c9b2bcacfa5b",
+      "bytes": 950401,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "Astra_Details.png": {
+      "run1_sha256": "2caec8dc5046d936a99e141ca2ad370dbffb4d6986e39e07acc96747dfd8ff23",
+      "run2_sha256": "2caec8dc5046d936a99e141ca2ad370dbffb4d6986e39e07acc96747dfd8ff23",
+      "bytes": 1187286,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "Astra_SideBySide.png": {
+      "run1_sha256": "50f66a593b31fd98ccf6e1fe591eacb2d957638ad249ee2053d1c66cf3e5f134",
+      "run2_sha256": "50f66a593b31fd98ccf6e1fe591eacb2d957638ad249ee2053d1c66cf3e5f134",
+      "bytes": 863245,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "Astra_v1_vs_v2_Ortho.png": {
+      "run1_sha256": "8f9bf34f02382d4c74bd56d7c691eaa40799a68a1448d71741ece2af06e5de63",
+      "run2_sha256": "8f9bf34f02382d4c74bd56d7c691eaa40799a68a1448d71741ece2af06e5de63",
+      "bytes": 437275,
+      "byte_identical": true,
+      "sha256_equal": true
+    },
+    "Astra_v2_vs_Neon_v3_PK.png": {
+      "run1_sha256": "d0af54446e46d59719761ecf214448075ba6ac6570a5aa0ca09c6bcac2b0a582",
+      "run2_sha256": "d0af54446e46d59719761ecf214448075ba6ac6570a5aa0ca09c6bcac2b0a582",
+      "bytes": 1056932,
+      "byte_identical": true,
+      "sha256_equal": true
+    }
+  },
+  "all_byte_identical": true,
+  "all_sha256_equal": true
+}

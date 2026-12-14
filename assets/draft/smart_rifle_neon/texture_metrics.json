@@ -1,0 +1,137 @@
+{
+  "SmartRifle_SandShow.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      20,
+      165,
+      493,
+      347
+    ],
+    "bbox_wh": [
+      474,
+      183
+    ],
+    "aspect_ratio": 2.59,
+    "center_xy": [
+      256.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9258,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3067,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      55,
+      58,
+      61
+    ],
+    "rgb_p50": [
+      192,
+      182,
+      162
+    ],
+    "rgb_p90": [
+      231,
+      219,
+      195
+    ],
+    "sha256": "a2f22496c6afbeb9308e26b8f00cae3db005ab1a773b93ce9f40d88fda1c2a6f",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\smart_rifle_neon\\final\\SmartRifle_SandShow.png"
+  },
+  "SmartRifle_TacticalBlack.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      20,
+      165,
+      493,
+      347
+    ],
+    "bbox_wh": [
+      474,
+      183
+    ],
+    "aspect_ratio": 2.59,
+    "center_xy": [
+      256.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9258,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3067,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      51,
+      55,
+      60
+    ],
+    "rgb_p50": [
+      84,
+      89,
+      97
+    ],
+    "rgb_p90": [
+      120,
+      125,
+      129
+    ],
+    "sha256": "19f2b6a09c003a18327e3ab8aa0190a0cb1264443af6b8cc4e0c6b22761b2b3c",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\smart_rifle_neon\\final\\SmartRifle_TacticalBlack.png"
+  },
+  "SmartRifle_FieldCamo.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      20,
+      165,
+      493,
+      347
+    ],
+    "bbox_wh": [
+      474,
+      183
+    ],
+    "aspect_ratio": 2.59,
+    "center_xy": [
+      256.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9258,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3067,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      49,
+      54,
+      49
+    ],
+    "rgb_p50": [
+      82,
+      92,
+      68
+    ],
+    "rgb_p90": [
+      110,
+      120,
+      90
+    ],
+    "sha256": "e2e6dce8af1963b044ab822fd0ee86fcbda6167c6870e97acee8204c8e404182",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\smart_rifle_neon\\final\\SmartRifle_FieldCamo.png"
+  }
+}

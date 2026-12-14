@@ -1,0 +1,742 @@
+[
+  {
+    "label": "Core: DMS_GateKeeper (UI)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_GateKeeper.png",
+    "size": [
+      320,
+      320
+    ],
+    "bbox": [
+      64,
+      12,
+      255,
+      266
+    ],
+    "bbox_wh": [
+      192,
+      255
+    ],
+    "fill_w": 0.6,
+    "fill_h": 0.797,
+    "orient": "VERT",
+    "dark_ratio": 0.132,
+    "rgb_p10": [
+      57,
+      57,
+      57
+    ],
+    "rgb_p50": [
+      89,
+      89,
+      89
+    ],
+    "rgb_p90": [
+      130,
+      130,
+      130
+    ]
+  },
+  {
+    "label": "Core: DMS_Gun_GateKeeper (TurretTop)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_GateKeeper.png",
+    "size": [
+      448,
+      448
+    ],
+    "bbox": [
+      106,
+      132,
+      431,
+      298
+    ],
+    "bbox_wh": [
+      326,
+      167
+    ],
+    "fill_w": 0.728,
+    "fill_h": 0.373,
+    "orient": "HORIZ",
+    "dark_ratio": 0.16,
+    "rgb_p10": [
+      63,
+      63,
+      63
+    ],
+    "rgb_p50": [
+      117,
+      117,
+      117
+    ],
+    "rgb_p90": [
+      167,
+      167,
+      167
+    ]
+  },
+  {
+    "label": "Core: DMS_Gun_CIDS (TurretTop)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_CIDS.png",
+    "size": [
+      256,
+      256
+    ],
+    "bbox": [
+      58,
+      70,
+      241,
+      184
+    ],
+    "bbox_wh": [
+      184,
+      115
+    ],
+    "fill_w": 0.719,
+    "fill_h": 0.449,
+    "orient": "HORIZ",
+    "dark_ratio": 0.37,
+    "rgb_p10": [
+      51,
+      51,
+      51
+    ],
+    "rgb_p50": [
+      71,
+      71,
+      71
+    ],
+    "rgb_p90": [
+      72,
+      72,
+      72
+    ]
+  },
+  {
+    "label": "Core: DMS_Gun_Tunguska (TurretTop)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_Tunguska.png",
+    "size": [
+      256,
+      256
+    ],
+    "bbox": [
+      17,
+      44,
+      237,
+      211
+    ],
+    "bbox_wh": [
+      221,
+      168
+    ],
+    "fill_w": 0.863,
+    "fill_h": 0.656,
+    "orient": "HORIZ",
+    "dark_ratio": 0.147,
+    "rgb_p10": [
+      58,
+      58,
+      58
+    ],
+    "rgb_p50": [
+      103,
+      103,
+      103
+    ],
+    "rgb_p90": [
+      178,
+      178,
+      178
+    ]
+  },
+  {
+    "label": "Core: DMS_Gun_Kord (TurretTop)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_Kord.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      139,
+      149,
+      482,
+      360
+    ],
+    "bbox_wh": [
+      344,
+      212
+    ],
+    "fill_w": 0.672,
+    "fill_h": 0.414,
+    "orient": "HORIZ",
+    "dark_ratio": 0.248,
+    "rgb_p10": [
+      47,
+      47,
+      47
+    ],
+    "rgb_p50": [
+      90,
+      90,
+      89
+    ],
+    "rgb_p90": [
+      117,
+      117,
+      117
+    ]
+  },
+  {
+    "label": "Core: DMS_Gun_HMG (TurretTop)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_HMG.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      155,
+      208,
+      443,
+      317
+    ],
+    "bbox_wh": [
+      289,
+      110
+    ],
+    "fill_w": 0.564,
+    "fill_h": 0.215,
+    "orient": "HORIZ",
+    "dark_ratio": 0.528,
+    "rgb_p10": [
+      35,
+      35,
+      35
+    ],
+    "rgb_p50": [
+      51,
+      51,
+      51
+    ],
+    "rgb_p90": [
+      94,
+      94,
+      94
+    ]
+  },
+  {
+    "label": "Exp: DMS_Gun_Vulcan_WingBack",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3689879335\\1.7\\Textures\\Things\\Turrets\\DMS_Gun_Vulcan_WingBack.png",
+    "size": [
+      768,
+      768
+    ],
+    "bbox": [
+      215,
+      268,
+      758,
+      499
+    ],
+    "bbox_wh": [
+      544,
+      232
+    ],
+    "fill_w": 0.708,
+    "fill_h": 0.302,
+    "orient": "HORIZ",
+    "dark_ratio": 0.266,
+    "rgb_p10": [
+      63,
+      63,
+      63
+    ],
+    "rgb_p50": [
+      92,
+      92,
+      92
+    ],
+    "rgb_p90": [
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "label": "Syn: DMS_Gun_GAU19_Mounted",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3835512735\\Textures\\Things\\Turrets\\DMS_Gun_GAU19_Mounted.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      58,
+      202,
+      458,
+      321
+    ],
+    "bbox_wh": [
+      401,
+      120
+    ],
+    "fill_w": 0.783,
+    "fill_h": 0.234,
+    "orient": "HORIZ",
+    "dark_ratio": 0.332,
+    "rgb_p10": [
+      67,
+      67,
+      67
+    ],
+    "rgb_p50": [
+      91,
+      91,
+      91
+    ],
+    "rgb_p90": [
+      108,
+      108,
+      108
+    ]
+  },
+  {
+    "label": "Core: DMS_Weapon_GAU19 (3-brl 12.7)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_Weapon_GAU19.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      111,
+      202,
+      511,
+      377
+    ],
+    "bbox_wh": [
+      401,
+      176
+    ],
+    "fill_w": 0.783,
+    "fill_h": 0.344,
+    "orient": "HORIZ",
+    "dark_ratio": 0.285,
+    "rgb_p10": [
+      67,
+      67,
+      67
+    ],
+    "rgb_p50": [
+      94,
+      94,
+      90
+    ],
+    "rgb_p90": [
+      108,
+      110,
+      106
+    ]
+  },
+  {
+    "label": "Core: DMS_Weapon_M61Vulcan",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_Weapon_M61Vulcan.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      85,
+      118,
+      509,
+      371
+    ],
+    "bbox_wh": [
+      425,
+      254
+    ],
+    "fill_w": 0.83,
+    "fill_h": 0.496,
+    "orient": "HORIZ",
+    "dark_ratio": 0.249,
+    "rgb_p10": [
+      63,
+      63,
+      63
+    ],
+    "rgb_p50": [
+      95,
+      95,
+      95
+    ],
+    "rgb_p90": [
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "label": "Core: DMS_Weapon_M61Vulcan_B",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_Weapon_M61Vulcan_B.png",
+    "size": [
+      640,
+      640
+    ],
+    "bbox": [
+      86,
+      253,
+      638,
+      552
+    ],
+    "bbox_wh": [
+      553,
+      300
+    ],
+    "fill_w": 0.864,
+    "fill_h": 0.469,
+    "orient": "HORIZ",
+    "dark_ratio": 0.235,
+    "rgb_p10": [
+      52,
+      53,
+      51
+    ],
+    "rgb_p50": [
+      74,
+      75,
+      74
+    ],
+    "rgb_p90": [
+      97,
+      98,
+      95
+    ]
+  },
+  {
+    "label": "Core: DMS_Weapon_GAU8",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_Weapon_GAU8.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      6,
+      424,
+      1015,
+      804
+    ],
+    "bbox_wh": [
+      1010,
+      381
+    ],
+    "fill_w": 0.986,
+    "fill_h": 0.372,
+    "orient": "HORIZ",
+    "dark_ratio": 0.227,
+    "rgb_p10": [
+      63,
+      63,
+      60
+    ],
+    "rgb_p50": [
+      80,
+      81,
+      74
+    ],
+    "rgb_p90": [
+      97,
+      99,
+      97
+    ]
+  },
+  {
+    "label": "Core: DMS_Mech_HMG",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_Mech_HMG.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      60,
+      228,
+      502,
+      367
+    ],
+    "bbox_wh": [
+      443,
+      140
+    ],
+    "fill_w": 0.865,
+    "fill_h": 0.273,
+    "orient": "HORIZ",
+    "dark_ratio": 0.396,
+    "rgb_p10": [
+      56,
+      57,
+      57
+    ],
+    "rgb_p50": [
+      66,
+      67,
+      67
+    ],
+    "rgb_p90": [
+      98,
+      99,
+      99
+    ]
+  },
+  {
+    "label": "Core: DMS_HeavyMachineGun",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3819799478\\1.7\\Textures\\Things\\Weapons\\DMS_HeavyMachineGun.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      228,
+      503,
+      387
+    ],
+    "bbox_wh": [
+      492,
+      160
+    ],
+    "fill_w": 0.961,
+    "fill_h": 0.312,
+    "orient": "HORIZ",
+    "dark_ratio": 0.424,
+    "rgb_p10": [
+      56,
+      57,
+      57
+    ],
+    "rgb_p50": [
+      66,
+      67,
+      66
+    ],
+    "rgb_p90": [
+      98,
+      99,
+      99
+    ]
+  },
+  {
+    "label": "AC: DMS_Weapon_KPV (14.5mm)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3469398006\\Textures\\Things\\Weapons\\DMS_Weapon_KPV.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      25,
+      203,
+      504,
+      336
+    ],
+    "bbox_wh": [
+      480,
+      134
+    ],
+    "fill_w": 0.938,
+    "fill_h": 0.262,
+    "orient": "HORIZ",
+    "dark_ratio": 0.387,
+    "rgb_p10": [
+      54,
+      54,
+      54
+    ],
+    "rgb_p50": [
+      71,
+      71,
+      66
+    ],
+    "rgb_p90": [
+      97,
+      96,
+      93
+    ]
+  },
+  {
+    "label": "AC: DMS_Weapon_YAKB (Rotary 12.7)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3469398006\\Textures\\Things\\Weapons\\DMS_Weapon_YAKB.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      113,
+      204,
+      511,
+      304
+    ],
+    "bbox_wh": [
+      399,
+      101
+    ],
+    "fill_w": 0.779,
+    "fill_h": 0.197,
+    "orient": "HORIZ",
+    "dark_ratio": 0.279,
+    "rgb_p10": [
+      44,
+      44,
+      44
+    ],
+    "rgb_p50": [
+      61,
+      61,
+      61
+    ],
+    "rgb_p90": [
+      80,
+      80,
+      80
+    ]
+  },
+  {
+    "label": "AC: DMS_Weapon_Gsh30_6 (Rotary 30)",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3469398006\\Textures\\Things\\Weapons\\DMS_Weapon_Gsh30_6.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      17,
+      457,
+      1023,
+      760
+    ],
+    "bbox_wh": [
+      1007,
+      304
+    ],
+    "fill_w": 0.983,
+    "fill_h": 0.297,
+    "orient": "HORIZ",
+    "dark_ratio": 0.215,
+    "rgb_p10": [
+      64,
+      64,
+      64
+    ],
+    "rgb_p50": [
+      87,
+      90,
+      90
+    ],
+    "rgb_p90": [
+      111,
+      115,
+      117
+    ]
+  },
+  {
+    "label": "AC: DMS_Weapon_Kord",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3469398006\\Textures\\Things\\Weapons\\DMS_Weapon_Kord.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      22,
+      216,
+      511,
+      374
+    ],
+    "bbox_wh": [
+      490,
+      159
+    ],
+    "fill_w": 0.957,
+    "fill_h": 0.311,
+    "orient": "HORIZ",
+    "dark_ratio": 0.346,
+    "rgb_p10": [
+      50,
+      50,
+      50
+    ],
+    "rgb_p50": [
+      76,
+      77,
+      66
+    ],
+    "rgb_p90": [
+      94,
+      94,
+      77
+    ]
+  },
+  {
+    "label": "Exp: DMS_TurretGun_Vulcan",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3689879335\\1.7\\Textures\\Things\\Weapons\\DMS_TurretGun_Vulcan.png",
+    "size": [
+      768,
+      768
+    ],
+    "bbox": [
+      215,
+      268,
+      758,
+      499
+    ],
+    "bbox_wh": [
+      544,
+      232
+    ],
+    "fill_w": 0.708,
+    "fill_h": 0.302,
+    "orient": "HORIZ",
+    "dark_ratio": 0.266,
+    "rgb_p10": [
+      63,
+      63,
+      63
+    ],
+    "rgb_p50": [
+      92,
+      92,
+      92
+    ],
+    "rgb_p90": [
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "label": "Legion: AutomatroidHMG",
+    "path": "A:\\SteamLibrary\\steamapps\\workshop\\content\\294100\\3666117000\\Content\\Textures\\Weapons\\DMSL_Weapon_AutomatroidHeavyMachineGun\\DMSL_Weapon_AutomatroidHeavyMachineGun.png",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      17,
+      239,
+      497,
+      331
+    ],
+    "bbox_wh": [
+      481,
+      93
+    ],
+    "fill_w": 0.939,
+    "fill_h": 0.182,
+    "orient": "HORIZ",
+    "dark_ratio": 0.356,
+    "rgb_p10": [
+      50,
+      50,
+      49
+    ],
+    "rgb_p50": [
+      80,
+      82,
+      76
+    ],
+    "rgb_p90": [
+      112,
+      108,
+      103
+    ]
+  }
+]
