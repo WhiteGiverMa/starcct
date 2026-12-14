@@ -7,7 +7,7 @@
     <possessionCount>10</possessionCount>
     <graphicData>
       <texPath>Things/Item/Resource/PlasticGranule</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>AyameICCT.Graphic_StackCountRandom</graphicClass>
       <drawSize>0.90</drawSize>
     </graphicData>
     <stackLimit>500</stackLimit>
@@ -31,7 +31,7 @@
     <possessionCount>10</possessionCount>
     <graphicData>
       <texPath>Things/Item/Resource/PlasticSheet</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>AyameICCT.Graphic_StackCountRandom</graphicClass>
       <drawSize>0.90</drawSize>
     </graphicData>
     <stackLimit>320</stackLimit>
