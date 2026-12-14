@@ -11,10 +11,10 @@
 
 ## 1. 作者固定规格（不可改动）
 
-| 物品 | 每个质量 kg | 每个市场价值 银 | stackLimit |
-|---|---:|---:|---:|
-| PlasticGranule（粒） | 0.001 | 0.01 | 1500 |
-| PlasticSheet（片） | 0.005 | 0.05 | 500 |
+| 物品                 | 每个质量 kg | 每个市场价值 银 | stackLimit |
+| -------------------- | ----------: | --------------: | ---------: |
+| PlasticGranule（粒） |       0.001 |            0.01 |       1500 |
+| PlasticSheet（片）   |       0.005 |            0.05 |        500 |
 
 严格 `5 粒 = 1 片`，转换不损耗质量或名义市场价值。作者指定的外购惩罚基准为 0.5 银/个，本设计仅用 0.5 银/片检验合成成本，不验证或设计交易机制。
 
@@ -24,18 +24,18 @@
 
 ### 2.1 原料与产物
 
-| 对象 | XML 实证值 | file:line |
-|---|---|---|
-| Chemfuel | MarketValue 2.3；Mass 0.05；stackLimit 150 | `ThingDefs_Items/Items_Resource_Manufactured.xml:211,221,226-227` |
-| Neutroamine | MarketValue 6；Mass 0.02；stackLimit 150 | `ThingDefs_Items/Items_Resource_Manufactured.xml:185,194,198-199` |
-| Neutroamine description | `A synthetic precursor chemical. While it is useless on its own, many drugs require neutroamine as an ingredient.` | `ThingDefs_Items/Items_Resource_Manufactured.xml:187` |
-| Steel | MarketValue 1.9；Mass 0.5 | `ThingDefs_Items/Items_Resource_Stuff.xml:135,145-146` |
-| ComponentIndustrial | MarketValue 32；Mass 0.6；stackLimit 50 | `ThingDefs_Items/Items_Resource_Manufactured.xml:123,133,137-138` |
-| ComponentSpacer | MarketValue 200；Mass 0.6；stackLimit 50 | `ThingDefs_Items/Items_Resource_Manufactured.xml:153,162,166-167` |
-| MealSurvivalPack | MarketValue 24；Mass 0.3；WorkToMake 450；Nutrition 0.9 | `ThingDefs_Items/Items_Food.xml:55,64-67` |
-| MealSimple | MarketValue 15；WorkToMake 300；Nutrition 0.9 | `ThingDefs_Items/Items_Food.xml:125-136` |
-| 精致餐基类 MealFineBase | MarketValue 20；WorkToMake 450；Nutrition 0.9 | `ThingDefs_Items/Items_Food.xml:146-150` |
-| 奢侈餐基类 MealLavishBase | MarketValue 40；WorkToMake 800；Nutrition 1 | `ThingDefs_Items/Items_Food.xml:208-214` |
+| 对象                      | XML 实证值                                                                                                         | file:line                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Chemfuel                  | MarketValue 2.3；Mass 0.05；stackLimit 150                                                                         | `ThingDefs_Items/Items_Resource_Manufactured.xml:211,221,226-227` |
+| Neutroamine               | MarketValue 6；Mass 0.02；stackLimit 150                                                                           | `ThingDefs_Items/Items_Resource_Manufactured.xml:185,194,198-199` |
+| Neutroamine description   | `A synthetic precursor chemical. While it is useless on its own, many drugs require neutroamine as an ingredient.` | `ThingDefs_Items/Items_Resource_Manufactured.xml:187`             |
+| Steel                     | MarketValue 1.9；Mass 0.5                                                                                          | `ThingDefs_Items/Items_Resource_Stuff.xml:135,145-146`            |
+| ComponentIndustrial       | MarketValue 32；Mass 0.6；stackLimit 50                                                                            | `ThingDefs_Items/Items_Resource_Manufactured.xml:123,133,137-138` |
+| ComponentSpacer           | MarketValue 200；Mass 0.6；stackLimit 50                                                                           | `ThingDefs_Items/Items_Resource_Manufactured.xml:153,162,166-167` |
+| MealSurvivalPack          | MarketValue 24；Mass 0.3；WorkToMake 450；Nutrition 0.9                                                            | `ThingDefs_Items/Items_Food.xml:55,64-67`                         |
+| MealSimple                | MarketValue 15；WorkToMake 300；Nutrition 0.9                                                                      | `ThingDefs_Items/Items_Food.xml:125-136`                          |
+| 精致餐基类 MealFineBase   | MarketValue 20；WorkToMake 450；Nutrition 0.9                                                                      | `ThingDefs_Items/Items_Food.xml:146-150`                          |
+| 奢侈餐基类 MealLavishBase | MarketValue 40；WorkToMake 800；Nutrition 1                                                                        | `ThingDefs_Items/Items_Food.xml:208-214`                          |
 
 精致餐三种子类位于 `ThingDefs_Items/Items_Food.xml:161-205`；奢侈餐三种子类从 `:224`、`:238`、`:252` 开始，继承上述营养值。精致餐好心情字段见 `:153-154`，奢侈餐见 `:216-217`；生存餐只标为 MealSimple 偏好（`:69-75`）。
 
@@ -43,10 +43,10 @@
 
 ### 2.2 精炼设备现有配方（完整原文见附录）
 
-| 配方 | 原料 | 产物 | workAmount | 速度属性 | 技能要求 |
-|---|---|---|---:|---|---|
-| Make_ChemfuelFromWood | WoodLog 70 | Chemfuel 35 | 2000 | GeneralLaborSpeed | 无显式 skillRequirements；无显式 workSkill |
-| Make_ChemfuelFromOrganics | 食品/植物物质合计 3.5 营养 | Chemfuel 35 | 2500 | GeneralLaborSpeed | 无显式 skillRequirements；无显式 workSkill |
+| 配方                      | 原料                       | 产物        | workAmount | 速度属性          | 技能要求                                   |
+| ------------------------- | -------------------------- | ----------- | ---------: | ----------------- | ------------------------------------------ |
+| Make_ChemfuelFromWood     | WoodLog 70                 | Chemfuel 35 |       2000 | GeneralLaborSpeed | 无显式 skillRequirements；无显式 workSkill |
+| Make_ChemfuelFromOrganics | 食品/植物物质合计 3.5 营养 | Chemfuel 35 |       2500 | GeneralLaborSpeed | 无显式 skillRequirements；无显式 workSkill |
 
 出处：`RecipeDefs/Recipes_Production.xml:268-295`、`:297-354`。有机物配方使用 `IngredientValueGetter_Nutrition`（`:307`），因此 `count=3.5`（`:324`）不是 3.5 个物品；允许混料，排除已制成的 FoodMeals、Hay、Dye 等，详见完整原文。
 
@@ -70,12 +70,12 @@
 
 计算定义：`批量 workAmount ÷ (单份制作工量 × 份数)`；单份取对应物品 WorkToMake，批量取显式 RecipeDef。
 
-| 原版餐食 | 单份工量锚点 | x4 工量 | 系数 | file:line |
-|---|---:|---:|---:|---|
-| 简餐 | 300 | 1200 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:135`；`RecipeDefs/Recipes_Meals.xml:65` |
-| 精致餐 | 450 | 1800 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:149`；`RecipeDefs/Recipes_Meals.xml:189` |
-| 奢侈餐 | 800 | 3200 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:212`；`RecipeDefs/Recipes_Meals.xml:386` |
-| 生存餐 | 450 | 1440 | 0.80（工量八折） | `ThingDefs_Items/Items_Food.xml:66`；`RecipeDefs/Recipes_Meals.xml:530` |
+| 原版餐食 | 单份工量锚点 | x4 工量 |               系数 | file:line                                                                |
+| -------- | -----------: | ------: | -----------------: | ------------------------------------------------------------------------ |
+| 简餐     |          300 |    1200 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:135`；`RecipeDefs/Recipes_Meals.xml:65`  |
+| 精致餐   |          450 |    1800 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:149`；`RecipeDefs/Recipes_Meals.xml:189` |
+| 奢侈餐   |          800 |    3200 | 1.00（无工量折扣） | `ThingDefs_Items/Items_Food.xml:212`；`RecipeDefs/Recipes_Meals.xml:386` |
+| 生存餐   |          450 |    1440 |   0.80（工量八折） | `ThingDefs_Items/Items_Food.xml:66`；`RecipeDefs/Recipes_Meals.xml:530`  |
 
 **不能宣称原版所有 x4 都是八折，也不能宣称精致餐八折。** 本设计选择借用生存餐的 0.80，而非不存在的统一精炼折扣。
 
@@ -83,14 +83,14 @@
 
 ### 2.5 零部件制造与研究
 
-| 项目 | 原版实证 | file:line |
-|---|---|---|
-| 普通零部件 | Steel 12 → ComponentIndustrial 1；workAmount 5000；Crafting 8；workSkill Crafting；速度 GeneralLaborSpeed | `RecipeDefs/Recipes_Production.xml:356-389` |
-| 普通零部件研究 | RecipeDef 无显式研究；FabricationBench 建筑要求 Fabrication | 同上；`ThingDefs_Buildings/Buildings_Production.xml:1290-1292` |
-| 高级零部件 | ComponentIndustrial 1 + Steel 20 + Plasteel 10 + Gold **0.3（XML 原值）** → ComponentSpacer 1；workAmount 10000；Crafting 8；AdvancedFabrication；速度 GeneralLaborSpeed | `RecipeDefs/Recipes_Production.xml:391-452`，数量分别 `:408,:416,:424,:432` |
-| 两种配方使用精密装配台 | 建筑 recipes 包含 Make_ComponentIndustrial、Make_ComponentSpacer | `ThingDefs_Buildings/Buildings_Production.xml:1251-1254` |
-| Fabrication 研究 | 建造精密装配台，前置 MultiAnalyzer | `ResearchProjectDefs/ResearchProjects_4_MultiAnalyzer.xml:63-75` |
-| AdvancedFabrication 研究 | 制作高级零部件，前置 Fabrication | `ResearchProjectDefs/ResearchProjects_4_MultiAnalyzer.xml:95-107` |
+| 项目                     | 原版实证                                                                                                                                                                 | file:line                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| 普通零部件               | Steel 12 → ComponentIndustrial 1；workAmount 5000；Crafting 8；workSkill Crafting；速度 GeneralLaborSpeed                                                                | `RecipeDefs/Recipes_Production.xml:356-389`                                 |
+| 普通零部件研究           | RecipeDef 无显式研究；FabricationBench 建筑要求 Fabrication                                                                                                              | 同上；`ThingDefs_Buildings/Buildings_Production.xml:1290-1292`              |
+| 高级零部件               | ComponentIndustrial 1 + Steel 20 + Plasteel 10 + Gold **0.3（XML 原值）** → ComponentSpacer 1；workAmount 10000；Crafting 8；AdvancedFabrication；速度 GeneralLaborSpeed | `RecipeDefs/Recipes_Production.xml:391-452`，数量分别 `:408,:416,:424,:432` |
+| 两种配方使用精密装配台   | 建筑 recipes 包含 Make_ComponentIndustrial、Make_ComponentSpacer                                                                                                         | `ThingDefs_Buildings/Buildings_Production.xml:1251-1254`                    |
+| Fabrication 研究         | 建造精密装配台，前置 MultiAnalyzer                                                                                                                                       | `ResearchProjectDefs/ResearchProjects_4_MultiAnalyzer.xml:63-75`            |
+| AdvancedFabrication 研究 | 制作高级零部件，前置 Fabrication                                                                                                                                         | `ResearchProjectDefs/ResearchProjects_4_MultiAnalyzer.xml:95-107`           |
 
 Gold 的小体积计量/运行时取整未验证，因此本稿不把 XML 的 0.3 擅自换成某个整数个数，也不据此核算高级零部件原版总材料价。普通零部件不存在此歧义：钢材市值成本 `12 × 1.9 = 22.8` 银，钢材质量 `12 × 0.5 = 6` kg，成品 32 银、0.6 kg。
 
@@ -100,20 +100,20 @@ Gold 的小体积计量/运行时取整未验证，因此本稿不把 XML 的 0.
 
 研究缩写：B = BiofuelRefining；P = PackagedSurvivalMeal；F = Fabrication；A = AdvancedFabrication。表内「无（0）」表示不设最低技能等级，不表示不存在工作速度影响。
 
-| ID / 配方 | 原料 | 产物 | W | 最低技能 | 研究 | 设备 | 一句话意图 |
-|---|---|---|---:|---|---|---|---|
-| S1 合成塑料粒 | Chemfuel 5 + Neutroamine 1 | 塑料粒 1500 | 2000 | 无（0） | B | BiofuelRefinery | 一次满粒堆，工量锚定原版木材炼油。 |
-| S1b 合成塑料粒 x4 | Chemfuel 20 + Neutroamine 4 | 塑料粒 6000 | 6400 | 无（0） | B | BiofuelRefinery | 4 倍材料、4 倍产出，生存餐式八折工量。 |
-| S2 合成塑料片 | Chemfuel 5 + Neutroamine 1 | 塑料片 300 | 2500 | 无（0） | B | BiofuelRefinery | 同等物料价值，加 500 成型工量。 |
-| S2b 合成塑料片 x4 | Chemfuel 20 + Neutroamine 4 | 塑料片 1200 | 8000 | 无（0） | B | BiofuelRefinery | 直接产片，避免强制粒片两道工序。 |
-| C1 压片 | 塑料粒 1500 | 塑料片 300 | 500 | 无（0） | B | BiofuelRefinery | 满粒堆转换，严格 5:1，无损。 |
-| C2 造粒 | 塑料片 300 | 塑料粒 1500 | 500 | 无（0） | B | BiofuelRefinery | 与压片对称，无收益循环。 |
-| P1 封装标准熟食 | 0.9 营养熟食（见白名单）+ 塑料片 12 | MealSurvivalPack 1（0.9 营养） | 150 | Cooking 8 | P | 电灶/燃料灶 | 补足简餐至生存餐的 150 工量差，不二次增营养。 |
-| P1b 封装标准熟食 x4 | 3.6 营养熟食 + 塑料片 48 | MealSurvivalPack 4（3.6 营养） | 480 | Cooking 8 | P | 电灶/燃料灶 | 四份严格营养守恒，封装工量八折。 |
-| P2 封装奢侈熟食（十份产出） | 奢侈餐 9（9 营养）+ 塑料片 120 | MealSurvivalPack 10（9 营养） | 1500 | Cooking 8 | P | 电灶/燃料灶 | 用 9→10 整数映射保住每份 1 营养的奢侈餐，不吞掉零头。 |
-| P2b 封装奢侈熟食 x4 | 奢侈餐 36（36 营养）+ 塑料片 480 | MealSurvivalPack 40（36 营养） | 4800 | Cooking 8 | P | 电灶/燃料灶 | 相对 P2 四批八折；适合主动选择的大批远征备餐。 |
-| F1 塑料零部件 | 塑料片 350 | ComponentIndustrial 1 | 7500 | Crafting 8 | F | FabricationBench | 比钢制略省材料钱，装配工量增加 50%。 |
-| F2 塑料高级零部件 | 塑料片 4000 | ComponentSpacer 1 | 30000 | Crafting 12 | A | FabricationBench | 吞掉八满堆片料，以高成本、高技能、三倍装配工量换材料替代。 |
+| ID / 配方                   | 原料                                | 产物                           |     W | 最低技能    | 研究 | 设备             | 一句话意图                                                 |
+| --------------------------- | ----------------------------------- | ------------------------------ | ----: | ----------- | ---- | ---------------- | ---------------------------------------------------------- |
+| S1 合成塑料粒               | Chemfuel 5 + Neutroamine 1          | 塑料粒 1500                    |  2000 | 无（0）     | B    | BiofuelRefinery  | 一次满粒堆，工量锚定原版木材炼油。                         |
+| S1b 合成塑料粒 x4           | Chemfuel 20 + Neutroamine 4         | 塑料粒 6000                    |  6400 | 无（0）     | B    | BiofuelRefinery  | 4 倍材料、4 倍产出，生存餐式八折工量。                     |
+| S2 合成塑料片               | Chemfuel 5 + Neutroamine 1          | 塑料片 300                     |  2500 | 无（0）     | B    | BiofuelRefinery  | 同等物料价值，加 500 成型工量。                            |
+| S2b 合成塑料片 x4           | Chemfuel 20 + Neutroamine 4         | 塑料片 1200                    |  8000 | 无（0）     | B    | BiofuelRefinery  | 直接产片，避免强制粒片两道工序。                           |
+| C1 压片                     | 塑料粒 1500                         | 塑料片 300                     |   500 | 无（0）     | B    | BiofuelRefinery  | 满粒堆转换，严格 5:1，无损。                               |
+| C2 造粒                     | 塑料片 300                          | 塑料粒 1500                    |   500 | 无（0）     | B    | BiofuelRefinery  | 与压片对称，无收益循环。                                   |
+| P1 封装标准熟食             | 0.9 营养熟食（见白名单）+ 塑料片 12 | MealSurvivalPack 1（0.9 营养） |   150 | Cooking 8   | P    | 电灶/燃料灶      | 补足简餐至生存餐的 150 工量差，不二次增营养。              |
+| P1b 封装标准熟食 x4         | 3.6 营养熟食 + 塑料片 48            | MealSurvivalPack 4（3.6 营养） |   480 | Cooking 8   | P    | 电灶/燃料灶      | 四份严格营养守恒，封装工量八折。                           |
+| P2 封装奢侈熟食（十份产出） | 奢侈餐 9（9 营养）+ 塑料片 120      | MealSurvivalPack 10（9 营养）  |  1500 | Cooking 8   | P    | 电灶/燃料灶      | 用 9→10 整数映射保住每份 1 营养的奢侈餐，不吞掉零头。      |
+| P2b 封装奢侈熟食 x4         | 奢侈餐 36（36 营养）+ 塑料片 480    | MealSurvivalPack 40（36 营养） |  4800 | Cooking 8   | P    | 电灶/燃料灶      | 相对 P2 四批八折；适合主动选择的大批远征备餐。             |
+| F1 塑料零部件               | 塑料片 350                          | ComponentIndustrial 1          |  7500 | Crafting 8  | F    | FabricationBench | 比钢制略省材料钱，装配工量增加 50%。                       |
+| F2 塑料高级零部件           | 塑料片 4000                         | ComponentSpacer 1              | 30000 | Crafting 12 | A    | FabricationBench | 吞掉八满堆片料，以高成本、高技能、三倍装配工量换材料替代。 |
 
 S1/S2 对应原版炼油的 2000/2500 工量锚点（§2.2）；C1/C2 的 500 是两者工量之差；所有 x4 的 `W = 单批 W × 4 × 0.8`（§2.4）。F1 的 1.5 倍和 F2 的 3 倍工量、Crafting 12 是**平衡提案系数/门槛**，不是声称原版有这些塑料配方。
 
@@ -169,14 +169,14 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
 
 采用片料而非同时新增粒料版，塑料粒先通过 C1 转片，减少重复订单并给予压片配方实际用途。
 
-| 比较项 | 原版钢材路线 | 塑料路线 F1 |
-|---|---:|---:|
-| 原料名义市值 | 12 × 1.9 = 22.8 银 | 350 × 0.05 = 17.5 银（低 23.25%） |
-| 塑料自制原料机会成本 | 不适用 | 350 × 17.5/300 = 20.4167 银（较钢材低 10.45%） |
-| 装配 W | 5000 | 7500（高 50%） |
-| 投入质量 | 6 kg | 1.75 kg |
-| 产出 | 1 零部件，32 银/0.6 kg | 相同原版物品 |
-| 最低技能/研究 | Crafting 8 / 建筑间接要求 F | Crafting 8 / 配方明确要求 F |
+| 比较项               |                原版钢材路线 |                                    塑料路线 F1 |
+| -------------------- | --------------------------: | ---------------------------------------------: |
+| 原料名义市值         |          12 × 1.9 = 22.8 银 |              350 × 0.05 = 17.5 银（低 23.25%） |
+| 塑料自制原料机会成本 |                      不适用 | 350 × 17.5/300 = 20.4167 银（较钢材低 10.45%） |
+| 装配 W               |                        5000 |                                 7500（高 50%） |
+| 投入质量             |                        6 kg |                                        1.75 kg |
+| 产出                 |      1 零部件，32 银/0.6 kg |                                   相同原版物品 |
+| 最低技能/研究        | Crafting 8 / 建筑间接要求 F |                    Crafting 8 / 配方明确要求 F |
 
 经济比较以自制成本那一行为主要平衡指标，而不是只看很低的塑料标价。
 
@@ -302,7 +302,6 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
   </RecipeDef>
 ```
 
-
 ## V2 重算（2026-10-31）
 
 ### V2.0 版本效力与证据口径
@@ -316,16 +315,16 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
 
 ### V2.1 黄金与小数 count：已实证，不再留悬案
 
-| 实证问题 | 本机证据与结论 |
-|---|---|
-| 字段叫什么 | Gold 的 `<smallVolume>true</smallVolume>` 在 `ThingDefs_Items/Items_Resource_Stuff.xml:97`；其 defName 在 `:70`，每实物 MarketValue=10、Mass=0.008 在 `:82,84`。Gold 也有 stuffProps（`:104-129`）。 |
-| 10 个为什么等于 1 | `E/Verse.ThingDef.cs:460-469`：`VolumePerUnit` 对 smallVolume 返回 `0.1f`，否则 `1f`。`E/RimWorld.IngredientValueGetter_Volume.cs:8-15` 对 IsStuff 使用此值，非 Stuff 返回 1；所以不能把“任意小体积标签”不加条件地等同于全部配方自动乘十。 |
-| RecipeDef 默认如何计量 | `E/Verse.RecipeDef.cs:41` 默认 `IngredientValueGetter_Volume`；默认 Worker 的计数返回原始 count（`E/Verse.RecipeWorker.cs:57-60`）。原版高级零件配方没有另设计量器，Gold count=0.3（`RecipeDefs/Recipes_Production.xml:391-452`，尤其 `:426-432`）。 |
-| 实物数量怎么计算 | `E/Verse.IngredientCount.cs:52-55`：`CeilToInt(count / ValuePerUnitOf(def))`。Gold 因此为 `ceil(0.3/0.1)=3` 个实物，不是 0.3 个、也不是 30 个。**新高级零件也应填 Gold count=0.3，而不是 3**；后者在默认计量下要 30 个黄金。小体积不是重量/价格乘十规则；本配方黄金价格仍是 `3×10=30` 银，质量 `3×0.008=0.024 kg`。 |
+| 实证问题                    | 本机证据与结论                                                                                                                                                                                                                                                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 字段叫什么                  | Gold 的 `<smallVolume>true</smallVolume>` 在 `ThingDefs_Items/Items_Resource_Stuff.xml:97`；其 defName 在 `:70`，每实物 MarketValue=10、Mass=0.008 在 `:82,84`。Gold 也有 stuffProps（`:104-129`）。                                                                                                                                    |
+| 10 个为什么等于 1           | `E/Verse.ThingDef.cs:460-469`：`VolumePerUnit` 对 smallVolume 返回 `0.1f`，否则 `1f`。`E/RimWorld.IngredientValueGetter_Volume.cs:8-15` 对 IsStuff 使用此值，非 Stuff 返回 1；所以不能把“任意小体积标签”不加条件地等同于全部配方自动乘十。                                                                                              |
+| RecipeDef 默认如何计量      | `E/Verse.RecipeDef.cs:41` 默认 `IngredientValueGetter_Volume`；默认 Worker 的计数返回原始 count（`E/Verse.RecipeWorker.cs:57-60`）。原版高级零件配方没有另设计量器，Gold count=0.3（`RecipeDefs/Recipes_Production.xml:391-452`，尤其 `:426-432`）。                                                                                    |
+| 实物数量怎么计算            | `E/Verse.IngredientCount.cs:52-55`：`CeilToInt(count / ValuePerUnitOf(def))`。Gold 因此为 `ceil(0.3/0.1)=3` 个实物，不是 0.3 个、也不是 30 个。**新高级零件也应填 Gold count=0.3，而不是 3**；后者在默认计量下要 30 个黄金。小体积不是重量/价格乘十规则；本配方黄金价格仍是 `3×10=30` 银，质量 `3×0.008=0.024 kg`。                     |
 | 原料选取/消费有没有真正取整 | 不混料分支调用上述 CountRequiredOfFor（`E/RimWorld.WorkGiver_DoBill.cs:631-658`）；混料分支也 `CeilToInt(剩余需求/每物单位价值)`（`:690-708`）。选定份数以整数拆堆（`E/Verse.AI.Toils_Recipe.cs:319`），完成后调用消费（`:370-374`），默认 Worker 销毁被选中的原料实体（`E/Verse.RecipeWorker.cs:44-47`）。没有“用半个、退半个”的机制。 |
-| 普通粒/片能写小数吗 | **原料字段能存小数，但不能消耗小数实物。** `E/Verse.IngredientCount.cs:12` 的 count 是 float；对默认每单位值=1 的普通粒/片，0.5→1、1.2→2、33.4→34。此结论是已实证的默认配方路径，不是“XML 不支持小数”。特别的营养/自定义计量器另论，不能混为物品个数。 |
-| 产物能是小数吗 | `E/Verse.ThingDefCountClass.cs:11` 的 count 是 int；`E/Verse.GenRecipe.cs:23` 在产物效率计算后仍把 stackCount 设为整数。普通 products 不能用 33.4 粒输出解决互转问题。 |
-| 其他小体积物品 | 本机整个 `Data/` 的 `rg -n smallVolume` 只命中 Gold 与 Silver；Silver 在同 XML `:8,36`，每实物价值 1、质量 0.008 在 `:22-23`。结论限定为安装的 Data XML 显式声明，不涵盖 Mods、运行期生成或补丁新增的定义。 |
+| 普通粒/片能写小数吗         | **原料字段能存小数，但不能消耗小数实物。** `E/Verse.IngredientCount.cs:12` 的 count 是 float；对默认每单位值=1 的普通粒/片，0.5→1、1.2→2、33.4→34。此结论是已实证的默认配方路径，不是“XML 不支持小数”。特别的营养/自定义计量器另论，不能混为物品个数。                                                                                  |
+| 产物能是小数吗              | `E/Verse.ThingDefCountClass.cs:11` 的 count 是 int；`E/Verse.GenRecipe.cs:23` 在产物效率计算后仍把 stackCount 设为整数。普通 products 不能用 33.4 粒输出解决互转问题。                                                                                                                                                                  |
+| 其他小体积物品              | 本机整个 `Data/` 的 `rg -n smallVolume` 只命中 Gold 与 Silver；Silver 在同 XML `:8,36`，每实物价值 1、质量 0.008 在 `:22-23`。结论限定为安装的 Data XML 显式声明，不涵盖 Mods、运行期生成或补丁新增的定义。                                                                                                                             |
 
 **由此补齐原版高级零部件经济锚点：** `1×32 + 20×1.9 + 10×9 + 3×10 = 190 银`；投入质量 `0.6 + 20×0.5 + 10×0.25 + 3×0.008 = 13.124 kg`，产物价值 200 银、质量 0.6 kg。零件/钢/成品出处见旧 §2.1、§2.5，新增玻璃钢价 9、质量 0.25 见 `ThingDefs_Items/Items_Resource_Stuff.xml:191,203-204`。因此原版自身也不是工业配方质量守恒模型；但这不等于作者已批准合成凭空增重。
 
@@ -333,22 +332,22 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
 
 **原版实证输入锚：** 沿用 `Chemfuel 5 + Neutroamine 1`，机会成本 `5×2.3+6=17.5 银`、质量 `5×0.05+0.02=0.27 kg`（原料出处旧 §2.1）。以下产量都是提案，故不以“填满一堆”为由产出几十公斤。各档制片产量按“每 34 粒对应 1 片”匹配，制片略失重，具体见 V2.3。
 
-| 产量档 | 单批粒：单位 / kg / 原料质量倍数 | 单批片：单位 / kg / 原料质量倍数 | 自制原料成本：银/粒；银/片 | 若采用下文固定候选价 0.24/8.016：粒批/片批名义市值 | 对定位的影响 |
-|---|---|---|---|---|---|
-| 保守 | 34 / 1.70 / 6.296× | 1 / 1.67 / 6.185× | 0.514706；17.50 | 8.16 / 8.016 | 合成明显亏市值；但下文普通零件材料变为 36.741 银，比原版 22.8 贵 61.15%，失去略省料身份。高级零件为 457.5 银，惩罚极重。 |
-| **均衡（推荐）** | **68 / 3.40 / 12.593×** | **2 / 3.34 / 12.370×** | **0.257353；8.75** | **16.32 / 16.032** | 粒/片合成分别亏 1.18/1.468 银，即投入的 6.74%/8.39%，尚未算工电；普通零件 20.271 银，低 11.09%；高级零件 282.5 银。 |
-| 激进 | 136 / 6.80 / 25.185× | 4 / 6.68 / 24.741× | 0.128676；4.375 | 32.64 / 32.064 | 固定候选价下合成反而增市值，违背“自制要亏”；普通零件 12.035 银（低 47.21%），高级零件 195 银（低于成品 200），三项定位一起变弱。 |
+| 产量档           | 单批粒：单位 / kg / 原料质量倍数 | 单批片：单位 / kg / 原料质量倍数 | 自制原料成本：银/粒；银/片 | 若采用下文固定候选价 0.24/8.016：粒批/片批名义市值 | 对定位的影响                                                                                                                     |
+| ---------------- | -------------------------------- | -------------------------------- | -------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 保守             | 34 / 1.70 / 6.296×               | 1 / 1.67 / 6.185×                | 0.514706；17.50            | 8.16 / 8.016                                       | 合成明显亏市值；但下文普通零件材料变为 36.741 银，比原版 22.8 贵 61.15%，失去略省料身份。高级零件为 457.5 银，惩罚极重。         |
+| **均衡（推荐）** | **68 / 3.40 / 12.593×**          | **2 / 3.34 / 12.370×**           | **0.257353；8.75**         | **16.32 / 16.032**                                 | 粒/片合成分别亏 1.18/1.468 银，即投入的 6.74%/8.39%，尚未算工电；普通零件 20.271 银，低 11.09%；高级零件 282.5 银。              |
+| 激进             | 136 / 6.80 / 25.185×             | 4 / 6.68 / 24.741×               | 0.128676；4.375            | 32.64 / 32.064                                     | 固定候选价下合成反而增市值，违背“自制要亏”；普通零件 12.035 银（低 47.21%），高级零件 195 银（低于成品 200），三项定位一起变弱。 |
 
 后三列普通零件均按 `64 粒＋2 钢`，高级均按 V2.5 的完整配方计价；这是单独改变产量时的敏感性比较，不是宣称保守/激进档也能直接套用均衡价格。激进若把粒价降到 `<0.128676` 才能保住合成亏损，普通零件名义材料价便 `<12.035 银`，仍不符合本章“略省料”的区间；若坚持该档就得连零件耗量一起重算。
 
 **均衡档合成配方（提案）：** B=BiofuelRefining，设备均为 BiofuelRefinery；无最低技能，workSpeedStat 借用原版 GeneralLaborSpeed。W 不是游戏小时。
 
-| 配方 | 输入 | 输出 | W | 输出质量 / 输入质量 |
-|---|---|---|---:|---|
-| V2-S1 合成粒 | 燃料 5＋中性胺 1 | 粒 68 | 2000 | 3.40 / 0.27 kg，12.593× |
+| 配方             | 输入              | 输出   |    W | 输出质量 / 输入质量      |
+| ---------------- | ----------------- | ------ | ---: | ------------------------ |
+| V2-S1 合成粒     | 燃料 5＋中性胺 1  | 粒 68  | 2000 | 3.40 / 0.27 kg，12.593×  |
 | V2-S1b 合成粒 x4 | 燃料 20＋中性胺 4 | 粒 272 | 6400 | 13.60 / 1.08 kg，12.593× |
-| V2-S2 合成片 | 燃料 5＋中性胺 1 | 片 2 | 2500 | 3.34 / 0.27 kg，12.370× |
-| V2-S2b 合成片 x4 | 燃料 20＋中性胺 4 | 片 8 | 8000 | 13.36 / 1.08 kg，12.370× |
+| V2-S2 合成片     | 燃料 5＋中性胺 1  | 片 2   | 2500 | 3.34 / 0.27 kg，12.370×  |
+| V2-S2b 合成片 x4 | 燃料 20＋中性胺 4 | 片 8   | 8000 | 13.36 / 1.08 kg，12.370× |
 
 其他两档 x4 同样材料/单位数/kg 都乘四（保守 136 粒或 4 片；激进 544 粒或 16 片），W 仍为 6400/8000，只省工不省原料。2000/2500 的锚是原版两条炼油工量，x4 系数 0.8 借自原版生存餐而非炼油既有折扣，证据见旧 §2.2、§2.4。均衡 x4 输出均不超过新 stackLimit，但片堆 125.25 kg 的搬运仍需另测，不能把堆叠上限当单人运载保证。
 
@@ -360,13 +359,13 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
 
 **作者质量比：** `1.67/0.05 = 33.4 粒/片`。可选路径如下：
 
-| 方案 | 压片 | 造粒 | 评价 |
-|---|---|---|---|
-| 对称 33:1 | 33 粒 1.65 kg→1 片 1.67 kg | 1 片→33 粒 | 压片凭空增加 20 g；不推荐。 |
-| 对称 34:1 | 34 粒 1.70 kg→1 片 1.67 kg | 1 片→34 粒 | 造粒凭空增加 30 g；不推荐。 |
-| **非对称整数（推荐）** | **34 粒→1 片，失 30 g/1.765%** | **1 片→33 粒，失 20 g/1.198%** | 双向都无物料增长；往返 34→33，损失 1 粒=50 g，即 2.941%。 |
-| 精确整数大批 | 167 粒 8.35 kg→5 片 8.35 kg | 5 片→167 粒 | 33.4=167/5，**最小精确整数批是 167:5，不必等到 334:10**；严格守恒，但至少需要 5 片才可回收。可作为替代方案，不默认与有损小批同时上线。 |
-| 小数 count | 33.4 粒→1 片 | 1 片→33.4 粒 | 前者实际向上取 34 粒，后者普通 products 不是 float；不能实现声称的无损 33.4:1。 |
+| 方案                   | 压片                           | 造粒                           | 评价                                                                                                                                   |
+| ---------------------- | ------------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 对称 33:1              | 33 粒 1.65 kg→1 片 1.67 kg     | 1 片→33 粒                     | 压片凭空增加 20 g；不推荐。                                                                                                            |
+| 对称 34:1              | 34 粒 1.70 kg→1 片 1.67 kg     | 1 片→34 粒                     | 造粒凭空增加 30 g；不推荐。                                                                                                            |
+| **非对称整数（推荐）** | **34 粒→1 片，失 30 g/1.765%** | **1 片→33 粒，失 20 g/1.198%** | 双向都无物料增长；往返 34→33，损失 1 粒=50 g，即 2.941%。                                                                              |
+| 精确整数大批           | 167 粒 8.35 kg→5 片 8.35 kg    | 5 片→167 粒                    | 33.4=167/5，**最小精确整数批是 167:5，不必等到 334:10**；严格守恒，但至少需要 5 片才可回收。可作为替代方案，不默认与有损小批同时上线。 |
+| 小数 count             | 33.4 粒→1 片                   | 1 片→33.4 粒                   | 前者实际向上取 34 粒，后者普通 products 不是 float；不能实现声称的无损 33.4:1。                                                        |
 
 推荐 C1/C2 各 W=250、B 研究、无最低技能、GeneralLaborSpeed、炼油设备。这样粒路线 `2000 W＋2×250 W` 恰好等于直接制 2 片的 2500 W，数量 68→2 也一致。造粒后不把损耗退回副产物；不另给 x4 互转折扣，避免绕路造粒取得较低合成工量。直接制片 17.5/2=8.75 银/片，反造粒自制成本 8.75/33=0.265152 银/粒，比直接制粒 0.257353 高，不能绕出廉价粒。
 
@@ -378,12 +377,12 @@ P2/P2b 是确保「已烹饪食品」覆盖原版奢侈餐且不损失营养的�
 
 20 份的优点是标准餐和奢侈餐都能用一片作为最小批量，营养严格守恒；缺点是取消真正单份封装，必须凑 20 份成品。按原版餐 0.3 kg 静态质量估算，83.5 g 包材相当于其 27.83%，并不很轻巧；输出仍为原版固定质量物品，这里不宣称成品物理质量守恒。
 
-| 配方（提案） | 实物输入与营养 | 片数 y | 输出 | W | 技能/研究/设备 |
-|---|---|---:|---|---:|---|
-| V2-P1 标准封装（20 份批） | 标准熟食 20，18 营养 | 1 | 生存餐 20，18 营养 | 3000 | Cooking 8 / PackagedSurvivalMeal / 电灶或燃料灶 |
-| V2-P1b 上述 x4 | 标准熟食 80，72 营养 | 4 | 生存餐 80，72 营养 | 9600 | 同上 |
-| V2-P2 奢侈封装（可选，20 份批） | 奢侈餐 18，18 营养 | 1 | 生存餐 20，18 营养 | 3000 | 同上 |
-| V2-P2b 上述 x4 | 奢侈餐 72，72 营养 | 4 | 生存餐 80，72 营养 | 9600 | 同上 |
+| 配方（提案）                    | 实物输入与营养       | 片数 y | 输出               |    W | 技能/研究/设备                                  |
+| ------------------------------- | -------------------- | -----: | ------------------ | ---: | ----------------------------------------------- |
+| V2-P1 标准封装（20 份批）       | 标准熟食 20，18 营养 |      1 | 生存餐 20，18 营养 | 3000 | Cooking 8 / PackagedSurvivalMeal / 电灶或燃料灶 |
+| V2-P1b 上述 x4                  | 标准熟食 80，72 营养 |      4 | 生存餐 80，72 营养 | 9600 | 同上                                            |
+| V2-P2 奢侈封装（可选，20 份批） | 奢侈餐 18，18 营养   |      1 | 生存餐 20，18 营养 | 3000 | 同上                                            |
+| V2-P2b 上述 x4                  | 奢侈餐 72，72 营养   |      4 | 生存餐 80，72 营养 | 9600 | 同上                                            |
 
 标准白名单沿用 MealSimple、MealFine、MealFine_Veg、MealFine_Meat（每个 0.9 营养），奢侈白名单沿用 MealLavish、MealLavish_Veg、MealLavish_Meat（每个 1）；每份生存餐 0.9 的出处均见旧 §2.1、§2.3。建议按**实物个数**写配方，把营养作为校验等式，而不是把含无营养片料的整个 RecipeDef 改成营养计量。标准批的 `x=18 营养、y=1 片`，不是要在默认个数 count 中给熟食写 18（那会少吃两份）。同一白名单混料须显式选择/测试混料行为；不改用 FoodMeals 全类来省事。
 
@@ -396,9 +395,9 @@ W 保留旧稿每成品 150 的设计锚（450−300，出处旧 §2.1），20 �
 
 ### V2.5 零部件：粒＋结构金属，明确数值与全链成本
 
-| 配方（提案） | 输入（均为实物数量） | 输出 | W / 最低技能 | 研究 / 设备 |
-|---|---|---|---|---|
-| **V2-F1 普通零部件** | **粒 64＋钢 2** | 普通零部件 1 | **7500 / Crafting 8** | Fabrication / FabricationBench |
+| 配方（提案）         | 输入（均为实物数量）                             | 输出         | W / 最低技能            | 研究 / 设备                            |
+| -------------------- | ------------------------------------------------ | ------------ | ----------------------- | -------------------------------------- |
+| **V2-F1 普通零部件** | **粒 64＋钢 2**                                  | 普通零部件 1 | **7500 / Crafting 8**   | Fabrication / FabricationBench         |
 | **V2-F2 高级零部件** | **普通零部件 1＋粒 680＋玻璃钢 4＋钢 5＋黄金 3** | 高级零部件 1 | **30000 / Crafting 12** | AdvancedFabrication / FabricationBench |
 
 两者 workSkill=Crafting、速度 GeneralLaborSpeed；研究、设备与原版锚点沿用旧 §2.5，7500/30000 和技能 12 是设计加价而非原版要求。**F2 的 XML Gold count 必须为 0.3**，表中 3 是作者指定的实物数。不给 F2 x4 省工版。
@@ -409,14 +408,14 @@ W 保留旧稿每成品 150 的设计锚（450−300，出处旧 §2.1），20 �
 
 **高级零件不是廉价去金属路线：** 钢 5 对原版 20 少 75%，玻璃钢 4 对原版 10 少 60%，保留 1 普通零部件、3 黄金不变；用 680 粒=34 kg 来支付稀缺结构金属替代的惩罚。输入总质量 `0.6+34+4×0.25+5×0.5+3×0.008=38.124 kg`，产物仍 0.6 kg，粒未超过新满堆 1000 的上限；“大量消耗”是相对普通零件的 **10.625 倍粒**，不是沿用旧稿“八满堆”的说法。
 
-| 高级零件比较 | 原版 | V2-F2（普通零件按市场机会成本 32 计） |
-|---|---:|---:|
-| 非塑料材料价 | 190 银（全部材料） | `32+4×9+5×1.9+3×10=107.5 银` |
-| 塑料名义材料价 | 无 | `680×0.24=163.2 银` |
-| 合计名义材料 | 190 银 | **270.7 银**，比原版高 42.47%，比成品 200 高 35.35% |
-| 用均衡自制粒的真实上游原料价 | 不适用 | `107.5+680×17.5/68=282.5 银`，比原版高 48.68%，比成品高 41.25% |
-| 末端工量 | 10000 W | 30000 W |
-| 加粒合成摊销，普通/x4 | — | `30000+20000=50000` / `30000+16000=46000 W` |
+| 高级零件比较                 |               原版 |                          V2-F2（普通零件按市场机会成本 32 计） |
+| ---------------------------- | -----------------: | -------------------------------------------------------------: |
+| 非塑料材料价                 | 190 银（全部材料） |                                   `32+4×9+5×1.9+3×10=107.5 银` |
+| 塑料名义材料价               |                 无 |                                            `680×0.24=163.2 银` |
+| 合计名义材料                 |             190 银 |            **270.7 银**，比原版高 42.47%，比成品 200 高 35.35% |
+| 用均衡自制粒的真实上游原料价 |             不适用 | `107.5+680×17.5/68=282.5 银`，比原版高 48.68%，比成品高 41.25% |
+| 末端工量                     |            10000 W |                                                        30000 W |
+| 加粒合成摊销，普通/x4        |                  — |                    `30000+20000=50000` / `30000+16000=46000 W` |
 
 若那 1 普通零件也沿 V2-F1 自制，展开其原料而非重复按 32 计：总原料 `282.5−32+20.270588=270.770588 银`，依然高于成品 200 **35.39%**；完整工量约 **59382.35 / 55005.88 W**（普通/粒 x4 摊销，不含钢/玻璃钢/黄金生产）。因此没有通过自制前级零件就把惩罚全部消掉。高级路线要求 AdvancedFabrication，不能用于跳过该研究阶段。
 

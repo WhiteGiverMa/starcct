@@ -24,14 +24,14 @@ dotnet build Source/AyameICCT/AyameICCT.csproj -c Release
 
 ## 工具入口
 
-| 工具 | 用途 | 文档 |
-|---|---|---|
-| 塑料贴图 | 八张塑料粒材／片材贴图的程序化生成与隔离预览 | [Tools/Plastic](../Tools/Plastic/README.md) |
-| 重构密钥贴图 | 密钥贴图生成与确定性验证 | [Tools/ReprogrammingKey](../Tools/ReprogrammingKey/README.md) |
-| 全息招牌 | 立式与壁挂招牌贴图生成、预览和离线验证 | [Tools/HoloSignboard](../Tools/HoloSignboard/README.md) |
-| 壁挂招牌旋转审计 | 顶视窄投影、四向刚性旋转与回归记录 | [ROTATION-AUDIT.md](../Tools/HoloSignboard/ROTATION-AUDIT.md) |
-| 肠粉贴图 | 七张肠粉／猪肠粉贴图生成与确定性验证 | [Tools/Changfen](../Tools/Changfen/README.md) |
-| 玻璃钢回归 | 配方、共熔、第三方兼容与旧档 Scribe 回归 | [Tools/Plasteel](../Tools/Plasteel/README.md) |
-| CS/LR4 回归 | 武器模式、精度、维护、Muzzle Flash 与独立 QA | [Tools/CSLR4](../Tools/CSLR4/README.md) |
-| 105 毫米红炮回归 | 武器、弹药、兼容选型与贴图 QA | [Tools/RedGun105mm](../Tools/RedGun105mm/README.md) |
-| 名称生成器 | 商号与部队番号的离线预览 | [Tools/Namegen](../Tools/Namegen/README.md) |
+| 工具             | 用途                                         | 文档                                                          |
+| ---------------- | -------------------------------------------- | ------------------------------------------------------------- |
+| 塑料贴图         | 八张塑料粒材／片材贴图的程序化生成与隔离预览 | [Tools/Plastic](../Tools/Plastic/README.md)                   |
+| 重构密钥贴图     | 密钥贴图生成与确定性验证                     | [Tools/ReprogrammingKey](../Tools/ReprogrammingKey/README.md) |
+| 全息招牌         | 立式与壁挂招牌贴图生成、预览和离线验证       | [Tools/HoloSignboard](../Tools/HoloSignboard/README.md)       |
+| 壁挂招牌旋转审计 | 顶视窄投影、四向刚性旋转与回归记录           | [ROTATION-AUDIT.md](../Tools/HoloSignboard/ROTATION-AUDIT.md) |
+| 肠粉贴图         | 七张肠粉／猪肠粉贴图生成与确定性验证         | [Tools/Changfen](../Tools/Changfen/README.md)                 |
+| 玻璃钢回归       | 配方、共熔、第三方兼容与旧档 Scribe 回归     | [Tools/Plasteel](../Tools/Plasteel/README.md)                 |
+| CS/LR4 回归      | 武器模式、精度、维护、Muzzle Flash 与独立 QA | [Tools/CSLR4](../Tools/CSLR4/README.md)                       |
+| 105 毫米红炮回归 | 武器、弹药、兼容选型与贴图 QA                | [Tools/RedGun105mm](../Tools/RedGun105mm/README.md)           |
+| 名称生成器       | 商号与部队番号的离线预览                     | [Tools/Namegen](../Tools/Namegen/README.md)                   |

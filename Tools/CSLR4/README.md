@@ -28,7 +28,7 @@ pwsh -NoProfile -File Tools/CSLR4/run-qa.ps1 -Standalone
 
 - 武器、弹丸、材料、研究、近战工具、标签、图形、声音和 `WorkToMake=75000`（原生显示 `1250`）的 XML 与实际继承／交叉引用。
 - 侦察／精确模式数值、同一 primary verb、运行时射程与瞄准倍率、StatPart 幂等注入和缓存可变性重算。
-- 模式偏移在 `StatPart_Quality` 前执行；Masterwork/Legendary 精确基数、最终 `[0.01,1]`  clamp 与未 clamp 值并存。
+- 模式偏移在 `StatPart_Quality` 前执行；Masterwork/Legendary 精确基数、最终 `[0.01,1]` clamp 与未 clamp 值并存。
 - 1.7.5021 特别边界：非 immutable 的 `Thing.GetStatValue(stat, applyPostProcess: false)` 会丢失该参数。精益求精改用 `stat.Worker.GetValue(StatRequest.For(equipment), false)` 获取真正的未封顶精度，避免高品质溢出被吞掉。
 - 真实 Harmony 挂载、gizmo 可见性／分组、42／225 tick 瞄准、切换取消当前武器瞄准、Scribe 字段往返。
 - 精益求精插值、1/4 转化和 +5% 上限；`ShotReport` 全部原生命中率 getter、重复 readout，以及 Ideology 关闭、开启零偏移、+25%、−20% 时的独立黑暗与精益求精文本；非 CS/LR4 对照不变。

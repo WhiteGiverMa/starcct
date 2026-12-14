@@ -6,10 +6,10 @@
 
 ## 素材来源
 
-| 运行时目录与文件 | 用途 | 采集来源页面 | 备注 |
-|---|---|---|---|
-| `AyameICCT/RedCannon105mm/mbt_01.wav`<br>`AyameICCT/RedCannon105mm/mbt_02.wav` | 105毫米「红炮」开火音效（`AyameICCT_RedCannon105mm_Shot`，2 条完整切片随机） | https://sc.chinaz.com/yinxiao/190716158150.htm | 站长素材转载免费音频，原站标明仅供学习与参考；明确排除在 MIT 与 CC BY 4.0 之外。 |
-| `AyameICCT/CSLR4/scout_01.wav`<br>`AyameICCT/CSLR4/scout_02.wav`<br>`AyameICCT/CSLR4/scout_03.wav` | CS/LR4 狙击步枪开火音效（`AyameICCT_CSLR4_ScoutShot`，3 条完整切片随机） | https://sc.chinaz.com/yinxiao/190609222440.htm | 站长素材转载免费音频，原站标明仅供学习与参考；明确排除在 MIT 与 CC BY 4.0 之外。 |
+| 运行时目录与文件                                                                                   | 用途                                                                         | 采集来源页面                                   | 备注                                                                             |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| `AyameICCT/RedCannon105mm/mbt_01.wav`<br>`AyameICCT/RedCannon105mm/mbt_02.wav`                     | 105毫米「红炮」开火音效（`AyameICCT_RedCannon105mm_Shot`，2 条完整切片随机） | https://sc.chinaz.com/yinxiao/190716158150.htm | 站长素材转载免费音频，原站标明仅供学习与参考；明确排除在 MIT 与 CC BY 4.0 之外。 |
+| `AyameICCT/CSLR4/scout_01.wav`<br>`AyameICCT/CSLR4/scout_02.wav`<br>`AyameICCT/CSLR4/scout_03.wav` | CS/LR4 狙击步枪开火音效（`AyameICCT_CSLR4_ScoutShot`，3 条完整切片随机）     | https://sc.chinaz.com/yinxiao/190609222440.htm | 站长素材转载免费音频，原站标明仅供学习与参考；明确排除在 MIT 与 CC BY 4.0 之外。 |
 
 ## 处理说明
 
