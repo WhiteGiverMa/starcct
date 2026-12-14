@@ -1,0 +1,891 @@
+{
+  "all_passed": true,
+  "version": 2,
+  "leg_rotation": {
+    "pivot_xy_px": [
+      364.3,
+      270.92
+    ],
+    "deployed_end_xy_px": [
+      364.3,
+      355.12
+    ],
+    "folded_end_xy_px": [
+      448.5,
+      270.92
+    ],
+    "deployed_length_px": 84.2,
+    "folded_length_px": 84.2,
+    "delta_length_px": 0.0,
+    "angle_degrees": 90,
+    "rotation_matrix_screen_xy": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ],
+    "checked_vertices": 61,
+    "max_vertex_radius_error_px": 0.0,
+    "front_face_x_px": 492.0,
+    "end_to_front_face_px": 43.5,
+    "frame_04_scale_px_per_source_px": 0.30451612903225805,
+    "reference_lower_edge_y": 772,
+    "reference_rail_y": 453,
+    "reference_drop_px": 97.1406,
+    "excludes_black_outline": true
+  },
+  "ssaa_per_axis": 8,
+  "nominal_external_outline_px": 3.875,
+  "nominal_cutout_outline_px": 1.375,
+  "shared_alpha_by_scope": true,
+  "common_body_alpha_from_y": 214,
+  "common_body_rgba_by_finish_from_y": 226,
+  "notes": [
+    "Image coordinates refer to the 512 px canvas unless marked as frame 04. Pixel indices are zero based.",
+    "Connectivity tests cover 4 and 8 neighbours at alpha >= 1, 128, 255.",
+    "Black is tested for both depth and reachability from a transparent pixel.",
+    "Thumbnail P10 and P90 use Rec.709 coefficients on sRGB bytes where A > 220.",
+    "Two enclosed windows, one inside the guard and one beneath the optic.",
+    "Lenses use B-R > 42, B > 110 and y < 213."
+  ],
+  "textures": {
+    "CSLR49_Astra_LongScope_TacticalBlack.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 27187,
+      "sha256": "69e29d07a7dd849560cfd1d4d3e91e0bdb4fe5b0f071ebe36c544e1d9fdfa8d1",
+      "alpha_sha256": "b1beaa080d452e8af66e75b06622af512fcac126d99d453397fc3fde9558e5b7",
+      "rgba_from_row_226_sha256": "370dec426e226228b0ae532aa375a83f6ba8276ae7c66d06eb66e96b987c428c",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        163,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        176
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.727273,
+      "margins_ltrb": [
+        16,
+        163,
+        16,
+        173
+      ],
+      "semi_px": 1880,
+      "opaque_px": 32356,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          190,
+          201,
+          18,
+          7,
+          77
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.325,
+        1.414,
+        1.466
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 8,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2473,
+          "luma_p10_p90": [
+            12.07,
+            88.58
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 1047,
+          "luma_p10_p90": [
+            27.86,
+            84.58
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 426,
+          "luma_p10_p90": [
+            40.72,
+            83.94
+          ]
+        }
+      },
+      "passed": true
+    },
+    "CSLR49_Astra_LongScope_OliveTactical.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 28038,
+      "sha256": "b6e9c45d9fcd2e4c80b129b4737ed53cb5ac11298f6bb5e1751fb088ea40a71f",
+      "alpha_sha256": "b1beaa080d452e8af66e75b06622af512fcac126d99d453397fc3fde9558e5b7",
+      "rgba_from_row_226_sha256": "a908e87899a501dc9dab87c3d9014c8b5440029bdf2435336f6fde918d291892",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        163,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        176
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.727273,
+      "margins_ltrb": [
+        16,
+        163,
+        16,
+        173
+      ],
+      "semi_px": 1880,
+      "opaque_px": 32356,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          190,
+          201,
+          18,
+          7,
+          77
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.335,
+        1.424,
+        1.461
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 8,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2473,
+          "luma_p10_p90": [
+            13.07,
+            112.32
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 1047,
+          "luma_p10_p90": [
+            27.86,
+            111.37
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 426,
+          "luma_p10_p90": [
+            40.79,
+            107.41
+          ]
+        }
+      },
+      "passed": true
+    },
+    "CSLR49_Astra_LongScope_DesertTan.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 28538,
+      "sha256": "8675d70d9e626feafcb7ec03aa552f195c2d039134a76a790c8f4dabdc6922f3",
+      "alpha_sha256": "b1beaa080d452e8af66e75b06622af512fcac126d99d453397fc3fde9558e5b7",
+      "rgba_from_row_226_sha256": "edff1a38027ffaf784fa2477deb26c76a014683011cc3d428d2acde383e82848",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        163,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        176
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.727273,
+      "margins_ltrb": [
+        16,
+        163,
+        16,
+        173
+      ],
+      "semi_px": 1880,
+      "opaque_px": 32356,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          190,
+          201,
+          18,
+          7,
+          77
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.33,
+        1.422,
+        1.461
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 8,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2473,
+          "luma_p10_p90": [
+            14.07,
+            133.93
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 1047,
+          "luma_p10_p90": [
+            27.86,
+            127.89
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 426,
+          "luma_p10_p90": [
+            41.42,
+            129.54
+          ]
+        }
+      },
+      "passed": true
+    },
+    "CSLR49_Astra_ShortScope_TacticalBlack.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 24840,
+      "sha256": "43cbe17379dac3c15ef1289371cc9e92e06ec67ffd2b0dd9c1c21c4853ed0e10",
+      "alpha_sha256": "f3ca75fd0f803f2aa0298ad91ac6a78f2656829c716707f091476b54d67c6b61",
+      "rgba_from_row_226_sha256": "370dec426e226228b0ae532aa375a83f6ba8276ae7c66d06eb66e96b987c428c",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        173,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        166
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.891566,
+      "margins_ltrb": [
+        16,
+        173,
+        16,
+        173
+      ],
+      "semi_px": 1705,
+      "opaque_px": 29972,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          200,
+          208,
+          13,
+          5,
+          56
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.325,
+        1.414,
+        1.466
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 7,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2297,
+          "luma_p10_p90": [
+            12.83,
+            89.58
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 977,
+          "luma_p10_p90": [
+            25.9,
+            85.37
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 403,
+          "luma_p10_p90": [
+            36.95,
+            84.37
+          ]
+        }
+      },
+      "passed": true
+    },
+    "CSLR49_Astra_ShortScope_OliveTactical.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 25686,
+      "sha256": "14add4df7d8068c1e0b0affe8d243591d959338584fb2011cda91776b54ad89b",
+      "alpha_sha256": "f3ca75fd0f803f2aa0298ad91ac6a78f2656829c716707f091476b54d67c6b61",
+      "rgba_from_row_226_sha256": "a908e87899a501dc9dab87c3d9014c8b5440029bdf2435336f6fde918d291892",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        173,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        166
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.891566,
+      "margins_ltrb": [
+        16,
+        173,
+        16,
+        173
+      ],
+      "semi_px": 1705,
+      "opaque_px": 29972,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          200,
+          208,
+          13,
+          5,
+          56
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.335,
+        1.424,
+        1.461
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 7,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2297,
+          "luma_p10_p90": [
+            14.07,
+            114.47
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 977,
+          "luma_p10_p90": [
+            25.93,
+            111.37
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 403,
+          "luma_p10_p90": [
+            37.6,
+            108.48
+          ]
+        }
+      },
+      "passed": true
+    },
+    "CSLR49_Astra_ShortScope_DesertTan.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "bytes": 26185,
+      "sha256": "26a04431f80032a4ab9e2390a31f2f02fcda4fe02611c859bc4102eb510dcf7f",
+      "alpha_sha256": "f3ca75fd0f803f2aa0298ad91ac6a78f2656829c716707f091476b54d67c6b61",
+      "rgba_from_row_226_sha256": "edff1a38027ffaf784fa2477deb26c76a014683011cc3d428d2acde383e82848",
+      "alpha_from_row_214_sha256": "ed9cfb4698204f9bea05b51099e4e67bed4eb8c685c55affe2adba1a949988e7",
+      "bbox_xyxy_exclusive": [
+        16,
+        173,
+        496,
+        339
+      ],
+      "bbox_wh": [
+        480,
+        166
+      ],
+      "width_pct": 93.75,
+      "aspect_ratio": 2.891566,
+      "margins_ltrb": [
+        16,
+        173,
+        16,
+        173
+      ],
+      "semi_px": 1705,
+      "opaque_px": 29972,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 3.60555,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "connectivity_by_neighbourhood_and_alpha_min": {
+        "4": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        },
+        "8": {
+          "1": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "128": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          },
+          "255": {
+            "foreground": 1,
+            "enclosed_windows": 2
+          }
+        }
+      },
+      "clear_windows_xywh_area": {
+        "guard": [
+          185,
+          264,
+          23,
+          13,
+          179
+        ],
+        "scope": [
+          200,
+          208,
+          13,
+          5,
+          56
+        ]
+      },
+      "gap_behind_grip_connected_to_outside": true,
+      "folded_detail_clearance_px": 2,
+      "folded_clearance_x_inclusive": [
+        384,
+        448
+      ],
+      "shaft_clearance_min_px": 6,
+      "foot_clearance_min_px": 2,
+      "last_foot_paint_column": 448,
+      "last_foot_alpha_column": 452,
+      "foot_painted_pixel_center_x": 448.5,
+      "chevron_middle_minus_wings_px": [
+        1.33,
+        1.422,
+        1.461
+      ],
+      "chevron_direction": "+x",
+      "front_center_y_by_column": {
+        "407": 240.0,
+        "419": 240.0,
+        "431": 240.0,
+        "454": 240.0,
+        "466": 240.0,
+        "474": 240.0,
+        "481": 240.0,
+        "490": 240.0
+      },
+      "blue_lens_px": 7,
+      "thumbnail_measurements": {
+        "144": {
+          "alpha_gt_220_px": 2297,
+          "luma_p10_p90": [
+            14.99,
+            135.86
+          ]
+        },
+        "96": {
+          "alpha_gt_220_px": 977,
+          "luma_p10_p90": [
+            26.27,
+            129.29
+          ]
+        },
+        "64": {
+          "alpha_gt_220_px": 403,
+          "luma_p10_p90": [
+            40.16,
+            131.2
+          ]
+        }
+      },
+      "passed": true
+    }
+  }
+}
