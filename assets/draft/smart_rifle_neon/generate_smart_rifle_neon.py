@@ -1,23 +1,25 @@
 """Deterministic procedural vector texture generator for the Zhuhai Airshow
-Next-Gen Bullpup Smart Rifle (RimWorld 512x512 RGBA Weapon Sprite, Neon Edition, v3).
+Next-Gen Bullpup Smart Rifle (RimWorld 512x512 RGBA Weapon Sprite, Neon Edition, v4).
 
-v3 Strict 90-Degree Orthographic Side-Profile Rebuild:
-  - Eliminates perspective foreshortening from angled exhibit shots by calibrating
-    true full-length proportions against handheld/multi-angle frames (03, 0095s, 04)
-    and RimWorld rifle benchmarks (LingxingBR 470x188, CSLR4 487x121).
-  - Target sleek orthographic silhouette: ~472x182 px (aspect ~2.59:1, centered at ~257, 255).
-  - Pure 90-degree orthographic smart optic: angled front armored hood with a crisp,
-    narrow recessed sapphire-blue AR lens edge / cool-blue optical glint slit (no 3/4 oval eye).
-  - Pure 90-degree orthographic handguard front bevel (no foreshortened dark tunnel) with
-    sleek horizontal exposed barrel and elongated multi-faceted muzzle brake.
-  - Matte military blockwork, zero plastic specular bands, zero internal harsh black lines,
-    clean single outer black outline (4.4px @512) & black-matted AA.
+v4 Sculpted Hard-Surface Volume & Pistol-Grip Heel Refinement:
+  - Preserves v3's strict 90-degree orthographic sleek proportion (~476x184, ~2.58:1)
+    with zero 3/4 oval-eye or handguard-tunnel foreshortening artifacts.
+  - Rebuilds the pistol grip with a crisp, level industrial baseplate/floorplate heel,
+    smooth ergonomic upper web (tiger's mouth), clean trigger-guard root transition,
+    and 3D front-lit / rear-shaded polymer grip volume.
+  - Elevates overall hard-surface thickness via true 3-plane matte chamfer lighting
+    (bright upper 45-deg facet + soft ridge catchlight + neutral side wall + grounded
+    lower undercut + soft contact AO under optic/cheek/magwell/barrel collar) and
+    real recessed cavity depth on ejection port, cooling slots, and embossed panel seams.
+  - Strictly restrained military aesthetics: zero redundant screws/clutter, zero harsh
+    internal black lines, crisp single outer black outline (4.4px @512) & black-matted AA.
 
 Outputs:
   - final/SmartRifle_SandShow.png       (Zhuhai Airshow two-tone sand-yellow & ochre-tan)
-  - final/SmartRifle_TacticalBlack.png  (DMS/Spec-Ops matte black-iron & warm-slate titanium)
+  - final/SmartRifle_TacticalBlack.png  (DMS/Spec-Ops luminous matte gunmetal & warm-slate)
   - final/SmartRifle_FieldCamo.png      (Practical matte olive/woodland digital camo)
-  - smart_rifle_v2_vs_v3_compare.png    (v2 stubby vs v3 orthographic + LingxingBR & CSLR4)
+  - smart_rifle_v3_vs_v4_compare.png    (v3 vs v4 full rifle + 4x grip heel & volume zoom)
+  - smart_rifle_v4_vs_astra_v2_pk.png   (3-colorway PK vs Astra v2 on Light/Soil + 96/64px)
   - smart_rifle_showcase.png            (Multi-bg showcase, 144/96/64px readability, lineup)
   - smart_rifle_closeups.png            (Pixel-exact nearest-neighbor landmark closeups)
   - texture_metrics.json                (Hard QA metrics for all 3 final sprites)
@@ -40,13 +42,17 @@ from PIL import Image, ImageDraw
 
 BASE_DIR = Path(r"C:\Users\A1337\AppData\Local\Temp\opencode\smart_rifle_neon")
 FINAL_DIR = BASE_DIR / "final"
-V2_BACKUP = BASE_DIR / "_v2_sand_backup.png"
+V3_BACKUP = BASE_DIR / "_v3_sand_backup.png"
+
+ASTRA_FINAL_DIR = Path(r"C:\Users\A1337\AppData\Local\Temp\opencode\smart_rifle_astra\final")
+ASTRA_MAP = {
+    "sand_show": ASTRA_FINAL_DIR / "SmartRifle_Astra_Sand.png",
+    "tactical_black": ASTRA_FINAL_DIR / "SmartRifle_Astra_Iron.png",
+    "field_camo": ASTRA_FINAL_DIR / "SmartRifle_Astra_Olive.png",
+}
 
 REF_NEAR_SIDE = Path(
     r"G:\dev\zhuhai-airshow-refs\candidates\smart_rifle_cctv_0095s.png"
-)
-REF_HANDHELD = Path(
-    r"G:\dev\zhuhai-airshow-refs\frames\03_nextgen_smart_rifle_handheld_scale.png"
 )
 REF_CSLR4 = Path(
     r"G:\dev\starcct\Textures\Things\Item\Equipment\WeaponRanged\CSLR4.png"
@@ -59,7 +65,7 @@ OUT_SIZE = 512
 SS = 4096
 K = SS / OUT_SIZE  # 8.0x supersampling
 
-# Band-restricted EDT window (rifle spans y ~ 162..346; 130..380 leaves >30px margin)
+# Band-restricted EDT window (rifle spans y ~ 163..347; 130..380 leaves >30px margin)
 DT_Y0 = int(130 * K)
 DT_Y1 = int(380 * K)
 
@@ -71,7 +77,7 @@ VARIANTS = [
 
 
 # ---------------------------------------------------------------------------
-# Vector & Matte Shading Primitives (design space: 0..512)
+# Vector & Hard-Surface Matte Shading Primitives (design space: 0..512)
 # ---------------------------------------------------------------------------
 
 
@@ -157,7 +163,7 @@ def modulate_layer(canvas: np.ndarray, factor: float, mask_u8: np.ndarray):
     sub_m = mask_u8[DT_Y0:DT_Y1, :]
     a = (sub_m.astype(np.float32) / 255.0)[:, :, None]
     dst = canvas[DT_Y0:DT_Y1, :, :]
-    dst[:] = dst * (1.0 - a + a * factor)
+    dst[:] = np.clip(dst * (1.0 - a + a * factor), 0.0, 255.0)
 
 
 def stroke_poly(
@@ -213,18 +219,42 @@ def modulate_stroke(
     modulate_layer(canvas, factor, m)
 
 
-def matte_band_mult(y_top: float, y_bot: float, top_gain: float = 1.07, bot_dark: float = 0.83) -> np.ndarray:
-    """Wide, soft matte vertical lighting multiplier (zero narrow plastic specular streak)."""
+def emboss_groove(
+    canvas: np.ndarray,
+    pts,
+    dark_factor: float,
+    hi_factor: float,
+    width_design: float,
+    dy_hi: float = 1.3,
+    closed: bool = False,
+    clip_mask: np.ndarray | None = None,
+):
+    """Dual-tone machined groove: soft shadow crease + subtle lower-edge light catch."""
+    hi_pts = [(x, y + dy_hi) for (x, y) in pts]
+    modulate_stroke(canvas, hi_pts, hi_factor, max(1.0, width_design * 0.72), closed=closed, clip_mask=clip_mask)
+    modulate_stroke(canvas, pts, dark_factor, width_design, closed=closed, clip_mask=clip_mask)
+
+
+def matte_band_mult(y_top: float, y_bot: float, top_gain: float = 1.09, bot_dark: float = 0.78) -> np.ndarray:
+    """Confident matte vertical lighting gradient with broad upper lift and grounded lower roll-off."""
     ys = np.arange(DT_Y0, DT_Y1, dtype=np.float32) / K
     t = np.clip((ys - y_top) / max(1.0, y_bot - y_top), 0.0, 1.0)
-    upper_lift = (top_gain - 1.0) * np.exp(-0.5 * ((t - 0.24) / 0.36) ** 2)
-    lower_roll = (1.0 - bot_dark) * (np.clip((t - 0.52) / 0.48, 0.0, 1.0) ** 1.25)
-    top_edge = 0.03 * (1.0 - np.clip(t / 0.10, 0.0, 1.0))
-    mult = 1.0 + upper_lift - lower_roll - top_edge
+    upper_lift = (top_gain - 1.0) * np.exp(-0.5 * ((t - 0.20) / 0.34) ** 2)
+    lower_roll = (1.0 - bot_dark) * (np.clip((t - 0.50) / 0.50, 0.0, 1.0) ** 1.18)
+    top_soft = 0.025 * (1.0 - np.clip(t / 0.08, 0.0, 1.0))
+    mult = 1.0 + upper_lift - lower_roll - top_soft
     return mult[:, None, None]
 
 
-def make_subtle_grain(seed: int = 202612, strength: float = 1.5) -> np.ndarray:
+def horizontal_slant_mult(x_left: float, x_right: float, left_dark: float = 0.85, right_gain: float = 1.06) -> np.ndarray:
+    """Subtle horizontal wrap shading for cylindrical/slanted grips."""
+    xs = np.arange(SS, dtype=np.float32) / K
+    t = np.clip((xs - x_left) / max(1.0, x_right - x_left), 0.0, 1.0)
+    mult = left_dark + (right_gain - left_dark) * (t ** 0.85)
+    return mult[None, :, None]
+
+
+def make_subtle_grain(seed: int = 202612, strength: float = 1.6) -> np.ndarray:
     rng = np.random.default_rng(seed)
     small = rng.normal(0.0, strength, size=(512, 512)).astype(np.float32)
     small = np.clip(small, -strength * 2.2, strength * 2.2)
@@ -263,7 +293,7 @@ def make_digital_camo_band(palette, x0: float, x1: float, y0: float, y1: float, 
 
 
 # ---------------------------------------------------------------------------
-# Color Palettes (Matte, Crisp, Luminous Tactical Separation)
+# Color Palettes (Matte Hard-Surface, Confident Bevel Contrast)
 # ---------------------------------------------------------------------------
 
 
@@ -271,86 +301,95 @@ def get_palette(variant: str) -> dict:
     if variant == "sand_show":
         return {
             "use_camo": False,
-            "body_base": (214, 203, 181),       # Warm matte airshow cream-sand
-            "body_hi_gain": 1.06,
-            "body_bot_dark": 0.84,
-            "accent_base": (172, 138, 94),      # Warm coyote ochre-tan panels
-            "barrel_base": (186, 175, 155),     # Sand-coated short barrel
-            "rubber_dark": (45, 47, 51),        # Buttpad & optic control pad
-            "rubber_mid": (60, 63, 68),
-            "mag_body": (49, 52, 57),           # Matte polymer magazine
-            "mag_rib": (34, 36, 40),
-            "mag_rib_hi": (88, 92, 99),
-            "mag_panel": (60, 64, 70),
+            "body_base": (212, 200, 177),       # Warm matte airshow cream-sand
+            "body_hi_gain": 1.07,
+            "body_bot_dark": 0.80,
+            "accent_base": (169, 134, 90),      # Rich warm coyote ochre-tan panels
+            "barrel_base": (184, 173, 152),
+            "rubber_dark": (44, 46, 51),
+            "rubber_mid": (58, 61, 67),
+            "mag_body": (48, 51, 56),
+            "mag_rib": (32, 34, 38),
+            "mag_rib_hi": (92, 96, 103),
+            "mag_panel": (62, 66, 72),
             "trigger_col": (42, 44, 49),
-            "recess_dark": (36, 38, 42),        # Ejection port / cooling slots / gas port
-            "bolt_metal": (76, 79, 84),
-            "optic_bezel": (154, 146, 132),
-            "seam_factor": 0.80,
-            "groov_factor": 0.72,
-            "chamfer_up": 1.07,
-            "chamfer_dn": 0.86,
+            "recess_dark": (28, 30, 34),        # Deeper cavity recess
+            "bolt_metal": (88, 92, 98),
+            "bolt_hi": (124, 128, 134),
+            "seam_factor": 0.77,
+            "seam_hi": 1.07,
+            "groov_factor": 0.69,
+            "chamfer_up": 1.11,
+            "chamfer_ridge": 1.14,
+            "chamfer_dn": 0.77,
+            "ao_factor": 0.79,
         }
     elif variant == "tactical_black":
-        # Luminous cool/warm layered matte gunmetal (never crushes into flat black!)
+        # Luminous cool/warm layered matte gunmetal (rich depth, zero black crush!)
         return {
             "use_camo": False,
-            "body_base": (76, 81, 88),          # Crisp cool matte gunmetal grey
+            "body_base": (78, 84, 92),          # Luminous cool matte gunmetal grey
             "body_hi_gain": 1.12,
-            "body_bot_dark": 0.81,
-            "accent_base": (114, 118, 122),     # Warm-neutral matte titanium-slate panels
-            "barrel_base": (64, 68, 74),
+            "body_bot_dark": 0.78,
+            "accent_base": (116, 121, 127),     # Crisp warm-neutral titanium-slate panels
+            "barrel_base": (66, 71, 78),
             "rubber_dark": (40, 42, 46),
-            "rubber_mid": (54, 57, 62),
-            "mag_body": (48, 51, 56),
-            "mag_rib": (34, 36, 40),
-            "mag_rib_hi": (86, 90, 97),
-            "mag_panel": (60, 64, 70),
+            "rubber_mid": (56, 60, 66),
+            "mag_body": (48, 52, 58),
+            "mag_rib": (32, 34, 38),
+            "mag_rib_hi": (90, 95, 102),
+            "mag_panel": (62, 66, 73),
             "trigger_col": (39, 41, 46),
-            "recess_dark": (28, 30, 34),
-            "bolt_metal": (94, 98, 105),
-            "optic_bezel": (58, 63, 70),
-            "seam_factor": 0.78,
-            "groov_factor": 0.69,
-            "chamfer_up": 1.12,
-            "chamfer_dn": 0.82,
+            "recess_dark": (22, 24, 28),
+            "bolt_metal": (98, 104, 112),
+            "bolt_hi": (138, 144, 152),
+            "seam_factor": 0.76,
+            "seam_hi": 1.10,
+            "groov_factor": 0.68,
+            "chamfer_up": 1.15,
+            "chamfer_ridge": 1.19,
+            "chamfer_dn": 0.76,
+            "ao_factor": 0.78,
         }
     elif variant == "field_camo":
         return {
             "use_camo": True,
             "camo_palette": [
-                (92, 102, 76),   # Base matte olive-drab
-                (68, 78, 56),    # Deep forest green
-                (122, 125, 94),  # Sage khaki-olive
+                (92, 103, 76),   # Base matte olive-drab
+                (67, 78, 55),    # Deep forest green
+                (122, 126, 94),  # Sage khaki-olive
                 (142, 128, 96),  # Dry earth tan
-                (52, 58, 45),    # Dark shadow pine
+                (52, 59, 45),    # Dark shadow pine
             ],
-            "body_base": (92, 102, 76),
-            "body_hi_gain": 1.09,
-            "body_bot_dark": 0.81,
-            "accent_base": (74, 84, 60),        # Cohesive matte ranger-green armor inlays
-            "barrel_base": (62, 66, 60),
-            "rubber_dark": (41, 43, 45),
-            "rubber_mid": (54, 57, 60),
-            "mag_body": (47, 50, 53),
-            "mag_rib": (33, 35, 38),
-            "mag_rib_hi": (84, 88, 93),
-            "mag_panel": (57, 61, 65),
+            "body_base": (92, 103, 76),
+            "body_hi_gain": 1.10,
+            "body_bot_dark": 0.78,
+            "accent_base": (73, 84, 59),        # Cohesive matte ranger-green armor inlays
+            "barrel_base": (64, 69, 62),
+            "rubber_dark": (41, 43, 46),
+            "rubber_mid": (55, 58, 62),
+            "mag_body": (47, 50, 54),
+            "mag_rib": (32, 34, 38),
+            "mag_rib_hi": (88, 92, 97),
+            "mag_panel": (59, 63, 68),
             "trigger_col": (39, 41, 45),
-            "recess_dark": (28, 30, 32),
-            "bolt_metal": (82, 86, 87),
-            "optic_bezel": (60, 66, 56),
-            "seam_factor": 0.79,
-            "groov_factor": 0.70,
-            "chamfer_up": 1.10,
-            "chamfer_dn": 0.83,
+            "recess_dark": (24, 26, 28),
+            "bolt_metal": (88, 92, 92),
+            "bolt_hi": (124, 128, 126),
+            "seam_factor": 0.76,
+            "seam_hi": 1.09,
+            "groov_factor": 0.68,
+            "chamfer_up": 1.13,
+            "chamfer_ridge": 1.17,
+            "chamfer_dn": 0.76,
+            "ao_factor": 0.78,
         }
     else:
         raise ValueError(f"Unknown variant: {variant}")
 
 
 # ---------------------------------------------------------------------------
-# Core Procedural Weapon Builder (Strict 90-Degree Orthographic Side Profile)
+# Core Procedural Weapon Builder (v4: Sculpted Volume + Precision Grip Heel)
 # ---------------------------------------------------------------------------
 
 
@@ -359,54 +398,54 @@ def build_smart_rifle(variant: str) -> Image.Image:
     canvas = np.zeros((SS, SS, 3), dtype=np.float32)
 
     # -----------------------------------------------------------------------
-    # 1. Master 90-Degree Orthographic Silhouette (x: 24..489, y: 168..341)
-    #    Sleek bullpup aspect ratio ~2.59:1 (matches LingxingBR 2.50:1 & 0095s!)
+    # 1. Master 90-Degree Orthographic Silhouette (x: 24..490, y: 169..342)
+    #    Target sleek bullpup ratio ~2.58:1 (harmonious with Astra v2 & LingxingBR)
     # -----------------------------------------------------------------------
 
-    # 1a. Black rubber buttpad (rear left, sleek height y=211..291)
+    # 1a. Molded rubber buttpad (rear left, solid sculpted edge)
     buttpad_pts = rounded_poly(
-        [(25, 214), (36, 211), (36, 291), (28, 291), (25, 283)],
+        [(24, 214), (36, 210), (36, 292), (27, 292), (24, 284)],
         [2.5, 1.0, 1.0, 2.0, 2.5],
     )
 
-    # 1b. Main monolithic bullpup chassis (long sleek upper receiver + extended handguard)
+    # 1b. Main monolithic bullpup chassis (long sleek upper receiver + extended octagonal handguard)
     chassis_pts = rounded_poly(
         [
-            (35, 211),   # top-rear stock
-            (158, 211),  # cheek rest front junction
+            (35, 210),   # top-rear stock
+            (158, 210),  # cheek rest front junction
             (168, 214),  # optic rear seat
             (318, 214),  # optic front seat
             (395, 216),  # long sleek handguard top-front corner
-            (406, 224),  # clean 90-deg orthographic upper front bevel
-            (406, 246),  # clean 90-deg orthographic lower front face
+            (407, 224),  # clean 90-deg orthographic upper front bevel
+            (407, 246),  # clean 90-deg orthographic lower front face
             (392, 256),  # bottom handguard front chamfer
             (294, 256),  # front trigger-guard junction
-            (244, 256),  # pistol grip front-top
-            (216, 256),  # pistol grip rear-top
+            (243, 256),  # pistol grip front-top
+            (212, 256),  # pistol grip rear-top (smooth tiger's mouth)
             (166, 257),  # airy spacing to magwell front-top
             (161, 298),  # magwell front-bottom lip
             (102, 290),  # magwell rear-bottom lip
-            (92, 291),   # stock lower-rear step
-            (35, 291),   # bottom-rear stock
+            (92, 292),   # stock lower-rear step
+            (35, 292),   # bottom-rear stock
         ],
-        [2.0, 1.5, 1.0, 1.0, 2.0, 1.8, 1.8, 2.5, 1.5, 1.5, 1.5, 2.5, 2.5, 2.5, 2.0, 2.0],
+        [2.0, 1.5, 1.0, 1.0, 2.0, 1.8, 1.8, 2.5, 1.5, 1.5, 2.5, 2.5, 2.5, 2.5, 2.0, 2.0],
     )
 
-    # 1c. Raised top cheek rest / saddle (accent color, sleek profile)
+    # 1c. Raised top cheek rest / saddle (accent color, thicker sculpted lip)
     cheek_rest_pts = rounded_poly(
-        [(41, 205), (150, 205), (160, 211), (160, 215), (39, 215), (39, 209)],
+        [(41, 204), (150, 204), (160, 210), (160, 215), (39, 215), (39, 208)],
         [2.0, 2.0, 1.5, 1.0, 1.0, 1.8],
     )
 
-    # 1d. Strict 90-Degree Orthographic Smart Fire-Control Optic (low, long, angular hood)
+    # 1d. Strict 90-Degree Orthographic Smart Fire-Control Optic (low, long, armored hood)
     optic_body_pts = rounded_poly(
         [
             (164, 215),  # rear bottom
-            (177, 179),  # rear top slant
-            (188, 175),  # top-rear bevel
-            (296, 175),  # long sleek roof
-            (318, 181),  # front upper armored hood overhang
-            (312, 211),  # recessed angled front hood bottom
+            (177, 178),  # rear top slant
+            (188, 174),  # top-rear bevel
+            (296, 174),  # long sleek roof
+            (319, 180),  # front upper armored hood overhang
+            (313, 211),  # recessed angled front hood bottom
             (304, 217),  # front-bottom seat
             (166, 217),  # rear-bottom seat
         ],
@@ -415,22 +454,25 @@ def build_smart_rifle(variant: str) -> Image.Image:
 
     # 1e. Top curved black control pad/button on optic roof
     optic_btn_pts = rounded_poly(
-        [(228, 176), (236, 170), (272, 170), (281, 176)],
+        [(228, 175), (236, 169), (272, 169), (281, 175)],
         [1.2, 3.0, 3.0, 1.2],
     )
 
-    # 1f. Sleek Angled Bullpup Pistol Grip (sweeps cleanly down-left, airy gap from magwell)
+    # 1f. PRECISION-REFINED Angled Bullpup Pistol Grip (v4!)
+    #     Clean ergonomic tiger's-mouth curve at top-rear, crisp straight angled front/back straps,
+    #     and a flat, level-aligned industrial grip floorplate heel (zero awkward lumpy bottom!).
     grip_pts = rounded_poly(
         [
-            (215, 255),  # top-rear web
-            (243, 255),  # top-front
-            (235, 285),  # mid-front
-            (218, 322),  # bottom-front heel
-            (198, 326),  # bottom-rear heel
-            (190, 320),  # heel corner
-            (208, 273),  # rear ergonomic curve
+            (207, 255),  # smooth upper-rear tiger's-mouth root
+            (243, 255),  # crisp top-front root
+            (238, 286),  # flush trigger-guard junction on front strap
+            (224, 323),  # crisp front-bottom heel toe
+            (220, 326),  # beveled front floorplate lip
+            (190, 323),  # clean, level-harmonious rear floorplate lip
+            (188, 319),  # crisp rear heel corner
+            (208, 270),  # ergonomic backstrap sweeping smoothly into tiger's mouth
         ],
-        [2.0, 2.0, 2.0, 3.0, 3.0, 2.2, 3.5],
+        [3.5, 1.5, 1.5, 1.6, 1.5, 1.5, 1.6, 5.0],
     )
 
     # 1g. Sleek Angular Trigger Guard (ONE clean open U-shaped transparent cutout)
@@ -438,19 +480,19 @@ def build_smart_rifle(variant: str) -> Image.Image:
         [
             (236, 254),
             (296, 254),
-            (286, 287),
-            (232, 287),
+            (286, 288),
+            (232, 288),
         ],
-        [1.5, 1.5, 3.5, 2.8],
+        [1.5, 1.5, 3.5, 2.5],
     )
     guard_hole_pts = rounded_poly(
         [
             (244, 259),
             (285, 259),
-            (278, 279),
-            (239, 279),
+            (278, 280),
+            (239, 280),
         ],
-        [1.8, 1.8, 2.5, 2.2],
+        [1.8, 1.8, 2.5, 2.0],
     )
 
     # Slender curved black trigger blade inside guard (clean vertical clearance)
@@ -458,12 +500,12 @@ def build_smart_rifle(variant: str) -> Image.Image:
         (250, 257),
         (257, 257),
         (256, 265),
-        (260, 271),
-        (254, 273),
+        (260, 272),
+        (254, 274),
         (249, 266),
     ]
 
-    # 1h. Rear Angled Black Magazine (sleek height, 4 crisp horizontal front ribs)
+    # 1h. Rear Angled Black Magazine (sleek height, 4 crisp horizontal front ribs + solid floorplate)
     mag_pts = rounded_poly(
         [
             (108, 288),  # rear-top inside magwell
@@ -473,20 +515,20 @@ def build_smart_rifle(variant: str) -> Image.Image:
             (114, 343),  # rear baseplate corner
             (112, 337),  # rear-bottom
         ],
-        [1.0, 1.0, 1.5, 2.0, 2.2, 1.5],
+        [1.0, 1.0, 1.5, 1.8, 2.0, 1.5],
     )
 
-    # 1i. Clean Orthographic Exposed Short Barrel & Sleek Multi-Faceted Muzzle Brake
-    barrel_pts = [(404, 229), (432, 229), (432, 241), (404, 241)]
+    # 1i. Clean Orthographic Exposed Short Barrel & Multi-Faceted Muzzle Brake
+    barrel_pts = [(405, 229), (433, 229), (433, 241), (405, 241)]
     muzzle_pts = rounded_poly(
         [
             (427, 227),  # rear collar top
-            (437, 222),  # upper shoulder
-            (481, 222),  # sleek elongated top flat
-            (489, 228),  # beveled front nose upper
-            (489, 242),  # beveled front nose lower
-            (481, 248),  # sleek elongated bottom flat
-            (437, 248),  # lower shoulder
+            (437, 221),  # upper shoulder
+            (482, 221),  # sleek elongated top flat
+            (490, 227),  # beveled front nose upper
+            (490, 243),  # beveled front nose lower
+            (482, 249),  # sleek elongated bottom flat
+            (437, 249),  # lower shoulder
             (427, 243),  # rear collar bottom
         ],
         [1.4, 1.8, 1.8, 1.5, 1.5, 1.8, 1.8, 1.4],
@@ -529,7 +571,7 @@ def build_smart_rifle(variant: str) -> Image.Image:
     # -----------------------------------------------------------------------
     h_band = DT_Y1 - DT_Y0
     if p["use_camo"]:
-        body_albedo = make_digital_camo_band(p["camo_palette"], 30, 490, 170, 330, seed=202699)
+        body_albedo = make_digital_camo_band(p["camo_palette"], 30, 492, 168, 332, seed=202699)
     else:
         body_albedo = np.zeros((h_band, SS, 3), dtype=np.float32)
         body_albedo[:, :, :] = np.array(p["body_base"], dtype=np.float32)
@@ -541,25 +583,25 @@ def build_smart_rifle(variant: str) -> Image.Image:
     base_body_mask = cv2.subtract(base_body_mask, m_guard_hole)
     paint_layer(canvas, body_albedo, base_body_mask)
 
-    # Exposed horizontal barrel shaded matte
+    # Exposed horizontal barrel shaded with sculpted cylindrical roll-off
     barrel_albedo = np.zeros((h_band, SS, 3), dtype=np.float32)
     barrel_albedo[:, :, :] = np.array(p["barrel_base"], dtype=np.float32)
-    barrel_shaded = np.clip(barrel_albedo * matte_band_mult(229, 241, 1.10, 0.78), 0, 255)
+    barrel_shaded = np.clip(barrel_albedo * matte_band_mult(229, 241, 1.15, 0.72), 0, 255)
     paint_layer(canvas, barrel_shaded, cv2.subtract(m_barrel, m_chassis))
 
-    # --- Secondary Two-Tone Accent Panels (baked BEFORE unified body lighting!) ---
+    # --- Secondary Two-Tone Accent Panels (baked BEFORE unified 3-plane lighting!) ---
 
     # 2a. Top cheek rest
     paint_layer(canvas, accent_albedo, m_cheek)
 
-    # 2b. Optic side stepped armor panel (sleek horizontal two-tone block)
+    # 2b. Optic side stepped armor panel
     optic_accent_pts = rounded_poly(
         [
             (176, 215),
-            (180, 193),
-            (196, 186),
-            (262, 186),
-            (271, 196),
+            (180, 192),
+            (196, 185),
+            (262, 185),
+            (271, 195),
             (273, 215),
         ],
         [1.5, 1.8, 1.8, 1.8, 1.8, 1.5],
@@ -569,8 +611,8 @@ def build_smart_rifle(variant: str) -> Image.Image:
     # 2c. Ejection / cheek housing front L-shaped accent trim
     eject_frame_pts = rounded_poly(
         [
-            (94, 222),
-            (152, 222),
+            (94, 221),
+            (152, 221),
             (159, 232),
             (152, 245),
             (94, 245),
@@ -578,22 +620,22 @@ def build_smart_rifle(variant: str) -> Image.Image:
         [1.8, 1.8, 1.5, 1.8, 1.8],
     )
     eject_inner_pts = rounded_poly(
-        [(98, 224), (146, 224), (146, 242), (98, 242)],
+        [(98, 223), (146, 223), (146, 242), (98, 242)],
         [1.8, 1.8, 1.8, 1.8],
     )
     m_eject_trim = cv2.subtract(poly_mask(eject_frame_pts), poly_mask(eject_inner_pts))
     paint_layer(canvas, accent_albedo, np.minimum(m_eject_trim, m_chassis))
 
     # 2d. Rear stock recessed rectangular frame accent
-    rear_box_outer = rrect_pts(58, 224, 86, 242, 1.8)
-    rear_box_inner = rrect_pts(62, 227, 82, 239, 1.4)
+    rear_box_outer = rrect_pts(58, 223, 86, 242, 1.8)
+    rear_box_inner = rrect_pts(62, 226, 82, 239, 1.4)
     m_rear_box_trim = cv2.subtract(poly_mask(rear_box_outer), poly_mask(rear_box_inner))
-    paint_layer(canvas, accent_albedo, np.minimum(m_rear_box_trim, m_chassis), opacity=0.78)
+    paint_layer(canvas, accent_albedo, np.minimum(m_rear_box_trim, m_chassis), opacity=0.80)
 
     # 2e. Iconic 3 Geometric Angled Accent Panels on the Bullpup Magwell
-    mag_patch_1 = rounded_poly([(105, 253), (125, 253), (125, 280), (105, 271)], 1.4)
-    mag_patch_2 = rounded_poly([(130, 265), (143, 282), (143, 292), (130, 290)], 1.4)
-    mag_patch_3 = rounded_poly([(147, 256), (159, 256), (156, 289), (147, 285)], 1.4)
+    mag_patch_1 = rounded_poly([(105, 253), (125, 253), (125, 281), (105, 272)], 1.4)
+    mag_patch_2 = rounded_poly([(130, 265), (143, 282), (143, 293), (130, 291)], 1.4)
+    mag_patch_3 = rounded_poly([(147, 256), (159, 256), (156, 290), (147, 286)], 1.4)
     for mp in (mag_patch_1, mag_patch_2, mag_patch_3):
         paint_layer(canvas, accent_albedo, np.minimum(poly_mask(mp), m_chassis))
 
@@ -610,258 +652,427 @@ def build_smart_rifle(variant: str) -> Image.Image:
     )
     paint_layer(canvas, accent_albedo, np.minimum(poly_mask(hg_bumper_pts), m_chassis))
 
-    # 2g. Two-Tone Pistol Grip Panels (upper collar + lower grip panel)
+    # 2g. Precision-Aligned Two-Tone Pistol Grip Panels (cleanly following front/back straps!)
     grip_top_accent = rounded_poly(
-        [(217, 257), (242, 257), (239, 272), (213, 272)],
-        1.4,
+        [(211, 257), (242, 257), (239, 272), (208, 272)],
+        1.5,
     )
     grip_bot_accent = rounded_poly(
-        [(207, 284), (233, 284), (221, 315), (197, 315)],
-        1.8,
+        [(205, 283), (235, 283), (223, 315), (194, 313)],
+        1.6,
     )
     paint_layer(canvas, accent_albedo, np.minimum(poly_mask(grip_top_accent), m_grip))
     paint_layer(canvas, accent_albedo, np.minimum(poly_mask(grip_bot_accent), m_grip))
 
     # 2h. Muzzle Brake Upper Chamfer Accent Panel
     muzzle_accent_pts = rounded_poly(
-        [(444, 223), (479, 223), (476, 231), (446, 231)],
+        [(444, 222), (480, 222), (476, 231), (446, 231)],
         1.2,
     )
     paint_layer(canvas, accent_albedo, np.minimum(poly_mask(muzzle_accent_pts), m_muzzle))
 
     # -----------------------------------------------------------------------
-    # 3. Unified Matte Faceted Lighting Pass (Zero Plastic Specular Streaks!)
+    # 3. Sculpted 3-Plane Hard-Surface Matte Lighting & Contact AO Pass (v4!)
     # -----------------------------------------------------------------------
 
+    # 3a. Chassis + cheek + guard base diffuse roll-off
     m_main_body = np.maximum.reduce([m_chassis, m_cheek, m_guard])
     m_main_body = cv2.subtract(m_main_body, m_guard_hole)
-    body_mult = matte_band_mult(206, 296, top_gain=p["body_hi_gain"], bot_dark=p["body_bot_dark"])
+    body_mult = matte_band_mult(206, 297, top_gain=p["body_hi_gain"], bot_dark=p["body_bot_dark"])
     a_body = (m_main_body[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    canvas[DT_Y0:DT_Y1, :, :] = canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_body + a_body * body_mult)
+    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
+        canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_body + a_body * body_mult), 0.0, 255.0
+    )
 
-    # Broad upper chamfer plane along receiver & long handguard
-    top_chamfer = [(40, 211), (395, 216), (404, 224), (40, 220)]
+    # Confident upper 45-deg chamfer plane along receiver & octagonal handguard
+    top_chamfer = [(38, 210), (395, 216), (405, 225), (38, 221)]
     modulate_layer(canvas, p["chamfer_up"], np.minimum(poly_mask(top_chamfer), m_chassis))
+    # Crisp soft matte ridge highlight along the upper chamfer crease (gives true machined thickness!)
+    modulate_stroke(
+        canvas,
+        [(40, 221), (164, 221), (397, 225)],
+        p["chamfer_ridge"],
+        1.5,
+        closed=False,
+        clip_mask=m_chassis,
+    )
 
-    # Broad lower chamfer shadow along underside of handguard & receiver
-    bot_chamfer = [(166, 248), (404, 246), (392, 256), (166, 257)]
+    # Confident lower 45-deg undercut shadow along handguard & receiver underside
+    bot_chamfer = [(164, 247), (405, 245), (392, 256), (164, 257)]
     modulate_layer(canvas, p["chamfer_dn"], np.minimum(poly_mask(bot_chamfer), m_chassis))
+    # Rear stock lower chamfer shadow bevel
+    rear_bot_chamfer = [(36, 283), (102, 283), (161, 291), (161, 298), (102, 290), (36, 292)]
+    modulate_layer(canvas, p["chamfer_dn"], np.minimum(poly_mask(rear_bot_chamfer), m_chassis))
 
-    # Clean orthographic beveled front cap plane on handguard (replaces foreshortened hole!)
-    hg_front_cap = [(395, 216), (406, 224), (406, 246), (392, 256), (398, 244), (398, 226)]
-    modulate_layer(canvas, 0.88, np.minimum(poly_mask(hg_front_cap), m_chassis))
-
-    # Optic housing matte faceted lighting
-    optic_mult = matte_band_mult(175, 217, top_gain=p["body_hi_gain"] + 0.02, bot_dark=p["body_bot_dark"])
-    a_opt = (m_optic[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    canvas[DT_Y0:DT_Y1, :, :] = canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_opt + a_opt * optic_mult)
-    # Upper roof bevel catchlight on optic
+    # Sculpted 3-facet orthographic handguard front nose bevel
+    hg_front_cap = [(395, 216), (407, 224), (407, 246), (392, 256), (398, 245), (398, 225)]
+    modulate_layer(canvas, 0.82, np.minimum(poly_mask(hg_front_cap), m_chassis))
+    # Top cheek rest sculpted upper bevel catchlight
     modulate_layer(
         canvas,
         p["chamfer_up"],
-        np.minimum(poly_mask([(184, 175), (298, 175), (314, 182), (179, 182)]), m_optic),
+        np.minimum(poly_mask([(41, 204), (150, 204), (156, 209), (41, 209)]), m_cheek),
     )
+
+    # Trigger guard underside thickness bevel (grounded bottom bar)
+    guard_bot_bevel = [(234, 282), (288, 282), (286, 288), (232, 288)]
+    modulate_layer(canvas, p["chamfer_dn"], np.minimum(poly_mask(guard_bot_bevel), m_guard))
+    # Trigger guard top inner lip subtle catchlight
+    modulate_stroke(canvas, [(244, 280.5), (278, 280.5)], p["seam_hi"], 1.3, closed=False, clip_mask=m_guard)
+
+    # 3b. Optic housing 3-plane sculpted lighting (bright roof chamfer, neutral side, grounded base)
+    optic_mult = matte_band_mult(174, 217, top_gain=p["body_hi_gain"] + 0.03, bot_dark=p["body_bot_dark"])
+    a_opt = (m_optic[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
+    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
+        canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_opt + a_opt * optic_mult), 0.0, 255.0
+    )
+    # Bright upper roof chamfer + ridge catchlight on optic
     modulate_layer(
         canvas,
-        0.92,
-        np.minimum(poly_mask([(166, 209), (311, 209), (306, 217), (166, 217)]), m_optic),
+        p["chamfer_up"],
+        np.minimum(poly_mask([(184, 174), (298, 174), (316, 182), (178, 182)]), m_optic),
+    )
+    modulate_stroke(
+        canvas,
+        [(179, 182.5), (313, 182.5)],
+        p["chamfer_ridge"],
+        1.4,
+        closed=False,
+        clip_mask=m_optic,
+    )
+    # Grounded lower skirt shadow on optic
+    modulate_layer(
+        canvas,
+        0.84,
+        np.minimum(poly_mask([(165, 209), (311, 209), (306, 217), (165, 217)]), m_optic),
+    )
+    # Contact AO cast shadow directly beneath optic onto upper receiver
+    optic_ao = [(164, 214), (312, 214), (310, 219), (164, 219)]
+    modulate_layer(canvas, p["ao_factor"], np.minimum(poly_mask(optic_ao), m_chassis))
+
+    # 3c. Sculpted 3D Pistol Grip Lighting + Clean Industrial Baseplate Heel (v4!)
+    grip_mult_v = matte_band_mult(255, 326, top_gain=1.05, bot_dark=0.82)
+    grip_mult_h = horizontal_slant_mult(190, 242, left_dark=0.84, right_gain=1.07)
+    a_grp = (m_grip[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
+    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
+        canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_grp + a_grp * (grip_mult_v * grip_mult_h)),
+        0.0,
+        255.0,
+    )
+    # Subtle ergonomic front-strap chamfer catchlight & rear-strap shadow roll
+    modulate_stroke(
+        canvas,
+        [(237, 287), (223, 319)],
+        p["chamfer_ridge"],
+        1.8,
+        closed=False,
+        clip_mask=m_grip,
+    )
+    # Clean industrial polymer grip baseplate / floorplate cap at heel (y ~ 318..326)
+    grip_heel_cap = [(188, 318), (225, 321), (221, 326), (189, 323)]
+    modulate_layer(canvas, 0.76, np.minimum(poly_mask(grip_heel_cap), m_grip))
+    emboss_groove(
+        canvas,
+        [(189, 317.5), (224, 320.5)],
+        dark_factor=0.72,
+        hi_factor=1.09,
+        width_design=1.5,
+        dy_hi=-1.3,
+        closed=False,
+        clip_mask=m_grip,
+    )
+    # Soft panel relief around the two-tone grip side panels
+    emboss_groove(
+        canvas,
+        [(205, 283), (235, 283)],
+        dark_factor=p["seam_factor"],
+        hi_factor=p["seam_hi"],
+        width_design=1.3,
+        dy_hi=1.2,
+        closed=False,
+        clip_mask=m_grip,
+    )
+    emboss_groove(
+        canvas,
+        [(194, 313), (223, 315)],
+        dark_factor=p["seam_factor"],
+        hi_factor=p["seam_hi"],
+        width_design=1.3,
+        dy_hi=-1.2,
+        closed=False,
+        clip_mask=m_grip,
     )
 
-    # Pistol grip matte shading
-    grip_mult = matte_band_mult(255, 326, top_gain=1.04, bot_dark=0.82)
-    a_grp = (m_grip[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    canvas[DT_Y0:DT_Y1, :, :] = canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_grp + a_grp * grip_mult)
-
-    # Muzzle brake faceted lighting
-    mz_mult = matte_band_mult(222, 248, top_gain=1.08, bot_dark=0.80)
+    # 3d. Sculpted 3-Plane Multi-Faceted Muzzle Brake Lighting
+    mz_mult = matte_band_mult(221, 249, top_gain=1.10, bot_dark=0.76)
     a_mz = (m_muzzle[DT_Y0:DT_Y1, :].astype(np.float32) / 255.0)[:, :, None]
-    canvas[DT_Y0:DT_Y1, :, :] = canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_mz + a_mz * mz_mult)
+    canvas[DT_Y0:DT_Y1, :, :] = np.clip(
+        canvas[DT_Y0:DT_Y1, :, :] * (1.0 - a_mz + a_mz * mz_mult), 0.0, 255.0
+    )
+    # Bright upper 45-deg chamfer + ridge highlight on muzzle brake
+    modulate_layer(
+        canvas,
+        p["chamfer_up"],
+        np.minimum(poly_mask([(437, 221), (482, 221), (488, 229), (437, 229)]), m_muzzle),
+    )
+    modulate_stroke(canvas, [(438, 229.5), (487, 229.5)], p["chamfer_ridge"], 1.3, closed=False, clip_mask=m_muzzle)
+    # Deep lower 45-deg chamfer shadow on muzzle brake
+    modulate_layer(
+        canvas,
+        p["chamfer_dn"],
+        np.minimum(poly_mask([(437, 241), (489, 241), (482, 249), (437, 249)]), m_muzzle),
+    )
+    # Subtle beveled front nose facet
     modulate_layer(
         canvas,
         0.86,
-        np.minimum(poly_mask([(436, 240), (488, 240), (481, 248), (437, 248)]), m_muzzle),
+        np.minimum(poly_mask([(482, 221), (490, 227), (490, 243), (482, 249)]), m_muzzle),
     )
 
     # -----------------------------------------------------------------------
     # 4. Black Polymer / Rubber Components (Buttpad, Magazine, Trigger, Optic Pad)
     # -----------------------------------------------------------------------
 
+    # 4a. Molded Rubber Buttpad with vertical bevel & subtle rear tread texture
     pad_band = np.zeros((h_band, SS, 3), dtype=np.float32)
     pad_band[:, :, :] = np.array(p["rubber_dark"], dtype=np.float32)
-    pad_band = np.clip(pad_band * matte_band_mult(211, 291, 1.16, 0.80), 0, 255)
+    pad_band = np.clip(pad_band * matte_band_mult(210, 292, 1.18, 0.78), 0, 255)
     paint_layer(canvas, pad_band, m_buttpad)
-    modulate_stroke(canvas, [(31, 219), (31, 284)], 0.80, 1.4, closed=False, clip_mask=m_buttpad)
+    modulate_stroke(canvas, [(32, 216), (32, 286)], 0.76, 1.5, closed=False, clip_mask=m_buttpad)
+    modulate_stroke(canvas, [(33.5, 216), (33.5, 286)], 1.14, 1.1, closed=False, clip_mask=m_buttpad)
 
+    # 4b. Top Optic Curved Black Control Pad (with soft top bevel)
     btn_band = np.zeros((h_band, SS, 3), dtype=np.float32)
     btn_band[:, :, :] = np.array(p["rubber_mid"], dtype=np.float32)
-    btn_band = np.clip(btn_band * matte_band_mult(170, 176, 1.14, 0.78), 0, 255)
+    btn_band = np.clip(btn_band * matte_band_mult(169, 176, 1.18, 0.76), 0, 255)
     paint_layer(canvas, btn_band, m_optic_btn)
 
-    # Rear Angled Black Magazine (4 crisp horizontal ribs on lower-front edge)
+    # 4c. Rear Angled Black Magazine (contact AO + sculpted 4 horizontal ribs + beveled floorplate)
     mag_band = np.zeros((h_band, SS, 3), dtype=np.float32)
     mag_band[:, :, :] = np.array(p["mag_body"], dtype=np.float32)
-    mag_band = np.clip(mag_band * matte_band_mult(288, 343, 1.14, 0.80), 0, 255)
+    mag_band = np.clip(mag_band * matte_band_mult(288, 343, 1.16, 0.78), 0, 255)
     paint_layer(canvas, mag_band, m_mag)
 
-    mag_rear_panel = rounded_poly([(114, 296), (136, 298), (140, 333), (118, 335)], 1.4)
-    paint_layer(canvas, p["mag_panel"], np.minimum(poly_mask(mag_rear_panel), m_mag), opacity=0.88)
-    modulate_stroke(canvas, [(139, 298), (143, 334)], 0.70, 1.8, closed=False, clip_mask=m_mag)
+    # Contact AO shadow where magazine exits the magwell lip
+    mag_ao = [(108, 288), (157, 295), (158, 303), (109, 296)]
+    modulate_layer(canvas, 0.76, np.minimum(poly_mask(mag_ao), m_mag))
+
+    mag_rear_panel = rounded_poly([(114, 297), (136, 299), (140, 333), (118, 335)], 1.4)
+    paint_layer(canvas, p["mag_panel"], np.minimum(poly_mask(mag_rear_panel), m_mag), opacity=0.90)
+    emboss_groove(canvas, [(139, 298), (143, 334)], 0.68, 1.12, 1.8, dy_hi=0.0, closed=False, clip_mask=m_mag)
 
     for i in range(4):
         ry = 309.5 + i * 5.8
         rx0 = 144.5 + i * 0.6
-        rx1 = 159.5 + i * 0.6
-        rib_pts = [(rx0, ry), (rx1, ry - 0.5), (rx1 + 0.3, ry + 2.4), (rx0 + 0.3, ry + 2.9)]
+        rx1 = 159.8 + i * 0.6
+        rib_pts = [(rx0, ry), (rx1, ry - 0.5), (rx1 + 0.3, ry + 2.5), (rx0 + 0.3, ry + 3.0)]
         paint_layer(canvas, p["mag_rib"], np.minimum(poly_mask(rib_pts), m_mag))
         stroke_poly(
             canvas,
             [(rx0 + 0.4, ry - 0.5), (rx1 - 0.4, ry - 0.9)],
             p["mag_rib_hi"],
-            1.05,
+            1.1,
             closed=False,
             clip_mask=m_mag,
-            opacity=0.82,
+            opacity=0.85,
         )
-    modulate_stroke(canvas, [(113, 336), (162, 331)], 0.66, 1.7, closed=False, clip_mask=m_mag)
+    # Beveled solid magazine floorplate
+    emboss_groove(canvas, [(113, 336), (162, 331)], 0.64, 1.14, 1.8, dy_hi=1.3, closed=False, clip_mask=m_mag)
 
-    # Curved Black Trigger Blade
+    # 4d. Curved Black Trigger Blade
     paint_layer(canvas, p["trigger_col"], m_trigger)
     stroke_poly(
         canvas,
-        [(254, 259), (253, 265), (257, 270)],
-        (78, 82, 88),
-        1.0,
+        [(254, 259), (253, 265), (257, 271)],
+        (84, 88, 95),
+        1.1,
         closed=False,
         clip_mask=m_trigger,
-        opacity=0.72,
+        opacity=0.75,
     )
 
     # -----------------------------------------------------------------------
-    # 5. Strict 90-Degree Orthographic Smart Optic Front Hood & Blue AR Glint
-    #    (NO 3/4 oval blue eye! Crisp recessed vertical blue-coated lens edge
-    #     tucked under the angled upper armored hood -> readable even at 64px!)
+    # 5. Strict 90-Degree Orthographic Smart Optic Armored Hood & Blue AR Glint
     # -----------------------------------------------------------------------
-    # Angled recessed front optical aperture notch at the front face of optic
     lens_bezel_pts = [
-        (308.5, 183.0),
-        (316.0, 183.5),
-        (312.5, 209.5),
-        (305.5, 209.5),
+        (308.0, 182.5),
+        (316.5, 183.0),
+        (313.0, 209.5),
+        (305.0, 209.5),
     ]
     lens_slit_pts = [
-        (310.2, 185.0),
-        (315.4, 185.4),
-        (312.2, 207.6),
-        (307.4, 207.6),
+        (310.0, 184.6),
+        (315.6, 185.0),
+        (312.4, 207.6),
+        (307.2, 207.6),
     ]
     m_lens_bezel = np.minimum(poly_mask(lens_bezel_pts), m_optic)
     m_lens_slit = np.minimum(poly_mask(lens_slit_pts), m_optic)
 
-    # Dark anodized optical hood recess behind the narrow blue lens edge
     paint_layer(canvas, p["recess_dark"], m_lens_bezel)
 
-    # Crisp restrained sapphire-cobalt vertical AR gradient along the recessed lens edge
     ys_l = np.arange(DT_Y0, DT_Y1, dtype=np.float32) / K
-    t_l = np.clip((ys_l - 185.0) / (207.6 - 185.0), 0.0, 1.0)
-    deep_navy = np.array([16.0, 58.0, 146.0], dtype=np.float32)
-    rich_cobalt = np.array([38.0, 140.0, 238.0], dtype=np.float32)
-    cool_glint = np.array([124.0, 206.0, 255.0], dtype=np.float32)
+    t_l = np.clip((ys_l - 184.6) / (207.6 - 184.6), 0.0, 1.0)
+    deep_navy = np.array([15.0, 56.0, 148.0], dtype=np.float32)
+    rich_cobalt = np.array([38.0, 142.0, 240.0], dtype=np.float32)
+    cool_glint = np.array([134.0, 212.0, 255.0], dtype=np.float32)
 
-    # Smooth sapphire gradient with a soft restrained upper-mid optical sheen
     glint_w = np.exp(-0.5 * ((t_l - 0.34) / 0.22) ** 2)
     slit_rgb = deep_navy[None, :] * (1.0 - t_l[:, None]) + rich_cobalt[None, :] * t_l[:, None]
-    slit_rgb = slit_rgb * (1.0 - 0.55 * glint_w[:, None]) + cool_glint[None, :] * (0.55 * glint_w[:, None])
+    slit_rgb = slit_rgb * (1.0 - 0.56 * glint_w[:, None]) + cool_glint[None, :] * (0.56 * glint_w[:, None])
     paint_layer(canvas, np.clip(slit_rgb[:, None, :], 0, 255), m_lens_slit)
 
-    # Subtle crisp outer bezel lip framing the recessed lens edge
-    modulate_stroke(canvas, [(307.5, 183.0), (304.8, 209.5)], 0.72, 1.5, closed=False, clip_mask=m_optic)
+    # Machined metallic visor bezel crease framing the recessed blue edge
+    emboss_groove(
+        canvas,
+        [(307.2, 182.5), (304.4, 209.5)],
+        dark_factor=0.68,
+        hi_factor=1.10,
+        width_design=1.5,
+        dy_hi=0.0,
+        closed=False,
+        clip_mask=m_optic,
+    )
 
     # -----------------------------------------------------------------------
-    # 6. Clean Structural Panel Seams & Vents (Zero Redundant Clutter / Zero Black Lines!)
+    # 6. Deep Machined Cavities & Embossed Structural Seams (Zero Black Lines!)
     # -----------------------------------------------------------------------
     sf = p["seam_factor"]
+    sh = p["seam_hi"]
     gf = p["groov_factor"]
 
-    # 6a. Ejection port (dark recessed oblong inside beveled receiver housing)
-    eject_port_pts = rrect_pts(101, 226, 142, 239, 3.0)
+    # 6a. Ejection Port with REAL Cavity Depth & Machined Bolt Carrier!
+    eject_port_pts = rrect_pts(101, 225, 142, 239, 3.0)
     m_eject_port = poly_mask(eject_port_pts)
+    # Outer beveled rim around ejection port (lower sill catches light, upper brow casts shadow)
+    modulate_stroke(canvas, [(102, 240.0), (141, 240.0)], p["chamfer_ridge"], 1.5, closed=False, clip_mask=m_chassis)
+    modulate_stroke(canvas, [(102, 224.2), (141, 224.2)], 0.72, 1.5, closed=False, clip_mask=m_chassis)
+    # Deep dark inner cavity
     paint_layer(canvas, p["recess_dark"], m_eject_port)
-    bolt_pts = rrect_pts(105, 229, 138, 237, 1.4)
-    paint_layer(canvas, p["bolt_metal"], np.minimum(poly_mask(bolt_pts), m_eject_port), opacity=0.72)
-    modulate_stroke(canvas, eject_port_pts, 0.72, 1.3, closed=True, clip_mask=m_chassis)
+    # Machined metallic bolt carrier sitting recessed inside cavity
+    bolt_pts = rrect_pts(105, 228.5, 139, 237.5, 1.4)
+    m_bolt = np.minimum(poly_mask(bolt_pts), m_eject_port)
+    bolt_band = np.zeros((h_band, SS, 3), dtype=np.float32)
+    bolt_band[:, :, :] = np.array(p["bolt_metal"], dtype=np.float32)
+    bolt_band = np.clip(bolt_band * matte_band_mult(228.5, 237.5, 1.18, 0.72), 0, 255)
+    paint_layer(canvas, bolt_band, m_bolt)
+    # Crisp upper bevel catchlight & extractor step on bolt carrier
+    stroke_poly(canvas, [(107, 230.0), (137, 230.0)], p["bolt_hi"], 1.1, closed=False, clip_mask=m_bolt, opacity=0.70)
+    modulate_stroke(canvas, [(126, 228.5), (126, 237.5)], 0.68, 1.6, closed=False, clip_mask=m_bolt)
+    # Upper lip cast shadow inside ejection cavity
+    paint_layer(canvas, (18, 20, 24), np.minimum(poly_mask([(101, 225), (142, 225), (142, 228.2), (101, 228.2)]), m_eject_port), opacity=0.65)
 
-    # 6b. Rear stock QD socket, dark latch button, & clean structural groove
+    # Raised embossed outline around the ejection housing block (01 & 02!)
+    emboss_groove(
+        canvas,
+        [(94, 221), (152, 221), (159, 232), (152, 245), (94, 245)],
+        dark_factor=sf,
+        hi_factor=sh,
+        width_design=1.5,
+        dy_hi=1.2,
+        closed=False,
+        clip_mask=m_chassis,
+    )
+
+    # 6b. Rear stock QD socket, dark latch button, & embossed structural relief
     qd_pts = ellipse_pts(47.0, 232.0, 2.7, 2.7, steps=24)
     paint_layer(canvas, p["recess_dark"], poly_mask(qd_pts))
-    modulate_stroke(canvas, [(50, 232), (58, 232)], sf, 1.5, closed=False, clip_mask=m_chassis)
+    modulate_stroke(canvas, qd_pts, 1.12, 1.0, closed=True, clip_mask=m_chassis)
+    emboss_groove(canvas, [(50, 232), (58, 232)], sf, sh, 1.5, dy_hi=1.2, closed=False, clip_mask=m_chassis)
+
     rear_btn_pts = rrect_pts(49, 261, 68, 271, 1.8)
     paint_layer(canvas, p["rubber_dark"], poly_mask(rear_btn_pts))
-    modulate_stroke(canvas, rear_btn_pts, 0.76, 1.1, closed=True, clip_mask=m_chassis)
-    modulate_stroke(
+    stroke_poly(canvas, [(51, 262.3), (66, 262.3)], (78, 82, 88), 1.0, closed=False, clip_mask=poly_mask(rear_btn_pts), opacity=0.65)
+    modulate_stroke(canvas, [(50, 272.2), (67, 272.2)], sh, 1.2, closed=False, clip_mask=m_chassis)
+
+    emboss_groove(
         canvas,
         [(49, 249), (75, 249), (83, 257), (75, 265)],
         sf,
+        sh,
         1.6,
+        dy_hi=1.3,
         closed=False,
         clip_mask=m_chassis,
     )
-    modulate_stroke(
+    emboss_groove(
         canvas,
         [(44, 278), (85, 278), (89, 285)],
         sf,
+        sh,
         1.5,
+        dy_hi=1.2,
         closed=False,
         clip_mask=m_chassis,
     )
 
-    # 6c. Signature Stepped Horizontal Receiver Seam (stretches cleanly along sleek body)
-    modulate_stroke(
+    # 6c. Signature Stepped Horizontal Receiver Seam (machined dual-tone embossed groove!)
+    emboss_groove(
         canvas,
         [(159, 232), (206, 232), (218, 223), (314, 223)],
-        sf,
-        1.8,
+        dark_factor=sf,
+        hi_factor=sh,
+        width_design=1.8,
+        dy_hi=1.3,
         closed=False,
         clip_mask=m_chassis,
     )
-    modulate_stroke(
+    emboss_groove(
         canvas,
         [(159, 245), (288, 245), (298, 252)],
-        sf,
-        1.6,
+        dark_factor=sf,
+        hi_factor=sh,
+        width_design=1.6,
+        dy_hi=1.2,
         closed=False,
         clip_mask=m_chassis,
     )
     modulate_stroke(canvas, [(96, 247), (96, 290)], sf, 1.6, closed=False, clip_mask=m_chassis)
 
-    # 6d. Optic housing panel seams & functional sensor slots
-    modulate_stroke(canvas, [(166, 214), (308, 214)], gf, 2.0, closed=False, clip_mask=sil_mask)
-    modulate_stroke(
+    # 6d. Optic housing embossed armor plate seam & recessed functional slots
+    modulate_stroke(canvas, [(166, 214), (308, 214)], gf, 2.1, closed=False, clip_mask=sil_mask)
+    emboss_groove(
         canvas,
-        [(176, 214), (180, 193), (196, 186), (262, 186), (271, 196), (273, 214)],
-        sf,
-        1.5,
+        [(176, 214), (180, 192), (196, 185), (262, 185), (271, 195), (273, 214)],
+        dark_factor=sf,
+        hi_factor=sh,
+        width_design=1.6,
+        dy_hi=-1.2,
         closed=False,
         clip_mask=m_optic,
     )
-    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(204, 205, 226, 208.5, 1.1)))
-    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(291, 194, 294.5, 206, 1.0)))
+    # Optic recessed slots with subtle lower-edge rim highlight
+    opt_slot_1 = rrect_pts(204, 204.5, 226, 208.2, 1.1)
+    paint_layer(canvas, p["recess_dark"], poly_mask(opt_slot_1))
+    modulate_stroke(canvas, [(205, 209.2), (225, 209.2)], sh, 1.1, closed=False, clip_mask=m_optic)
+    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(291, 193, 294.5, 206, 1.0)))
 
-    # 6e. Handguard long cooling slots (pure orthographic side profile)
-    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(332, 223, 372, 226.8, 1.3)))
-    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(222, 244, 254, 247.5, 1.2)))
-    # Crisp vertical handguard front bevel crease
-    modulate_stroke(canvas, [(397, 221), (397, 248)], sf, 1.6, closed=False, clip_mask=m_chassis)
-    # Barrel root & collar soft shadow
-    modulate_stroke(canvas, [(406, 229), (406, 241)], 0.72, 1.8, closed=False, clip_mask=m_barrel)
-    modulate_stroke(canvas, [(427, 229), (427, 241)], 0.72, 1.8, closed=False, clip_mask=m_barrel)
+    # 6e. Handguard Recessed Cooling Slots (recessed cavity + lower beveled catchlight!)
+    hg_slot_1 = rrect_pts(332, 222.8, 372, 226.8, 1.3)
+    paint_layer(canvas, p["recess_dark"], poly_mask(hg_slot_1))
+    modulate_stroke(canvas, [(333, 227.9), (371, 227.9)], p["chamfer_ridge"], 1.2, closed=False, clip_mask=m_chassis)
 
-    # 6f. Muzzle brake dark side gas port slot & structural shoulder seam
-    paint_layer(canvas, p["recess_dark"], poly_mask(rrect_pts(444, 238, 476, 242.5, 1.3)))
-    modulate_stroke(canvas, [(437, 223), (437, 247)], sf, 1.5, closed=False, clip_mask=m_muzzle)
+    hg_slot_2 = rrect_pts(222, 243.5, 254, 247.2, 1.2)
+    paint_layer(canvas, p["recess_dark"], poly_mask(hg_slot_2))
+    modulate_stroke(canvas, [(223, 248.2), (253, 248.2)], sh, 1.1, closed=False, clip_mask=m_chassis)
 
-    # 6g. Cheek rest & buttpad soft junction seams
-    modulate_stroke(canvas, [(36, 212), (36, 290)], gf, 1.7, closed=False, clip_mask=sil_mask)
-    modulate_stroke(canvas, [(41, 214), (158, 214)], sf, 1.4, closed=False, clip_mask=sil_mask)
+    # Crisp vertical handguard front bevel crease + highlight edge
+    modulate_stroke(canvas, [(397.5, 220), (397.5, 249)], sf, 1.6, closed=False, clip_mask=m_chassis)
+    modulate_stroke(canvas, [(396.0, 221), (396.0, 248)], sh, 1.1, closed=False, clip_mask=m_chassis)
+
+    # Barrel root & collar soft contact AO shadow
+    modulate_stroke(canvas, [(406.5, 229), (406.5, 241)], 0.66, 2.2, closed=False, clip_mask=m_barrel)
+    modulate_stroke(canvas, [(427.0, 229), (427.0, 241)], 0.68, 2.0, closed=False, clip_mask=m_barrel)
+
+    # 6f. Muzzle brake deep side gas port slot (with lower beveled rim catchlight) & shoulder crease
+    mz_slot = rrect_pts(444, 237.5, 476, 242.5, 1.3)
+    paint_layer(canvas, p["recess_dark"], poly_mask(mz_slot))
+    modulate_stroke(canvas, [(445, 243.5), (475, 243.5)], sh, 1.1, closed=False, clip_mask=m_muzzle)
+    modulate_stroke(canvas, [(437, 222), (437, 248)], sf, 1.6, closed=False, clip_mask=m_muzzle)
+
+    # 6g. Cheek rest & buttpad grounded junction seams
+    modulate_stroke(canvas, [(36, 211), (36, 291)], gf, 1.8, closed=False, clip_mask=sil_mask)
+    emboss_groove(canvas, [(41, 214), (158, 214)], sf, sh, 1.5, dy_hi=1.2, closed=False, clip_mask=sil_mask)
 
     grain = make_subtle_grain(seed=202612, strength=1.5)
     canvas[DT_Y0:DT_Y1, :, :] = np.clip(canvas[DT_Y0:DT_Y1, :, :] + grain, 0, 255)
@@ -946,7 +1157,7 @@ def inspect_sprite(im: Image.Image) -> dict:
         "semi_px": semi_px,
         "cc_alpha_gt_0": int(cc_any - 1),
         "cc_alpha_ge_128": int(cc_solid - 1),
-        "transparent_regions": int(bg_cc - 1),  # 2 = exterior + single open trigger window
+        "transparent_regions": int(bg_cc - 1),
         "rgb_p10": np.percentile(rgb[mask_int], 10, axis=0).astype(int).tolist(),
         "rgb_p50": np.percentile(rgb[mask_int], 50, axis=0).astype(int).tolist(),
         "rgb_p90": np.percentile(rgb[mask_int], 90, axis=0).astype(int).tolist(),
@@ -954,94 +1165,133 @@ def inspect_sprite(im: Image.Image) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Visual QA Sheets: v2 vs v3 Compare, Showcase, & Closeups
+# Visual QA Sheets: v3 vs v4 Compare, v4 vs Astra v2 PK, Showcase, Closeups
 # ---------------------------------------------------------------------------
 
 
-def build_v2_vs_v3_compare(v3_sand: Image.Image, out_path: Path):
-    """Direct comparison of v2 (stubby foreshortened) vs v3 (strict 90-deg orthographic),
-    plus aligned 512x512 aspect-ratio harmony check with LingxingBR.png & CSLR4.png.
-    """
-    v2_im = Image.open(V2_BACKUP).convert("RGBA") if V2_BACKUP.exists() else None
-    lingxing = Image.open(REF_LINGXING).convert("RGBA") if REF_LINGXING.exists() else None
-    cslr4 = Image.open(REF_CSLR4).convert("RGBA") if REF_CSLR4.exists() else None
+def build_v3_vs_v4_compare(v4_sand: Image.Image, out_path: Path):
+    """Focused v3 vs v4 comparison: full rifle + 4x Pistol Grip Heel + 4x Volume/Bevels."""
+    v3_im = Image.open(V3_BACKUP).convert("RGBA") if V3_BACKUP.exists() else None
+    if v3_im is None:
+        return
 
-    W, H = 1600, 980
+    W, H = 1660, 1140
     sheet = Image.new("RGBA", (W, H), (24, 27, 32, 255))
     d = ImageDraw.Draw(sheet)
 
     d.text(
         (24, 14),
-        "v2 (Foreshortened Stubby 470x225, 2.09:1)  vs.  v3 (Strict 90-Deg Orthographic Sleek)  +  RimWorld Rifle Harmony",
+        "Neon v3 (Flat Thin-Sheet & Clunky Grip Heel)  vs.  Neon v4 (Sculpted 3-Plane Volume & Precision Grip Baseplate)",
         fill=(242, 245, 250, 255),
     )
 
-    # Top half: Direct 1x native side-by-side (v2 left vs v3 right) on split Light/Soil bg
-    panels = []
-    if v2_im is not None:
-        b2 = v2_im.getbbox()
-        panels.append(
-            (f"REJECTED v2 (Foreshortened 3/4 Oval Eye & Stubby Body | {b2[2]-b2[0]}x{b2[3]-b2[1]}, {(b2[2]-b2[0])/(b2[3]-b2[1]):.2f}:1)", v2_im, (195, 72, 72, 255))
-        )
-    b3 = v3_sand.getbbox()
-    panels.append(
-        (f"NEW v3 (Strict 90-Deg Orthographic Sleek Profile | {b3[2]-b3[0]}x{b3[3]-b3[1]}, {(b3[2]-b3[0])/(b3[3]-b3[1]):.2f}:1)", v3_sand, (82, 196, 118, 255))
-    )
-
-    pw = (W - 68) // len(panels)
-    ph = 350
-    for idx, (lbl, im, accent_col) in enumerate(panels):
+    # Row 1: Full rifle 1x native side-by-side
+    pw = (W - 68) // 2
+    ph = 270
+    top_items = [
+        ("BEFORE: Neon v3 (Flat Shading + Clunky Grip Heel)", v3_im, (210, 110, 88, 255)),
+        ("AFTER: Neon v4 (3-Plane Sculpted Volume + Crisp Grip Floorplate)", v4_sand, (82, 198, 122, 255)),
+    ]
+    for idx, (lbl, im, col) in enumerate(top_items):
         x0 = 24 + idx * (pw + 20)
-        y0 = 46
-        d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], radius=6, fill=(214, 218, 224, 255), outline=accent_col, width=2)
-        d.rectangle([x0 + pw // 2, y0 + 30, x0 + pw - 2, y0 + ph - 2], fill=(92, 86, 68, 255))
-        d.rectangle([x0 + 2, y0 + 2, x0 + pw - 2, y0 + 30], fill=(34, 38, 44, 255))
-        d.text((x0 + 12, y0 + 8), lbl, fill=accent_col)
-        # Draw native 1x centered inside panel (with subtle crosshair)
-        cx, cy = x0 + pw // 2, y0 + 30 + (ph - 30) // 2
-        d.line([(x0 + 20, cy), (x0 + pw - 20, cy)], fill=(140, 140, 140, 90), width=1)
+        y0 = 44
+        d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], radius=6, fill=(216, 220, 226, 255), outline=col, width=2)
+        d.rectangle([x0 + pw // 2, y0 + 28, x0 + pw - 2, y0 + ph - 2], fill=(92, 86, 68, 255))
+        d.rectangle([x0 + 2, y0 + 2, x0 + pw - 2, y0 + 28], fill=(34, 38, 44, 255))
+        d.text((x0 + 12, y0 + 7), lbl, fill=col)
         crop = im.crop(im.getbbox())
-        sheet.alpha_composite(crop, (cx - crop.width // 2, cy - crop.height // 2))
+        sheet.alpha_composite(crop, (x0 + (pw - crop.width) // 2, y0 + 28 + (ph - 28 - crop.height) // 2))
 
-    # Bottom half: 4-way 512x512 Canvas Aspect-Ratio & Silhouette Harmony Lineup
-    y_bot = 420
-    bh = 536
-    d.rounded_rectangle([24, y_bot, W - 24, y_bot + bh], radius=6, fill=(208, 212, 218, 255), outline=(96, 102, 112, 255))
+    # Rows 2 & 3: 4x Nearest-Neighbor Magnified Landmark Audits (Row 2 = v3, Row 3 = v4)
+    zoom_specs = [
+        ("4x Pistol Grip Heel & Guard Root", (180, 250, 296, 336)),
+        ("4x Ejection Cavity & Rear Relief", (30, 204, 166, 296)),
+        ("4x Smart Optic Bevels & Blue Slit", (162, 166, 326, 224)),
+        ("4x Octagonal Handguard & Muzzle", (312, 210, 496, 262)),
+    ]
+    zw = 392
+    zh = 374
+    for r_i, (ver_lbl, im, accent) in enumerate([("v3", v3_im, (210, 110, 88, 255)), ("v4", v4_sand, (82, 198, 122, 255))]):
+        y0 = 336 + r_i * (zh + 18)
+        for c_i, (title, box) in enumerate(zoom_specs):
+            x0 = 24 + c_i * (zw + 14)
+            d.rounded_rectangle([x0, y0, x0 + zw, y0 + zh], radius=6, fill=(76, 80, 86, 255), outline=accent, width=2)
+            d.rectangle([x0 + zw // 2, y0 + 28, x0 + zw - 2, y0 + zh - 2], fill=(216, 220, 225, 255))
+            d.rectangle([x0 + 2, y0 + 2, x0 + zw - 2, y0 + 28], fill=(34, 38, 44, 255))
+            d.text((x0 + 10, y0 + 7), f"[{ver_lbl}] {title}", fill=accent)
+            sub = im.crop(box)
+            # Fit cleanly up to 4x nearest-neighbor
+            sc = min(4.0, (zw - 16) / sub.width, (zh - 42) / sub.height)
+            z_im = sub.resize((int(round(sub.width * sc)), int(round(sub.height * sc))), Image.Resampling.NEAREST)
+            sheet.alpha_composite(z_im, (x0 + (zw - z_im.width) // 2, y0 + 30 + (zh - 34 - z_im.height) // 2))
+
+    sheet.convert("RGB").save(out_path, format="PNG")
+
+
+def build_v4_vs_astra_pk(sprites: dict[str, Image.Image], out_path: Path):
+    """3-colorway side-by-side PK against Astra v2 on Light UI & RimWorld Soil + 96/64px."""
+    W, H = 1660, 1220
+    sheet = Image.new("RGBA", (W, H), (24, 27, 32, 255))
+    d = ImageDraw.Draw(sheet)
+
     d.text(
-        (38, y_bot + 10),
-        "512x512 Canvas Aspect-Ratio Harmony Audit (Identical Red 512x512 Frame + 96px In-Game Scale Below)",
-        fill=(22, 24, 28, 255),
+        (24, 14),
+        "Three-Colorway Side-by-Side PK: Astra v2 (Left)  vs.  Neon v4 (Right)  |  Light UI + RimWorld Soil + 96px / 64px",
+        fill=(242, 245, 250, 255),
     )
 
-    items = []
-    if v2_im is not None:
-        items.append(("v2 Stubby (2.09:1)", v2_im))
-    items.append((f"v3 Orthographic ({(b3[2]-b3[0])/(b3[3]-b3[1]):.2f}:1)", v3_sand))
-    if lingxing is not None:
-        items.append(("LingxingBR (2.50:1)", lingxing))
-    if cslr4 is not None:
-        items.append(("CSLR4 (4.02:1)", cslr4))
+    row_h = 378
+    col_w = 796
+    for idx, (key, _, label) in enumerate(VARIANTS):
+        y0 = 46 + idx * (row_h + 14)
+        astra_p = ASTRA_MAP[key]
+        astra_im = Image.open(astra_p).convert("RGBA") if astra_p.exists() else None
+        neon_im = sprites[key]
 
-    box_s = 320
-    slot_w = (W - 72) // len(items)
-    for i, (lbl, im) in enumerate(items):
-        bx = 36 + i * slot_w + (slot_w - box_s) // 2
-        by = y_bot + 42
-        d.rectangle([bx, by, bx + box_s, by + box_s], fill=(226, 230, 234, 255))
-        d.rectangle([bx + box_s // 2, by, bx + box_s, by + box_s], fill=(88, 84, 68, 255))
-        d.rectangle([bx, by, bx + box_s, by + box_s], outline=(185, 62, 62, 220), width=1)
-        d.line([(bx, by + box_s // 2), (bx + box_s, by + box_s // 2)], fill=(180, 68, 68, 120), width=1)
-        d.line([(bx + box_s // 2, by), (bx + box_s // 2, by + box_s)], fill=(180, 68, 68, 120), width=1)
-        th = im.resize((box_s, box_s), Image.Resampling.LANCZOS)
-        sheet.alpha_composite(th, (bx, by))
-        d.text((bx + 6, by + box_s + 6), lbl, fill=(22, 24, 28, 255))
+        pair = [
+            (f"Astra v2 - {label}", astra_im, (140, 185, 245, 255)),
+            (f"Neon v4 - {label}", neon_im, (110, 218, 150, 255)),
+        ]
+        for c_i, (title, im, col) in enumerate(pair):
+            x0 = 24 + c_i * (col_w + 20)
+            d.rounded_rectangle([x0, y0, x0 + col_w, y0 + row_h], radius=6, fill=(32, 36, 42, 255), outline=(84, 90, 100, 255))
+            if im is None:
+                continue
+            b = im.getbbox()
+            bw, bh = b[2] - b[0], b[3] - b[1]
+            d.text((x0 + 12, y0 + 7), f"{title}   ({bw}x{bh} px, {bw/bh:.2f}:1)", fill=col)
 
-        # 96px in-game thumbnail on RimWorld soil strip directly underneath
-        sy = by + box_s + 32
-        d.rounded_rectangle([bx + 40, sy, bx + box_s - 40, sy + 116], radius=4, fill=(84, 90, 68, 255), outline=(60, 66, 48, 255))
-        im96 = im.resize((96, 96), Image.Resampling.LANCZOS)
-        c96 = im96.crop(im96.getbbox())
-        sheet.alpha_composite(c96, (bx + (box_s - c96.width) // 2, sy + (116 - c96.height) // 2))
+            # Top band: Light UI (#DCE0E5) + 96px right column
+            ty = y0 + 30
+            th = 166
+            d.rectangle([x0 + 8, ty, x0 + col_w - 8, ty + th], fill=(222, 226, 230, 255))
+            # Bottom band: RimWorld Soil (#605947) + 64px right column
+            by = ty + th + 6
+            bh_band = 166
+            d.rectangle([x0 + 8, by, x0 + col_w - 8, by + bh_band], fill=(96, 89, 71, 255))
+
+            crop = im.crop(b)
+            sc = min(610 / crop.width, 152 / crop.height)
+            r_im = crop.resize((int(round(crop.width * sc)), int(round(crop.height * sc))), Image.Resampling.LANCZOS)
+            sheet.alpha_composite(r_im, (x0 + 20 + (610 - r_im.width) // 2, ty + (th - r_im.height) // 2))
+            sheet.alpha_composite(r_im, (x0 + 20 + (610 - r_im.width) // 2, by + (bh_band - r_im.height) // 2))
+
+            # Right-side 96px & 64px in-game scale previews on both backgrounds
+            im96 = im.resize((96, 96), Image.Resampling.LANCZOS)
+            c96 = im96.crop(im96.getbbox())
+            im64 = im.resize((64, 64), Image.Resampling.LANCZOS)
+            c64 = im64.crop(im64.getbbox())
+
+            rx_mid = x0 + 645 + 70
+            d.text((rx_mid - 16, ty + 8), "96px", fill=(60, 64, 70, 255))
+            sheet.alpha_composite(c96, (rx_mid - c96.width // 2, ty + 28))
+            d.text((rx_mid - 16, ty + 96), "64px", fill=(60, 64, 70, 255))
+            sheet.alpha_composite(c64, (rx_mid - c64.width // 2, ty + 116))
+
+            d.text((rx_mid - 16, by + 8), "96px", fill=(232, 228, 214, 255))
+            sheet.alpha_composite(c96, (rx_mid - c96.width // 2, by + 28))
+            d.text((rx_mid - 16, by + 96), "64px", fill=(232, 228, 214, 255))
+            sheet.alpha_composite(c64, (rx_mid - c64.width // 2, by + 116))
 
     sheet.convert("RGB").save(out_path, format="PNG")
 
@@ -1057,7 +1307,7 @@ def build_showcase(sprites: dict[str, Image.Image], out_path: Path):
 
     d.text(
         (24, 14),
-        "Zhuhai Airshow Next-Gen Bullpup Smart Rifle (RimWorld 512x512 Strict 90-Deg Orthographic, Neon v3) - Multi-BG & Scale Showcase",
+        "Zhuhai Airshow Next-Gen Bullpup Smart Rifle (RimWorld 512x512 Sculpted 90-Deg Ortho, Neon v4) - Multi-BG & Scale Showcase",
         fill=(240, 244, 250, 255),
     )
 
@@ -1123,9 +1373,9 @@ def build_showcase(sprites: dict[str, Image.Image], out_path: Path):
         sc_s = min(370 / s_crop.width, 195 / s_crop.height)
         s_r = s_crop.resize((int(s_crop.width * sc_s), int(s_crop.height * sc_s)), Image.Resampling.LANCZOS)
         sheet.alpha_composite(s_r, (1252, y4 + 38 + (r_im.height - s_r.height) // 2))
-        d.text((1252, y4 + 38 + r_im.height + 4), "Procedural SandShow v3 (Strict 90-Deg Ortho)", fill=(32, 36, 42, 255))
+        d.text((1252, y4 + 38 + r_im.height + 4), "Procedural SandShow v4 (Sculpted 90-Deg Ortho)", fill=(32, 36, 42, 255))
 
-    lineup = [("SmartRifle v3 (Sand)", sprites["sand_show"])]
+    lineup = [("SmartRifle v4 (Sand)", sprites["sand_show"])]
     if lingxing is not None:
         lineup.append(("LingxingBR (Bullpup)", lingxing))
     if cslr4 is not None:
@@ -1151,15 +1401,15 @@ def build_closeups(sprites: dict[str, Image.Image], out_path: Path):
     zoom_boxes = [
         ("Ortho Smart Optic & Blue Edge Slit", (160, 165, 326, 224)),
         ("Rear Stock, Ejection & 4-Rib Mag", (20, 200, 174, 348)),
-        ("Trigger Guard & Two-Tone Grip", (184, 248, 304, 334)),
-        ("Sleek Handguard & Muzzle Brake", (310, 210, 496, 264)),
+        ("Trigger Guard & Precision Grip Heel", (180, 248, 304, 336)),
+        ("Octagonal Handguard & Muzzle Brake", (310, 210, 496, 264)),
     ]
     W, H = 1660, 1080
     sheet = Image.new("RGBA", (W, H), (26, 29, 34, 255))
     d = ImageDraw.Draw(sheet)
     d.text(
         (24, 14),
-        "Key Landmark Magnified Inspection v3 (Strict 90-Deg Orthographic Pixel-Exact Audit across 3 Colorways)",
+        "Key Landmark Magnified Inspection v4 (Sculpted Hard-Surface Volume & Precision Grip Heel Audit)",
         fill=(240, 244, 250, 255),
     )
 
@@ -1222,14 +1472,15 @@ def run_generation(out_dir: Path, build_qa_sheets: bool = True) -> dict:
     if build_qa_sheets:
         build_showcase(sprites, BASE_DIR / "smart_rifle_showcase.png")
         build_closeups(sprites, BASE_DIR / "smart_rifle_closeups.png")
-        build_v2_vs_v3_compare(sprites["sand_show"], BASE_DIR / "smart_rifle_v2_vs_v3_compare.png")
+        build_v3_vs_v4_compare(sprites["sand_show"], BASE_DIR / "smart_rifle_v3_vs_v4_compare.png")
+        build_v4_vs_astra_pk(sprites, BASE_DIR / "smart_rifle_v4_vs_astra_v2_pk.png")
         print("Saved QA visual sheets to:", BASE_DIR)
 
     return metrics_report
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate Next-Gen Bullpup Smart Rifle RimWorld textures (v3).")
+    parser = argparse.ArgumentParser(description="Generate Next-Gen Bullpup Smart Rifle RimWorld textures (v4).")
     parser.add_argument("--out", type=Path, default=FINAL_DIR, help="Output directory for final PNGs")
     parser.add_argument("--verify-determinism", action="store_true", help="Run twice into temp dir and write determinism_report.json")
     parser.add_argument("--no-qa", action="store_true", help="Skip QA showcase/closeup sheets")
