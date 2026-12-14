@@ -138,7 +138,7 @@ from PIL import Image
 import hashlib
 root = Path(r"G:\dev\starcct")
 cases = [
-    (root / "Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png", (512, 512), "7C6E80E30526C1C8FEB9C1E4EE5C164E53D2ECAD7BF0F35505BBFD567091BC29"),
+    (root / "Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png", (512, 512), "9BA28CCC007D24587E0D69BB495D841AA8A51518CA3C924647CD00F6FA566126"),
     (root / "Textures/UI/Icons/CSLR4_Mode_Scout.png", (256, 256), "7AD1F94FBE55EAB963F695DF3784C681A3EDB0238E09813F3BD7CBAC7E609FC8"),
     (root / "Textures/UI/Icons/CSLR4_Mode_Precision.png", (256, 256), "1272B8DAD8251BAC15458338B8F2578F8B4917DDD9BC7C258F0D287CC9BB0CCB"),
 ]

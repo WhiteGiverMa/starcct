@@ -275,37 +275,38 @@ def build_cslr4_weapon() -> Image.Image:
     # Tonal part-join & recess seams (eliminates harsh pitch-black internal vector lines)
     ASSY_JOIN = (20, 22, 26)       # Major separate-assembly boundary (barrel/chassis, scope/rings)
     METAL_SEAM = (34, 36, 40)      # Machined metal component seam
-    POLY_SEAM = (28, 31, 37)       # Molded polymer panel/pocket seam
+    POLY_SEAM = (34, 36, 40)       # Molded polymer panel/pocket seam
     DARK_SLOT = (17, 19, 22)       # Deep mechanical slot / aperture
 
     # 1. Matte Parkerized / Sandblasted Gunmetal Steel (brighter cool-neutral steel stepping above dark polymer)
-    IRON_MID = (86, 90, 95)
+    IRON_MID = (86, 93, 102)
     IRON_TOP_FLAT = (114, 119, 126)
     IRON_DARK_FLAT = (52, 55, 59)
 
     # Hard-Coat Matte Anodized Aluminum (Picatinny rails, unimount, scope rings, front NV bridge, bipod body)
-    ANOD_TOP = (86, 90, 97)
-    ANOD_MID = (60, 63, 69)
-    ANOD_BOT = (36, 39, 44)
-    ANOD_DARK = (44, 47, 52)
+    ANOD_TOP = (94, 98, 104)
+    ANOD_MID = (69, 73, 79)
+    ANOD_BOT = (47, 50, 55)
+    ANOD_DARK = (56, 59, 64)
+    SCOPE_MID = (92, 89, 86)      # Warm graphite against blued barrel steel
 
     # Bead-Blasted Matte Titanium / Bolt Steel (crisp machined focal accent)
     BOLT_MID = (142, 146, 152)
 
-    # 2. Matte Fiberglass-Reinforced Engineering Polymer (deep rich slate-charcoal with crisp lit chamfers)
-    POLY_TOP = (64, 69, 78)
-    POLY_MID = (48, 53, 61)
-    POLY_BOT = (34, 38, 45)
-    POLY_PANEL = (56, 61, 70)
-    POLY_RECESS = (30, 34, 41)
-    POLY_DEEP_RECESS = (24, 27, 33)
-    POLY_CHAMFER = (84, 90, 100)
-    POLY_LIP = (80, 86, 96)
+    # 2. Neutral matte polymer. Keep even the broad recessed faces clear of the outline.
+    POLY_TOP = (85, 87, 90)
+    POLY_MID = (68, 70, 73)
+    POLY_BOT = (54, 56, 59)
+    POLY_PANEL = (74, 76, 79)
+    POLY_RECESS = (50, 53, 57)
+    POLY_DEEP_RECESS = (45, 48, 52)
+    POLY_CHAMFER = (102, 105, 109)
+    POLY_LIP = (96, 99, 104)
 
-    # 3. Matte Vulcanized Rubber (buttpad, cheek pad, bipod feet, scope caps — deep obsidian black)
-    RUBBER_TOP = (40, 42, 46)
-    RUBBER_MID = (29, 31, 35)
-    RUBBER_BOT = (21, 22, 25)
+    # 3. Matte Vulcanized Rubber (buttpad, cheek pad, bipod feet, scope caps)
+    RUBBER_TOP = (61, 62, 64)
+    RUBBER_MID = (47, 48, 50)
+    RUBBER_BOT = (38, 39, 41)
 
     canvas = np.zeros((SS, SS, 3), dtype=np.float32)
     sil_mask = np.zeros((SS, SS), dtype=np.uint8)
@@ -343,7 +344,7 @@ def build_cslr4_weapon() -> Image.Image:
         sh_shift[10:, 7:] = pm[:-10, :-7]
         top_inner_sh = np.minimum(pm, 255 - sh_shift)
         top_inner_blur = cv2.GaussianBlur(top_inner_sh, (0, 0), sigmaX=0.45 * K)
-        paint_layer(target, (20, 23, 28), np.minimum(pm, top_inner_blur), opacity=0.72)
+        paint_layer(target, (29, 31, 35), np.minimum(pm, top_inner_blur), opacity=0.65)
 
         # Restrained dry matte lower-right molded lip
         hi_shift = np.zeros_like(pm)
@@ -391,7 +392,7 @@ def build_cslr4_weapon() -> Image.Image:
         (232.0, 254.3),
     ]
     barrel_grad = matte_cylinder_v(
-        SS, K, 244.3, 254.3, IRON_MID, top_gain=1.24, bot_mult=0.64, hi_pos=0.26, hi_sigma=0.33
+        SS, K, 244.3, 254.3, IRON_MID, top_gain=1.17, bot_mult=0.77, hi_pos=0.26, hi_sigma=0.34
     )
     m_barrel = add_part(barrel_pts, barrel_grad, seam_w=1.05, seam_col=ASSY_JOIN, material="metal")
 
@@ -437,14 +438,14 @@ def build_cslr4_weapon() -> Image.Image:
     # Background folded leg (in shadow behind foreground leg, proportional ~220mm real CS/LR4 bipod)
     add_part(
         rrect_pts(359.0, 260.8, 445.5, 267.4, 1.5),
-        (32, 34, 38),
+        (46, 49, 54),
         seam_w=0.9,
         seam_col=ASSY_JOIN,
         material="metal",
     )
     # Foreground folded matte anodized outer leg sleeve
     bipod_leg_grad = matte_cylinder_v(
-        SS, K, 263.0, 271.8, (62, 65, 70), top_gain=1.22, bot_mult=0.66, hi_pos=0.27, hi_sigma=0.33
+        SS, K, 263.0, 271.8, ANOD_MID, top_gain=1.16, bot_mult=0.77, hi_pos=0.27, hi_sigma=0.34
     )
     m_bleg = add_part(
         rrect_pts(360.5, 263.0, 426.0, 271.8, 1.7),
@@ -459,7 +460,7 @@ def build_cslr4_weapon() -> Image.Image:
 
     # Telescoping inner steel leg section + knurled locking collar
     inner_leg_grad = matte_cylinder_v(
-        SS, K, 264.2, 270.6, (96, 100, 106), top_gain=1.22, bot_mult=0.68, hi_pos=0.27, hi_sigma=0.33
+        SS, K, 264.2, 270.6, (95, 101, 109), top_gain=1.15, bot_mult=0.78, hi_pos=0.27, hi_sigma=0.34
     )
     m_binleg = add_part(
         rrect_pts(424.0, 264.2, 447.0, 270.6, 1.1),
@@ -497,14 +498,14 @@ def build_cslr4_weapon() -> Image.Image:
     # 3. 5-round detachable box magazine (matte parkerized steel + rubber base)
     # -----------------------------------------------------------------------
     mag_pts = [(179.5, 280.5), (213.5, 280.5), (212.8, 292.8), (179.8, 294.2)]
-    mag_grad = linear_shader_v(SS, K, 280.5, 294.2, (52, 55, 61), (40, 43, 48), (28, 30, 34))
+    mag_grad = linear_shader_v(SS, K, 280.5, 294.2, (72, 76, 82), (59, 63, 69), (48, 51, 56))
     m_mag = add_part(mag_pts, mag_grad, seam_w=1.05, seam_col=ASSY_JOIN, material="metal")
     # Upper magwell cast shadow
     paint_layer(
         canvas,
-        (20, 22, 26),
+        (34, 36, 40),
         np.minimum(m_mag, pmask([(179.0, 280.5), (214.0, 280.5), (214.0, 283.6), (179.0, 283.6)])),
-        opacity=0.72,
+        opacity=0.56,
     )
     for mx in (187.5, 196.0, 204.5):
         mstroke(canvas, [(mx, 283.4), (mx - 0.2, 290.6)], 0.84, 1.05, clip_mask=m_mag)
@@ -529,7 +530,7 @@ def build_cslr4_weapon() -> Image.Image:
         (236.5, 254.5),
         (145.0, 254.5),
     ]
-    rec_grad = linear_shader_v(SS, K, 243.6, 254.5, (104, 108, 114), (82, 86, 91), (56, 59, 64))
+    rec_grad = linear_shader_v(SS, K, 243.6, 254.5, (104, 110, 118), (82, 88, 96), (61, 66, 73))
     m_rec = add_part(rec_pts, rec_grad, seam_w=1.05, seam_col=ASSY_JOIN, material="metal")
     # Upper machined chamfer plane on octagonal steel receiver
     rec_top_facet = [(156.5, 243.6), (235.5, 243.6), (236.2, 246.2), (152.5, 246.4)]
@@ -638,7 +639,7 @@ def build_cslr4_weapon() -> Image.Image:
 
     # Lower forend shadow bevel for grounded 3D block depth
     forend_bot_bevel = [(216.0, 279.0), (244.0, 270.4), (343.8, 266.2), (343.8, 269.0), (244.0, 273.5), (216.0, 282.2)]
-    paint_layer(canvas, (26, 29, 35), np.minimum(chassis_mask, pmask(forend_bot_bevel)), opacity=0.76)
+    paint_layer(canvas, POLY_BOT, np.minimum(chassis_mask, pmask(forend_bot_bevel)), opacity=0.76)
 
     # 6A. 3-bay molded receiver/magwell truss pockets + forend fuller (soft matte molded recesses)
     bay1_pts = rounded_poly(
@@ -684,11 +685,11 @@ def build_cslr4_weapon() -> Image.Image:
         + bezier_quad((106.5, 312.5), (110.5, 299.5), (112.5, 288.0), steps=14)[1:]
     )
     g_sh_blur = cv2.GaussianBlur(pmask(grip_back_shadow_poly), (0, 0), sigmaX=2.2 * K)
-    paint_layer(grip_fx_canvas, (39, 42, 48), g_sh_blur, opacity=0.68)
+    paint_layer(grip_fx_canvas, POLY_RECESS, g_sh_blur, opacity=0.68)
 
     neck_sh_poly = [(125.0, 270.2), (149.0, 270.2), (147.0, 277.5), (126.5, 276.0)]
     n_sh_mask = cv2.GaussianBlur(pmask(neck_sh_poly), (0, 0), sigmaX=1.8 * K)
-    paint_layer(grip_fx_canvas, (43, 46, 52), n_sh_mask, opacity=0.58)
+    paint_layer(grip_fx_canvas, POLY_BOT, n_sh_mask, opacity=0.58)
 
     # Stippled matte polymer grip panel instead of glossy Gaussian cylinder highlight
     grip_panel_pts = rounded_poly(
@@ -703,7 +704,7 @@ def build_cslr4_weapon() -> Image.Image:
     )
     m_gpanel = np.minimum(chassis_mask, pmask(grip_panel_pts))
     np.maximum(grip_stipple_mask, m_gpanel, out=grip_stipple_mask)
-    draw_pocket(grip_fx_canvas, grip_panel_pts, (52, 56, 63), seam_w=0.72)
+    draw_pocket(grip_fx_canvas, grip_panel_pts, POLY_PANEL, seam_w=0.72)
 
     grip_edge_curve = bezier_quad(
         (121.2, 288.5), (116.8, 299.5), (113.8, 310.5), steps=14
@@ -732,7 +733,7 @@ def build_cslr4_weapon() -> Image.Image:
     draw_pocket(canvas, butt_lower_pocket, POLY_RECESS, clip_mask=chassis_mask)
 
     ear_boss = rrect_pts(52.5, 259.2, 78.5, 263.8, 2.2)
-    paint_layer(canvas, (53, 57, 63), pmask(ear_boss))
+    paint_layer(canvas, POLY_MID, pmask(ear_boss))
     stroke(canvas, ear_boss, POLY_SEAM, 0.75, closed=True)
 
     slot_pts = rrect_pts(57.8, 258.8, 73.2, 264.2, 1.1)
@@ -794,10 +795,10 @@ def build_cslr4_weapon() -> Image.Image:
         + bezier_quad((97.5, 245.2), (101.5, 245.4), (104.8, 251.8), steps=10)[1:]
         + [(104.0, 254.8), (39.2, 254.6)]
     )
-    cheek_grad = linear_shader_v(SS, K, 245.0, 255.0, (53, 55, 59), RUBBER_MID, RUBBER_BOT)
+    cheek_grad = linear_shader_v(SS, K, 245.0, 255.0, (68, 69, 72), RUBBER_MID, RUBBER_BOT)
     m_cheek = add_part(cheek_pts, cheek_grad, seam_w=1.05, seam_col=ASSY_JOIN, material="rubber")
     cheek_top_bevel = [(43.5, 245.2), (98.0, 245.4), (99.5, 247.5), (41.0, 247.4)]
-    paint_layer(canvas, (60, 62, 67), np.minimum(m_cheek, pmask(cheek_top_bevel)), opacity=0.45)
+    paint_layer(canvas, (79, 80, 83), np.minimum(m_cheek, pmask(cheek_top_bevel)), opacity=0.45)
 
     # -----------------------------------------------------------------------
     # 7. Ergonomic thumbhole & trigger guard transparent cutouts + trigger
@@ -958,10 +959,10 @@ def build_cslr4_weapon() -> Image.Image:
         (124.5, 228.8),
     ]
     scope_fill = matte_cylinder_v(
-        SS, K, 213.0, 229.0, (86, 90, 95), top_gain=1.24, bot_mult=0.62, hi_pos=0.26, hi_sigma=0.33
+        SS, K, 213.0, 229.0, SCOPE_MID, top_gain=1.16, bot_mult=0.74, hi_pos=0.26, hi_sigma=0.35
     )
     bell_fill = matte_cylinder_v(
-        SS, K, 208.5, 233.5, (86, 90, 95), top_gain=1.24, bot_mult=0.60, hi_pos=0.26, hi_sigma=0.33
+        SS, K, 208.5, 233.5, SCOPE_MID, top_gain=1.16, bot_mult=0.74, hi_pos=0.26, hi_sigma=0.35
     )
     xs_grid = np.arange(SS, dtype=np.float32) / K
     bell_w = np.clip((xs_grid - 227.0) / 25.0, 0.0, 1.0)[None, :, None]
@@ -1016,7 +1017,7 @@ def build_cslr4_weapon() -> Image.Image:
     # Dual CNC matte anodized scope rings
     for rx0, rx1 in ((175.5, 185.0), (213.0, 222.5)):
         ring_grad = matte_cylinder_v(
-            SS, K, 213.8, 228.2, (54, 57, 63), top_gain=1.20, bot_mult=0.66, hi_pos=0.27, hi_sigma=0.33
+            SS, K, 213.8, 228.2, (61, 65, 72), top_gain=1.16, bot_mult=0.77, hi_pos=0.27, hi_sigma=0.34
         )
         m_ring = add_part(
             rrect_pts(rx0, 213.8, rx1, 228.2, 1.0),
@@ -1029,7 +1030,7 @@ def build_cslr4_weapon() -> Image.Image:
 
     # Top elevation turret & side parallax / illumination dial
     turret_grad = matte_cylinder_v(
-        SS, K, 201.5, 215.2, (52, 55, 61), top_gain=1.20, bot_mult=0.66, hi_pos=0.30, hi_sigma=0.33
+        SS, K, 201.5, 215.2, (60, 64, 71), top_gain=1.16, bot_mult=0.77, hi_pos=0.30, hi_sigma=0.34
     )
     m_tur = add_part(
         rrect_pts(191.5, 201.5, 204.5, 215.2, 1.6),

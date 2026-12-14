@@ -220,17 +220,17 @@ SCHEMES = {
     "black_iron": {
         "label": "A: DMS Black-Iron (=Star=)",
         "mode": "solid",
-        "base_mid": (68, 71, 76),
-        "base_hi": (110, 114, 121),
-        "base_dark": (46, 49, 54),
-        "chassis_mid": (44, 47, 52),
-        "chassis_dark": (28, 30, 34),
-        "accent_light": (124, 129, 136),
-        "accent_mid": (86, 90, 96),
-        "slot_dark": (18, 20, 23),
-        "optic_body": (54, 58, 64),
-        "optic_lens": (24, 30, 36),
-        "optic_glint": (92, 114, 128),
+        "base_mid": (82, 83, 84),
+        "base_hi": (96, 97, 99),
+        "base_dark": (66, 67, 69),
+        "chassis_mid": (62, 63, 65),
+        "chassis_dark": (48, 49, 51),
+        "accent_light": (106, 108, 110),
+        "accent_mid": (88, 90, 92),
+        "slot_dark": (28, 29, 31),
+        "optic_body": (68, 70, 72),
+        "optic_lens": (26, 32, 38),
+        "optic_glint": (90, 112, 128),
         "emblem_red": (164, 46, 42),
         "emblem_trim": (182, 152, 84),
     },
@@ -238,16 +238,16 @@ SCHEMES = {
         "label": "B: DMS Forest-Green Digital Camo (=Star=)",
         "mode": "camo",
         "base_mid": (84, 92, 72),
-        "base_hi": (106, 114, 90),
-        "base_dark": (50, 56, 44),
-        "chassis_mid": (48, 52, 46),
-        "chassis_dark": (30, 33, 29),
-        "accent_light": (118, 124, 108),
-        "accent_mid": (86, 92, 78),
-        "slot_dark": (18, 20, 18),
-        "optic_body": (52, 57, 49),
-        "optic_lens": (24, 28, 26),
-        "optic_glint": (88, 110, 106),
+        "base_hi": (96, 104, 82),
+        "base_dark": (66, 73, 57),
+        "chassis_mid": (64, 68, 60),
+        "chassis_dark": (48, 52, 46),
+        "accent_light": (104, 109, 94),
+        "accent_mid": (84, 89, 76),
+        "slot_dark": (26, 28, 25),
+        "optic_body": (66, 72, 62),
+        "optic_lens": (26, 32, 38),
+        "optic_glint": (90, 112, 128),
         "camo_palette": [
             (84, 93, 71),
             (68, 77, 58),
@@ -262,16 +262,16 @@ SCHEMES = {
         "label": "C: ZTZ-100 Sand-Green Digital Camo (=Star=)",
         "mode": "camo",
         "base_mid": (118, 112, 92),
-        "base_hi": (138, 132, 112),
-        "base_dark": (72, 69, 57),
-        "chassis_mid": (54, 53, 47),
-        "chassis_dark": (34, 34, 30),
-        "accent_light": (124, 121, 108),
-        "accent_mid": (92, 90, 78),
-        "slot_dark": (19, 19, 17),
-        "optic_body": (60, 59, 52),
-        "optic_lens": (24, 27, 25),
-        "optic_glint": (92, 108, 108),
+        "base_hi": (132, 126, 106),
+        "base_dark": (88, 84, 70),
+        "chassis_mid": (74, 73, 65),
+        "chassis_dark": (54, 54, 48),
+        "accent_light": (112, 109, 96),
+        "accent_mid": (94, 92, 80),
+        "slot_dark": (28, 28, 25),
+        "optic_body": (78, 76, 68),
+        "optic_lens": (26, 32, 38),
+        "optic_glint": (90, 112, 128),
         "camo_palette": [
             (118, 112, 92),
             (132, 127, 110),
@@ -529,52 +529,49 @@ def build_ztz100_cannon(scheme_key: str, include_emblem: bool = True) -> Image.I
     paint_layer(barrel_albedo, s["chassis_mid"], m_mrs)
 
     m_bar_all = np.maximum.reduce([m_barrel, m_root, m_muz, m_lip, m_mrs])
-    if s["mode"] == "solid":
-        bar_light = dms_barrel_shade_mult(484, 540, top_gain=1.24, bot_dark=0.62)
-    else:
-        bar_light = dms_barrel_shade_mult(484, 540, top_gain=1.18, bot_dark=0.68)
+    bar_light = dms_barrel_shade_mult(484, 540, top_gain=1.10, bot_dark=0.80)
     paint_layer(canvas, np.clip(barrel_albedo * bar_light, 0, 255), m_bar_all)
 
     modulate_stroke(
-        canvas, [(455, 478), (455, 546)], 0.78, 2.4, closed=False, clip_mask=m_root
+        canvas, [(455, 478), (455, 546)], 0.84, 2.4, closed=False, clip_mask=m_root
     )
     modulate_stroke(
-        canvas, [(464, 486), (464, 538)], 0.70, 3.6, closed=False, clip_mask=m_bar_all
+        canvas, [(464, 486), (464, 538)], 0.76, 3.6, closed=False, clip_mask=m_bar_all
     )
     modulate_stroke(
-        canvas, [(468, 488), (468, 536)], 1.12, 2.0, closed=False, clip_mask=m_barrel
+        canvas, [(468, 488), (468, 536)], 1.07, 1.8, closed=False, clip_mask=m_barrel
     )
     for rx in (648.0, 814.0):
         modulate_stroke(
-            canvas, [(rx, 486), (rx, 538)], 0.72, 3.8, closed=False, clip_mask=m_barrel
+            canvas, [(rx, 486), (rx, 538)], 0.78, 3.8, closed=False, clip_mask=m_barrel
         )
         modulate_stroke(
             canvas,
-            [(rx - 2.8, 488), (rx - 2.8, 536)],
-            0.90,
+            [(rx - 2.6, 488), (rx - 2.6, 536)],
+            0.92,
             1.8,
             closed=False,
             clip_mask=m_barrel,
         )
         modulate_stroke(
             canvas,
-            [(rx + 3.0, 488), (rx + 3.0, 536)],
-            1.12,
+            [(rx + 2.8, 488), (rx + 2.8, 536)],
+            1.07,
             1.8,
             closed=False,
             clip_mask=m_barrel,
         )
     modulate_stroke(
-        canvas, [(902, 493), (950, 493)], 0.75, 2.2, closed=False, clip_mask=m_bar_all
+        canvas, [(902, 493), (950, 493)], 0.80, 2.2, closed=False, clip_mask=m_bar_all
     )
     modulate_stroke(
-        canvas, [(955, 488), (955, 536)], 0.70, 3.4, closed=False, clip_mask=m_bar_all
+        canvas, [(955, 488), (955, 536)], 0.77, 3.4, closed=False, clip_mask=m_bar_all
     )
     modulate_stroke(
-        canvas, [(959, 490), (959, 534)], 1.12, 1.8, closed=False, clip_mask=m_muz
+        canvas, [(959, 490), (959, 534)], 1.07, 1.8, closed=False, clip_mask=m_muz
     )
     modulate_stroke(
-        canvas, [(992, 491), (992, 533)], 0.72, 2.6, closed=False, clip_mask=m_bar_all
+        canvas, [(992, 491), (992, 533)], 0.78, 2.6, closed=False, clip_mask=m_bar_all
     )
 
     # (E) ZTZ-100 Polygonal Faceted Shroud + Same-Layer Painted `=⭐=` Emblem
@@ -636,35 +633,32 @@ def build_ztz100_cannon(scheme_key: str, include_emblem: bool = True) -> Image.I
     facet_bot = [(220, 546), (362, 546), (414, 536), (414, 548), (370, 564), (220, 564)]
     ys_d = np.arange(SS, dtype=np.float32) / K
     t_s = np.clip((ys_d - 448.0) / (564.0 - 448.0), 0.0, 1.0)
-    ambient_v = (1.06 - 0.14 * t_s)[:, None]
+    ambient_v = (1.03 - 0.09 * t_s)[:, None]
     light_map = np.full((SS, SS), 1.00, dtype=np.float32)
     m_ftop = poly_mask(facet_top).astype(np.float32) / 255.0
     m_fbot = poly_mask(facet_bot).astype(np.float32) / 255.0
-    f_top_gain = 1.26 if s["mode"] == "solid" else 1.20
-    f_bot_gain = 0.64 if s["mode"] == "solid" else 0.70
+    f_top_gain = 1.15 if s["mode"] == "solid" else 1.14
+    f_bot_gain = 0.80
     light_map = light_map * (1.0 - m_ftop) + f_top_gain * m_ftop
     light_map = light_map * (1.0 - m_fbot) + f_bot_gain * m_fbot
     light_map = light_map * ambient_v
     xs_d = np.arange(SS, dtype=np.float32) / K
     nose_t = np.clip((xs_d - 358.0) / (414.0 - 358.0), 0.0, 1.0)
-    light_map = light_map * (1.0 - 0.10 * nose_t)[None, :]
+    light_map = light_map * (1.0 - 0.07 * nose_t)[None, :]
 
     paint_layer(
         canvas, np.clip(shroud_albedo * light_map[:, :, None], 0, 255), m_shroud
     )
     modulate_stroke(
-        canvas, [(222, 466), (358, 466), (412, 482)], 1.12, 2.4, closed=False, clip_mask=m_shroud
+        canvas, [(222, 466), (358, 466), (412, 482)], 1.08, 2.0, closed=False, clip_mask=m_shroud
     )
-    modulate_stroke(
-        canvas, [(222, 546), (362, 546), (412, 536)], 0.82, 2.4, closed=False, clip_mask=m_shroud
-    )
-    modulate_stroke(canvas, [(221, 452), (221, 562)], 0.70, 3.2, closed=False)
-    modulate_stroke(canvas, [(412, 474), (412, 548)], 0.72, 3.6, closed=False)
+    modulate_stroke(canvas, [(221, 452), (221, 562)], 0.76, 3.0, closed=False)
+    modulate_stroke(canvas, [(412, 474), (412, 548)], 0.77, 3.4, closed=False)
     for lx in (240.0, 252.0, 264.0):
         modulate_stroke(
             canvas,
             [(lx, 550), (lx + 4.5, 560)],
-            0.58,
+            0.64,
             2.8,
             closed=False,
             clip_mask=m_shroud,
