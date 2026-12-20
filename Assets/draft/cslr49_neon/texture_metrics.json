@@ -1,0 +1,278 @@
+{
+  "CSLR49_LongScope_TacticalBlack.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      162,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      177
+    ],
+    "aspect_ratio": 2.712,
+    "center_xy": [
+      255.5,
+      250.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3903,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      43,
+      43,
+      43
+    ],
+    "rgb_p50": [
+      63,
+      63,
+      64
+    ],
+    "rgb_p90": [
+      99,
+      98,
+      99
+    ],
+    "median_B_minus_R": 1.0,
+    "sha256": "3ccf572613845a05de0f09771f7055a7ec8cfc60a49fb193c390b26030a13c82",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_LongScope_TacticalBlack.png"
+  },
+  "CSLR49_LongScope_OliveTactical.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      162,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      177
+    ],
+    "aspect_ratio": 2.712,
+    "center_xy": [
+      255.5,
+      250.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3903,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      42,
+      42,
+      42
+    ],
+    "rgb_p50": [
+      68,
+      74,
+      62
+    ],
+    "rgb_p90": [
+      104,
+      114,
+      94
+    ],
+    "median_B_minus_R": -2.0,
+    "sha256": "aa75a4f7fa3f60e59a871f9d96a2d66c88f18cf4b0859966110f2cef9f1c5d3e",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_LongScope_OliveTactical.png"
+  },
+  "CSLR49_LongScope_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      162,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      177
+    ],
+    "aspect_ratio": 2.712,
+    "center_xy": [
+      255.5,
+      250.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3903,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      43,
+      43,
+      43
+    ],
+    "rgb_p50": [
+      82,
+      81,
+      78
+    ],
+    "rgb_p90": [
+      177,
+      158,
+      127
+    ],
+    "median_B_minus_R": -2.0,
+    "sha256": "cfd022869fc4f15a25bfe90ab6648c0e698279104b860a4d8700738dc1f433e4",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_LongScope_DesertTan.png"
+  },
+  "CSLR49_ShortScope_TacticalBlack.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      174,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      165
+    ],
+    "aspect_ratio": 2.909,
+    "center_xy": [
+      255.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3377,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      43,
+      43,
+      44
+    ],
+    "rgb_p50": [
+      64,
+      64,
+      65
+    ],
+    "rgb_p90": [
+      99,
+      99,
+      100
+    ],
+    "median_B_minus_R": 1.0,
+    "sha256": "5c02c83f8570deb6a435cb83a15193d26bd17d04c0f7e8140b4b2593f3450171",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_ShortScope_TacticalBlack.png"
+  },
+  "CSLR49_ShortScope_OliveTactical.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      174,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      165
+    ],
+    "aspect_ratio": 2.909,
+    "center_xy": [
+      255.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3377,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      42,
+      42,
+      42
+    ],
+    "rgb_p50": [
+      70,
+      76,
+      63
+    ],
+    "rgb_p90": [
+      104,
+      115,
+      94
+    ],
+    "median_B_minus_R": -4.0,
+    "sha256": "e83471272f534d2df82631c42f131434c13f859f4ae66b8d23b4fe17cdee5bc5",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_ShortScope_OliveTactical.png"
+  },
+  "CSLR49_ShortScope_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      16,
+      174,
+      495,
+      338
+    ],
+    "bbox_wh": [
+      480,
+      165
+    ],
+    "aspect_ratio": 2.909,
+    "center_xy": [
+      255.5,
+      256.0
+    ],
+    "canvas_width_ratio": 0.9375,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3377,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 3,
+    "rgb_p10": [
+      43,
+      43,
+      43
+    ],
+    "rgb_p50": [
+      98,
+      89,
+      81
+    ],
+    "rgb_p90": [
+      181,
+      162,
+      130
+    ],
+    "median_B_minus_R": -4.0,
+    "sha256": "1a56bb28b6496c63080911ad7973d0b887e3fd4dbcfa797bb04721377e33d595",
+    "path": "C:\\Users\\A1337\\AppData\\Local\\Temp\\opencode\\cslr49_neon\\final\\CSLR49_ShortScope_DesertTan.png"
+  }
+}

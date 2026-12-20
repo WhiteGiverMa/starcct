@@ -1,0 +1,230 @@
+{
+  "CIWS145_TriBarrel_DesertShow.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      102,
+      285,
+      985,
+      693
+    ],
+    "bbox_wh": [
+      884,
+      409
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3574,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      68,
+      74,
+      76
+    ],
+    "rgb_p50": [
+      155,
+      147,
+      123
+    ],
+    "rgb_p90": [
+      200,
+      191,
+      163
+    ],
+    "sha256": "930276db5d449a2c6d8b67d83a424953823035d79a10369b4489b406ee970095"
+  },
+  "CIWS145_TriBarrel_DMSBlackIron.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      102,
+      285,
+      985,
+      693
+    ],
+    "bbox_wh": [
+      884,
+      409
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3574,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      53,
+      56,
+      57
+    ],
+    "rgb_p50": [
+      82,
+      84,
+      84
+    ],
+    "rgb_p90": [
+      118,
+      116,
+      117
+    ],
+    "sha256": "877cbc3dd2c020a4db05a3725a5492062a287cd336e73787301ada1bfb889846"
+  },
+  "CIWS145_TriBarrel_MilitaryOlive.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      102,
+      285,
+      985,
+      693
+    ],
+    "bbox_wh": [
+      884,
+      409
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3574,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      58,
+      63,
+      53
+    ],
+    "rgb_p50": [
+      89,
+      93,
+      78
+    ],
+    "rgb_p90": [
+      118,
+      127,
+      101
+    ],
+    "sha256": "e7e42ac907e6f6014e165bd426afa5b14fbe93716abf9d6a548a3c9c4fca2757"
+  },
+  "RWS145_SingleBarrel_DesertCamo.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      68,
+      274,
+      985,
+      713
+    ],
+    "bbox_wh": [
+      918,
+      440
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3089,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      82,
+      88,
+      69
+    ],
+    "rgb_p50": [
+      169,
+      160,
+      136
+    ],
+    "rgb_p90": [
+      206,
+      197,
+      169
+    ],
+    "sha256": "7d8603013e6365fafec5fb37b2dcf7ab2fea7abb3521223fba67fa67e5e6c878"
+  },
+  "RWS145_SingleBarrel_DMSBlackIron.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      68,
+      274,
+      985,
+      713
+    ],
+    "bbox_wh": [
+      918,
+      440
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3089,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      63,
+      65,
+      67
+    ],
+    "rgb_p50": [
+      90,
+      93,
+      95
+    ],
+    "rgb_p90": [
+      124,
+      125,
+      127
+    ],
+    "sha256": "ce93a0bcd41b56cf8b3caabacfcdab7ba91caa2ca63646611637c1eb31321223"
+  },
+  "RWS145_SingleBarrel_MilitaryOlive.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bbox": [
+      68,
+      274,
+      985,
+      713
+    ],
+    "bbox_wh": [
+      918,
+      440
+    ],
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "semi_px": 3089,
+    "cc_alpha_gt_0": 1,
+    "cc_alpha_ge_128": 1,
+    "transparent_regions": 2,
+    "rgb_p10": [
+      66,
+      71,
+      61
+    ],
+    "rgb_p50": [
+      98,
+      107,
+      85
+    ],
+    "rgb_p90": [
+      123,
+      132,
+      105
+    ],
+    "sha256": "0fae5cd6c59583e7bc47e2891274042d041b7ae9e299d7d1f1f0c93e1c7c7231"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "revision": "Astra v2",
+  "all_passed": true,
+  "shared_alpha": true,
+  "ssaa_per_axis": 8,
+  "nominal_external_outline_px": 4.2,
+  "nominal_cutout_outline_px": 2.05,
+  "notes": [
+    "All coordinates are texture pixels. The bounding box excludes the high endpoints.",
+    "8-connected. One enclosed window. The broad gap below the body opens to the outside.",
+    "Black must touch transparency via black pixels and remain within the 4.2 px outline.",
+    "Aspect target 2.45 to 2.65. Three parallel spans must have the same vertical midpoint.",
+    "Blue check uses the optical crop after full-canvas Lanczos scaling. B-R >= 65, B >= 120, A >= 200.",
+    "Scale and terrain previews are offline composites, not captures from the game."
+  ],
+  "textures": {
+    "SmartRifle_Astra_Sand.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "eb88de5bb59e0b0af03c107718f0047c697080b7d05f7399a225778eb19f9d54",
+      "alpha_sha256": "f45d5bb8ce2645d6fb542bd4babf7c60f0d06d45113c2e65a1c79cdcf544bfde",
+      "bbox_xyxy_exclusive": [
+        15,
+        162,
+        497,
+        350
+      ],
+      "bbox_wh": [
+        482,
+        188
+      ],
+      "aspect_ratio": 2.56383,
+      "parallel_alpha_spans_x_exclusive": [
+        [
+          342,
+          380
+        ],
+        [
+          406,
+          413
+        ],
+        [
+          433,
+          480
+        ]
+      ],
+      "front_center_y_by_column": {
+        "361": 234.0,
+        "409": 234.0,
+        "456": 234.0
+      },
+      "clear_gap_px_at_y275": 26,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1603,
+      "opaque_px": 44700,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          250,
+          260,
+          40,
+          19,
+          448
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 4.0,
+      "max_blue_width_px": 8,
+      "lens_blue_pixels_by_canvas_px": {
+        "144": 12,
+        "96": 7,
+        "64": 3
+      },
+      "passed": true
+    },
+    "SmartRifle_Astra_Iron.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "e156f7885f5ebb9eb8beef38f509f52ede1f561fc778370b51be200086e247f3",
+      "alpha_sha256": "f45d5bb8ce2645d6fb542bd4babf7c60f0d06d45113c2e65a1c79cdcf544bfde",
+      "bbox_xyxy_exclusive": [
+        15,
+        162,
+        497,
+        350
+      ],
+      "bbox_wh": [
+        482,
+        188
+      ],
+      "aspect_ratio": 2.56383,
+      "parallel_alpha_spans_x_exclusive": [
+        [
+          342,
+          380
+        ],
+        [
+          406,
+          413
+        ],
+        [
+          433,
+          480
+        ]
+      ],
+      "front_center_y_by_column": {
+        "361": 234.0,
+        "409": 234.0,
+        "456": 234.0
+      },
+      "clear_gap_px_at_y275": 26,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1603,
+      "opaque_px": 44700,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          250,
+          260,
+          40,
+          19,
+          448
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 4.0,
+      "max_blue_width_px": 8,
+      "lens_blue_pixels_by_canvas_px": {
+        "144": 12,
+        "96": 7,
+        "64": 4
+      },
+      "passed": true
+    },
+    "SmartRifle_Astra_Olive.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "db7ded2d025e1328636cf65b2dd6d0fd6b231b60698f2c1898af72fc30eef72d",
+      "alpha_sha256": "f45d5bb8ce2645d6fb542bd4babf7c60f0d06d45113c2e65a1c79cdcf544bfde",
+      "bbox_xyxy_exclusive": [
+        15,
+        162,
+        497,
+        350
+      ],
+      "bbox_wh": [
+        482,
+        188
+      ],
+      "aspect_ratio": 2.56383,
+      "parallel_alpha_spans_x_exclusive": [
+        [
+          342,
+          380
+        ],
+        [
+          406,
+          413
+        ],
+        [
+          433,
+          480
+        ]
+      ],
+      "front_center_y_by_column": {
+        "361": 234.0,
+        "409": 234.0,
+        "456": 234.0
+      },
+      "clear_gap_px_at_y275": 26,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1603,
+      "opaque_px": 44700,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          250,
+          260,
+          40,
+          19,
+          448
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 4.0,
+      "max_blue_width_px": 8,
+      "lens_blue_pixels_by_canvas_px": {
+        "144": 12,
+        "96": 7,
+        "64": 3
+      },
+      "passed": true
+    }
+  }
+}
