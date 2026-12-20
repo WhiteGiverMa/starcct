@@ -1,0 +1,249 @@
+{
+  "edition": "Oracle Carbon Final",
+  "all_passed": true,
+  "shared_alpha": true,
+  "ssaa_per_axis": 8,
+  "nominal_external_outline_px": 5.5,
+  "nominal_cutout_outline_px": 2.75,
+  "textures": {
+    "SmartRifle_Carbon_Sand.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "91272319793c91ad5f2591bbb8e3df36501ad0bf726ac4064270f4133f5b2728",
+      "alpha_sha256": "e01270d26f0f5a97c624dd238d229e67acf8cd9516f7046833578af380f383a9",
+      "bbox_xyxy_exclusive": [
+        15,
+        161,
+        498,
+        349
+      ],
+      "bbox_wh": [
+        483,
+        188
+      ],
+      "aspect_ratio": 2.56915,
+      "coaxial_front_center_y": {
+        "360": 234.5,
+        "400": 234.5,
+        "458": 234.5
+      },
+      "clear_behind_grip_gap_px_at_y275": 25,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1452,
+      "opaque_px": 45278,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "cc4_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          245,
+          261,
+          44,
+          18,
+          526
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 5.385,
+      "max_blue_width_512_px": 9,
+      "lens_blue_pixels_by_canvas_px": {
+        "512": 193,
+        "144": 18,
+        "96": 8,
+        "64": 4
+      },
+      "interior_edge_density": 0.2206,
+      "rgb_percentiles_opaque": {
+        "p10": [
+          0,
+          0,
+          0
+        ],
+        "p50": [
+          187,
+          159,
+          121
+        ],
+        "p90": [
+          218,
+          205,
+          182
+        ]
+      },
+      "passed": true
+    },
+    "SmartRifle_Carbon_BlackIron.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "9c64249eb6229914b9a8959413ec43c223fe1d087108ca82ccf8874b9c22b783",
+      "alpha_sha256": "e01270d26f0f5a97c624dd238d229e67acf8cd9516f7046833578af380f383a9",
+      "bbox_xyxy_exclusive": [
+        15,
+        161,
+        498,
+        349
+      ],
+      "bbox_wh": [
+        483,
+        188
+      ],
+      "aspect_ratio": 2.56915,
+      "coaxial_front_center_y": {
+        "360": 234.5,
+        "400": 234.5,
+        "458": 234.5
+      },
+      "clear_behind_grip_gap_px_at_y275": 25,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1452,
+      "opaque_px": 45278,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "cc4_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          245,
+          261,
+          44,
+          18,
+          526
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 5.385,
+      "max_blue_width_512_px": 9,
+      "lens_blue_pixels_by_canvas_px": {
+        "512": 192,
+        "144": 17,
+        "96": 9,
+        "64": 5
+      },
+      "interior_edge_density": 0.14,
+      "rgb_percentiles_opaque": {
+        "p10": [
+          0,
+          0,
+          0
+        ],
+        "p50": [
+          65,
+          69,
+          72
+        ],
+        "p90": [
+          86,
+          91,
+          94
+        ]
+      },
+      "passed": true
+    },
+    "SmartRifle_Carbon_FieldCamo.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "direction": "+x",
+      "sha256": "c1a0ad09860cccffe8b632a814ecdd9e920d443fbe97749e0f044676eb32f191",
+      "alpha_sha256": "e01270d26f0f5a97c624dd238d229e67acf8cd9516f7046833578af380f383a9",
+      "bbox_xyxy_exclusive": [
+        15,
+        161,
+        498,
+        349
+      ],
+      "bbox_wh": [
+        483,
+        188
+      ],
+      "aspect_ratio": 2.56915,
+      "coaxial_front_center_y": {
+        "360": 234.5,
+        "400": 234.5,
+        "458": 234.5
+      },
+      "clear_behind_grip_gap_px_at_y275": 25,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_px": 1452,
+      "opaque_px": 45278,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "cc_alpha_eq_255": 1,
+      "cc4_alpha_eq_255": 1,
+      "transparent_regions": 2,
+      "cutouts_xywh_area": [
+        [
+          245,
+          261,
+          44,
+          18,
+          526
+        ]
+      ],
+      "deep_black_interior_px": 0,
+      "isolated_pure_black_px": 0,
+      "max_black_depth_px": 5.385,
+      "max_blue_width_512_px": 9,
+      "lens_blue_pixels_by_canvas_px": {
+        "512": 192,
+        "144": 17,
+        "96": 9,
+        "64": 5
+      },
+      "interior_edge_density": 0.1941,
+      "rgb_percentiles_opaque": {
+        "p10": [
+          0,
+          0,
+          0
+        ],
+        "p50": [
+          75,
+          86,
+          58
+        ],
+        "p90": [
+          138,
+          144,
+          107
+        ]
+      },
+      "passed": true
+    }
+  },
+  "reference_interior_edge_density": {
+    "DMS_AssaultRifle.png": {
+      "interior_edge_density": 0.0966
+    },
+    "DMS_BattleRifle.png": {
+      "interior_edge_density": 0.1028
+    },
+    "DMS_MarksmanRifle.png": {
+      "interior_edge_density": 0.1107
+    },
+    "SmartRifle_Astra_Iron.png": {
+      "interior_edge_density": 0.1813
+    },
+    "SmartRifle_TacticalBlack.png": {
+      "interior_edge_density": 0.2169
+    }
+  }
+}
