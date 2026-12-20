@@ -11,6 +11,17 @@ namespace AyameICCT
         {
             compClass = typeof(CompLingxingBR);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_LingxingBR_SemiAutoMechanic".Translate(),
+                "AyameICCT_LingxingBR_SemiAutoDesc".Translate(), 4150);
+        }
     }
 
     public sealed class CompLingxingBR : ThingComp

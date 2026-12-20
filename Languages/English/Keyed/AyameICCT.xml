@@ -48,6 +48,8 @@
   <AyameICCT_CSLR4_ScoutGizmoDesc>Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Click for Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Switching cancels this weapon's current warmup.</AyameICCT_CSLR4_ScoutGizmoDesc>
   <AyameICCT_CSLR4_PrecisionGizmoDesc>Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Click for Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Switching cancels this weapon's current warmup.</AyameICCT_CSLR4_PrecisionGizmoDesc>
   <AyameICCT_CSLR4_PrecisionOverflow>Precision overflow</AyameICCT_CSLR4_PrecisionOverflow>
+  <AyameICCT_CSLR4_FireModeSwitch>Fire mode switch</AyameICCT_CSLR4_FireModeSwitch>
+  <AyameICCT_CSLR4_FireModeSwitchDesc>Switch in real time between Scout shot (0.7 s aiming, range 37, suited for quick target acquisition) and Precision shot (3.75 s aiming, range 52, boosted short/medium/long accuracy). Switching cancels current warmup.\n\nCurrent mode: {0}</AyameICCT_CSLR4_FireModeSwitchDesc>
   <AyameICCT_CSLR4_ModeAccuracyOffset>{0} accuracy adjustment: {1}</AyameICCT_CSLR4_ModeAccuracyOffset>
   <AyameICCT_CSLR4_DurabilityAccuracyFactor>Precision machinery: accuracy x{0} (durability {1})</AyameICCT_CSLR4_DurabilityAccuracyFactor>
   <AyameICCT_CSLR4_ModeStatFactor>{0}: x{1}</AyameICCT_CSLR4_ModeStatFactor>
@@ -56,18 +58,28 @@
   <AyameICCT_LingxingBR_SemiAuto>Semi-auto</AyameICCT_LingxingBR_SemiAuto>
   <AyameICCT_LingxingBR_SemiAutoDesc>Semi-auto mode: low-recoil 5.8mm heavy AP rounds allow rapid single shots (0.45 s aiming, 0.32 s cooldown, range 33). The fire selector is marked with a full-auto position, yet for some reason you cannot switch it on.</AyameICCT_LingxingBR_SemiAutoDesc>
   <AyameICCT_LingxingBR_FullAutoLocked>Full-auto mode cannot be engaged</AyameICCT_LingxingBR_FullAutoLocked>
+  <AyameICCT_LingxingBR_SemiAutoMechanic>Locked semi-auto</AyameICCT_LingxingBR_SemiAutoMechanic>
   <AyameICCT_SecondaryDamage>Secondary damage</AyameICCT_SecondaryDamage>
   <AyameICCT_SecondaryDamageValue>+{0} cavity damage</AyameICCT_SecondaryDamageValue>
   <AyameICCT_SecondaryDamageValueDoubled>+{0} cavity damage (stopping power doubled to {1})</AyameICCT_SecondaryDamageValueDoubled>
+  <AyameICCT_SecondaryDamageShortDesc>Penetrating hits against biological targets inflict an extra {0} cavity damage.</AyameICCT_SecondaryDamageShortDesc>
+  <AyameICCT_SecondaryDamageShortDescDoubled>Penetrating hits against biological targets inflict an extra {0} cavity damage and double this hit's stopping power to {1}.</AyameICCT_SecondaryDamageShortDescDoubled>
   <AyameICCT_SecondaryDamageDesc>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage.</AyameICCT_SecondaryDamageDesc>
   <AyameICCT_SecondaryDamageDescDoubled>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage and double this hit's stopping power to {1}.</AyameICCT_SecondaryDamageDescDoubled>
   <AyameICCT_PrecisionOverflowDesc>Weapon accuracy above 100% converts at 25% into final hit chance, up to +5%.</AyameICCT_PrecisionOverflowDesc>
   <AyameICCT_PrecisionMachinery>Precision machinery</AyameICCT_PrecisionMachinery>
   <AyameICCT_PrecisionMachineryDesc>Durability below 80% linearly reduces weapon accuracy (down to 50% at 0% durability); select a colonist and right-click the damaged weapon for free manual maintenance.</AyameICCT_PrecisionMachineryDesc>
+  <AyameICCT_PrecisionMachineryCurrentFactor>Current accuracy multiplier: {0}</AyameICCT_PrecisionMachineryCurrentFactor>
   <AyameICCT_WeaponVariant_PaintStat>Finish</AyameICCT_WeaponVariant_PaintStat>
   <AyameICCT_WeaponVariant_PaintStatDesc>This weapon supports switching finishes in-game; the selected finish is saved with the weapon.</AyameICCT_WeaponVariant_PaintStatDesc>
   <AyameICCT_WeaponVariant_OpticStat>Optic</AyameICCT_WeaponVariant_OpticStat>
   <AyameICCT_WeaponVariant_OpticStatDesc>This weapon supports switching optics in-game; the selected optic is saved with the weapon.</AyameICCT_WeaponVariant_OpticStatDesc>
+  <AyameICCT_WeaponVariant_PaintMechanic>Finish switch</AyameICCT_WeaponVariant_PaintMechanic>
+  <AyameICCT_WeaponVariant_PaintMechanicDesc>This weapon supports switching finishes in-game; the selected finish is saved with the weapon.\n\nCurrent finish: {0}</AyameICCT_WeaponVariant_PaintMechanicDesc>
+  <AyameICCT_WeaponVariant_OpticMechanic>Optic switch</AyameICCT_WeaponVariant_OpticMechanic>
+  <AyameICCT_WeaponVariant_OpticMechanicDesc>This weapon supports switching optics in-game; the selected optic is saved with the weapon.\n\nCurrent optic: {0}</AyameICCT_WeaponVariant_OpticMechanicDesc>
+  <AyameICCT_WeaponVariant_BothMechanic>Finish &amp; optic switch</AyameICCT_WeaponVariant_BothMechanic>
+  <AyameICCT_WeaponVariant_BothMechanicDesc>This weapon supports switching finishes and optics in-game; the current choices are saved with the weapon.\n\nCurrent finish: {0}\nCurrent optic: {1}</AyameICCT_WeaponVariant_BothMechanicDesc>
   <AyameICCT_WeaponVariant_PaintDesc>Current finish: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_PaintDesc>
   <AyameICCT_WeaponVariant_OpticDesc>Current optic: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_OpticDesc>
   <AyameICCT_WeaponVariant_InspectPaint>Finish: {0}</AyameICCT_WeaponVariant_InspectPaint>

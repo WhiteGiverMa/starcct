@@ -163,6 +163,19 @@ namespace AyameICCT
         }
     }
 
+    public static class SpecialMechanicsStats
+    {
+        public static StatCategoryDef Category =>
+            DefDatabase<StatCategoryDef>.GetNamedSilentFail("FFF_Mechanics")
+            ?? DefDatabase<StatCategoryDef>.GetNamedSilentFail("AyameICCT_SpecialMechanics")
+            ?? StatCategoryDefOf.Weapon_Ranged;
+
+        public static StatDrawEntry CreateEntry(string label, string reportText, int priority)
+        {
+            return new StatDrawEntry(Category, label, string.Empty, reportText, priority);
+        }
+    }
+
     public sealed class CompProperties_SecondaryDamageInfo : CompProperties
     {
         public int secondaryDamageAmount = 1;
@@ -173,25 +186,37 @@ namespace AyameICCT
         {
             compClass = typeof(CompSecondaryDamageInfo);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            string shortDesc = doublesStoppingPower
+                ? "AyameICCT_SecondaryDamageShortDescDoubled".Translate(
+                    secondaryDamageAmount, boostedStoppingPower.ToString("0.##"))
+                : "AyameICCT_SecondaryDamageShortDesc".Translate(secondaryDamageAmount);
+            string fullDesc = doublesStoppingPower
+                ? "AyameICCT_SecondaryDamageDescDoubled".Translate(
+                    secondaryDamageAmount, boostedStoppingPower.ToString("0.##"))
+                : "AyameICCT_SecondaryDamageDesc".Translate(secondaryDamageAmount);
+
+            // Place directly beneath Damage (5500) and above BuildingDamageFactor (5410) / StoppingPower (5402).
+            yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
+                "AyameICCT_SecondaryDamage".Translate(),
+                secondaryDamageAmount.ToString(),
+                shortDesc, 5495);
+
+            // Also list in the standalone Special Mechanics category (blank right value, full rules in detail pane).
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_SecondaryDamage".Translate(), fullDesc, 4200);
+        }
     }
 
     public sealed class CompSecondaryDamageInfo : ThingComp
     {
         public CompProperties_SecondaryDamageInfo Props => (CompProperties_SecondaryDamageInfo)props;
-
-        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
-        {
-            string value = Props.doublesStoppingPower
-                ? "AyameICCT_SecondaryDamageValueDoubled".Translate(
-                    Props.secondaryDamageAmount, Props.boostedStoppingPower.ToString("0.##"))
-                : "AyameICCT_SecondaryDamageValue".Translate(Props.secondaryDamageAmount);
-            string desc = Props.doublesStoppingPower
-                ? "AyameICCT_SecondaryDamageDescDoubled".Translate(
-                    Props.secondaryDamageAmount, Props.boostedStoppingPower.ToString("0.##"))
-                : "AyameICCT_SecondaryDamageDesc".Translate(Props.secondaryDamageAmount);
-            yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
-                "AyameICCT_SecondaryDamage".Translate(), value, desc, 5395);
-        }
     }
 
     public sealed class CompProperties_PrecisionOverflow : CompProperties
@@ -200,18 +225,21 @@ namespace AyameICCT
         {
             compClass = typeof(CompPrecisionOverflow);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
+                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+        }
     }
 
     public sealed class CompPrecisionOverflow : ThingComp
     {
-        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
-        {
-            yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
-                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
-                "+5%",
-                "AyameICCT_PrecisionOverflowDesc".Translate(), 5396);
-        }
-
         public static bool HasPrecisionOverflow(ThingWithComps equipment)
         {
             return equipment != null
@@ -226,17 +254,21 @@ namespace AyameICCT
         {
             compClass = typeof(CompInformationFireControl);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_InformationFireControl".Translate(),
+                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+        }
     }
 
     public sealed class CompInformationFireControl : ThingComp
     {
-        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
-        {
-            yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkValue".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 5397);
-        }
     }
 
     public sealed class CompProperties_PrecisionMachinery : CompProperties
@@ -244,6 +276,21 @@ namespace AyameICCT
         public CompProperties_PrecisionMachinery()
         {
             compClass = typeof(CompPrecisionMachinery);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            if (req.HasThing)
+            {
+                yield break;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_PrecisionMachinery".Translate(),
+                "AyameICCT_PrecisionMachineryDesc".Translate(), 4160);
         }
     }
 
@@ -341,10 +388,11 @@ namespace AyameICCT
 
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
-            yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
-                "AyameICCT_PrecisionMachinery".Translate(),
-                DurabilityFactor.ToStringPercent(),
-                "AyameICCT_PrecisionMachineryDesc".Translate(), 5398);
+            string desc = "AyameICCT_PrecisionMachineryDesc".Translate()
+                + "\n\n"
+                + "AyameICCT_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_PrecisionMachinery".Translate(), desc, 4160);
         }
     }
 
@@ -364,6 +412,40 @@ namespace AyameICCT
         public CompProperties_WeaponStyleVariants()
         {
             compClass = typeof(CompWeaponStyleVariants);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            if (req.HasThing)
+            {
+                yield break;
+            }
+            bool hasPaints = paints != null && paints.Count > 1;
+            bool hasOptics = optics != null && optics.Count > 1;
+            string paintLabel = paints != null && paints.Count > 0 ? paints[0].labelKey.Translate().ToString() : string.Empty;
+            string opticLabel = optics != null && optics.Count > 0 ? optics[0].labelKey.Translate().ToString() : string.Empty;
+            if (hasPaints && hasOptics)
+            {
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_BothMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_BothMechanicDesc".Translate(paintLabel, opticLabel), 4140);
+            }
+            else if (hasPaints)
+            {
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_PaintMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_PaintMechanicDesc".Translate(paintLabel), 4140);
+            }
+            else if (hasOptics)
+            {
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_OpticMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_OpticMechanicDesc".Translate(opticLabel), 4140);
+            }
         }
     }
 
@@ -562,17 +644,23 @@ namespace AyameICCT
 
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
-            if (HasPaints)
+            if (HasPaints && HasOptics)
             {
-                yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                    "AyameICCT_WeaponVariant_PaintStat".Translate(), PaintLabel,
-                    "AyameICCT_WeaponVariant_PaintStatDesc".Translate(), 1181);
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_BothMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_BothMechanicDesc".Translate(PaintLabel, OpticLabel), 4140);
             }
-            if (HasOptics)
+            else if (HasPaints)
             {
-                yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                    "AyameICCT_WeaponVariant_OpticStat".Translate(), OpticLabel,
-                    "AyameICCT_WeaponVariant_OpticStatDesc".Translate(), 1182);
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_PaintMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_PaintMechanicDesc".Translate(PaintLabel), 4140);
+            }
+            else if (HasOptics)
+            {
+                yield return SpecialMechanicsStats.CreateEntry(
+                    "AyameICCT_WeaponVariant_OpticMechanic".Translate(),
+                    "AyameICCT_WeaponVariant_OpticMechanicDesc".Translate(OpticLabel), 4140);
             }
         }
     }

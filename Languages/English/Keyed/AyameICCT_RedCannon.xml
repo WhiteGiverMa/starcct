@@ -29,4 +29,11 @@
   <AyameICCT_RedCannon_NetworkValue>+5% / +8% / +10%</AyameICCT_RedCannon_NetworkValue>
   <AyameICCT_RedCannon_NetworkDesc>Friendly holders aiming at the same enemy share targeting data. One provider gives up to +5%, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy to +5% at 100%.</AyameICCT_RedCannon_NetworkDesc>
   <AyameICCT_RedCannon_EquipFailure>requires Manipulation {0} and Moving {1} (both >=150%), or capacity {2} >= mass {3}, or body size {4} >=2.75</AyameICCT_RedCannon_EquipFailure>
+  <AyameICCT_RedCannon_HeavyEquipment>Heavy equipment</AyameICCT_RedCannon_HeavyEquipment>
+  <AyameICCT_RedCannon_AmmoSwitch>Dual ammunition</AyameICCT_RedCannon_AmmoSwitch>
+  <AyameICCT_RedCannon_AmmoSwitchDesc>Switch between HEAT rounds (105 direct damage plus a 5-cell 45° rear aftereffect cone dealing 52 damage) and HE rounds (3-cell circular explosion dealing 65 damage). Switching cancels current warmup.\n\nCurrent round: {0}</AyameICCT_RedCannon_AmmoSwitchDesc>
+  <AyameICCT_RedCannon_HighPressure>High-pressure barrel</AyameICCT_RedCannon_HighPressure>
+  <AyameICCT_RedCannon_HighPressureDesc>At or below 80% durability, firing may burst the barrel. Risk rises from 2% at 80% durability to 50% near destruction.\n\nCurrent barrel-burst risk: {0}</AyameICCT_RedCannon_HighPressureDesc>
+  <AyameICCT_RedCannon_CosmeticSwitch>Paint &amp; emblem switch</AyameICCT_RedCannon_CosmeticSwitch>
+  <AyameICCT_RedCannon_CosmeticSwitchDesc>While selected on the ground, switch among 3 paint schemes (black iron, forest digital camouflage, parade digital camouflage) and emblems (no emblem, red star emblem, player culture emblem). Choices are saved with the weapon.\n\nCurrent paint: {0}\nCurrent emblem: {1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
 </LanguageData>

@@ -29,6 +29,38 @@ namespace AyameICCT
         {
             compClass = typeof(CompRedGun);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            if (req.HasThing)
+            {
+                yield break;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_HeavyEquipment".Translate(),
+                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 4210);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_AmmoSwitch".Translate(),
+                "AyameICCT_RedCannon_AmmoSwitchDesc".Translate("AyameICCT_RedCannon_HEATAmmo".Translate()), 4195);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_InformationFireControl".Translate(),
+                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_HighPressure".Translate(),
+                "AyameICCT_RedCannon_HighPressureDesc".Translate(0f.ToStringPercent()), 4165);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_CosmeticSwitch".Translate(),
+                "AyameICCT_RedCannon_CosmeticSwitchDesc".Translate(
+                    "AyameICCT_RedCannon_BlackIron".Translate(),
+                    "AyameICCT_RedCannon_RedStarEmblem".Translate()), 4140);
+            yield return new StatDrawEntry(StatCategoryDefOf.Weapon,
+                "AyameICCT_RedCannon_SupportedBodySize".Translate(), "2.75",
+                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 1183);
+        }
     }
 
     public sealed class CompRedGun : ThingComp
@@ -390,26 +422,24 @@ namespace AyameICCT
 
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                "AyameICCT_RedCannon_CurrentAmmo".Translate(), AmmoLabel,
-                "AyameICCT_RedCannon_CurrentAmmoDesc".Translate(), 1180);
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                "AyameICCT_RedCannon_Paint".Translate(), PaintLabel,
-                "AyameICCT_RedCannon_PaintDesc".Translate(), 1181);
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                "AyameICCT_RedCannon_Emblem".Translate(), EmblemLabel,
-                "AyameICCT_RedCannon_EmblemDesc".Translate(), 1182);
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_HeavyEquipment".Translate(),
+                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 4210);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_AmmoSwitch".Translate(),
+                "AyameICCT_RedCannon_AmmoSwitchDesc".Translate(AmmoLabel), 4195);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_InformationFireControl".Translate(),
+                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_HighPressure".Translate(),
+                "AyameICCT_RedCannon_HighPressureDesc".Translate(MisfireChance.ToStringPercent()), 4165);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_RedCannon_CosmeticSwitch".Translate(),
+                "AyameICCT_RedCannon_CosmeticSwitchDesc".Translate(PaintLabel, EmblemLabel), 4140);
+            yield return new StatDrawEntry(StatCategoryDefOf.Weapon,
                 "AyameICCT_RedCannon_SupportedBodySize".Translate(), "2.75",
                 "AyameICCT_RedCannon_EquipmentDesc".Translate(), 1183);
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                "AyameICCT_RedCannon_MisfireRisk".Translate(),
-                MisfireChance.ToStringPercent(),
-                "AyameICCT_RedCannon_MisfireRiskDesc".Translate(), 1184);
-            yield return new StatDrawEntry(StatCategoryDefOf.BasicsNonPawn,
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkValue".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 1185);
         }
     }
 

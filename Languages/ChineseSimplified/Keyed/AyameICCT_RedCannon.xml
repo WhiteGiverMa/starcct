@@ -29,4 +29,11 @@
   <AyameICCT_RedCannon_NetworkValue>+5% / +8% / +10%</AyameICCT_RedCannon_NetworkValue>
   <AyameICCT_RedCannon_NetworkDesc>友方持有者瞄准同一敌人时共享目标数据。1名信息提供者最多+5%，2名最多+8%，3名及以上最多+10%，具体数值从原版89%基础精度时的0%加成，随提供者精度提升至100%时的+5%。</AyameICCT_RedCannon_NetworkDesc>
   <AyameICCT_RedCannon_EquipFailure>需要操作能力{0}、移动能力{1}（均>=150%），或载重{2}>=重量{3}，或体型{4}>=2.75</AyameICCT_RedCannon_EquipFailure>
+  <AyameICCT_RedCannon_HeavyEquipment>重型装备</AyameICCT_RedCannon_HeavyEquipment>
+  <AyameICCT_RedCannon_AmmoSwitch>双弹种切换</AyameICCT_RedCannon_AmmoSwitch>
+  <AyameICCT_RedCannon_AmmoSwitchDesc>可在破甲弹（105 点直击伤害，并在命中点身后追加 5 格 45° 扇形后效，造成 52 点伤害）与高爆弹（3 格圆形爆炸，造成 65 点伤害）间切换；切换会取消正在进行的瞄准。\n\n当前弹药：{0}</AyameICCT_RedCannon_AmmoSwitchDesc>
+  <AyameICCT_RedCannon_HighPressure>高压部件</AyameICCT_RedCannon_HighPressure>
+  <AyameICCT_RedCannon_HighPressureDesc>耐久度&lt;=80%时开火可能炸膛，风险从 80% 耐久时的 2% 逐渐上升至濒临损毁时的 50%。\n\n当前炸膛风险：{0}</AyameICCT_RedCannon_HighPressureDesc>
+  <AyameICCT_RedCannon_CosmeticSwitch>涂装与徽标切换</AyameICCT_RedCannon_CosmeticSwitch>
+  <AyameICCT_RedCannon_CosmeticSwitchDesc>可在地面选中武器时切换 3 套涂装（黑铁、森林数码迷彩、阅兵数码迷彩）与徽标（无徽标、红星徽标、玩家文化徽标），当前选择随武器保存。\n\n当前涂装：{0}\n当前徽标：{1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
 </LanguageData>

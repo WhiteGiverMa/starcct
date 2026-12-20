@@ -23,6 +23,30 @@ namespace AyameICCT
         {
             compClass = typeof(CompCSLR4);
         }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
+        {
+            foreach (StatDrawEntry entry in base.SpecialDisplayStats(req))
+            {
+                yield return entry;
+            }
+            if (req.HasThing)
+            {
+                yield break;
+            }
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_CSLR4_FireModeSwitch".Translate(),
+                "AyameICCT_CSLR4_FireModeSwitchDesc".Translate("AyameICCT_CSLR4_ScoutShot".Translate()), 4190);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
+                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_InformationFireControl".Translate(),
+                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_PrecisionMachinery".Translate(),
+                "AyameICCT_PrecisionMachineryDesc".Translate(), 4160);
+        }
     }
 
     public sealed class CompCSLR4 : ThingComp
@@ -244,6 +268,24 @@ namespace AyameICCT
             }
             float overflow = Mathf.Max(0f, UnclampedAccuracy(equipment, distance) - 1f);
             return Mathf.Min(MaximumOverflowBonus, overflow * 0.25f);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_CSLR4_FireModeSwitch".Translate(),
+                "AyameICCT_CSLR4_FireModeSwitchDesc".Translate(ModeLabel), 4190);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
+                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_InformationFireControl".Translate(),
+                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+            string precisionDesc = "AyameICCT_PrecisionMachineryDesc".Translate()
+                + "\n\n"
+                + "AyameICCT_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
+            yield return SpecialMechanicsStats.CreateEntry(
+                "AyameICCT_PrecisionMachinery".Translate(), precisionDesc, 4160);
         }
     }
 

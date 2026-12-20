@@ -48,6 +48,8 @@
   <AyameICCT_CSLR4_ScoutGizmoDesc>当前为侦察射击：精度80%／85%／90%／80%，瞄准0.7秒，射程37。点击切换为精确射击：精度80%／91%／92%／93%，瞄准3.75秒，射程52。切换会取消此武器正在进行的瞄准。</AyameICCT_CSLR4_ScoutGizmoDesc>
   <AyameICCT_CSLR4_PrecisionGizmoDesc>当前为精确射击：精度80%／91%／92%／93%，瞄准3.75秒，射程52。点击切换为侦察射击：精度80%／85%／90%／80%，瞄准0.7秒，射程37。切换会取消此武器正在进行的瞄准。</AyameICCT_CSLR4_PrecisionGizmoDesc>
   <AyameICCT_CSLR4_PrecisionOverflow>精益求精</AyameICCT_CSLR4_PrecisionOverflow>
+  <AyameICCT_CSLR4_FireModeSwitch>射击模式切换</AyameICCT_CSLR4_FireModeSwitch>
+  <AyameICCT_CSLR4_FireModeSwitchDesc>可在「侦察射击」（瞄准 0.7 秒、射程 37，适合快速转火）与「精确射击」（瞄准 3.75 秒、射程 52，大幅提高近／中／远距精度）间实时切换；切换会取消正在进行的瞄准。\n\n当前模式：{0}</AyameICCT_CSLR4_FireModeSwitchDesc>
   <AyameICCT_CSLR4_ModeAccuracyOffset>{0}精度调整：{1}</AyameICCT_CSLR4_ModeAccuracyOffset>
   <AyameICCT_CSLR4_DurabilityAccuracyFactor>精密设备：精度×{0}（当前耐久{1}）</AyameICCT_CSLR4_DurabilityAccuracyFactor>
   <AyameICCT_CSLR4_ModeStatFactor>{0}：×{1}</AyameICCT_CSLR4_ModeStatFactor>
@@ -56,18 +58,28 @@
   <AyameICCT_LingxingBR_SemiAuto>半自动</AyameICCT_LingxingBR_SemiAuto>
   <AyameICCT_LingxingBR_SemiAutoDesc>当前为半自动模式：低后坐力5.8mm重弹可快速单发点射（瞄准0.45秒，冷却0.32秒，射程33）。快慢机上确实刻有全自动档位，但不知道为什么你打不开它。</AyameICCT_LingxingBR_SemiAutoDesc>
   <AyameICCT_LingxingBR_FullAutoLocked>全自动模式无法开启</AyameICCT_LingxingBR_FullAutoLocked>
+  <AyameICCT_LingxingBR_SemiAutoMechanic>锁定半自动</AyameICCT_LingxingBR_SemiAutoMechanic>
   <AyameICCT_SecondaryDamage>次要伤害</AyameICCT_SecondaryDamage>
   <AyameICCT_SecondaryDamageValue>+{0} 空腔伤害</AyameICCT_SecondaryDamageValue>
   <AyameICCT_SecondaryDamageValueDoubled>+{0} 空腔伤害（抑止能力翻倍至 {1}）</AyameICCT_SecondaryDamageValueDoubled>
+  <AyameICCT_SecondaryDamageShortDesc>击穿生物目标护甲时额外造成 {0} 点空腔伤害。</AyameICCT_SecondaryDamageShortDesc>
+  <AyameICCT_SecondaryDamageShortDescDoubled>击穿生物目标护甲时额外造成 {0} 点空腔伤害，且此次命中的抑止能力翻倍至 {1}。</AyameICCT_SecondaryDamageShortDescDoubled>
   <AyameICCT_SecondaryDamageDesc>在特定条件下会额外造成伤害：对生物目标击穿护甲时额外造成 {0} 点空腔伤害。</AyameICCT_SecondaryDamageDesc>
   <AyameICCT_SecondaryDamageDescDoubled>在特定条件下会额外造成伤害：对生物目标击穿护甲时额外造成 {0} 点空腔伤害，且此次伤害的抑止能力翻倍至 {1}。</AyameICCT_SecondaryDamageDescDoubled>
   <AyameICCT_PrecisionOverflowDesc>溢出的武器精度可按25%直接转化为最终命中率，最多+5%。</AyameICCT_PrecisionOverflowDesc>
   <AyameICCT_PrecisionMachinery>精密设备</AyameICCT_PrecisionMachinery>
   <AyameICCT_PrecisionMachineryDesc>耐久度低于80%时会线性降低武器精度（0%耐久时降至50%）；选中小人右键受损的武器时可进行免费维护。</AyameICCT_PrecisionMachineryDesc>
+  <AyameICCT_PrecisionMachineryCurrentFactor>当前精度倍率：{0}</AyameICCT_PrecisionMachineryCurrentFactor>
   <AyameICCT_WeaponVariant_PaintStat>涂装</AyameICCT_WeaponVariant_PaintStat>
   <AyameICCT_WeaponVariant_PaintStatDesc>此武器支持游戏内实时切换涂装配色，当前选择会随存档保存。</AyameICCT_WeaponVariant_PaintStatDesc>
   <AyameICCT_WeaponVariant_OpticStat>瞄准镜</AyameICCT_WeaponVariant_OpticStat>
   <AyameICCT_WeaponVariant_OpticStatDesc>此武器支持游戏内实时切换瞄准镜外观，当前选择会随存档保存。</AyameICCT_WeaponVariant_OpticStatDesc>
+  <AyameICCT_WeaponVariant_PaintMechanic>涂装切换</AyameICCT_WeaponVariant_PaintMechanic>
+  <AyameICCT_WeaponVariant_PaintMechanicDesc>此武器支持游戏内实时切换涂装配色，当前选择会随存档保存。\n\n当前涂装：{0}</AyameICCT_WeaponVariant_PaintMechanicDesc>
+  <AyameICCT_WeaponVariant_OpticMechanic>瞄具切换</AyameICCT_WeaponVariant_OpticMechanic>
+  <AyameICCT_WeaponVariant_OpticMechanicDesc>此武器支持游戏内实时切换瞄准镜外观，当前选择会随存档保存。\n\n当前瞄具：{0}</AyameICCT_WeaponVariant_OpticMechanicDesc>
+  <AyameICCT_WeaponVariant_BothMechanic>涂装与瞄具切换</AyameICCT_WeaponVariant_BothMechanic>
+  <AyameICCT_WeaponVariant_BothMechanicDesc>此武器支持游戏内实时切换涂装配色与瞄准镜外观，当前选择会随存档保存。\n\n当前涂装：{0}\n当前瞄具：{1}</AyameICCT_WeaponVariant_BothMechanicDesc>
   <AyameICCT_WeaponVariant_PaintDesc>当前涂装：{0}。点击切换为：{1}。</AyameICCT_WeaponVariant_PaintDesc>
   <AyameICCT_WeaponVariant_OpticDesc>当前瞄具：{0}。点击切换为：{1}。</AyameICCT_WeaponVariant_OpticDesc>
   <AyameICCT_WeaponVariant_InspectPaint>涂装：{0}</AyameICCT_WeaponVariant_InspectPaint>
