@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Make_LingxingBR.label>make Lingxing battle rifle</AyameICCT_Make_LingxingBR.label>
+  <AyameICCT_Make_LingxingBR.description>Fabricate a Lingxing battle rifle from aerospace-grade steel, steel, components, food-grade plastic granules, and chemfuel.</AyameICCT_Make_LingxingBR.description>
+  <AyameICCT_Make_LingxingBR.jobString>Making Lingxing battle rifle.</AyameICCT_Make_LingxingBR.jobString>
+  <AyameICCT_Make_LingxingBR.ingredients.0.filter.customSummary>aerospace-grade steel</AyameICCT_Make_LingxingBR.ingredients.0.filter.customSummary>
+
+  <AyameICCT_Make_BolivarSMG.label>make Bolivar Guard SMG</AyameICCT_Make_BolivarSMG.label>
+  <AyameICCT_Make_BolivarSMG.description>Fabricate a Bolivar Guard submachine gun from steel, wood or polymer, components, and chemfuel.</AyameICCT_Make_BolivarSMG.description>
+  <AyameICCT_Make_BolivarSMG.jobString>Making Bolivar Guard SMG.</AyameICCT_Make_BolivarSMG.jobString>
+  <AyameICCT_Make_BolivarSMG.ingredients.1.filter.customSummary>wood or polymer</AyameICCT_Make_BolivarSMG.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_CSLR49.label>make CS/LR49 suppressed sniper rifle</AyameICCT_Make_CSLR49.label>
+  <AyameICCT_Make_CSLR49.description>Fabricate a CS/LR49 integrally suppressed sniper rifle from steel, aerospace-grade steel, food-grade plastic granules, components, an advanced component, and chemfuel.</AyameICCT_Make_CSLR49.description>
+  <AyameICCT_Make_CSLR49.jobString>Making CS/LR49 suppressed sniper rifle.</AyameICCT_Make_CSLR49.jobString>
+  <AyameICCT_Make_CSLR49.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_CSLR49.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_VectorPDW.label>make Vector PDW</AyameICCT_Make_VectorPDW.label>
+  <AyameICCT_Make_VectorPDW.description>Fabricate a Vector personal defense weapon from steel, aerospace-grade steel, food-grade plastic granules, components, and chemfuel.</AyameICCT_Make_VectorPDW.description>
+  <AyameICCT_Make_VectorPDW.jobString>Making Vector PDW.</AyameICCT_Make_VectorPDW.jobString>
+  <AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>
+</LanguageData>

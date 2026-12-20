@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_VectorPDW_Bullet.label>短剑PDW弹</AyameICCT_VectorPDW_Bullet.label>
+  <AyameICCT_VectorPDW.label>短剑PDW</AyameICCT_VectorPDW.label>
+  <AyameICCT_VectorPDW.description><![CDATA[一种特殊的冲锋枪设计，KRISS Vector因其独特的 Super V 后坐缓解系统闻名。
+它的枪机框连接一个低质量的滑块，滑块在枪身框架内的垂直轨道中运动。击发后，枪机先短暂向后，随后被导向向下运动，进入弹匣井后方的空间，以此降低可感后坐的同时缓解枪口上跳。
+早期的型号枪口有时反而下坠，并且复杂的结构使其较难维护。随着材料学的发展，这种激进的设计重新取得青睐，被不少指挥官收藏作为个人防卫武器。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#E8685A>次要伤害</color>：在特定条件下会额外造成伤害——对生物击穿时额外造成2点空腔伤害，且此次伤害的抑止能力翻倍（2.0 → 4.0）。
+· <color=#E6B85C>精密设备</color>：耐久度低于80%时会影响武器精度；选中小人右键这把武器时可进行免费维护。]]></AyameICCT_VectorPDW.description>
+</LanguageData>

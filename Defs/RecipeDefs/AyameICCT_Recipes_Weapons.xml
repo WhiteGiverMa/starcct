@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Lingxing Battle Rifle: Next-Gen Infantry Weapons + Precision Rifling -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_LingxingBR</defName>
+    <label>make Lingxing battle rifle</label>
+    <description>Fabricate a Lingxing battle rifle from aerospace-grade steel, steel, components, food-grade plastic granules, and chemfuel.</description>
+    <jobString>Making Lingxing battle rifle.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_NextGenInfantryWeapons</li>
+      <li>PrecisionRifling</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workAmount>43500</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_LingxingBR>1</AyameICCT_LingxingBR>
+    </products>
+  </RecipeDef>
+
+  <!-- Bolivar Guard SMG: Next-Gen Infantry Weapons + Gas Operation -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_BolivarSMG</defName>
+    <label>make Bolivar Guard SMG</label>
+    <description>Fabricate a Bolivar Guard submachine gun from steel, wood or polymer, components, and chemfuel.</description>
+    <jobString>Making Bolivar Guard SMG.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_NextGenInfantryWeapons</li>
+      <li>GasOperation</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <workAmount>34500</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>wood or polymer</customSummary>
+          <thingDefs>
+            <li>WoodLog</li>
+            <li>AyameICCT_PlasticGranule</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Polyester</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Polyester</li>
+        <li>ComponentIndustrial</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Polyester</li>
+        <li>ComponentIndustrial</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_BolivarSMG>1</AyameICCT_BolivarSMG>
+    </products>
+  </RecipeDef>
+
+  <!-- CS/LR49 Suppressed Sniper Rifle: Next-Gen Infantry Weapons + Precision Rifling -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_CSLR49</defName>
+    <label>make CS/LR49 suppressed sniper rifle</label>
+    <description>Fabricate a CS/LR49 integrally suppressed sniper rifle from steel, aerospace-grade steel, food-grade plastic granules, components, an advanced component, and chemfuel.</description>
+    <jobString>Making CS/LR49 suppressed sniper rifle.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_NextGenInfantryWeapons</li>
+      <li>PrecisionRifling</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <workAmount>54000</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_CSLR49>1</AyameICCT_CSLR49>
+    </products>
+  </RecipeDef>
+
+  <!-- Vector PDW: Next-Gen Infantry Weapons + Gas Operation -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_VectorPDW</defName>
+    <label>make Vector PDW</label>
+    <description>Fabricate a Vector personal defense weapon from steel, aerospace-grade steel, food-grade plastic granules, components, and chemfuel.</description>
+    <jobString>Making Vector PDW.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_NextGenInfantryWeapons</li>
+      <li>GasOperation</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>7</Crafting>
+    </skillRequirements>
+    <workAmount>46020</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>140</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_VectorPDW>1</AyameICCT_VectorPDW>
+    </products>
+  </RecipeDef>
+</Defs>

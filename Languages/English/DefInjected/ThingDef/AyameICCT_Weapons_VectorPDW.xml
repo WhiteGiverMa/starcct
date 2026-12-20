@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_VectorPDW_Bullet.label>Vector PDW bullet</AyameICCT_VectorPDW_Bullet.label>
+  <AyameICCT_VectorPDW.label>Vector PDW</AyameICCT_VectorPDW.label>
+  <AyameICCT_VectorPDW.description><![CDATA[An unconventional submachine gun design, the KRISS Vector is famed for its Super V recoil mitigation system.
+Its bolt carrier links to a low-mass slider that travels down a vertical channel behind the magazine well. Upon firing, the bolt moves briefly rearward before being redirected downward, cutting felt recoil and taming muzzle climb. Early models sometimes even dipped downward under fire, and the intricate mechanism made maintenance demanding. With advances in materials science, this radical architecture has returned to favor and is prized by commanders as a personal defense weapon.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#E8685A>Secondary Damage</color>: Penetrating hits against biological targets inflict an extra 2 cavity damage and double this hit's stopping power (2.0 -> 4.0).
+- <color=#E6B85C>Precision Machinery</color>: Durability below 80% reduces accuracy; select a colonist and right-click the damaged weapon for free manual maintenance.]]></AyameICCT_VectorPDW.description>
+</LanguageData>

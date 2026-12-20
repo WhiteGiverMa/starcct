@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_CavityDamage.label>空腔创伤</AyameICCT_CavityDamage.label>
+  <AyameICCT_CavityDamage.deathMessage>{0}中弹身亡。</AyameICCT_CavityDamage.deathMessage>
+</LanguageData>

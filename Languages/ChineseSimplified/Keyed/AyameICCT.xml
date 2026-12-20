@@ -54,6 +54,31 @@
   <AyameICCT_CSLR4_Maintain>维护 {0}</AyameICCT_CSLR4_Maintain>
   <AyameICCT_CSLR4_MaintenanceNotNeeded>无需维护</AyameICCT_CSLR4_MaintenanceNotNeeded>
   <AyameICCT_LingxingBR_SemiAuto>半自动</AyameICCT_LingxingBR_SemiAuto>
-  <AyameICCT_LingxingBR_SemiAutoDesc>当前为半自动模式：低后坐力5.8mm重弹可快速单发点射（瞄准0.65秒，冷却0.55秒，射程34）。快慢机上确实刻有全自动档位，但不知道为什么你打不开它。</AyameICCT_LingxingBR_SemiAutoDesc>
+  <AyameICCT_LingxingBR_SemiAutoDesc>当前为半自动模式：低后坐力5.8mm重弹可快速单发点射（瞄准0.45秒，冷却0.32秒，射程33）。快慢机上确实刻有全自动档位，但不知道为什么你打不开它。</AyameICCT_LingxingBR_SemiAutoDesc>
   <AyameICCT_LingxingBR_FullAutoLocked>全自动模式无法开启</AyameICCT_LingxingBR_FullAutoLocked>
+  <AyameICCT_SecondaryDamage>次要伤害</AyameICCT_SecondaryDamage>
+  <AyameICCT_SecondaryDamageValue>+{0} 空腔伤害</AyameICCT_SecondaryDamageValue>
+  <AyameICCT_SecondaryDamageValueDoubled>+{0} 空腔伤害（抑止能力翻倍至 {1}）</AyameICCT_SecondaryDamageValueDoubled>
+  <AyameICCT_SecondaryDamageDesc>在特定条件下会额外造成伤害：对生物目标击穿护甲时额外造成 {0} 点空腔伤害。</AyameICCT_SecondaryDamageDesc>
+  <AyameICCT_SecondaryDamageDescDoubled>在特定条件下会额外造成伤害：对生物目标击穿护甲时额外造成 {0} 点空腔伤害，且此次伤害的抑止能力翻倍至 {1}。</AyameICCT_SecondaryDamageDescDoubled>
+  <AyameICCT_PrecisionOverflowDesc>溢出的武器精度可按25%直接转化为最终命中率，最多+5%。</AyameICCT_PrecisionOverflowDesc>
+  <AyameICCT_PrecisionMachinery>精密设备</AyameICCT_PrecisionMachinery>
+  <AyameICCT_PrecisionMachineryDesc>耐久度低于80%时会线性降低武器精度（0%耐久时降至50%）；选中小人右键受损的武器时可进行免费维护。</AyameICCT_PrecisionMachineryDesc>
+  <AyameICCT_WeaponVariant_PaintStat>涂装</AyameICCT_WeaponVariant_PaintStat>
+  <AyameICCT_WeaponVariant_PaintStatDesc>此武器支持游戏内实时切换涂装配色，当前选择会随存档保存。</AyameICCT_WeaponVariant_PaintStatDesc>
+  <AyameICCT_WeaponVariant_OpticStat>瞄准镜</AyameICCT_WeaponVariant_OpticStat>
+  <AyameICCT_WeaponVariant_OpticStatDesc>此武器支持游戏内实时切换瞄准镜外观，当前选择会随存档保存。</AyameICCT_WeaponVariant_OpticStatDesc>
+  <AyameICCT_WeaponVariant_PaintDesc>当前涂装：{0}。点击切换为：{1}。</AyameICCT_WeaponVariant_PaintDesc>
+  <AyameICCT_WeaponVariant_OpticDesc>当前瞄具：{0}。点击切换为：{1}。</AyameICCT_WeaponVariant_OpticDesc>
+  <AyameICCT_WeaponVariant_InspectPaint>涂装：{0}</AyameICCT_WeaponVariant_InspectPaint>
+  <AyameICCT_WeaponVariant_InspectOptic>瞄具：{0}</AyameICCT_WeaponVariant_InspectOptic>
+  <AyameICCT_WeaponVariant_InspectBoth>涂装：{0}／瞄具：{1}</AyameICCT_WeaponVariant_InspectBoth>
+  <AyameICCT_BolivarSMG_Paint_WalnutBlued>胡桃木蓝钢</AyameICCT_BolivarSMG_Paint_WalnutBlued>
+  <AyameICCT_BolivarSMG_Paint_OliveBlackIron>军绿黑铁</AyameICCT_BolivarSMG_Paint_OliveBlackIron>
+  <AyameICCT_BolivarSMG_Paint_RimIndustrial>边缘工业</AyameICCT_BolivarSMG_Paint_RimIndustrial>
+  <AyameICCT_CSLR49_Paint_TacticalBlack>战术黑</AyameICCT_CSLR49_Paint_TacticalBlack>
+  <AyameICCT_CSLR49_Paint_OliveTactical>战术橄榄绿</AyameICCT_CSLR49_Paint_OliveTactical>
+  <AyameICCT_CSLR49_Paint_DesertTan>沙漠沙</AyameICCT_CSLR49_Paint_DesertTan>
+  <AyameICCT_CSLR49_Optic_LongScope>长倍镜</AyameICCT_CSLR49_Optic_LongScope>
+  <AyameICCT_CSLR49_Optic_ShortScope>短倍镜</AyameICCT_CSLR49_Optic_ShortScope>
 </LanguageData>

@@ -42,6 +42,7 @@ namespace AyameICCT
                 workUntilNextHitPoint += WorkPerHitPoint;
                 target.HitPoints = Mathf.Min(target.HitPoints + 1, target.MaxHitPoints);
                 target.TryGetComp<CompCSLR4>()?.ClearStatCaches();
+                target.TryGetComp<CompPrecisionMachinery>()?.ClearStatCaches();
                 if (target.HitPoints >= target.MaxHitPoints)
                 {
                     actor.jobs.EndCurrentJob(JobCondition.Succeeded);

@@ -252,66 +252,80 @@ namespace AyameICCT
         public override void TransformValue(StatRequest req, ref float val)
         {
             CompCSLR4 comp = CompFor(req);
-            if (comp == null)
+            if (comp != null)
             {
+                if (IsAccuracy(parentStat))
+                {
+                    // Injected before StatPart_Quality: durability and mode affect the quality-multiplied base.
+                    val += comp.AccuracyOffset(parentStat);
+                    val *= comp.DurabilityFactor;
+                }
+                else if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier)
+                {
+                    val *= comp.RangeMultiplier;
+                }
+                else if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier)
+                {
+                    val *= comp.WarmupMultiplier;
+                }
                 return;
             }
-            if (IsAccuracy(parentStat))
+            CompPrecisionMachinery precisionComp = PrecisionCompFor(req);
+            if (precisionComp != null && IsAccuracy(parentStat))
             {
-                // Injected before StatPart_Quality: durability and mode affect the quality-multiplied base.
-                val += comp.AccuracyOffset(parentStat);
-                val *= comp.DurabilityFactor;
-            }
-            else if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier)
-            {
-                val *= comp.RangeMultiplier;
-            }
-            else if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier)
-            {
-                val *= comp.WarmupMultiplier;
+                val *= precisionComp.DurabilityFactor;
             }
         }
 
         public override string ExplanationPart(StatRequest req)
         {
             CompCSLR4 comp = CompFor(req);
-            if (comp == null)
+            if (comp != null)
             {
+                if (IsAccuracy(parentStat))
+                {
+                    string modeLine = null;
+                    float offset = comp.AccuracyOffset(parentStat);
+                    if (offset != 0f)
+                    {
+                        modeLine = "AyameICCT_CSLR4_ModeAccuracyOffset".Translate(
+                            comp.ModeLabel, offset.ToString("+0.##%;-0.##%;0.##%"));
+                    }
+                    string durabilityLine = null;
+                    if (comp.DurabilityFactor < 0.9999f)
+                    {
+                        float hpRatio = parentStat == null || comp.parent.MaxHitPoints <= 0
+                            ? 1f
+                            : comp.parent.HitPoints / (float)comp.parent.MaxHitPoints;
+                        durabilityLine = "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
+                            comp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
+                    }
+                    if (modeLine != null && durabilityLine != null)
+                    {
+                        return modeLine + "\n" + durabilityLine;
+                    }
+                    return modeLine ?? durabilityLine;
+                }
+                if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier && comp.RangeMultiplier != 1f)
+                {
+                    return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                        comp.RangeMultiplier.ToStringPercent());
+                }
+                if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier && comp.WarmupMultiplier != 1f)
+                {
+                    return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                        comp.WarmupMultiplier.ToStringPercent());
+                }
                 return null;
             }
-            if (IsAccuracy(parentStat))
+            CompPrecisionMachinery precisionComp = PrecisionCompFor(req);
+            if (precisionComp != null && IsAccuracy(parentStat) && precisionComp.DurabilityFactor < 0.9999f)
             {
-                string modeLine = null;
-                float offset = comp.AccuracyOffset(parentStat);
-                if (offset != 0f)
-                {
-                    modeLine = "AyameICCT_CSLR4_ModeAccuracyOffset".Translate(
-                        comp.ModeLabel, offset.ToString("+0.##%;-0.##%;0.##%"));
-                }
-                string durabilityLine = null;
-                if (comp.DurabilityFactor < 0.9999f)
-                {
-                    float hpRatio = parentStat == null || comp.parent.MaxHitPoints <= 0
-                        ? 1f
-                        : comp.parent.HitPoints / (float)comp.parent.MaxHitPoints;
-                    durabilityLine = "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
-                        comp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
-                }
-                if (modeLine != null && durabilityLine != null)
-                {
-                    return modeLine + "\n" + durabilityLine;
-                }
-                return modeLine ?? durabilityLine;
-            }
-            if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier && comp.RangeMultiplier != 1f)
-            {
-                return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
-                    comp.RangeMultiplier.ToStringPercent());
-            }
-            if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier && comp.WarmupMultiplier != 1f)
-            {
-                return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
-                    comp.WarmupMultiplier.ToStringPercent());
+                float hpRatio = precisionComp.parent.MaxHitPoints <= 0
+                    ? 1f
+                    : precisionComp.parent.HitPoints / (float)precisionComp.parent.MaxHitPoints;
+                return "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
+                    precisionComp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
             }
             return null;
         }
@@ -319,6 +333,11 @@ namespace AyameICCT
         private static CompCSLR4 CompFor(StatRequest req)
         {
             return req.HasThing && req.Thing is ThingWithComps thing ? thing.GetComp<CompCSLR4>() : null;
+        }
+
+        private static CompPrecisionMachinery PrecisionCompFor(StatRequest req)
+        {
+            return req.HasThing && req.Thing is ThingWithComps thing ? thing.GetComp<CompPrecisionMachinery>() : null;
         }
 
         private static bool IsAccuracy(StatDef stat)
@@ -419,22 +438,35 @@ namespace AyameICCT
             {
                 yield return gizmo;
             }
+            foreach (Gizmo gizmo in WeaponVariantIntegration.AppendGizmos(__instance))
+            {
+                yield return gizmo;
+            }
         }
 
         private static void AddFireControlOffsets(Thing caster, Verb verb, LocalTargetInfo target, ref ShotReport __result)
         {
             lastReport = null;
             ThingWithComps equipment = verb?.EquipmentSource;
-            if (equipment == null || !InformationFireControl.HasNetworkWeapon(equipment))
+            if (equipment == null)
+            {
+                return;
+            }
+            bool hasOverflow = CompPrecisionOverflow.HasPrecisionOverflow(equipment);
+            bool hasNetwork = InformationFireControl.HasNetworkWeapon(equipment);
+            if (!hasOverflow && !hasNetwork)
             {
                 return;
             }
 
             float distance = DistanceField(ref __result);
-            float precisionBonus = equipment.GetComp<CompCSLR4>() != null
+            float precisionBonus = hasOverflow
                 ? CompCSLR4.PrecisionOverflowBonus(equipment, distance)
                 : 0f;
-            float networkBonus = InformationFireControl.GetBonus(caster as Pawn, target, out int providerCount);
+            int providerCount = 0;
+            float networkBonus = hasNetwork
+                ? InformationFireControl.GetBonus(caster as Pawn, target, out providerCount)
+                : 0f;
             float totalBonus = precisionBonus + networkBonus;
             if (totalBonus <= 0f)
             {

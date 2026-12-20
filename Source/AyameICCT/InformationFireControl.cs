@@ -22,7 +22,8 @@ namespace AyameICCT
             return equipment != null
                 && (equipment.GetComp<CompRedGun>() != null
                     || equipment.GetComp<CompCSLR4>() != null
-                    || equipment.GetComp<CompLingxingBR>() != null);
+                    || equipment.GetComp<CompLingxingBR>() != null
+                    || equipment.GetComp<CompInformationFireControl>() != null);
         }
 
         public static bool IsProviding(Pawn provider, Pawn shooter, LocalTargetInfo target)

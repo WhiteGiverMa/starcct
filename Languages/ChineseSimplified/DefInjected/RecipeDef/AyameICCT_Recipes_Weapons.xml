@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Make_LingxingBR.label>制造凌星战斗步枪</AyameICCT_Make_LingxingBR.label>
+  <AyameICCT_Make_LingxingBR.description>使用航天级钢材、钢铁、零部件、食品级塑料粒与化合燃料制造凌星战斗步枪。</AyameICCT_Make_LingxingBR.description>
+  <AyameICCT_Make_LingxingBR.jobString>正在制造凌星战斗步枪。</AyameICCT_Make_LingxingBR.jobString>
+  <AyameICCT_Make_LingxingBR.ingredients.0.filter.customSummary>航天级钢材</AyameICCT_Make_LingxingBR.ingredients.0.filter.customSummary>
+
+  <AyameICCT_Make_BolivarSMG.label>制造玻利瓦尔卫队冲锋枪</AyameICCT_Make_BolivarSMG.label>
+  <AyameICCT_Make_BolivarSMG.description>使用钢铁、木材或聚合物、零部件与化合燃料制造玻利瓦尔卫队冲锋枪。</AyameICCT_Make_BolivarSMG.description>
+  <AyameICCT_Make_BolivarSMG.jobString>正在制造玻利瓦尔卫队冲锋枪。</AyameICCT_Make_BolivarSMG.jobString>
+  <AyameICCT_Make_BolivarSMG.ingredients.1.filter.customSummary>木材或聚合物</AyameICCT_Make_BolivarSMG.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_CSLR49.label>制造CS/LR49微声狙击枪</AyameICCT_Make_CSLR49.label>
+  <AyameICCT_Make_CSLR49.description>使用钢铁、航天级钢材、食品级塑料粒、零部件、高级零部件与化合燃料制造CS/LR49微声狙击枪。</AyameICCT_Make_CSLR49.description>
+  <AyameICCT_Make_CSLR49.jobString>正在制造CS/LR49微声狙击枪。</AyameICCT_Make_CSLR49.jobString>
+  <AyameICCT_Make_CSLR49.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_CSLR49.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_VectorPDW.label>制造短剑PDW</AyameICCT_Make_VectorPDW.label>
+  <AyameICCT_Make_VectorPDW.description>使用钢铁、航天级钢材、食品级塑料粒、零部件与化合燃料制造短剑PDW。</AyameICCT_Make_VectorPDW.description>
+  <AyameICCT_Make_VectorPDW.jobString>正在制造短剑PDW。</AyameICCT_Make_VectorPDW.jobString>
+  <AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>
+</LanguageData>

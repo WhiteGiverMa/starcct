@@ -54,6 +54,31 @@
   <AyameICCT_CSLR4_Maintain>Maintain {0}</AyameICCT_CSLR4_Maintain>
   <AyameICCT_CSLR4_MaintenanceNotNeeded>maintenance not needed</AyameICCT_CSLR4_MaintenanceNotNeeded>
   <AyameICCT_LingxingBR_SemiAuto>Semi-auto</AyameICCT_LingxingBR_SemiAuto>
-  <AyameICCT_LingxingBR_SemiAutoDesc>Semi-auto mode: low-recoil 5.8mm heavy AP rounds allow rapid single shots (0.65 s aiming, 0.55 s cooldown, range 34). The fire selector is marked with a full-auto position, yet for some reason you cannot switch it on.</AyameICCT_LingxingBR_SemiAutoDesc>
+  <AyameICCT_LingxingBR_SemiAutoDesc>Semi-auto mode: low-recoil 5.8mm heavy AP rounds allow rapid single shots (0.45 s aiming, 0.32 s cooldown, range 33). The fire selector is marked with a full-auto position, yet for some reason you cannot switch it on.</AyameICCT_LingxingBR_SemiAutoDesc>
   <AyameICCT_LingxingBR_FullAutoLocked>Full-auto mode cannot be engaged</AyameICCT_LingxingBR_FullAutoLocked>
+  <AyameICCT_SecondaryDamage>Secondary damage</AyameICCT_SecondaryDamage>
+  <AyameICCT_SecondaryDamageValue>+{0} cavity damage</AyameICCT_SecondaryDamageValue>
+  <AyameICCT_SecondaryDamageValueDoubled>+{0} cavity damage (stopping power doubled to {1})</AyameICCT_SecondaryDamageValueDoubled>
+  <AyameICCT_SecondaryDamageDesc>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage.</AyameICCT_SecondaryDamageDesc>
+  <AyameICCT_SecondaryDamageDescDoubled>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage and double this hit's stopping power to {1}.</AyameICCT_SecondaryDamageDescDoubled>
+  <AyameICCT_PrecisionOverflowDesc>Weapon accuracy above 100% converts at 25% into final hit chance, up to +5%.</AyameICCT_PrecisionOverflowDesc>
+  <AyameICCT_PrecisionMachinery>Precision machinery</AyameICCT_PrecisionMachinery>
+  <AyameICCT_PrecisionMachineryDesc>Durability below 80% linearly reduces weapon accuracy (down to 50% at 0% durability); select a colonist and right-click the damaged weapon for free manual maintenance.</AyameICCT_PrecisionMachineryDesc>
+  <AyameICCT_WeaponVariant_PaintStat>Finish</AyameICCT_WeaponVariant_PaintStat>
+  <AyameICCT_WeaponVariant_PaintStatDesc>This weapon supports switching finishes in-game; the selected finish is saved with the weapon.</AyameICCT_WeaponVariant_PaintStatDesc>
+  <AyameICCT_WeaponVariant_OpticStat>Optic</AyameICCT_WeaponVariant_OpticStat>
+  <AyameICCT_WeaponVariant_OpticStatDesc>This weapon supports switching optics in-game; the selected optic is saved with the weapon.</AyameICCT_WeaponVariant_OpticStatDesc>
+  <AyameICCT_WeaponVariant_PaintDesc>Current finish: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_PaintDesc>
+  <AyameICCT_WeaponVariant_OpticDesc>Current optic: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_OpticDesc>
+  <AyameICCT_WeaponVariant_InspectPaint>Finish: {0}</AyameICCT_WeaponVariant_InspectPaint>
+  <AyameICCT_WeaponVariant_InspectOptic>Optic: {0}</AyameICCT_WeaponVariant_InspectOptic>
+  <AyameICCT_WeaponVariant_InspectBoth>Finish: {0} / Optic: {1}</AyameICCT_WeaponVariant_InspectBoth>
+  <AyameICCT_BolivarSMG_Paint_WalnutBlued>Walnut &amp; Blued</AyameICCT_BolivarSMG_Paint_WalnutBlued>
+  <AyameICCT_BolivarSMG_Paint_OliveBlackIron>Olive &amp; Black Iron</AyameICCT_BolivarSMG_Paint_OliveBlackIron>
+  <AyameICCT_BolivarSMG_Paint_RimIndustrial>Rim Industrial</AyameICCT_BolivarSMG_Paint_RimIndustrial>
+  <AyameICCT_CSLR49_Paint_TacticalBlack>Tactical Black</AyameICCT_CSLR49_Paint_TacticalBlack>
+  <AyameICCT_CSLR49_Paint_OliveTactical>Olive Tactical</AyameICCT_CSLR49_Paint_OliveTactical>
+  <AyameICCT_CSLR49_Paint_DesertTan>Desert Tan</AyameICCT_CSLR49_Paint_DesertTan>
+  <AyameICCT_CSLR49_Optic_LongScope>Long Scope</AyameICCT_CSLR49_Optic_LongScope>
+  <AyameICCT_CSLR49_Optic_ShortScope>Short Scope</AyameICCT_CSLR49_Optic_ShortScope>
 </LanguageData>

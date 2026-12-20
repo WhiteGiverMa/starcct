@@ -108,4 +108,112 @@
       </nomatch>
     </match>
   </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_BolivarSMG"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_BolivarSMG"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(1.1,0.85)</drawSize>
+            <offsets>
+              <li>(0.48,0.02)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_BolivarSMG"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(1.1,0.85)</drawSize>
+              <offsets>
+                <li>(0.48,0.02)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(0.6,0.45)</drawSize>
+            <offsets>
+              <li>(0.55,0.01)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(0.6,0.45)</drawSize>
+              <offsets>
+                <li>(0.55,0.01)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_VectorPDW"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_VectorPDW"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(0.95,0.75)</drawSize>
+            <offsets>
+              <li>(0.39,0.03)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_VectorPDW"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(0.95,0.75)</drawSize>
+              <offsets>
+                <li>(0.39,0.03)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
 </Patch>
