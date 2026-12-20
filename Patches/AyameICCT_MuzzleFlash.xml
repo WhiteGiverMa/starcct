@@ -149,9 +149,9 @@
       <li>Muzzle Flash</li>
     </mods>
     <match Class="PatchOperationConditional">
-      <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]/modExtensions</xpath>
+      <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49_SniperRifle"]/modExtensions</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]/modExtensions</xpath>
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49_SniperRifle"]/modExtensions</xpath>
         <value>
           <li Class="MuzzleFlash.MuzzleFlashProps">
             <type>All</type>
@@ -164,7 +164,7 @@
         </value>
       </match>
       <nomatch Class="PatchOperationAdd">
-        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49"]</xpath>
+        <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49_SniperRifle"]</xpath>
         <value>
           <modExtensions>
             <li Class="MuzzleFlash.MuzzleFlashProps">

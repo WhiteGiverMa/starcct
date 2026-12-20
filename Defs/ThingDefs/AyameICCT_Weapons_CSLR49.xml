@@ -17,7 +17,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseGunWithQuality">
-    <defName>AyameICCT_CSLR49</defName>
+    <defName>AyameICCT_CSLR49_SniperRifle</defName>
     <label>CS/LR49 suppressed sniper rifle</label>
     <description><![CDATA[First unveiled at the 2026 China International Aviation & Aerospace Exhibition, this integrally suppressed sniper rifle draws inspiration from the AS VAL and VSS, firing an upgraded 9x39mm subsonic heavy round.
 
