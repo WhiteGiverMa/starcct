@@ -2,4 +2,8 @@
 <LanguageData>
   <AyameICCT_PlasteelSynthesis.label>plasteel synthesis</AyameICCT_PlasteelSynthesis.label>
   <AyameICCT_PlasteelSynthesis.description>Synthesize plasteel from steel and chemfuel at an electric smelter. With Biotech, co-smelt toxic wastepacks and engineering plastic to recover plasteel, releasing some of the waste into the surroundings.</AyameICCT_PlasteelSynthesis.description>
+  <AyameICCT_NextGenInfantryWeapons.label>next-gen infantry weapons</AyameICCT_NextGenInfantryWeapons.label>
+  <AyameICCT_NextGenInfantryWeapons.description>Chinese export-oriented infantry weapons from the 21st century and beyond, carried across interstellar colonization to the RimWorlds of today.</AyameICCT_NextGenInfantryWeapons.description>
+  <AyameICCT_MainBattleWeapons.label>main battle weapons</AyameICCT_MainBattleWeapons.label>
+  <AyameICCT_MainBattleWeapons.description>Next-generation main battle weaponry from China, Russia, and the wider developing world, tracing the trajectory of intelligent military equipment. (WIP)</AyameICCT_MainBattleWeapons.description>
 </LanguageData>

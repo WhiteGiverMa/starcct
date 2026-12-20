@@ -2,4 +2,8 @@
 <LanguageData>
   <AyameICCT_PlasteelSynthesis.label>玻璃钢合成</AyameICCT_PlasteelSynthesis.label>
   <AyameICCT_PlasteelSynthesis.description>在电熔炼器中用钢铁与化合燃料合成玻璃钢。启用 Biotech 后，可将有毒垃圾与工程塑料共熔以回收玻璃钢，部分废料会泄露到周围环境。</AyameICCT_PlasteelSynthesis.description>
+  <AyameICCT_NextGenInfantryWeapons.label>次世代单兵武器</AyameICCT_NextGenInfantryWeapons.label>
+  <AyameICCT_NextGenInfantryWeapons.description>中国21世纪及之后的外贸武器，随星际殖民一直流传到今天的边缘世界。</AyameICCT_NextGenInfantryWeapons.description>
+  <AyameICCT_MainBattleWeapons.label>主战武器</AyameICCT_MainBattleWeapons.label>
+  <AyameICCT_MainBattleWeapons.description>中国、俄罗斯和其他广大第三世界国家的次世代主战兵器，从中可以看到第三世界军事装备智能化的轨迹。（WIP）</AyameICCT_MainBattleWeapons.description>
 </LanguageData>

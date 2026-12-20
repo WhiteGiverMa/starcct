@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <ResearchTabDef>
+    <defName>AyameICCT_ResearchTab</defName>
+    <label>Interstellar Cha Chaan Teng</label>
+    <generalTitle>Interstellar Cha Chaan Teng</generalTitle>
+    <generalDescription>Export-oriented small arms and next-generation main battle weaponry circulated through the Interstellar Cha Chaan Teng network.</generalDescription>
+  </ResearchTabDef>
+
   <ResearchProjectDef>
     <defName>AyameICCT_PlasteelSynthesis</defName>
     <label>plasteel synthesis</label>
@@ -12,5 +19,30 @@
     </prerequisites>
     <researchViewX>8</researchViewX>
     <researchViewY>6.2</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>AyameICCT_NextGenInfantryWeapons</defName>
+    <label>next-gen infantry weapons</label>
+    <description>Chinese export-oriented infantry weapons from the 21st century and beyond, carried across interstellar colonization to the RimWorlds of today.</description>
+    <baseCost>1250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>AyameICCT_ResearchTab</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>AyameICCT_MainBattleWeapons</defName>
+    <label>main battle weapons</label>
+    <description>Next-generation main battle weaponry from China, Russia, and the wider developing world, tracing the trajectory of intelligent military equipment. (WIP)</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>AyameICCT_ResearchTab</tab>
+    <prerequisites>
+      <li>AyameICCT_NextGenInfantryWeapons</li>
+    </prerequisites>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
   </ResearchProjectDef>
 </Defs>

@@ -10,7 +10,10 @@
     <effectWorking>Smith</effectWorking>
     <soundWorking>Recipe_Smith</soundWorking>
     <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
-    <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+    <researchPrerequisites>
+      <li>AyameICCT_MainBattleWeapons</li>
+      <li>SniperTurret</li>
+    </researchPrerequisites>
     <skillRequirements>
       <Crafting>10</Crafting>
     </skillRequirements>

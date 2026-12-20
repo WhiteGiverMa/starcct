@@ -44,7 +44,11 @@ A transitional design, it had already performed well in law-enforcement and comp
       <li Class="AyameICCT.CompProperties_CSLR4" />
     </comps>
     <recipeMaker>
-      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <researchPrerequisite IsNull="True" />
+      <researchPrerequisites>
+        <li>AyameICCT_NextGenInfantryWeapons</li>
+        <li>PrecisionRifling</li>
+      </researchPrerequisites>
       <skillRequirements>
         <Crafting>7</Crafting>
       </skillRequirements>
