@@ -1,0 +1,656 @@
+{
+  "all_passed": true,
+  "generator": "generate_cslr49_carbon.py",
+  "version": "Oracle Carbon Final (High-Contrast Cylindrical)",
+  "ssaa_per_axis": 8,
+  "nominal_outer_outline_px": 5.85,
+  "nominal_cutout_outline_px": 1.75,
+  "bipod_kinematics": {
+    "pivot_xy_px": [
+      364.3,
+      270.92
+    ],
+    "deployed_end_xy_px": [
+      364.3,
+      355.12
+    ],
+    "folded_end_xy_px": [
+      448.5,
+      270.92
+    ],
+    "deployed_length_px": 84.2,
+    "folded_length_px": 84.2,
+    "delta_length_px": 0.0,
+    "rotation_degrees": 90.0,
+    "checked_vertices": 22,
+    "max_vertex_radius_error_px": 0.0,
+    "muzzle_x_px": 492.0,
+    "folded_toe_to_muzzle_px": 43.5
+  },
+  "textures": {
+    "CSLR49_LongScope_TacticalBlack.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        164,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        177
+      ],
+      "aspect_ratio": 2.746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3723,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.0,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 68.49,
+      "interior_edge_gt6_pct": 17.98,
+      "interior_grad_mean": 4.058,
+      "lum_p10_p50_p90": [
+        35.14,
+        57.14,
+        102.13
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        109.22,
+        80.07
+      ],
+      "median_B_minus_R": 2.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "e0a7459ae531e26e7d4645eb50ffc54931491b1c1927ee3fb59e4f8e25ba8437",
+      "bytes": 19606
+    },
+    "CSLR49_LongScope_OliveTactical.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        164,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        177
+      ],
+      "aspect_ratio": 2.746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3723,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.0,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 68.51,
+      "interior_edge_gt6_pct": 19.42,
+      "interior_grad_mean": 4.817,
+      "lum_p10_p50_p90": [
+        36.07,
+        63.14,
+        105.92
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        113.14,
+        84.0
+      ],
+      "median_B_minus_R": 1.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "7cd43153123b81414de0f06f3c974ffb2c49860d7e59639d961088423a77bfc5",
+      "bytes": 20419
+    },
+    "CSLR49_LongScope_DesertTan.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        164,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        177
+      ],
+      "aspect_ratio": 2.746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3723,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.0,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 68.5,
+      "interior_edge_gt6_pct": 20.21,
+      "interior_grad_mean": 5.846,
+      "lum_p10_p50_p90": [
+        36.07,
+        74.67,
+        121.43
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        127.22,
+        98.08
+      ],
+      "median_B_minus_R": 1.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "deb51b3717d52e86ce6506482a205ab8f95f3b09b877d447b16680ee8857ccb5",
+      "bytes": 20741
+    },
+    "CSLR49_ShortScope_TacticalBlack.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        171,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        170
+      ],
+      "aspect_ratio": 2.859,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3383,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.083,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 69.4,
+      "interior_edge_gt6_pct": 17.8,
+      "interior_grad_mean": 4.085,
+      "lum_p10_p50_p90": [
+        35.07,
+        57.14,
+        103.14
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        109.22,
+        80.07
+      ],
+      "median_B_minus_R": 2.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "d502d0be4a9273478a564135a8b618a1fc59e222489c37852604f5e2a907dbe7",
+      "bytes": 17917
+    },
+    "CSLR49_ShortScope_OliveTactical.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        171,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        170
+      ],
+      "aspect_ratio": 2.859,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3383,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.083,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 69.43,
+      "interior_edge_gt6_pct": 19.32,
+      "interior_grad_mean": 4.882,
+      "lum_p10_p50_p90": [
+        36.07,
+        63.14,
+        107.14
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        115.99,
+        86.85
+      ],
+      "median_B_minus_R": 1.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "84ec979ae7ba4c3a351bc890c5313f7411613ae231baee2602a651e44465d466",
+      "bytes": 18720
+    },
+    "CSLR49_ShortScope_DesertTan.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        13,
+        171,
+        498,
+        340
+      ],
+      "bbox_wh": [
+        486,
+        170
+      ],
+      "aspect_ratio": 2.859,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "semi_aa_px": 3383,
+      "deep_black_interior_px": 0,
+      "max_pure_black_depth_px": 6.083,
+      "clean_edge_outline_px_median": 6.0,
+      "suppressor_bipod_min_air_gap_px": 4,
+      "suppressor_bipod_shaft_air_gap_px": 6,
+      "suppressor_cylinder_audit": {
+        "y_range_px": [
+          228,
+          251
+        ],
+        "mean_lum_profile": [
+          94.07,
+          103.14,
+          109.14,
+          112.14,
+          113.14,
+          111.14,
+          107.14,
+          102.07,
+          95.84,
+          89.08,
+          82.12,
+          75.14,
+          69.06,
+          63.1,
+          57.99,
+          53.06,
+          48.99,
+          45.13,
+          42.14,
+          40.07,
+          38.14,
+          37.14,
+          36.99,
+          36.98
+        ],
+        "dynamic_span_lum": 76.16,
+        "median_lum": 72.1,
+        "min_max_lum": [
+          36.98,
+          113.14
+        ],
+        "max_adjacent_row_jump": 9.072,
+        "max_second_diff_kink": 3.072,
+        "highlight_crest_offset_px": 4,
+        "top_rolloff_delta": 19.07,
+        "bottom_bounce_delta": 0.0
+      },
+      "interior_flat_lt1_pct": 69.4,
+      "interior_edge_gt6_pct": 20.15,
+      "interior_grad_mean": 5.962,
+      "lum_p10_p50_p90": [
+        36.07,
+        74.67,
+        121.43
+      ],
+      "lum_p5_p95_span": [
+        29.14,
+        133.65,
+        104.51
+      ],
+      "median_B_minus_R": 1.0,
+      "topology": {
+        "ge_1": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "ge_128": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        },
+        "eq_255": {
+          "fg_cc4": 1,
+          "fg_cc8": 1,
+          "transparent_regions_cc4": 3,
+          "transparent_regions_cc8": 3
+        }
+      },
+      "sha256": "3cb4a67dedee398368336e83a62d534f02770c67390636fa450cee607bbf78ab",
+      "bytes": 19047
+    }
+  }
+}

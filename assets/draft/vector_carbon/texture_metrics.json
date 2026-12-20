@@ -1,0 +1,158 @@
+{
+  "duwu": {
+    "name": "KRISS_Vector_Duwu.png",
+    "bytes": 26660,
+    "sha256": "ff63622df323ef71edc1f33646c5781728db5505dced67d4328d79173bb8eef1",
+    "bbox": [
+      20,
+      158,
+      473,
+      195
+    ],
+    "center": [
+      256.5,
+      255.5
+    ],
+    "aspect": 2.4256,
+    "coax_bore_center_y": {
+      "385": 218.5,
+      "430": 218.5,
+      "470": 218.5
+    },
+    "opaque_px": 31498,
+    "semitransparent_black_aa_px": 1815,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "cc_gt0": 1,
+    "cc_eq255": 1,
+    "cutout_count": 8,
+    "cutouts": [
+      {
+        "x": 315,
+        "y": 197,
+        "w": 34,
+        "h": 3,
+        "area": 102
+      },
+      {
+        "x": 94,
+        "y": 208,
+        "w": 36,
+        "h": 47,
+        "area": 1239
+      },
+      {
+        "x": 158,
+        "y": 214,
+        "w": 26,
+        "h": 13,
+        "area": 184
+      },
+      {
+        "x": 146,
+        "y": 236,
+        "w": 32,
+        "h": 34,
+        "area": 678
+      },
+      {
+        "x": 275,
+        "y": 242,
+        "w": 15,
+        "h": 9,
+        "area": 105
+      },
+      {
+        "x": 270,
+        "y": 255,
+        "w": 15,
+        "h": 10,
+        "area": 117
+      },
+      {
+        "x": 166,
+        "y": 267,
+        "w": 6,
+        "h": 4,
+        "area": 15
+      },
+      {
+        "x": 265,
+        "y": 269,
+        "w": 15,
+        "h": 11,
+        "area": 128
+      }
+    ],
+    "max_black_depth": 5.099,
+    "deep_black_interior_px": 0
+  },
+  "desert_camo": {
+    "name": "KRISS_Vector_DesertCamo.png",
+    "bytes": 25007,
+    "sha256": "c688b78050ba03f80eb608a1085d695e6d3b29de4ba7b956283a04dec856c8b8",
+    "bbox": [
+      19,
+      159,
+      473,
+      192
+    ],
+    "center": [
+      255.5,
+      255.0
+    ],
+    "aspect": 2.4635,
+    "coax_bore_center_y": {
+      "385": 219.5,
+      "430": 219.5,
+      "470": 219.5
+    },
+    "opaque_px": 31849,
+    "semitransparent_black_aa_px": 1792,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "cc_gt0": 1,
+    "cc_eq255": 1,
+    "cutout_count": 3,
+    "cutouts": [
+      {
+        "x": 53,
+        "y": 208,
+        "w": 34,
+        "h": 21,
+        "area": 367
+      },
+      {
+        "x": 165,
+        "y": 214,
+        "w": 28,
+        "h": 12,
+        "area": 209
+      },
+      {
+        "x": 156,
+        "y": 237,
+        "w": 32,
+        "h": 25,
+        "area": 587
+      }
+    ],
+    "max_black_depth": 5.099,
+    "deep_black_interior_px": 0
+  },
+  "determinism": {
+    "deterministic": true,
+    "runs": [
+      {
+        "seed": "137",
+        "duwu_sha256": "ff63622df323ef71edc1f33646c5781728db5505dced67d4328d79173bb8eef1",
+        "desert_camo_sha256": "c688b78050ba03f80eb608a1085d695e6d3b29de4ba7b956283a04dec856c8b8"
+      },
+      {
+        "seed": "917",
+        "duwu_sha256": "ff63622df323ef71edc1f33646c5781728db5505dced67d4328d79173bb8eef1",
+        "desert_camo_sha256": "c688b78050ba03f80eb608a1085d695e6d3b29de4ba7b956283a04dec856c8b8"
+      }
+    ]
+  }
+}
