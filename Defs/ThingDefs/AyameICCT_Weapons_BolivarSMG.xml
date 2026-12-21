@@ -42,6 +42,11 @@ Because of its AR parts and unusual feed system, it is never cheap enough to be 
       <drawSize>1.04</drawSize>
     </graphicData>
     <soundInteract>Interact_SMG</soundInteract>
+    <modExtensions>
+      <li Class="AyameICCT.ExactFireRateExtension">
+        <targetRPM>660</targetRPM>
+      </li>
+    </modExtensions>
     <weaponClasses>
       <li>RangedLight</li>
       <li>ShortShots</li>

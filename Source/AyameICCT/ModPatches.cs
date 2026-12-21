@@ -40,6 +40,7 @@ namespace AyameICCT
             PlasteelSaveCompatibility.Install(harmony);
             CSLR4Integration.Install(harmony);
             RedGunIntegration.Install(harmony);
+            ExactFireRate.InstallUnlessYaceActive(harmony);
             installed = true;
         }
 
