@@ -37,7 +37,7 @@ Its bolt carrier links to a low-mass slider that travels down a vertical channel
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/VectorPDW_DesertCamo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>0.85</drawSize>
+      <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_SMG</soundInteract>
     <weaponClasses>
