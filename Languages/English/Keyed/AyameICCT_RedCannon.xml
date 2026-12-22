@@ -7,7 +7,7 @@
   <AyameICCT_RedCannon_GreenCamo>forest digital camouflage</AyameICCT_RedCannon_GreenCamo>
   <AyameICCT_RedCannon_ParadeCamo>parade digital camouflage</AyameICCT_RedCannon_ParadeCamo>
   <AyameICCT_RedCannon_AmmoGizmoDesc>Current round: {0}. Click to switch to {1}. Switching cancels this weapon's current warmup.</AyameICCT_RedCannon_AmmoGizmoDesc>
-  <AyameICCT_RedCannon_PaintGizmoDesc>Current paint: {0}. Click to cycle to {1}. Paint is saved with the weapon.</AyameICCT_RedCannon_PaintGizmoDesc>
+  <AyameICCT_RedCannon_PaintGizmoDesc>Current paint: {0}. Click to cycle to {1}.</AyameICCT_RedCannon_PaintGizmoDesc>
   <AyameICCT_RedCannon_DropForDiabolus>Drop Red Cannon</AyameICCT_RedCannon_DropForDiabolus>
   <AyameICCT_RedCannon_DropForDiabolusDesc>Drop the Red Cannon intact. The Diabolus regrows its native hellsphere cannon.</AyameICCT_RedCannon_DropForDiabolusDesc>
   <AyameICCT_RedCannon_Misfire>{0} burst under pressure and injured {1}. Misfire chance was {2}.</AyameICCT_RedCannon_Misfire>
@@ -17,13 +17,13 @@
   <AyameICCT_RedCannon_RedStarEmblem>red star emblem</AyameICCT_RedCannon_RedStarEmblem>
   <AyameICCT_RedCannon_CultureEmblem>player culture emblem</AyameICCT_RedCannon_CultureEmblem>
   <AyameICCT_RedCannon_Emblem>Emblem</AyameICCT_RedCannon_Emblem>
-  <AyameICCT_RedCannon_EmblemDesc>Defaults to no emblem; also supports the baked-in red star or, when Ideology and a player culture are active, the player culture logo. Culture logos are composed once and cached.</AyameICCT_RedCannon_EmblemDesc>
-  <AyameICCT_RedCannon_EmblemGizmoDesc>Current emblem: {0}. Click to switch to {1}. Emblem is saved with the weapon.</AyameICCT_RedCannon_EmblemGizmoDesc>
+  <AyameICCT_RedCannon_EmblemDesc>Defaults to no emblem; switch to the red star emblem, or your player ideoligion emblem when Ideology is active.</AyameICCT_RedCannon_EmblemDesc>
+  <AyameICCT_RedCannon_EmblemGizmoDesc>Current emblem: {0}. Click to switch to {1}.</AyameICCT_RedCannon_EmblemGizmoDesc>
   <AyameICCT_RedCannon_Inspect>Ammo: {0}\nPaint: {1}\nEmblem: {2}</AyameICCT_RedCannon_Inspect>
   <AyameICCT_RedCannon_CurrentAmmo>Current round</AyameICCT_RedCannon_CurrentAmmo>
   <AyameICCT_RedCannon_CurrentAmmoDesc>HEAT is the default. HE uses a circular explosion; HEAT adds a cone behind the impact point.</AyameICCT_RedCannon_CurrentAmmoDesc>
   <AyameICCT_RedCannon_Paint>Paint scheme</AyameICCT_RedCannon_Paint>
-  <AyameICCT_RedCannon_PaintDesc>Three paint schemes selectable while the weapon is on the ground. The current choice is saved with the weapon.</AyameICCT_RedCannon_PaintDesc>
+  <AyameICCT_RedCannon_PaintDesc>Three paint schemes selectable while the weapon is on the ground.</AyameICCT_RedCannon_PaintDesc>
   <AyameICCT_RedCannon_SupportedBodySize>Supported body size</AyameICCT_RedCannon_SupportedBodySize>
   <AyameICCT_RedCannon_EquipmentDesc>Equip when Manipulation and Moving are both at least 150%, or caravan capacity is at least the weapon mass, or body size is at least 2.75.</AyameICCT_RedCannon_EquipmentDesc>
   <AyameICCT_RedCannon_NetworkValue>+5% / +8% / +10%</AyameICCT_RedCannon_NetworkValue>
@@ -35,5 +35,5 @@
   <AyameICCT_RedCannon_HighPressure>High-pressure barrel</AyameICCT_RedCannon_HighPressure>
   <AyameICCT_RedCannon_HighPressureDesc>At or below 80% durability, firing may burst the barrel. Risk rises from 2% at 80% durability to 50% near destruction.\n\nCurrent barrel-burst risk: {0}</AyameICCT_RedCannon_HighPressureDesc>
   <AyameICCT_RedCannon_CosmeticSwitch>Paint &amp; emblem switch</AyameICCT_RedCannon_CosmeticSwitch>
-  <AyameICCT_RedCannon_CosmeticSwitchDesc>While selected on the ground, switch among 3 paint schemes (black iron, forest digital camouflage, parade digital camouflage) and emblems (no emblem, red star emblem, player culture emblem). Choices are saved with the weapon.\n\nCurrent paint: {0}\nCurrent emblem: {1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
+  <AyameICCT_RedCannon_CosmeticSwitchDesc>While selected on the ground, switch among 3 paint schemes (black iron, forest digital camouflage, parade digital camouflage) and emblems (no emblem, red star emblem, player culture emblem).\n\nCurrent paint: {0}\nCurrent emblem: {1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
 </LanguageData>

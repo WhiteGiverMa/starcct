@@ -7,6 +7,6 @@
   <AyameICCT_Make_Plasteel_Bulk.description>将 240 钢铁与 240 化合燃料熔炼为 100 玻璃钢。</AyameICCT_Make_Plasteel_Bulk.description>
   <AyameICCT_Make_Plasteel_Bulk.jobString>正在批量合成玻璃钢。</AyameICCT_Make_Plasteel_Bulk.jobString>
   <AyameICCT_Process_Wastepack_Plasteel.label>有毒垃圾共熔制玻璃钢</AyameICCT_Process_Wastepack_Plasteel.label>
-  <AyameICCT_Process_Wastepack_Plasteel.description>将 15 有毒垃圾、70 钢铁、70 塑料粒与 60 化合燃料共熔，产出 25 玻璃钢、5 有毒垃圾与 2 钢渣块。另有 5 份有毒垃圾在完成时泄露溶解，污染附近 30 格地形，并保留原版的废料虫害风险与非基地地图的派系好感惩罚。</AyameICCT_Process_Wastepack_Plasteel.description>
+  <AyameICCT_Process_Wastepack_Plasteel.description>将 15 份有毒垃圾、70 钢铁、70 塑料粒与 60 化合燃料共熔，产出 25 玻璃钢、5 份有毒垃圾与 2 块钢渣。完工时另有 5 份有毒垃圾就地溶解，污染附近 30 格地形，并可能引发废料虫害或引起周边派系不满。</AyameICCT_Process_Wastepack_Plasteel.description>
   <AyameICCT_Process_Wastepack_Plasteel.jobString>正在共熔处理有毒垃圾。</AyameICCT_Process_Wastepack_Plasteel.jobString>
 </LanguageData>

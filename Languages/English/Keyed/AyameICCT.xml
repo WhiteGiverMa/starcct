@@ -9,11 +9,11 @@
   <AyameICCT_AllowRepackaging>Allow repackaging packaged survival meals</AyameICCT_AllowRepackaging>
   <AyameICCT_AllowRepackagingTip>...Are you really sure you want to enable this? lol</AyameICCT_AllowRepackagingTip>
   <AyameICCT_PreparedIngredientsAny>Experimental: packaged meals with prepared ingredients count as any food kind</AyameICCT_PreparedIngredientsAny>
-  <AyameICCT_PreparedIngredientsAnyTip>Off by default. Packaged survival meals only: generic prepared meals and C-rations used as ingredients make the product acceptable for everyone rather than incorrectly vegetarian. Explicit vegetarian/meat meals retain their declared kind. Other foods, including paste made from paste or simple meals made from paste, are unchanged. Independent of mood inheritance.</AyameICCT_PreparedIngredientsAnyTip>
+  <AyameICCT_PreparedIngredientsAnyTip>When enabled, packaged survival meals made from generic meals or C-rations count as acceptable for everyone instead of vegetarian. Explicitly vegetarian or meat meals keep their original food kind.</AyameICCT_PreparedIngredientsAnyTip>
   <AyameICCT_InheritIngredientMood>Experimental: packaged meals inherit ingredient mood</AyameICCT_InheritIngredientMood>
-  <AyameICCT_InheritIngredientMoodTip>Off by default. Eating a packaged survival meal grants native food mood memories for one serving of each recorded direct prepared ingredient, respecting Ascetic, ideology and vanilla thought replacement. No nested ingredients or ingestion effects; other foods and food-choice previews are unchanged. Paste made from paste has no extra penalty; paste made from lavish meals gains no lavish-meal bonus.</AyameICCT_InheritIngredientMoodTip>
+  <AyameICCT_InheritIngredientMoodTip>When enabled, eating a packaged survival meal also applies the food mood thoughts of its direct meal ingredients (still respecting Ascetic, ideology, and vanilla thought replacement), without carrying over other ingestion effects.</AyameICCT_InheritIngredientMoodTip>
   <AyameICCT_ResetDefaults>Restore defaults</AyameICCT_ResetDefaults>
-  <AyameICCT_FoodRules>Packable foods are discovered automatically from all loaded item definitions: edible, nutritious prepared products, including meals, pemmican, baby food and nutritious drinks. Raw ingredients and corpses are excluded; packaged survival meals cannot be repackaged by default. The Dead Man's Switch C-rations count as 2.0 nutrition each for packaging only.</AyameICCT_FoodRules>
+  <AyameICCT_FoodRules>Automatically supports prepared foods from all loaded mods (including meals, pemmican, baby food, and nutritious drinks), excluding raw food and corpses; packaged survival meals cannot be repackaged by default. The Dead Man's Switch C-rations count as 2.0 nutrition each in packaging recipes.</AyameICCT_FoodRules>
   <AyameICCT_FilterChanges>Settings update the packaging recipes immediately. Existing bills retain their ingredient choices; enable newly available foods in the bill's ingredient filter, or create a new bill.</AyameICCT_FilterChanges>
   <AyameICCT_KeyUse>Refactor a mechanoid with {0}...</AyameICCT_KeyUse>
   <AyameICCT_KeyInvalidTarget>Only non-player mechanoid corpses can be reprogrammed.</AyameICCT_KeyInvalidTarget>
@@ -71,15 +71,15 @@
   <AyameICCT_PrecisionMachineryDesc>Durability below 80% linearly reduces weapon accuracy (down to 50% at 0% durability); select a colonist and right-click the damaged weapon for free manual maintenance.</AyameICCT_PrecisionMachineryDesc>
   <AyameICCT_PrecisionMachineryCurrentFactor>Current accuracy multiplier: {0}</AyameICCT_PrecisionMachineryCurrentFactor>
   <AyameICCT_WeaponVariant_PaintStat>Finish</AyameICCT_WeaponVariant_PaintStat>
-  <AyameICCT_WeaponVariant_PaintStatDesc>This weapon supports switching finishes in-game; the selected finish is saved with the weapon.</AyameICCT_WeaponVariant_PaintStatDesc>
+  <AyameICCT_WeaponVariant_PaintStatDesc>Switch weapon finishes anytime in-game.</AyameICCT_WeaponVariant_PaintStatDesc>
   <AyameICCT_WeaponVariant_OpticStat>Optic</AyameICCT_WeaponVariant_OpticStat>
-  <AyameICCT_WeaponVariant_OpticStatDesc>This weapon supports switching optics in-game; the selected optic is saved with the weapon.</AyameICCT_WeaponVariant_OpticStatDesc>
+  <AyameICCT_WeaponVariant_OpticStatDesc>Switch optic appearance anytime in-game.</AyameICCT_WeaponVariant_OpticStatDesc>
   <AyameICCT_WeaponVariant_PaintMechanic>Finish switch</AyameICCT_WeaponVariant_PaintMechanic>
-  <AyameICCT_WeaponVariant_PaintMechanicDesc>This weapon supports switching finishes in-game; the selected finish is saved with the weapon.\n\nCurrent finish: {0}</AyameICCT_WeaponVariant_PaintMechanicDesc>
+  <AyameICCT_WeaponVariant_PaintMechanicDesc>Switch weapon finishes anytime in-game.\n\nCurrent finish: {0}</AyameICCT_WeaponVariant_PaintMechanicDesc>
   <AyameICCT_WeaponVariant_OpticMechanic>Optic switch</AyameICCT_WeaponVariant_OpticMechanic>
-  <AyameICCT_WeaponVariant_OpticMechanicDesc>This weapon supports switching optics in-game; the selected optic is saved with the weapon.\n\nCurrent optic: {0}</AyameICCT_WeaponVariant_OpticMechanicDesc>
+  <AyameICCT_WeaponVariant_OpticMechanicDesc>Switch optic appearance anytime in-game.\n\nCurrent optic: {0}</AyameICCT_WeaponVariant_OpticMechanicDesc>
   <AyameICCT_WeaponVariant_BothMechanic>Finish &amp; optic switch</AyameICCT_WeaponVariant_BothMechanic>
-  <AyameICCT_WeaponVariant_BothMechanicDesc>This weapon supports switching finishes and optics in-game; the current choices are saved with the weapon.\n\nCurrent finish: {0}\nCurrent optic: {1}</AyameICCT_WeaponVariant_BothMechanicDesc>
+  <AyameICCT_WeaponVariant_BothMechanicDesc>Switch weapon finishes and optic appearance anytime in-game.\n\nCurrent finish: {0}\nCurrent optic: {1}</AyameICCT_WeaponVariant_BothMechanicDesc>
   <AyameICCT_WeaponVariant_PaintDesc>Current finish: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_PaintDesc>
   <AyameICCT_WeaponVariant_OpticDesc>Current optic: {0}. Click to switch to: {1}.</AyameICCT_WeaponVariant_OpticDesc>
   <AyameICCT_WeaponVariant_InspectPaint>Finish: {0}</AyameICCT_WeaponVariant_InspectPaint>

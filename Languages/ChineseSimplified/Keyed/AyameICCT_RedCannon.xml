@@ -7,7 +7,7 @@
   <AyameICCT_RedCannon_GreenCamo>森林数码迷彩</AyameICCT_RedCannon_GreenCamo>
   <AyameICCT_RedCannon_ParadeCamo>阅兵数码迷彩</AyameICCT_RedCannon_ParadeCamo>
   <AyameICCT_RedCannon_AmmoGizmoDesc>当前弹药：{0}。点击切换为{1}。切换会取消本武器当前的瞄准。</AyameICCT_RedCannon_AmmoGizmoDesc>
-  <AyameICCT_RedCannon_PaintGizmoDesc>当前涂装：{0}。点击循环切换为{1}。涂装随武器保存。</AyameICCT_RedCannon_PaintGizmoDesc>
+  <AyameICCT_RedCannon_PaintGizmoDesc>当前涂装：{0}。点击循环切换为{1}。</AyameICCT_RedCannon_PaintGizmoDesc>
   <AyameICCT_RedCannon_DropForDiabolus>丢下红炮</AyameICCT_RedCannon_DropForDiabolus>
   <AyameICCT_RedCannon_DropForDiabolusDesc>完整丢下红炮，炼狱魔王会重新长出原版帝王业火炮。</AyameICCT_RedCannon_DropForDiabolusDesc>
   <AyameICCT_RedCannon_Misfire>{0}在高压下炸膛，伤及{1}。当时炸膛概率为{2}。</AyameICCT_RedCannon_Misfire>
@@ -17,13 +17,13 @@
   <AyameICCT_RedCannon_RedStarEmblem>红星徽标</AyameICCT_RedCannon_RedStarEmblem>
   <AyameICCT_RedCannon_CultureEmblem>玩家文化徽标</AyameICCT_RedCannon_CultureEmblem>
   <AyameICCT_RedCannon_Emblem>徽标</AyameICCT_RedCannon_Emblem>
-  <AyameICCT_RedCannon_EmblemDesc>默认无徽标，也可选择烘焙红星，或在启用意识形态且存在玩家文化时选择玩家文化 Logo。文化 Logo 仅合成一次并缓存。</AyameICCT_RedCannon_EmblemDesc>
-  <AyameICCT_RedCannon_EmblemGizmoDesc>当前徽标：{0}。点击切换为{1}。徽标随武器保存。</AyameICCT_RedCannon_EmblemGizmoDesc>
+  <AyameICCT_RedCannon_EmblemDesc>默认无徽标，可切换为红星徽标；启用意识形态后还可使用玩家文化徽标。</AyameICCT_RedCannon_EmblemDesc>
+  <AyameICCT_RedCannon_EmblemGizmoDesc>当前徽标：{0}。点击切换为{1}。</AyameICCT_RedCannon_EmblemGizmoDesc>
   <AyameICCT_RedCannon_Inspect>弹药：{0}\n涂装：{1}\n徽标：{2}</AyameICCT_RedCannon_Inspect>
   <AyameICCT_RedCannon_CurrentAmmo>当前弹药</AyameICCT_RedCannon_CurrentAmmo>
   <AyameICCT_RedCannon_CurrentAmmoDesc>默认使用破甲弹。高爆弹产生圆形爆炸；破甲弹会在命中点身后追加扇形后效。</AyameICCT_RedCannon_CurrentAmmoDesc>
   <AyameICCT_RedCannon_Paint>涂装</AyameICCT_RedCannon_Paint>
-  <AyameICCT_RedCannon_PaintDesc>三套可在地面选中武器时切换的涂装，当前选择随武器保存。</AyameICCT_RedCannon_PaintDesc>
+  <AyameICCT_RedCannon_PaintDesc>可在地面选中武器时切换三套涂装。</AyameICCT_RedCannon_PaintDesc>
   <AyameICCT_RedCannon_SupportedBodySize>支援体型</AyameICCT_RedCannon_SupportedBodySize>
   <AyameICCT_RedCannon_EquipmentDesc>操作能力与移动能力均>=150%，或远行队载重>=武器重量，或体型>=2.75，任一满足即可装备。</AyameICCT_RedCannon_EquipmentDesc>
   <AyameICCT_RedCannon_NetworkValue>+5% / +8% / +10%</AyameICCT_RedCannon_NetworkValue>
@@ -35,5 +35,5 @@
   <AyameICCT_RedCannon_HighPressure>高压部件</AyameICCT_RedCannon_HighPressure>
   <AyameICCT_RedCannon_HighPressureDesc>耐久度&lt;=80%时开火可能炸膛，风险从 80% 耐久时的 2% 逐渐上升至濒临损毁时的 50%。\n\n当前炸膛风险：{0}</AyameICCT_RedCannon_HighPressureDesc>
   <AyameICCT_RedCannon_CosmeticSwitch>涂装与徽标切换</AyameICCT_RedCannon_CosmeticSwitch>
-  <AyameICCT_RedCannon_CosmeticSwitchDesc>可在地面选中武器时切换 3 套涂装（黑铁、森林数码迷彩、阅兵数码迷彩）与徽标（无徽标、红星徽标、玩家文化徽标），当前选择随武器保存。\n\n当前涂装：{0}\n当前徽标：{1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
+  <AyameICCT_RedCannon_CosmeticSwitchDesc>可在地面选中武器时切换 3 套涂装（黑铁、森林数码迷彩、阅兵数码迷彩）与徽标（无徽标、红星徽标、玩家文化徽标）。\n\n当前涂装：{0}\n当前徽标：{1}</AyameICCT_RedCannon_CosmeticSwitchDesc>
 </LanguageData>

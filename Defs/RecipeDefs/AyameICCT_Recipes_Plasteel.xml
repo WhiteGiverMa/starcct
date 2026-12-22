@@ -45,7 +45,7 @@
   <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>AyameICCT_Process_Wastepack_Plasteel</defName>
     <label>co-smelt wastepacks into plasteel</label>
-    <description>Smelt 15 toxic wastepacks, 70 steel, 70 plastic granules and 60 chemfuel into 25 plasteel, 5 intact wastepacks and 2 steel slag chunks. Another 5 wastepacks dissolve on completion, polluting 30 nearby terrain cells and carrying the usual infestation risk and away-from-home faction penalties.</description>
+    <description>Smelt 15 toxic wastepacks, 70 steel, 70 plastic granules, and 60 chemfuel into 25 plasteel, 5 intact wastepacks, and 2 steel slag chunks. Five additional wastepacks dissolve on completion, polluting 30 nearby tiles and risking wastepack infestations or faction retaliation.</description>
     <jobString>Co-smelting toxic wastepacks.</jobString>
     <workAmount>3000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
