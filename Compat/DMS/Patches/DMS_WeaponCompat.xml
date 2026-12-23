@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Vector PDW: light/SMG/PDW DMS ecosystem tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_VectorPDW"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponLight</li>
+      <li>CE_SMG</li>
+      <li>A_PDW</li>
+    </value>
+  </Operation>
+
+  <!-- Bolivar SMG: light/SMG/PDW DMS ecosystem tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_BolivarSMG"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponLight</li>
+      <li>CE_SMG</li>
+      <li>A_PDW</li>
+    </value>
+  </Operation>
+
+  <!-- Lingxing BR: mainline infantry + AR/BR DMS ecosystem tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_LingxingBR"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponLight</li>
+      <li>DMS_MechWeaponMedium</li>
+      <li>A_AR_LongRifle</li>
+      <li>A_BR_LongRifle</li>
+    </value>
+  </Operation>
+
+  <!-- CS/LR4 Sniper Rifle: marksman/sniper/long-rifle DMS ecosystem tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_CSLR4_SniperRifle"]/weaponTags</xpath>
+    <value>
+      <li>A_SR_LongRifle</li>
+      <li>A_DMR_LongRifle</li>
+      <li>DMS_MechWeaponLongRifle</li>
+    </value>
+  </Operation>
+
+  <!-- CS/LR49 Sniper Rifle: marksman/sniper/long-rifle DMS ecosystem tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_CSLR49_SniperRifle"]/weaponTags</xpath>
+    <value>
+      <li>A_SR_LongRifle</li>
+      <li>A_DMR_LongRifle</li>
+      <li>DMS_MechWeaponLongRifle</li>
+    </value>
+  </Operation>
+</Patch>
