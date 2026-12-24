@@ -41,6 +41,7 @@ namespace AyameICCT
             CSLR4Integration.Install(harmony);
             RedGunIntegration.Install(harmony);
             ExactFireRate.InstallUnlessYaceActive(harmony);
+            LifeSupportRecycling.Install(harmony);
             installed = true;
         }
 

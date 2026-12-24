@@ -52,7 +52,7 @@ namespace AyameICCT
         internal const int KeyMin = 1;
         internal const int KeyMax = 10;
         internal const int KeyStep = 1;
-        private const int PodOpenDelay = 110;
+        internal const int PodOpenDelay = 110;
 
         internal static bool KeyOfferAvailable
         {
@@ -307,7 +307,7 @@ namespace AyameICCT
             return true;
         }
 
-        private static bool TryPrepareGoods(ActiveTransporterInfo info, ThingDef def, int count)
+        internal static bool TryPrepareGoods(ActiveTransporterInfo info, ThingDef def, int count)
         {
             if (count < 0)
             {

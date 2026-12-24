@@ -120,13 +120,15 @@ namespace AyameICCT
         {
             Main,
             Plastics,
-            Keys
+            Keys,
+            LifeSupportRecycle
         }
 
         internal sealed class Dialog_ShopMerchant : Window
         {
             private readonly Building console;
             private readonly Pawn actor;
+            private readonly bool recycleEligibleOnOpen;
             private ShopView view;
             private float granuleSlider;
             private float sheetSlider;
@@ -137,6 +139,8 @@ namespace AyameICCT
             {
                 this.console = console;
                 this.actor = actor;
+                LifeSupportRecycling.TryDeliverPendingForTerminal(console?.Map);
+                recycleEligibleOnOpen = LifeSupportRecycling.HasEligibleUnits(console?.Map);
                 forcePause = true;
                 closeOnAccept = false;
                 closeOnCancel = true;
@@ -145,6 +149,11 @@ namespace AyameICCT
             }
 
             public override Vector2 InitialSize => new Vector2(620f, 400f);
+
+            internal bool ShowsRecycleEntry =>
+                LifeSupportRecycling.FeatureAvailable
+                && console?.Map != null
+                && recycleEligibleOnOpen;
 
             public override void DoWindowContents(Rect inRect)
             {
@@ -162,9 +171,13 @@ namespace AyameICCT
                 {
                     DrawPlastics(inRect);
                 }
-                else
+                else if (view == ShopView.Keys)
                 {
                     DrawKeys(inRect);
+                }
+                else
+                {
+                    DrawLifeSupportRecycle(inRect);
                 }
             }
 
@@ -198,7 +211,79 @@ namespace AyameICCT
                         "AyameICCT_ShopMissingKey".Translate());
                 }
 
+                if (ShowsRecycleEntry)
+                {
+                    float recycleY = y + 52f;
+                    bool isRegistered = LifeSupportRecycling.IsMapRegistered(console.Map);
+                    string buttonLabel = isRegistered
+                        ? "AyameICCT_RecycleButtonRegistered".Translate()
+                        : "AyameICCT_RecycleButton".Translate();
+                    if (Widgets.ButtonText(new Rect(0f, recycleY, inRect.width, 40f), buttonLabel, active: !isRegistered)
+                        && !isRegistered)
+                    {
+                        view = ShopView.LifeSupportRecycle;
+                    }
+                    if (isRegistered)
+                    {
+                        Widgets.Label(new Rect(0f, recycleY + 44f, inRect.width, 44f),
+                            "AyameICCT_RecycleRegisteredHint".Translate());
+                    }
+                }
+
                 DrawCloseButton(inRect);
+            }
+
+            private void DrawLifeSupportRecycle(Rect inRect)
+            {
+                Text.Font = GameFont.Medium;
+                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "AyameICCT_RecycleTitle".Translate());
+                Text.Font = GameFont.Small;
+
+                Widgets.Label(new Rect(0f, 48f, inRect.width, 160f), "AyameICCT_RecycleBody".Translate());
+
+                bool isRegistered = LifeSupportRecycling.IsMapRegistered(console.Map);
+                float buttonY = inRect.height - 40f;
+                if (Widgets.ButtonText(new Rect(inRect.width - 300f, buttonY, 140f, 36f),
+                        "AyameICCT_RecycleConfirm".Translate(), active: !isRegistered) && !isRegistered)
+                {
+                    ConfirmRecycle();
+                }
+                if (Widgets.ButtonText(new Rect(inRect.width - 148f, buttonY, 140f, 36f),
+                        "AyameICCT_RecycleDefer".Translate()))
+                {
+                    DeferRecycle();
+                }
+            }
+
+            internal void ConfirmRecycle()
+            {
+                if (!ShopPurchase.IsContextValid(console, actor))
+                {
+                    Messages.Message("AyameICCT_ShopUnavailable".Translate(), new LookTargets((Thing)actor ?? console),
+                        MessageTypeDefOf.RejectInput, historical: false);
+                    Close();
+                    return;
+                }
+                if (LifeSupportRecycling.TryRegisterMap(console.Map, out RecycleRegisterFailure failure))
+                {
+                    Messages.Message("AyameICCT_RecycleRegisteredMsg".Translate(), new LookTargets((Thing)actor ?? console),
+                        MessageTypeDefOf.PositiveEvent, historical: false);
+                    view = ShopView.Main;
+                    return;
+                }
+                string messageKey = failure == RecycleRegisterFailure.AlreadyRegistered
+                    ? "AyameICCT_RecycleAlreadyRegistered"
+                    : failure == RecycleRegisterFailure.NoEligibleUnits
+                        ? "AyameICCT_RecycleNoEligibleUnits"
+                        : "AyameICCT_ShopUnavailable";
+                Messages.Message(messageKey.Translate(), new LookTargets((Thing)actor ?? console),
+                    MessageTypeDefOf.RejectInput, historical: false);
+                view = ShopView.Main;
+            }
+
+            internal void DeferRecycle()
+            {
+                view = ShopView.Main;
             }
 
             private void DrawPlastics(Rect inRect)

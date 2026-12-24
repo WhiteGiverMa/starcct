@@ -43,6 +43,21 @@
   <AyameICCT_ShopInvalidPrice>The current market values cannot be used to price this order.</AyameICCT_ShopInvalidPrice>
   <AyameICCT_ShopNoDropSpot>No safe drop spot is available. No silver was consumed.</AyameICCT_ShopNoDropSpot>
   <AyameICCT_ShopPurchased>Paid {0} silver. Your order has been dispatched by drop pod.</AyameICCT_ShopPurchased>
+  <AyameICCT_RecycleButton>Recycle ancient life-support tech</AyameICCT_RecycleButton>
+  <AyameICCT_RecycleButtonRegistered>Recycle ancient life-support tech (Registered)</AyameICCT_RecycleButtonRegistered>
+  <AyameICCT_RecycleTitle>Recycle ancient life-support tech</AyameICCT_RecycleTitle>
+  <AyameICCT_RecycleBody>Once confirmed, this map's coordinates will be shared with the Interstellar Organic Corporation Academy of Sciences. When you leave this map, Interstellar Cha Chaan Teng will reward you with 1 refactor key for each remaining life support unit upon entering a new map.</AyameICCT_RecycleBody>
+  <AyameICCT_RecycleConfirm>Confirm</AyameICCT_RecycleConfirm>
+  <AyameICCT_RecycleDefer>Defer</AyameICCT_RecycleDefer>
+  <AyameICCT_RecycleRegisteredHint>This map's coordinates are already registered. Refactor keys will be settled based on remaining life support units when you leave.</AyameICCT_RecycleRegisteredHint>
+  <AyameICCT_RecycleRegisteredMsg>Map coordinates registered with the Interstellar Organic Corporation Academy of Sciences. Refactor keys will be awarded based on remaining ancient life support units when you leave.</AyameICCT_RecycleRegisteredMsg>
+  <AyameICCT_RecycleAlreadyRegistered>This map is already registered for recycling and cannot be registered again.</AyameICCT_RecycleAlreadyRegistered>
+  <AyameICCT_RecycleNoEligibleUnits>No eligible off-ship life support units remain on this map.</AyameICCT_RecycleNoEligibleUnits>
+  <AyameICCT_RecycleSettledNone>No intact eligible life support units remained when leaving the area. No refactor keys were awarded.</AyameICCT_RecycleSettledNone>
+  <AyameICCT_RecycleSettledPendingGravship>The Interstellar Organic Corporation Academy of Sciences verified {0} remaining life support unit(s). {0} refactor key(s) will be air-dropped once your gravship lands on a new map.</AyameICCT_RecycleSettledPendingGravship>
+  <AyameICCT_RecycleSettledPendingGeneral>The Interstellar Organic Corporation Academy of Sciences verified {0} remaining life support unit(s). No safe colony drop spot is currently available; {0} refactor key(s) have been held on account and will be delivered when you enter a valid map.</AyameICCT_RecycleSettledPendingGeneral>
+  <AyameICCT_RecycleDeliveredLetterLabel>Restaurant reward: refactor keys delivered</AyameICCT_RecycleDeliveredLetterLabel>
+  <AyameICCT_RecycleDeliveredLetterText>The Interstellar Organic Corporation Academy of Sciences has completed location recovery of the ancient life support units.\n\nInterstellar Cha Chaan Teng has air-dropped {0} refactor key(s) onto this map in return.</AyameICCT_RecycleDeliveredLetterText>
   <AyameICCT_CSLR4_ScoutShot>Scout shot</AyameICCT_CSLR4_ScoutShot>
   <AyameICCT_CSLR4_PrecisionShot>Precision shot</AyameICCT_CSLR4_PrecisionShot>
   <AyameICCT_CSLR4_ScoutGizmoDesc>Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Click for Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Switching cancels this weapon's current warmup.</AyameICCT_CSLR4_ScoutGizmoDesc>

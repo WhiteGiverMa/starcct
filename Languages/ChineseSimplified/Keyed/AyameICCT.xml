@@ -43,6 +43,21 @@
   <AyameICCT_ShopInvalidPrice>这些物品的当前市场价值无法用于结算。</AyameICCT_ShopInvalidPrice>
   <AyameICCT_ShopNoDropSpot>没有安全的空投位置，未扣除白银。</AyameICCT_ShopNoDropSpot>
   <AyameICCT_ShopPurchased>已支付 {0} 白银，货物已装舱空投。</AyameICCT_ShopPurchased>
+  <AyameICCT_RecycleButton>回收古代维生技术</AyameICCT_RecycleButton>
+  <AyameICCT_RecycleButtonRegistered>回收古代维生技术（已登记）</AyameICCT_RecycleButtonRegistered>
+  <AyameICCT_RecycleTitle>回收古代维生技术</AyameICCT_RecycleTitle>
+  <AyameICCT_RecycleBody>确认后将向星际有机公司科学院提供本地图的位置，离开地图时每剩余1个生命维持单元，茶餐厅都会在你进入新地图时回报你1个重构密钥</AyameICCT_RecycleBody>
+  <AyameICCT_RecycleConfirm>确认</AyameICCT_RecycleConfirm>
+  <AyameICCT_RecycleDefer>推迟</AyameICCT_RecycleDefer>
+  <AyameICCT_RecycleRegisteredHint>本地图坐标已登记，离开地图时将按剩余生命维持单元数量结算重构密钥。</AyameICCT_RecycleRegisteredHint>
+  <AyameICCT_RecycleRegisteredMsg>已向星际有机公司科学院登记本地图坐标。离开地图时将按剩余的古代生命维持单元数量回报重构密钥。</AyameICCT_RecycleRegisteredMsg>
+  <AyameICCT_RecycleAlreadyRegistered>本地图已完成回收登记，无法重复登记。</AyameICCT_RecycleAlreadyRegistered>
+  <AyameICCT_RecycleNoEligibleUnits>当前地图已不存在可回收的非飞船生命维持单元。</AyameICCT_RecycleNoEligibleUnits>
+  <AyameICCT_RecycleSettledNone>离开该区域时已无完好的可回收生命维持单元，本次未获得重构密钥。</AyameICCT_RecycleSettledNone>
+  <AyameICCT_RecycleSettledPendingGravship>星际有机公司科学院已核验该区域剩余的 {0} 个生命维持单元。{0} 个重构密钥将在逆重飞船进入新地图后空投送达。</AyameICCT_RecycleSettledPendingGravship>
+  <AyameICCT_RecycleSettledPendingGeneral>星际有机公司科学院已核验该区域剩余的 {0} 个生命维持单元。当前暂无可安全空投的殖民地地图，{0} 个重构密钥已挂账，将在你进入新地图或拥有可用殖民地后补发。</AyameICCT_RecycleSettledPendingGeneral>
+  <AyameICCT_RecycleDeliveredLetterLabel>茶餐厅回报：重构密钥已送达</AyameICCT_RecycleDeliveredLetterLabel>
+  <AyameICCT_RecycleDeliveredLetterText>星际有机公司科学院已完成古代生命维持单元的定位回收。\n\n星际茶餐厅已向本地图空投了 {0} 个重构密钥作为回报。</AyameICCT_RecycleDeliveredLetterText>
   <AyameICCT_CSLR4_ScoutShot>侦察射击</AyameICCT_CSLR4_ScoutShot>
   <AyameICCT_CSLR4_PrecisionShot>精确射击</AyameICCT_CSLR4_PrecisionShot>
   <AyameICCT_CSLR4_ScoutGizmoDesc>当前为侦察射击：精度80%／85%／90%／80%，瞄准0.7秒，射程37。点击切换为精确射击：精度80%／91%／92%／93%，瞄准3.75秒，射程52。切换会取消此武器正在进行的瞄准。</AyameICCT_CSLR4_ScoutGizmoDesc>
