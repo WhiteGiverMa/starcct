@@ -100,6 +100,9 @@
       <wornGraphicPath>Things/Item/Equipment/Apparel/TacticalCommsRig/Rig</wornGraphicPath>
       <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li></bodyPartGroups>
       <layers><li>Middle</li></layers>
+      <drawData>
+        <dataNorth><layer>88</layer></dataNorth>
+      </drawData>
     </apparel>
   </ThingDef>
 

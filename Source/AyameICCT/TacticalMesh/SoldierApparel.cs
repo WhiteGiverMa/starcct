@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -5,16 +6,102 @@ using Verse;
 
 namespace AyameICCT;
 
-// Tool users have apparel and equipment trackers. Register only this frame for the human apparel nodes.
+// Tool users have apparel and equipment trackers. Build apparel nodes with RenderNodePawnType.Any
+// because vanilla DynamicPawnRenderNodeSetup_Apparel leaves pawnType at HumanlikeOnly and filters non-Humanlike mechs out.
 public sealed class SoldierApparel : DynamicPawnRenderNodeSetup_Apparel
 {
     public override bool HumanlikeOnly => false;
-    internal static bool IsSoldier(Pawn p) => p.def.defName == "AyameICCT_Mech_HumanoidSoldier";
+    internal static bool IsSoldier(Pawn p) => p?.def.defName == "AyameICCT_Mech_HumanoidSoldier";
 
     public override IEnumerable<(PawnRenderNode node, PawnRenderNode parent)> GetDynamicNodes(Pawn pawn, PawnRenderTree tree)
     {
-        if (!IsSoldier(pawn)) yield break;
-        foreach (var node in base.GetDynamicNodes(pawn, tree)) yield return node;
+        if (!IsSoldier(pawn) || pawn.apparel == null || pawn.apparel.WornApparelCount == 0)
+            yield break;
+
+        CompSoldierFrame.EnsureStory(pawn);
+        var layerOffsets = new Dictionary<PawnRenderNode, int>();
+        tree.TryGetNodeByTag(PawnRenderNodeTagDefOf.ApparelHead, out PawnRenderNode headApparelNode);
+        tree.TryGetNodeByTag(PawnRenderNodeTagDefOf.ApparelBody, out PawnRenderNode bodyApparelNode);
+
+        foreach (Apparel ap in pawn.apparel.WornApparel)
+        {
+            if (ap.def.IsWeapon)
+                continue;
+
+            if (ap.def.apparel.HasDefinedGraphicProperties)
+            {
+                foreach (PawnRenderNodeProperties prop in ap.def.apparel.RenderNodeProperties)
+                {
+                    if (prop == null || prop.pawnType == PawnRenderNodeProperties.RenderNodePawnType.NonHumanlikeOnly)
+                        continue;
+                    if (prop.parentTagDef != null && !tree.TryGetNodeByTag(prop.parentTagDef, out _))
+                        continue;
+                    var customNode = (PawnRenderNode)Activator.CreateInstance(prop.nodeClass, pawn, prop, tree);
+                    customNode.apparel = ap;
+                    yield return (customNode, null);
+                }
+            }
+
+            if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(ap, pawn.story.bodyType, pawn.Drawer.renderer.StatueColor.HasValue, out _))
+                continue;
+
+            DrawData drawData = ap.def.apparel.drawData;
+            ApparelLayerDef lastLayer = ap.def.apparel.LastLayer;
+            bool isHead = lastLayer == ApparelLayerDefOf.Overhead || lastLayer == ApparelLayerDefOf.EyeCover;
+            PawnRenderNode targetParent = null;
+            if (ap.def.apparel.parentTagDef != null && tree.TryGetNodeByTag(ap.def.apparel.parentTagDef, out PawnRenderNode tagNode))
+            {
+                targetParent = tagNode;
+                if (headApparelNode != null && targetParent == headApparelNode)
+                    isHead = true;
+                else if (bodyApparelNode != null && targetParent == bodyApparelNode)
+                    isHead = false;
+            }
+
+            PawnRenderNodeProperties props = null;
+            if (headApparelNode != null && isHead)
+            {
+                targetParent ??= headApparelNode;
+                int offset = layerOffsets.GetValueOrDefault(targetParent, 0);
+                props = new PawnRenderNodeProperties
+                {
+                    debugLabel = ap.def.defName,
+                    workerClass = typeof(PawnRenderNodeWorker_Apparel_Head),
+                    baseLayer = targetParent.Props.baseLayer + offset,
+                    drawData = drawData,
+                    parentTagDef = ap.def.apparel.parentTagDef ?? PawnRenderNodeTagDefOf.ApparelHead,
+                    pawnType = PawnRenderNodeProperties.RenderNodePawnType.Any
+                };
+            }
+            else if (bodyApparelNode != null)
+            {
+                targetParent ??= bodyApparelNode;
+                int offset = layerOffsets.GetValueOrDefault(targetParent, 0);
+                props = new PawnRenderNodeProperties
+                {
+                    debugLabel = ap.def.defName,
+                    workerClass = typeof(PawnRenderNodeWorker_Apparel_Body),
+                    baseLayer = targetParent.Props.baseLayer + offset,
+                    drawData = drawData,
+                    parentTagDef = ap.def.apparel.parentTagDef ?? PawnRenderNodeTagDefOf.ApparelBody,
+                    pawnType = PawnRenderNodeProperties.RenderNodePawnType.Any
+                };
+                if (drawData == null && !ap.def.apparel.shellRenderedBehindHead)
+                {
+                    if (lastLayer == ApparelLayerDefOf.Shell)
+                        props.drawData = DrawData.NewWithData(new DrawData.RotationalData(Rot4.North, 88f));
+                    else if (ap.RenderAsPack())
+                        props.drawData = DrawData.NewWithData(new DrawData.RotationalData(Rot4.North, 93f), new DrawData.RotationalData(Rot4.South, -3f));
+                }
+            }
+
+            if (props != null)
+            {
+                yield return (new PawnRenderNode_Apparel(pawn, props, tree, ap, isHead), targetParent);
+                if (targetParent != null && !layerOffsets.TryAdd(targetParent, 1))
+                    layerOffsets[targetParent]++;
+            }
+        }
     }
 
     internal static void Drop(Pawn p)
@@ -44,16 +131,15 @@ public sealed class SoldierEquip : FloatMenuOptionProvider_Equip
 
 public sealed class CompSoldierFrame : ThingComp
 {
-    public override void PostPostMake() => Fit();
-    public override void PostSpawnSetup(bool respawningAfterLoad) => Fit();
+    public override void PostPostMake() => EnsureStory((Pawn)parent);
+    public override void PostSpawnSetup(bool respawningAfterLoad) => EnsureStory((Pawn)parent);
     public override void PostExposeData()
     {
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) Fit();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) EnsureStory((Pawn)parent);
     }
 
-    private void Fit()
+    internal static void EnsureStory(Pawn pawn)
     {
-        Pawn pawn = (Pawn)parent;
         pawn.story ??= new Pawn_StoryTracker(pawn);
         pawn.story.bodyType = BodyTypeDefOf.Male;
         pawn.story.headType = DefDatabase<HeadTypeDef>.GetNamed("Male_AverageNormal");
