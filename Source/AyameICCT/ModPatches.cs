@@ -47,6 +47,7 @@ namespace AyameICCT
                 harmony.CreateClassProcessor(typeof(TacticalCommands)).Patch();
                 harmony.CreateClassProcessor(typeof(NewEnergyCharging)).Patch();
                 harmony.CreateClassProcessor(typeof(AssemblyWorker)).Patch();
+                harmony.CreateClassProcessor(typeof(CIWSMount)).Patch();
                 harmony.CreateClassProcessor(typeof(MeshCaravans)).Patch();
             }
             installed = true;

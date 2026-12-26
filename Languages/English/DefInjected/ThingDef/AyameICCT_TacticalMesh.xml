@@ -8,15 +8,17 @@
   <AyameICCT_Apparel_TacticalFastHelmet.description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</AyameICCT_Apparel_TacticalFastHelmet.description>
   <AyameICCT_Apparel_TacticalCommsRig.label>tactical comms rig</AyameICCT_Apparel_TacticalCommsRig.label>
   <AyameICCT_Apparel_TacticalCommsRig.description>A plate carrier with a shortwave relay. It adds four bandwidth to the wearer's mechlink or, without one, to the tactical mesh.</AyameICCT_Apparel_TacticalCommsRig.description>
-  <AyameICCT_Mech_IndustrialPikeman.label>industrial pikeman</AyameICCT_Mech_IndustrialPikeman.label>
-  <AyameICCT_Mech_IndustrialPikeman.description>A tracked fire-support mech with a twin-shot needle gun. Blocks of reactive armor shield its hull, but its slow traverse leaves it vulnerable at close quarters.</AyameICCT_Mech_IndustrialPikeman.description>
-  <AyameICCT_Mech_IndustrialPikeman.tools.0.label>CompPikemanLivery</AyameICCT_Mech_IndustrialPikeman.tools.0.label>
+  <AyameICCT_Mech_IndustrialPikeman.label>Yangtze turtle</AyameICCT_Mech_IndustrialPikeman.label>
+  <AyameICCT_Mech_IndustrialPikeman.description>A low-profile ultralight tank. The Yangtze turtle resembles a pikeman but carries heavier armor. Four reinforced tracked feet let it cross the rugged terrain of the rimworlds. A fully traversable roof turret gives it a range of tactical options.</AyameICCT_Mech_IndustrialPikeman.description>
+  <AyameICCT_Mech_IndustrialPikeman.tools.0.label>hull</AyameICCT_Mech_IndustrialPikeman.tools.0.label>
   <AyameICCT_Mech_RoboDog.label>modular robodog</AyameICCT_Mech_RoboDog.label>
-  <AyameICCT_Mech_RoboDog.description>A fast four-legged scout with a cargo cradle and a steel jaw. It can haul supplies or run alongside a patrol.</AyameICCT_Mech_RoboDog.description>
-  <AyameICCT_Mech_RoboDog.tools.0.label>null</AyameICCT_Mech_RoboDog.tools.0.label>
-  <AyameICCT_Mech_HumanoidSoldier.label>humanoid mechanical soldier</AyameICCT_Mech_HumanoidSoldier.label>
-  <AyameICCT_Mech_HumanoidSoldier.description>An infantry mech built to human proportions. It can wear standard clothing and armor, exchange weapons in the field and haul or clean between deployments.</AyameICCT_Mech_HumanoidSoldier.description>
-  <AyameICCT_Mech_HumanoidSoldier.tools.0.label>CompSoldierFrame</AyameICCT_Mech_HumanoidSoldier.tools.0.label>
-  <AyameICCT_Gun_HeavyNeedle.label>heavy needle gun</AyameICCT_Gun_HeavyNeedle.label>
-  <AyameICCT_Gun_HeavyNeedle.description>A paired needle launcher fitted to the industrial pikeman. Its two barrels fire in quick succession.</AyameICCT_Gun_HeavyNeedle.description>
+  <AyameICCT_Mech_RoboDog.description>A modular, electric-powered robotic dog designed for combat support and hazardous unmanned missions. Its modular frame accommodates a wide range of tactical equipment.</AyameICCT_Mech_RoboDog.description>
+  <AyameICCT_Mech_RoboDog.tools.0.label>steel jaws</AyameICCT_Mech_RoboDog.tools.0.label>
+  <AyameICCT_Mech_HumanoidSoldier.label>cosmoneer</AyameICCT_Mech_HumanoidSoldier.label>
+  <AyameICCT_Mech_HumanoidSoldier.description>A basic humanoid combat mech. Building one requires an advanced microelectronics industry, but the design lends itself to mass production without sacrificing quality. It can use any weapon a human can carry.\nThe People's Liberation Army began fielding these robots at the dawn of embodied AI. By the mid-21st century, humanoid robots had matured into effective weapons of war.\nIn the era of interstellar colonization, most armies began integrating robots and humans into the same units. By then the robots had proved themselves in combat, and their political and economic value was becoming clear.\nIn the short term, smaller troop rosters cut military spending. A flatter command structure also reduced administrative costs and strengthened the Communist Party's leadership over the armed forces.\nThe model was originally called the Astronaut, but one streamer kept calling it the Cosmoneer. He had the cheek to explain that astronauts came back to Earth, while cosmoneers stayed out there. People made fun of him for so long that the name stuck.</AyameICCT_Mech_HumanoidSoldier.description>
+  <AyameICCT_Mech_HumanoidSoldier.tools.0.label>fist</AyameICCT_Mech_HumanoidSoldier.tools.0.label>
+  <AyameICCT_Gun_UltralightCIWS.label>ultralight close-in weapon system</AyameICCT_Gun_UltralightCIWS.label>
+  <AyameICCT_Gun_UltralightCIWS.description>A heavy machine gun chambered for the 14.5 mm KPV cartridge.\nProgrammable 14.5 mm ammunition debuted at the 2026 Zhuhai Airshow as one of China's answers to the growing drone threat. It takes an exceptionally advanced microelectronics industry to manufacture these rounds. They are expensive, but they can sweep low-flying drones from the sky.\nThis single-barrel variant fits medium mechs. It is just as formidable against ground targets. Drones pose little threat on the rimworlds, yet the Interstellar Organic Company's Red Flag Guard fields large numbers of these guns to discourage anyone tempted to escalate the arms race between armor and ammunition.</AyameICCT_Gun_UltralightCIWS.description>
+  <AyameICCT_CIWS145_AP.label>tungsten-core armor-piercing round</AyameICCT_CIWS145_AP.label>
+  <AyameICCT_CIWS145_Prox.label>proximity round</AyameICCT_CIWS145_Prox.label>
 </LanguageData>

@@ -22,6 +22,10 @@
           <xpath>Defs/StatDef[defName="WastepacksPerRecharge"]/parts</xpath>
           <value><li Class="AyameICCT.StatPart_NewEnergyWaste"/></value>
         </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/StatDef[defName="CarryingCapacity"]/parts</xpath>
+          <value><li Class="AyameICCT.StatPart_RoboDogCargo"/></value>
+        </li>
       </operations>
     </match>
   </Operation>

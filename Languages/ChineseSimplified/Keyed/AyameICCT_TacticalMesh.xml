@@ -13,7 +13,7 @@
   <ICCT_Drop>卸下装备</ICCT_Drop>
   <ICCT_DropDesc>选择要卸下并放在脚边的武器或服装。</ICCT_DropDesc>
   <ICCT_Paint>更换涂装</ICCT_Paint>
-  <ICCT_PaintDesc>为车体选择涂装。</ICCT_PaintDesc>
+  <ICCT_PaintDesc>同时更换车体和炮塔的涂装。</ICCT_PaintDesc>
   <ICCT_BlackIron>黑铁涂装</ICCT_BlackIron>
   <ICCT_GreenCamo>军绿迷彩</ICCT_GreenCamo>
   <ICCT_DesertCamo>沙漠迷彩</ICCT_DesertCamo>
@@ -26,4 +26,9 @@
   <ICCT_FullyCharged>电量已满</ICCT_FullyCharged>
   <ICCT_NoChargingSlot>没有可用的充电位置</ICCT_NoChargingSlot>
   <ICCT_NewEnergyWaste>新能源系统：x0%</ICCT_NewEnergyWaste>
+  <ICCT_CargoModule>模块化货架 ×{0}</ICCT_CargoModule>
+  <ICCT_CIWSMounted>超轻型近防系统固定在扬子龟的车顶炮塔上，无法单独装备或卸下。</ICCT_CIWSMounted>
+  <ICCT_CIWSAmmo>弹药切换</ICCT_CIWSAmmo>
+  <ICCT_CIWSAmmoDesc>可在钨芯穿甲弹和近炸弹之间切换。默认使用钨芯穿甲弹，伤害 32，护甲穿透 60%。切换时会取消当前瞄准。</ICCT_CIWSAmmoDesc>
+  <ICCT_CIWSProxDesc>可编程近炸弹与敌人擦肩而过时立即引爆，未触发时在撞击或抵达终点时爆炸。爆炸覆盖 3×3 格，伤害 20，护甲穿透 25%。</ICCT_CIWSProxDesc>
 </LanguageData>

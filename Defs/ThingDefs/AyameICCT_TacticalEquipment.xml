@@ -146,21 +146,86 @@
     </apparel>
   </ThingDef>
 
-  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="NeedleGunBase">
-    <defName>AyameICCT_Gun_HeavyNeedle</defName>
-    <label>heavy needle gun</label>
-    <description>A paired needle launcher fitted to the industrial pikeman. Its two barrels fire in quick succession.</description>
-    <weaponTags Inherit="False"><li>AyameICCT_HeavyNeedle</li></weaponTags>
-    <verbs Inherit="False">
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseBullet">
+    <defName>AyameICCT_CIWS145_AP</defName>
+    <label>tungsten-core armor-piercing round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>32</damageAmountBase>
+      <armorPenetrationBase>0.60</armorPenetrationBase>
+      <stoppingPower>4.0</stoppingPower>
+      <speed>90</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseBullet">
+    <defName>AyameICCT_CIWS145_Prox</defName>
+    <label>proximity round</label>
+    <thingClass>AyameICCT.Projectile_CIWSProximity</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.25</armorPenetrationBase>
+      <explosionRadius>1.49</explosionRadius>
+      <explosionDamageFalloff>false</explosionDamageFalloff>
+      <applyDamageToExplosionCellsNeighbors>false</applyDamageToExplosionCellsNeighbors>
+      <speed>90</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseGun">
+    <defName>AyameICCT_Gun_UltralightCIWS</defName>
+    <label>ultralight close-in weapon system</label>
+    <description>A heavy machine gun chambered for the 14.5 mm KPV cartridge.\nProgrammable 14.5 mm ammunition debuted at the 2026 Zhuhai Airshow as one of China's answers to the growing drone threat. It takes an exceptionally advanced microelectronics industry to manufacture these rounds. They are expensive, but they can sweep low-flying drones from the sky.\nThis single-barrel variant fits medium mechs. It is just as formidable against ground targets. Drones pose little threat on the rimworlds, yet the Interstellar Organic Company's Red Flag Guard fields large numbers of these guns to discourage anyone tempted to escalate the arms race between armor and ammunition.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <destroyOnDrop>true</destroyOnDrop>
+    <relicChance>0</relicChance>
+    <recoilPower>1</recoilPower>
+    <recoilRelaxation>8</recoilRelaxation>
+    <statBases>
+      <MarketValue>1400</MarketValue>
+      <Mass>120</Mass>
+      <AccuracyTouch>0.60</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.70</AccuracyMedium>
+      <AccuracyLong>0.65</AccuracyLong>
+      <RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags><li>AyameICCT_UltralightCIWS</li></weaponTags>
+    <modExtensions>
+      <li Class="AyameICCT.ExactFireRateExtension"><targetRPM>400</targetRPM></li>
+    </modExtensions>
+    <comps>
+      <li Class="AyameICCT.CompProperties_UltralightCIWS">
+        <proximityProjectile>AyameICCT_CIWS145_Prox</proximityProjectile>
+      </li>
+      <li Class="AyameICCT.CompProperties_InformationFireControl"/>
+    </comps>
+    <verbs>
       <li>
-        <verbClass>Verb_Shoot</verbClass>
+        <verbClass>AyameICCT.Verb_ShootCIWS</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_NeedleGun</defaultProjectile>
-        <warmupTime>1.8</warmupTime>
-        <range>46.9</range>
-        <burstShotCount>2</burstShotCount>
-        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
-        <soundCast>Shot_NeedleGun</soundCast>
+        <defaultProjectile>AyameICCT_CIWS145_AP</defaultProjectile>
+        <warmupTime>0.45</warmupTime>
+        <range>40</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+        <soundCast>Shot_Autocannon</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
       </li>

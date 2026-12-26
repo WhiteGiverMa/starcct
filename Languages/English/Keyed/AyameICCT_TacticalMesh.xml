@@ -13,7 +13,7 @@
   <ICCT_Drop>Drop gear</ICCT_Drop>
   <ICCT_DropDesc>Choose a weapon or piece of apparel to drop here.</ICCT_DropDesc>
   <ICCT_Paint>Change livery</ICCT_Paint>
-  <ICCT_PaintDesc>Choose a paint scheme for this hull.</ICCT_PaintDesc>
+  <ICCT_PaintDesc>Choose a paint scheme for the hull and turret.</ICCT_PaintDesc>
   <ICCT_BlackIron>Black iron</ICCT_BlackIron>
   <ICCT_GreenCamo>Green camouflage</ICCT_GreenCamo>
   <ICCT_DesertCamo>Desert camouflage</ICCT_DesertCamo>
@@ -26,4 +26,9 @@
   <ICCT_FullyCharged>fully charged</ICCT_FullyCharged>
   <ICCT_NoChargingSlot>No charging spot available</ICCT_NoChargingSlot>
   <ICCT_NewEnergyWaste>New energy system: x0%</ICCT_NewEnergyWaste>
+  <ICCT_CargoModule>Modular cargo rack ×{0}</ICCT_CargoModule>
+  <ICCT_CIWSMounted>The close-in weapon system is fixed to the Yangtze turtle's roof turret and cannot be equipped or removed separately.</ICCT_CIWSMounted>
+  <ICCT_CIWSAmmo>Ammunition switch</ICCT_CIWSAmmo>
+  <ICCT_CIWSAmmoDesc>Switch between tungsten-core armor-piercing rounds and proximity rounds. The default armor-piercing rounds deal 32 damage with 60% armor penetration. Switching cancels the current warmup.</ICCT_CIWSAmmoDesc>
+  <ICCT_CIWSProxDesc>Programmable rounds detonate as they pass an enemy, on impact or at the end of their flight. The blast covers a 3×3 area and deals 20 damage with 25% armor penetration.</ICCT_CIWSProxDesc>
 </LanguageData>

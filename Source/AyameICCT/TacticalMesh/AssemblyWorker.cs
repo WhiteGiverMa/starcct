@@ -9,7 +9,6 @@ namespace AyameICCT;
 public sealed class AssemblyPlan : DefModExtension
 {
     public PawnKindDef kind;
-    public bool armed = false;
 }
 
 [HarmonyPatch(typeof(Bill), nameof(Bill.IsFixedOrAllowedIngredient), typeof(Thing))]
@@ -54,12 +53,6 @@ public sealed class AssemblyWorker : RecipeWorker
         {
             mech = PawnGenerator.GeneratePawn(new PawnGenerationRequest(plan.kind, Faction.OfPlayer,
                 forceGenerateNewPawn: true, fixedBiologicalAge: 0, canGeneratePawnRelations: false));
-            if (plan.armed)
-            {
-                mech.apparel.Wear((Apparel)Make("AyameICCT_Apparel_TacticalFastHelmet"));
-                mech.apparel.Wear((Apparel)Make("AyameICCT_Apparel_TacticalCommsRig"));
-                mech.equipment.AddEquipment((ThingWithComps)Make("Gun_AssaultRifle"));
-            }
         }
         foreach (Thing item in ingredients)
             if (item is not Corpse) base.ConsumeIngredient(item, recipe, map);
@@ -72,6 +65,4 @@ public sealed class AssemblyWorker : RecipeWorker
         if (plan == null && mech.apparel != null)
             foreach (var item in mech.apparel.WornApparel) item.Notify_PawnResurrected(mech);
     }
-
-    private static Thing Make(string name) => ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(name));
 }

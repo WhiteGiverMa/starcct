@@ -160,11 +160,34 @@ public sealed class CompPikemanLivery : ThingComp
     private string paint = "BlackIron";
     internal string Path => "Things/Pawn/Mech/IndustrialPikeman/" + paint;
 
+    private Graphic turret;
+
     public override void PostExposeData() => Scribe_Values.Look(ref paint, "paint", "BlackIron");
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        // A refurbished hull or an older save can lack its integral gun.
+        var pawn = (Pawn)parent;
+        if (!pawn.Dead && pawn.equipment is { Primary: null } equipment)
+            equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(CIWSMount.Weapon)));
+    }
+
+    internal Graphic TurretGraphic(ThingWithComps gun)
+    {
+        if (turret != null) return turret;
+        string path = "Things/Item/Equipment/WeaponRanged/UltralightCIWS145_" + paint;
+        turret = ContentFinder<Texture2D>.Get(path, false) != null
+            ? GraphicDatabase.Get<Graphic_Single>(path, ShaderDatabase.Cutout, gun.def.graphicData.drawSize, Color.white)
+            : gun.Graphic;
+        return turret;
+    }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if (parent.Faction != Faction.OfPlayer) yield break;
+        var pawn = (Pawn)parent;
+        if (pawn.equipment?.Primary?.GetComp<CompUltralightCIWS>() is { } gun)
+            yield return gun.AmmoCommand(pawn);
         yield return TacticalCommands.Button("Paint", "Overwatch", () =>
         {
             var menu = new List<FloatMenuOption>();
@@ -172,7 +195,8 @@ public sealed class CompPikemanLivery : ThingComp
                 menu.Add(new FloatMenuOption(("ICCT_" + choice).Translate(), () =>
                 {
                     paint = choice;
-                    ((Pawn)parent).Drawer.renderer.SetAllGraphicsDirty();
+                    turret = null;
+                    pawn.Drawer.renderer.SetAllGraphicsDirty();
                 }));
             Find.WindowStack.Add(new FloatMenu(menu));
         });
@@ -185,4 +209,42 @@ public sealed class PikemanHull : PawnRenderNode_AnimalPart_Body
     public override Graphic GraphicFor(Pawn pawn) => GraphicDatabase.Get<Graphic_Multi>(
         pawn.GetComp<CompPikemanLivery>().Path, ShaderDatabase.Cutout,
         pawn.ageTracker.CurKindLifeStage.bodyGraphicData.drawSize, Color.white);
+}
+
+public sealed class PikemanHullWorker : PawnRenderNodeWorker_AnimalBody
+{
+    // Hull art is 512 px at 2.25 cells. West mirrors only the hull's east socket.
+    internal static Vector3 Socket(Rot4 facing) => facing.AsInt switch
+    {
+        0 => new Vector3(0f, 0f, 0.3252f),
+        1 => new Vector3(-0.0527f, 0f, 0.3955f),
+        2 => new Vector3(0f, 0f, 0.3164f),
+        _ => new Vector3(0.0527f, 0f, 0.3955f)
+    };
+
+    // PostDraw runs on the draw thread after the hull, outside ParallelPreDraw.
+    public override void PostDraw(PawnRenderNode node, PawnDrawParms parms, Mesh mesh, Matrix4x4 matrix)
+    {
+        base.PostDraw(node, parms, mesh, matrix);
+        Pawn pawn = parms.pawn;
+        var gun = pawn.equipment?.Primary;
+        if (gun?.def.defName != CIWSMount.Weapon) return;
+
+        Vector3 socket = Socket(parms.facing);
+        Vector3 center = matrix.Position() + socket + Vector3.up * 0.03f;
+        float angle = pawn.Rotation.AsAngle;
+        if (pawn.stances?.curStance is Stance_Busy busy && busy.focusTarg.IsValid)
+        {
+            Vector3 target = busy.focusTarg.HasThing ? busy.focusTarg.Thing.DrawPos : busy.focusTarg.Cell.ToVector3Shifted();
+            angle = (target - (pawn.DrawPos + socket)).AngleFlat();
+        }
+        EquipmentUtility.Recoil(gun.def, EquipmentUtility.GetRecoilVerb(pawn.equipment.PrimaryEq.AllVerbs),
+            out Vector3 recoil, out _, angle);
+        var graphic = pawn.GetComp<CompPikemanLivery>().TurretGraphic(gun);
+        var size = gun.def.graphicData.drawSize;
+        // The turret points east in the texture, with the pivot at its exact center.
+        var transform = Matrix4x4.TRS(center + recoil, Quaternion.AngleAxis(angle - 90f, Vector3.up),
+            new Vector3(size.x, 1f, size.y));
+        GenDraw.DrawMeshNowOrLater(MeshPool.plane10, transform, graphic.MatSingleFor(gun), parms.DrawNow);
+    }
 }

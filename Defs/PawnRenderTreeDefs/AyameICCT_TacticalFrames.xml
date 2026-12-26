@@ -2,17 +2,14 @@
 <Defs>
   <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>AyameICCT_PikemanTree</defName>
-    <label>industrial pikeman hull</label>
+    <label>Yangtze turtle hull</label>
     <root Class="PawnRenderNodeProperties_Parent">
       <tagDef>Root</tagDef>
       <children>
         <li>
           <tagDef>Body</tagDef>
           <nodeClass>AyameICCT.PikemanHull</nodeClass>
-          <workerClass>PawnRenderNodeWorker_AnimalBody</workerClass>
-        </li>
-        <li Class="PawnRenderNodeProperties_Carried">
-          <workerClass>PawnRenderNodeWorker_Carried</workerClass>
+          <workerClass>AyameICCT.PikemanHullWorker</workerClass>
         </li>
       </children>
     </root>
@@ -20,7 +17,7 @@
 
   <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>AyameICCT_SoldierTree</defName>
-    <label>mechanical soldier frame</label>
+    <label>cosmoneer frame</label>
     <root Class="PawnRenderNodeProperties_Parent">
       <tagDef>Root</tagDef>
       <children>
