@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MechWorkModeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Overwatch</defName>
+    <label>tactical overwatch</label>
+    <description>Guard an area within 18 cells of the anchor. Fire from the current position when possible and fall back from close threats.</description>
+    <iconPath>UI/Icons/WorkMode/Overwatch</iconPath>
+    <uiOrder>130</uiOrder>
+  </MechWorkModeDef>
+
+  <MechWorkModeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assault</defName>
+    <label>tactical assault</label>
+    <description>Hunt active threats across the map. Ranged units advance in short bounds and open fire as soon as they have a clear shot.</description>
+    <iconPath>UI/Icons/WorkMode/Assault</iconPath>
+    <uiOrder>140</uiOrder>
+  </MechWorkModeDef>
+</Defs>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICCT_MeshName>战术指挥网</ICCT_MeshName>
+  <ICCT_MeshStatus>战术网带宽 {0} / {1} · 在线节点 {2} · 控制组 {3}</ICCT_MeshStatus>
+  <ICCT_OverCapacity>战术网带宽不足，无法征召。机体仍会执行自主任务。</ICCT_OverCapacity>
+  <ICCT_Transfer>移交控制权</ICCT_Transfer>
+  <ICCT_TransferDesc>将机械体接入战术网，或将联网机体交给带宽充足的机械师。</ICCT_TransferDesc>
+  <ICCT_NoMechanitor>没有可接管的机械师</ICCT_NoMechanitor>
+  <ICCT_Anchor>设置驻防锚点</ICCT_Anchor>
+  <ICCT_AnchorDesc>指定一处阵地，让控制组进入阵地驻防模式。</ICCT_AnchorDesc>
+  <ICCT_Escort>指定护卫对象</ICCT_Escort>
+  <ICCT_EscortDesc>让控制组跟随并保护指定的己方成员。</ICCT_EscortDesc>
+  <ICCT_Drop>卸下装备</ICCT_Drop>
+  <ICCT_DropDesc>选择要卸下并放在脚边的武器或服装。</ICCT_DropDesc>
+  <ICCT_Paint>更换涂装</ICCT_Paint>
+  <ICCT_PaintDesc>为车体选择涂装。</ICCT_PaintDesc>
+  <ICCT_BlackIron>黑铁涂装</ICCT_BlackIron>
+  <ICCT_GreenCamo>军绿迷彩</ICCT_GreenCamo>
+  <ICCT_DesertCamo>沙漠迷彩</ICCT_DesertCamo>
+  <ICCT_RedWhiteMecha>红白机甲</ICCT_RedWhiteMecha>
+  <ICCT_RefitFailed>翻修失败。只能翻修己方机械体的残骸。</ICCT_RefitFailed>
+</LanguageData>

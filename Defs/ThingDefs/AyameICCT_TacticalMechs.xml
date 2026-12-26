@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoid">
+    <defName>AyameICCT_Mech_IndustrialPikeman</defName>
+    <label>industrial pikeman</label>
+    <description>A tracked fire-support mech with a twin-shot needle gun. Blocks of reactive armor shield its hull, but its slow traverse leaves it vulnerable at close quarters.</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+      <ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.64</ArmorRating_Blunt>
+      <BandwidthCost>2</BandwidthCost>
+      <MarketValue>2100</MarketValue>
+    </statBases>
+    <comps><li><compClass>AyameICCT.CompPikemanLivery</compClass></li></comps>
+    <race>
+      <body>Pikeman</body>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <renderTree>AyameICCT_PikemanTree</renderTree>
+      <baseBodySize>1.65</baseBodySize>
+      <baseHealthScale>1.5</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <lifeStageAges>
+        <li><def>MechanoidFullyFormed</def><minAge>0</minAge></li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts><Steel>20</Steel></butcherProducts>
+    <tools>
+      <li>
+        <label>hull</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>13</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoidKind">
+    <defName>AyameICCT_Mech_IndustrialPikeman</defName>
+    <label>industrial pikeman</label>
+    <race>AyameICCT_Mech_IndustrialPikeman</race>
+    <combatPower>185</combatPower>
+    <minGenerationAge>0</minGenerationAge>
+    <allowInMechClusters>false</allowInMechClusters>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags><li>AyameICCT_HeavyNeedle</li></weaponTags>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mech/IndustrialPikeman/BlackIron</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoid">
+    <defName>AyameICCT_Mech_RoboDog</defName>
+    <label>modular robodog</label>
+    <description>A fast four-legged scout with a cargo cradle and a steel jaw. It can haul supplies or run alongside a patrol.</description>
+    <statBases>
+      <MoveSpeed>5.6</MoveSpeed>
+      <ArmorRating_Sharp>0.26</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+      <BandwidthCost>1</BandwidthCost>
+      <MarketValue>760</MarketValue>
+    </statBases>
+    <race>
+      <body>Mech_Light</body>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <renderTree>Misc</renderTree>
+      <baseBodySize>0.65</baseBodySize>
+      <baseHealthScale>0.85</baseHealthScale>
+      <mechWeightClass>Light</mechWeightClass>
+      <mechEnabledWorkTypes><li>Hauling</li></mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li><def>MechanoidFullyFormed</def><minAge>0</minAge></li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts><Steel>10</Steel></butcherProducts>
+    <tools>
+      <li>
+        <label>steel jaws</label>
+        <capacities><li>Bite</li></capacities>
+        <power>10</power>
+        <cooldownTime>1.5</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoidKind">
+    <defName>AyameICCT_Mech_RoboDog</defName>
+    <label>modular robodog</label>
+    <race>AyameICCT_Mech_RoboDog</race>
+    <combatPower>48</combatPower>
+    <minGenerationAge>0</minGenerationAge>
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mech/RoboDog/RoboDog</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.25</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoid">
+    <defName>AyameICCT_Mech_HumanoidSoldier</defName>
+    <label>humanoid mechanical soldier</label>
+    <description>An infantry mech built to human proportions. It can wear standard clothing and armor, exchange weapons in the field and haul or clean between deployments.</description>
+    <statBases>
+      <MoveSpeed>4.5</MoveSpeed>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.21</ArmorRating_Blunt>
+      <BandwidthCost>3</BandwidthCost>
+      <MarketValue>1450</MarketValue>
+    </statBases>
+    <comps><li><compClass>AyameICCT.CompSoldierFrame</compClass></li></comps>
+    <race>
+      <body>Human</body>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <renderTree>AyameICCT_SoldierTree</renderTree>
+      <baseBodySize>1</baseBodySize>
+      <baseHealthScale>1.15</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <mechEnabledWorkTypes><li>Hauling</li><li>Cleaning</li></mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li><def>MechanoidFullyFormed</def><minAge>0</minAge></li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts><Steel>30</Steel></butcherProducts>
+    <tools>
+      <li>
+        <label>fist</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseMechanoidKind">
+    <defName>AyameICCT_Mech_HumanoidSoldier</defName>
+    <label>humanoid mechanical soldier</label>
+    <race>AyameICCT_Mech_HumanoidSoldier</race>
+    <combatPower>95</combatPower>
+    <minGenerationAge>0</minGenerationAge>
+    <allowInMechClusters>false</allowInMechClusters>
+    <destroyGearOnDrop>false</destroyGearOnDrop>
+    <canStrip>true</canStrip>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mech/HumanoidSoldier/Body</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

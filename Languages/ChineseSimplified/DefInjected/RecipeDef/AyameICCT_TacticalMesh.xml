@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Assemble_RoboDog.label>装配模块化机械犬</AyameICCT_Assemble_RoboDog.label>
+  <AyameICCT_Assemble_RoboDog.description>装配一台可搬运物资的侦察机械犬，接入战术网第一控制组。</AyameICCT_Assemble_RoboDog.description>
+  <AyameICCT_Assemble_RoboDog.jobString>正在装配机械犬。</AyameICCT_Assemble_RoboDog.jobString>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.label>装配人形机兵（素体）</AyameICCT_Assemble_HumanoidSoldier_Bare.label>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.description>装配一台尚未配发武器和护甲的人形机兵。</AyameICCT_Assemble_HumanoidSoldier_Bare.description>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.jobString>正在装配人形机兵。</AyameICCT_Assemble_HumanoidSoldier_Bare.jobString>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.label>装配人形机兵（全装）</AyameICCT_Assemble_HumanoidSoldier_Armed.label>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.description>装配一台配有战术高切头盔、战术通信背心和突击步枪的人形机兵。</AyameICCT_Assemble_HumanoidSoldier_Armed.description>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.jobString>正在整备人形机兵。</AyameICCT_Assemble_HumanoidSoldier_Armed.jobString>
+  <AyameICCT_Assemble_IndustrialPikeman.label>装配工业型机械蝎蝽</AyameICCT_Assemble_IndustrialPikeman.label>
+  <AyameICCT_Assemble_IndustrialPikeman.description>装配一台履带式火力支援机械蝎蝽，接入战术网。</AyameICCT_Assemble_IndustrialPikeman.description>
+  <AyameICCT_Assemble_IndustrialPikeman.jobString>正在装配工业型机械蝎蝽。</AyameICCT_Assemble_IndustrialPikeman.jobString>
+  <AyameICCT_Refurbish_ReprogrammedMech.label>翻修己方机械体</AyameICCT_Refurbish_ReprogrammedMech.label>
+  <AyameICCT_Refurbish_ReprogrammedMech.description>修复己方机械体的残骸并接入战术网。敌方残骸须先用重构密钥改写归属。</AyameICCT_Refurbish_ReprogrammedMech.description>
+  <AyameICCT_Refurbish_ReprogrammedMech.jobString>正在翻修机械体。</AyameICCT_Refurbish_ReprogrammedMech.jobString>
+  <AyameICCT_Make_TacticalFastHelmet.label>制作战术高切头盔</AyameICCT_Make_TacticalFastHelmet.label>
+  <AyameICCT_Make_TacticalFastHelmet.description>为复合材料头盔安装辅助瞄具。</AyameICCT_Make_TacticalFastHelmet.description>
+  <AyameICCT_Make_TacticalFastHelmet.jobString>正在制作战术头盔。</AyameICCT_Make_TacticalFastHelmet.jobString>
+  <AyameICCT_Make_TacticalCommsRig.label>制作战术通信背心</AyameICCT_Make_TacticalCommsRig.label>
+  <AyameICCT_Make_TacticalCommsRig.description>将装甲插板和无线电中继器装入背心。</AyameICCT_Make_TacticalCommsRig.description>
+  <AyameICCT_Make_TacticalCommsRig.jobString>正在制作通信背心。</AyameICCT_Make_TacticalCommsRig.jobString>
+</LanguageData>

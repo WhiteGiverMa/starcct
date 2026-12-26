@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_RoboDog</defName>
+    <label>assemble modular robodog</label>
+    <description>Build a cargo scout and connect it to the first tactical control group.</description>
+    <jobString>Assembling a robodog.</jobString>
+    <workAmount>4800</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/RoboDog/RoboDog_south</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_RoboDog</kind>
+      </li>
+    </modExtensions>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>75</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>4</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_HumanoidSoldier_Bare</defName>
+    <label>assemble unarmed mechanical soldier</label>
+    <description>Build a mechanical soldier ready for field equipment.</description>
+    <jobString>Assembling a mechanical soldier.</jobString>
+    <workAmount>8200</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/HumanoidSoldier/Icon_Bare</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_HumanoidSoldier</kind>
+      </li>
+    </modExtensions>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>130</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>7</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_HumanoidSoldier_Armed</defName>
+    <label>assemble equipped mechanical soldier</label>
+    <description>Build a mechanical soldier with a high-cut helmet, comms rig and assault rifle.</description>
+    <jobString>Equipping a mechanical soldier.</jobString>
+    <workAmount>16800</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/HumanoidSoldier/Icon_Full</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_HumanoidSoldier</kind>
+        <armed>true</armed>
+      </li>
+    </modExtensions>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>315</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>19</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>40</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li><li>Cloth</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_IndustrialPikeman</defName>
+    <label>assemble industrial pikeman</label>
+    <description>Build a tracked fire-support mech and connect it to the tactical mesh.</description>
+    <jobString>Assembling an industrial pikeman.</jobString>
+    <workAmount>14500</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/IndustrialPikeman/BlackIron_south</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_IndustrialPikeman</kind>
+      </li>
+    </modExtensions>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>250</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>12</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Refurbish_ReprogrammedMech</defName>
+    <label>refurbish friendly mechanoid</label>
+    <description>Repair a dead colony mechanoid and reconnect it to the tactical mesh. Enemy remains must first be rewritten with a refactor key.</description>
+    <jobString>Refurbishing a mechanoid.</jobString>
+    <workAmount>4500</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>UI/Icons/WorkMode/TransferOverseer</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <ingredients>
+      <li><filter><categories><li>CorpsesMechanoid</li></categories><specialFiltersToAllow><li>AllowCorpsesMechFriendly</li></specialFiltersToAllow></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>45</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+      <categories><li>CorpsesMechanoid</li></categories>
+      <specialFiltersToAllow><li>AllowCorpsesMechFriendly</li></specialFiltersToAllow>
+      <specialFiltersToDisallow><li>AllowCorpsesMechEnemy</li></specialFiltersToDisallow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+      <categories><li>CorpsesMechanoid</li></categories>
+      <specialFiltersToAllow><li>AllowCorpsesMechFriendly</li></specialFiltersToAllow>
+      <specialFiltersToDisallow><li>AllowCorpsesMechEnemy</li></specialFiltersToDisallow>
+    </defaultIngredientFilter>
+    <forceHiddenSpecialFilters><li>AllowCorpsesMechFriendly</li><li>AllowCorpsesMechEnemy</li></forceHiddenSpecialFilters>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Make_TacticalFastHelmet</defName>
+    <label>make tactical high-cut helmet</label>
+    <description>Fit a sight repeater to a composite helmet.</description>
+    <jobString>Making a tactical helmet.</jobString>
+    <workAmount>2100</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <products><AyameICCT_Apparel_TacticalFastHelmet>1</AyameICCT_Apparel_TacticalFastHelmet></products>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>35</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li><li>Cloth</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Make_TacticalCommsRig</defName>
+    <label>make tactical comms rig</label>
+    <description>Fit armor plates and a radio relay to a carrier.</description>
+    <jobString>Making a comms rig.</jobString>
+    <workAmount>3400</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <products><AyameICCT_Apparel_TacticalCommsRig>1</AyameICCT_Apparel_TacticalCommsRig></products>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>90</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li><li>Cloth</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+</Defs>

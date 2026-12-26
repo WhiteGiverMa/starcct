@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_TacticalCommandBench.label>tactical assembly and command bench</AyameICCT_TacticalCommandBench.label>
+  <AyameICCT_TacticalCommandBench.description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh, charges linked mechs on this map and repairs nearby units.</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_Apparel_TacticalFastHelmet.label>tactical high-cut helmet</AyameICCT_Apparel_TacticalFastHelmet.label>
+  <AyameICCT_Apparel_TacticalFastHelmet.description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</AyameICCT_Apparel_TacticalFastHelmet.description>
+  <AyameICCT_Apparel_TacticalCommsRig.label>tactical comms rig</AyameICCT_Apparel_TacticalCommsRig.label>
+  <AyameICCT_Apparel_TacticalCommsRig.description>A plate carrier with a shortwave relay. It adds four bandwidth to the wearer's mechlink or, without one, to the tactical mesh.</AyameICCT_Apparel_TacticalCommsRig.description>
+  <AyameICCT_Mech_IndustrialPikeman.label>industrial pikeman</AyameICCT_Mech_IndustrialPikeman.label>
+  <AyameICCT_Mech_IndustrialPikeman.description>A tracked fire-support mech with a twin-shot needle gun. Blocks of reactive armor shield its hull, but its slow traverse leaves it vulnerable at close quarters.</AyameICCT_Mech_IndustrialPikeman.description>
+  <AyameICCT_Mech_IndustrialPikeman.tools.0.label>CompPikemanLivery</AyameICCT_Mech_IndustrialPikeman.tools.0.label>
+  <AyameICCT_Mech_RoboDog.label>modular robodog</AyameICCT_Mech_RoboDog.label>
+  <AyameICCT_Mech_RoboDog.description>A fast four-legged scout with a cargo cradle and a steel jaw. It can haul supplies or run alongside a patrol.</AyameICCT_Mech_RoboDog.description>
+  <AyameICCT_Mech_RoboDog.tools.0.label>null</AyameICCT_Mech_RoboDog.tools.0.label>
+  <AyameICCT_Mech_HumanoidSoldier.label>humanoid mechanical soldier</AyameICCT_Mech_HumanoidSoldier.label>
+  <AyameICCT_Mech_HumanoidSoldier.description>An infantry mech built to human proportions. It can wear standard clothing and armor, exchange weapons in the field and haul or clean between deployments.</AyameICCT_Mech_HumanoidSoldier.description>
+  <AyameICCT_Mech_HumanoidSoldier.tools.0.label>CompSoldierFrame</AyameICCT_Mech_HumanoidSoldier.tools.0.label>
+  <AyameICCT_Gun_HeavyNeedle.label>heavy needle gun</AyameICCT_Gun_HeavyNeedle.label>
+  <AyameICCT_Gun_HeavyNeedle.description>A paired needle launcher fitted to the industrial pikeman. Its two barrels fire in quick succession.</AyameICCT_Gun_HeavyNeedle.description>
+</LanguageData>

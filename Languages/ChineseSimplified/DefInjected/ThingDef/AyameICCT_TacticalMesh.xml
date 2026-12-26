@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_TacticalCommandBench.label>战术装配与司令总台</AyameICCT_TacticalCommandBench.label>
+  <AyameICCT_TacticalCommandBench.description>兼作无线电中继的精密加工台，可装配和翻修机械体。通电后为战术网提供 12 点带宽和两个控制组，给本地图上的联网机械体充电，并维修附近的机体。</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_Apparel_TacticalFastHelmet.label>战术高切头盔</AyameICCT_Apparel_TacticalFastHelmet.label>
+  <AyameICCT_Apparel_TacticalFastHelmet.description>复合材料头盔，眉沿装有辅助瞄具。两侧的高切口为耳机留出了空间。</AyameICCT_Apparel_TacticalFastHelmet.description>
+  <AyameICCT_Apparel_TacticalCommsRig.label>战术通信背心</AyameICCT_Apparel_TacticalCommsRig.label>
+  <AyameICCT_Apparel_TacticalCommsRig.description>内置短波中继器的防弹插板背心。为机械师提供 4 点个人带宽。穿戴者没有机械神经连接时，这 4 点带宽归入战术网。</AyameICCT_Apparel_TacticalCommsRig.description>
+  <AyameICCT_Mech_IndustrialPikeman.label>工业型机械蝎蝽</AyameICCT_Mech_IndustrialPikeman.label>
+  <AyameICCT_Mech_IndustrialPikeman.description>履带式火力支援机械体，配有双连发针刺炮。车体覆盖反应装甲，转向迟缓，近身时容易受制。</AyameICCT_Mech_IndustrialPikeman.description>
+  <AyameICCT_Mech_IndustrialPikeman.tools.0.label>车体</AyameICCT_Mech_IndustrialPikeman.tools.0.label>
+  <AyameICCT_Mech_RoboDog.label>模块化机械犬</AyameICCT_Mech_RoboDog.label>
+  <AyameICCT_Mech_RoboDog.description>行动敏捷的四足侦察机械体，配有货架和钢制咬钳，能搬运物资，也能随队巡逻。</AyameICCT_Mech_RoboDog.description>
+  <AyameICCT_Mech_RoboDog.tools.0.label>钢制咬钳</AyameICCT_Mech_RoboDog.tools.0.label>
+  <AyameICCT_Mech_HumanoidSoldier.label>人形机兵</AyameICCT_Mech_HumanoidSoldier.label>
+  <AyameICCT_Mech_HumanoidSoldier.description>按人体比例制造的步兵机械体，可穿戴人类服装和护甲，在战场上更换武器。平时也能搬运和清洁。</AyameICCT_Mech_HumanoidSoldier.description>
+  <AyameICCT_Mech_HumanoidSoldier.tools.0.label>机械铁拳</AyameICCT_Mech_HumanoidSoldier.tools.0.label>
+  <AyameICCT_Gun_HeavyNeedle.label>重型针刺炮</AyameICCT_Gun_HeavyNeedle.label>
+  <AyameICCT_Gun_HeavyNeedle.description>工业型机械蝎蝽搭载的双管针刺炮，两根炮管依次击发。</AyameICCT_Gun_HeavyNeedle.description>
+</LanguageData>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/MechWorkModeDef[defName="Escort"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/WorkGiverDef[defName="DoBillsMachiningTable"]/fixedBillGiverDefs</xpath>
+          <value><li>AyameICCT_TacticalCommandBench</li></value>
+        </li>
+        <li Class="PatchOperationInsert">
+          <xpath>Defs/ThinkTreeDef[defName="Mechanoid"]/thinkRoot/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalNotFormingCaravan"]/subNodes/li[workMode="Work"]</xpath>
+          <order>Prepend</order>
+          <value><li Class="AyameICCT.JobGiver_TacticalCombat"/></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

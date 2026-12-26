@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Assemble_RoboDog.label>assemble modular robodog</AyameICCT_Assemble_RoboDog.label>
+  <AyameICCT_Assemble_RoboDog.description>Build a cargo scout and connect it to the first tactical control group.</AyameICCT_Assemble_RoboDog.description>
+  <AyameICCT_Assemble_RoboDog.jobString>Assembling a robodog.</AyameICCT_Assemble_RoboDog.jobString>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.label>assemble unarmed mechanical soldier</AyameICCT_Assemble_HumanoidSoldier_Bare.label>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.description>Build a mechanical soldier ready for field equipment.</AyameICCT_Assemble_HumanoidSoldier_Bare.description>
+  <AyameICCT_Assemble_HumanoidSoldier_Bare.jobString>Assembling a mechanical soldier.</AyameICCT_Assemble_HumanoidSoldier_Bare.jobString>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.label>assemble equipped mechanical soldier</AyameICCT_Assemble_HumanoidSoldier_Armed.label>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.description>Build a mechanical soldier with a high-cut helmet, comms rig and assault rifle.</AyameICCT_Assemble_HumanoidSoldier_Armed.description>
+  <AyameICCT_Assemble_HumanoidSoldier_Armed.jobString>Equipping a mechanical soldier.</AyameICCT_Assemble_HumanoidSoldier_Armed.jobString>
+  <AyameICCT_Assemble_IndustrialPikeman.label>assemble industrial pikeman</AyameICCT_Assemble_IndustrialPikeman.label>
+  <AyameICCT_Assemble_IndustrialPikeman.description>Build a tracked fire-support mech and connect it to the tactical mesh.</AyameICCT_Assemble_IndustrialPikeman.description>
+  <AyameICCT_Assemble_IndustrialPikeman.jobString>Assembling an industrial pikeman.</AyameICCT_Assemble_IndustrialPikeman.jobString>
+  <AyameICCT_Refurbish_ReprogrammedMech.label>refurbish friendly mechanoid</AyameICCT_Refurbish_ReprogrammedMech.label>
+  <AyameICCT_Refurbish_ReprogrammedMech.description>Repair a dead colony mechanoid and reconnect it to the tactical mesh. Enemy remains must first be rewritten with a refactor key.</AyameICCT_Refurbish_ReprogrammedMech.description>
+  <AyameICCT_Refurbish_ReprogrammedMech.jobString>Refurbishing a mechanoid.</AyameICCT_Refurbish_ReprogrammedMech.jobString>
+  <AyameICCT_Make_TacticalFastHelmet.label>make tactical high-cut helmet</AyameICCT_Make_TacticalFastHelmet.label>
+  <AyameICCT_Make_TacticalFastHelmet.description>Fit a sight repeater to a composite helmet.</AyameICCT_Make_TacticalFastHelmet.description>
+  <AyameICCT_Make_TacticalFastHelmet.jobString>Making a tactical helmet.</AyameICCT_Make_TacticalFastHelmet.jobString>
+  <AyameICCT_Make_TacticalCommsRig.label>make tactical comms rig</AyameICCT_Make_TacticalCommsRig.label>
+  <AyameICCT_Make_TacticalCommsRig.description>Fit armor plates and a radio relay to a carrier.</AyameICCT_Make_TacticalCommsRig.description>
+  <AyameICCT_Make_TacticalCommsRig.jobString>Making a comms rig.</AyameICCT_Make_TacticalCommsRig.jobString>
+</LanguageData>

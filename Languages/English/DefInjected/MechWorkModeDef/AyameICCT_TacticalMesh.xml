@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Overwatch.label>tactical overwatch</AyameICCT_Overwatch.label>
+  <AyameICCT_Overwatch.description>Guard an area within 18 cells of the anchor. Fire from the current position when possible and fall back from close threats.</AyameICCT_Overwatch.description>
+  <AyameICCT_Assault.label>tactical assault</AyameICCT_Assault.label>
+  <AyameICCT_Assault.description>Hunt active threats across the map. Ranged units advance in short bounds and open fire as soon as they have a clear shot.</AyameICCT_Assault.description>
+</LanguageData>

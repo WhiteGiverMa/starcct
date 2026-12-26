@@ -42,6 +42,12 @@ namespace AyameICCT
             RedGunIntegration.Install(harmony);
             ExactFireRate.InstallUnlessYaceActive(harmony);
             LifeSupportRecycling.Install(harmony);
+            if (ModsConfig.BiotechActive)
+            {
+                harmony.CreateClassProcessor(typeof(TacticalCommands)).Patch();
+                harmony.CreateClassProcessor(typeof(AssemblyWorker)).Patch();
+                harmony.CreateClassProcessor(typeof(MeshCaravans)).Patch();
+            }
             installed = true;
         }
 

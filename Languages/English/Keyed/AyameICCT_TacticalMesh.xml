@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICCT_MeshName>Tactical mesh</ICCT_MeshName>
+  <ICCT_MeshStatus>Mesh bandwidth {0} / {1} · Active nodes {2} · Control groups {3}</ICCT_MeshStatus>
+  <ICCT_OverCapacity>Insufficient mesh bandwidth. Autonomous orders remain active, but drafting is unavailable.</ICCT_OverCapacity>
+  <ICCT_Transfer>Transfer overseer</ICCT_Transfer>
+  <ICCT_TransferDesc>Connect this mech to the tactical mesh, or transfer a linked mech to a mechanitor with enough bandwidth.</ICCT_TransferDesc>
+  <ICCT_NoMechanitor>No mechanitor available</ICCT_NoMechanitor>
+  <ICCT_Anchor>Set anchor</ICCT_Anchor>
+  <ICCT_AnchorDesc>Choose a position and switch the group to tactical overwatch.</ICCT_AnchorDesc>
+  <ICCT_Escort>Assign escort target</ICCT_Escort>
+  <ICCT_EscortDesc>Choose a friendly pawn for this group to follow and defend.</ICCT_EscortDesc>
+  <ICCT_Drop>Drop gear</ICCT_Drop>
+  <ICCT_DropDesc>Choose a weapon or piece of apparel to drop here.</ICCT_DropDesc>
+  <ICCT_Paint>Change livery</ICCT_Paint>
+  <ICCT_PaintDesc>Choose a paint scheme for this hull.</ICCT_PaintDesc>
+  <ICCT_BlackIron>Black iron</ICCT_BlackIron>
+  <ICCT_GreenCamo>Green camouflage</ICCT_GreenCamo>
+  <ICCT_DesertCamo>Desert camouflage</ICCT_DesertCamo>
+  <ICCT_RedWhiteMecha>Red and white</ICCT_RedWhiteMecha>
+  <ICCT_RefitFailed>Refurbishment failed. The remains must belong to your colony.</ICCT_RefitFailed>
+</LanguageData>

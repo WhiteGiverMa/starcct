@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BenchBase">
+    <defName>AyameICCT_TacticalCommandBench</defName>
+    <label>tactical assembly and command bench</label>
+    <description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh, charges linked mechs on this map and repairs nearby units.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/TacticalCommandBench/TacticalCommandBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4, 4)</drawSize>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+    </graphicData>
+    <uiIconPath>Things/Building/TacticalCommandBench/TacticalCommandBench_MenuIcon</uiIconPath>
+    <size>(3, 2)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories Inherit="False"><li>BuildingsProduction</li></thingCategories>
+    <designationCategory>Production</designationCategory>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <altitudeLayer>Building</altitudeLayer>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <statBases>
+      <WorkToBuild>5400</WorkToBuild>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Mass>55</Mass>
+    </statBases>
+    <costList><Steel>220</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li><li>Machining</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li><compClass>AyameICCT.CompTacticalCommandNode</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="ApparelBase">
+    <defName>AyameICCT_Apparel_TacticalFastHelmet</defName>
+    <label>tactical high-cut helmet</label>
+    <description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/Apparel/TacticalFastHelmet/Helmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories><li>ArmorHeadgear</li></thingCategories>
+    <smeltProducts><Steel>10</Steel></smeltProducts>
+    <statBases>
+      <MarketValue>310</MarketValue>
+      <MaxHitPoints>155</MaxHitPoints>
+      <Mass>1.4</Mass>
+      <EquipDelay>1.5</EquipDelay>
+      <ArmorRating_Sharp>0.84</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.36</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.35</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets><AimingDelayFactor>-0.08</AimingDelayFactor></equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Item/Equipment/Apparel/TacticalFastHelmet/Helmet</wornGraphicPath>
+      <bodyPartGroups><li>UpperHead</li></bodyPartGroups>
+      <layers><li>Overhead</li></layers>
+      <renderSkipFlags><li>Hair</li></renderSkipFlags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="ApparelBase">
+    <defName>AyameICCT_Apparel_TacticalCommsRig</defName>
+    <label>tactical comms rig</label>
+    <description>A plate carrier with a shortwave relay. It adds four bandwidth to the wearer's mechlink or, without one, to the tactical mesh.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/Apparel/TacticalCommsRig/Rig</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories><li>ApparelArmor</li></thingCategories>
+    <smeltProducts><Steel>25</Steel></smeltProducts>
+    <comps><li><compClass>AyameICCT.CompMeshRelay</compClass></li></comps>
+    <statBases>
+      <MarketValue>650</MarketValue>
+      <MaxHitPoints>230</MaxHitPoints>
+      <Mass>5.5</Mass>
+      <EquipDelay>3</EquipDelay>
+      <ArmorRating_Sharp>1.02</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.46</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.35</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets><MechBandwidth>4</MechBandwidth></equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Item/Equipment/Apparel/TacticalCommsRig/Rig</wornGraphicPath>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li></bodyPartGroups>
+      <layers><li>Middle</li></layers>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="NeedleGunBase">
+    <defName>AyameICCT_Gun_HeavyNeedle</defName>
+    <label>heavy needle gun</label>
+    <description>A paired needle launcher fitted to the industrial pikeman. Its two barrels fire in quick succession.</description>
+    <weaponTags Inherit="False"><li>AyameICCT_HeavyNeedle</li></weaponTags>
+    <verbs Inherit="False">
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_NeedleGun</defaultProjectile>
+        <warmupTime>1.8</warmupTime>
+        <range>46.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <soundCast>Shot_NeedleGun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>

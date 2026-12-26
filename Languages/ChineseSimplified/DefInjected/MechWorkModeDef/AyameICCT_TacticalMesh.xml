@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Overwatch.label>阵地驻防</AyameICCT_Overwatch.label>
+  <AyameICCT_Overwatch.description>在锚点周围 18 格内警戒。能命中时就地开火，敌人逼近时后撤。</AyameICCT_Overwatch.description>
+  <AyameICCT_Assault.label>猎杀清剿</AyameICCT_Assault.label>
+  <AyameICCT_Assault.description>在全地图搜寻并清剿威胁。远程机体分段推进，一有射击机会便停步开火。</AyameICCT_Assault.description>
+</LanguageData>
