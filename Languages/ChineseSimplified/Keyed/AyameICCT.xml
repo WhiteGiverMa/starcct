@@ -24,7 +24,7 @@
   <AyameICCT_KeyNoStagingSpace>尸体附近没有安全的密钥放置位置，操作中止。密钥未消耗。</AyameICCT_KeyNoStagingSpace>
   <AyameICCT_KeyTargetUnavailable>目标尸体已被搬起、移走、禁用或预约，无法重组。</AyameICCT_KeyTargetUnavailable>
   <AyameICCT_KeyInterrupted>重组条件已变化，操作中止。密钥未消耗。</AyameICCT_KeyInterrupted>
-  <AyameICCT_KeyCompleted>已消耗 {0} 个重构密钥，将{1}的归属改为己方。尸体尚未复活。</AyameICCT_KeyCompleted>
+  <AyameICCT_KeyCompleted>已消耗 {0} 个重构密钥，将 {1} 的归属改为己方。尸体尚未复活。</AyameICCT_KeyCompleted>
   <AyameICCT_ContactRestaurant>联系星际茶餐厅</AyameICCT_ContactRestaurant>
   <AyameICCT_ShopTitle>星际茶餐厅</AyameICCT_ShopTitle>
   <AyameICCT_ShopPlastic>批发塑料</AyameICCT_ShopPlastic>

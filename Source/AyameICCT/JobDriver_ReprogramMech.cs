@@ -28,90 +28,89 @@ namespace AyameICCT
             Scribe_Values.Look(ref batchMode, "batchMode", false);
         }
 
+        internal readonly record struct Payment(int Cost, ThingDef Key, List<LocalTargetInfo> Sources,
+            List<int> Counts, bool Batch);
+
+        // Ordered jobs reserve once while queued and again with a fresh driver at start.
+        // Keep the selected stacks on the job so the second pass cannot strand reservations.
+        internal static AcceptanceReport Plan(Pawn pawn, Corpse corpse, Thing preferred, out Payment payment,
+            Job queued = null)
+        {
+            payment = default;
+            AcceptanceReport report = ReprogrammingKeyUtility.GetCost(corpse, out int cost);
+            if (!report) return report;
+            if (!TargetAvailable(pawn, corpse) || !pawn.CanReserve(corpse)
+                || !pawn.CanReach(corpse, PathEndMode.Touch, Danger.Deadly))
+                return "AyameICCT_KeyTargetUnavailable".Translate();
+
+            ThingDef key = DefDatabase<ThingDef>.GetNamed("AyameICCT_ReprogrammingKey");
+            int remaining = cost - ReprogrammingKeyUtility.CountInventory(pawn, key, cost);
+            var sources = queued?.targetQueueB ?? new List<LocalTargetInfo>();
+            var counts = queued?.countQueue ?? new List<int>();
+            bool Available(Thing source) => SourceAvailable(pawn, source, key) && pawn.CanReserve(source)
+                && pawn.CanReach(source.SpawnedParentOrMe, PathEndMode.ClosestTouch, Danger.Deadly);
+
+            if (queued?.targetQueueB == null && remaining > 0)
+            {
+                foreach (Thing source in pawn.Map.listerThings.GetAllThings(t => t.def == key, lookInHaulSources: true)
+                    .Distinct().OrderBy(t => t == preferred ? 0 : 1)
+                    .ThenBy(t => (t.PositionHeld - pawn.Position).LengthHorizontalSquared))
+                {
+                    if (!Available(source)) continue;
+                    int take = Math.Min(remaining, source.stackCount);
+                    sources.Add(source);
+                    counts.Add(take);
+                    remaining -= take;
+                    if (remaining == 0) break;
+                }
+            }
+            else if (queued?.targetQueueB != null)
+            {
+                if (sources.Count != counts.Count) return "AyameICCT_KeyMissing".Translate(cost);
+                for (int i = 0; i < sources.Count; i++)
+                {
+                    Thing source = sources[i].Thing;
+                    if (!Available(source) || counts[i] <= 0 || counts[i] > source.stackCount)
+                        return "AyameICCT_KeyMissing".Translate(cost);
+                    remaining -= counts[i];
+                }
+            }
+            if (remaining > 0) return "AyameICCT_KeyMissing".Translate(cost);
+
+            double addedMass = 0;
+            for (int i = 0; i < sources.Count; i++)
+            {
+                float mass = sources[i].Thing.GetStatValue(StatDefOf.Mass);
+                if (!float.IsFinite(mass) || mass < 0f)
+                {
+                    addedMass = double.PositiveInfinity;
+                    break;
+                }
+                addedMass += (double)counts[i] * mass;
+            }
+            bool batch = !HasCapacity(pawn, addedMass, sources.Count);
+            if (batch && sources.Count > 0 && pawn.carryTracker.MaxStackSpaceEver(key) < 1)
+                return "AyameICCT_KeyCapacity".Translate();
+            payment = new Payment(cost, key, sources, counts, batch);
+            return true;
+        }
+
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            AcceptanceReport report = ReprogrammingKeyUtility.GetCost(Corpse, out requiredCost);
+            AcceptanceReport report = Plan(pawn, Corpse, job.targetB.Thing, out var plan, job);
             if (!report)
             {
                 JobFailReason.Is(report.Reason);
                 return false;
             }
-            keyDef = DefDatabase<ThingDef>.GetNamed("AyameICCT_ReprogrammingKey");
-            if (!TargetAvailable() || !pawn.CanReserve(Corpse)
-                || !pawn.CanReach(Corpse, PathEndMode.Touch, Danger.Deadly))
+            bool ReserveOnce(LocalTargetInfo target) => pawn.Map.reservationManager.ReservedBy(target, pawn, job)
+                || pawn.Reserve(target, job, errorOnFailed: errorOnFailed);
+            if (!ReserveOnce(Corpse) || !plan.Sources.TrueForAll(ReserveOnce))
             {
-                JobFailReason.Is("AyameICCT_KeyTargetUnavailable".Translate());
+                pawn.ClearReservationsForJob(job);
                 return false;
             }
-
-            int remaining = requiredCost - ReprogrammingKeyUtility.CountInventory(pawn, keyDef, requiredCost);
-            var sources = new List<LocalTargetInfo>();
-            var counts = new List<int>();
-            double addedMass = 0;
-            bool canUseInventory = true;
-            if (remaining > 0)
-            {
-                foreach (Thing source in pawn.Map.listerThings.GetAllThings(t => t.def == keyDef, lookInHaulSources: true)
-                    .Distinct().OrderBy(t => t == job.targetB.Thing ? 0 : 1)
-                    .ThenBy(t => (t.PositionHeld - pawn.Position).LengthHorizontalSquared))
-                {
-                    if (!SourceAvailable(source) || !pawn.CanReserve(source)
-                        || !pawn.CanReach(source.SpawnedParentOrMe, PathEndMode.ClosestTouch, Danger.Deadly))
-                    {
-                        continue;
-                    }
-                    int take = Math.Min(remaining, source.stackCount);
-                    float mass = source.GetStatValue(StatDefOf.Mass);
-                    if (!float.IsFinite(mass) || mass < 0f)
-                    {
-                        // Unknown mass cannot be proven to fit the inventory; hand carry is still safe.
-                        canUseInventory = false;
-                    }
-                    else
-                    {
-                        addedMass += (double)take * mass;
-                    }
-                    sources.Add(source);
-                    counts.Add(take);
-                    remaining -= take;
-                    if (remaining == 0)
-                    {
-                        break;
-                    }
-                }
-            }
-            if (remaining > 0)
-            {
-                JobFailReason.Is("AyameICCT_KeyMissing".Translate(requiredCost));
-                return false;
-            }
-            if (!canUseInventory || !HasCapacity(addedMass, sources.Count))
-            {
-                batchMode = true;
-                if (sources.Count > 0 && pawn.carryTracker.MaxStackSpaceEver(keyDef) < 1)
-                {
-                    JobFailReason.Is("AyameICCT_KeyCapacity".Translate());
-                    return false;
-                }
-            }
-            else
-            {
-                batchMode = false;
-            }
-            if (!pawn.Reserve(Corpse, job, errorOnFailed: errorOnFailed))
-            {
-                return false;
-            }
-            foreach (LocalTargetInfo source in sources)
-            {
-                if (!pawn.Reserve(source, job, errorOnFailed: errorOnFailed))
-                {
-                    JobFailReason.Is("AyameICCT_KeyMissing".Translate(requiredCost));
-                    return false;
-                }
-            }
-            job.targetQueueB = sources;
-            job.countQueue = counts;
+            (requiredCost, keyDef, job.targetQueueB, job.countQueue, batchMode) = plan;
             return true;
         }
 
@@ -152,22 +151,25 @@ namespace AyameICCT
             yield return reprogram;
         }
 
-        private bool TargetAvailable()
+        private bool TargetAvailable() => TargetAvailable(pawn, Corpse);
+
+        private static bool TargetAvailable(Pawn pawn, Corpse target)
         {
-            return Corpse is { Spawned: true } corpse && corpse.Map == pawn.Map && !corpse.IsForbidden(pawn)
+            return target is { Spawned: true } corpse && corpse.Map == pawn.Map
+                && !corpse.IsForbidden(pawn.Faction) && !corpse.IsForbidden(pawn)
                 && corpse.InnerPawn is { Dead: true } mech && mech.RaceProps.IsMechanoid
                 && mech.Faction != Faction.OfPlayer;
         }
 
-        private bool SourceAvailable(Thing source)
+        private static bool SourceAvailable(Pawn pawn, Thing source, ThingDef keyDef)
         {
             return source != null && !source.Destroyed && source.def == keyDef && source.stackCount > 0
                 && source.SpawnedOrAnyParentSpawned && source.MapHeld == pawn.Map && source.holdingOwner != null
-                && source.SpawnedParentOrMe is not Pawn && !source.IsForbidden(pawn)
+                && source.SpawnedParentOrMe is not Pawn && !source.IsForbidden(pawn.Faction) && !source.IsForbidden(pawn)
                 && (source.ParentHolder is not IHaulSource holder || holder.HaulSourceEnabled);
         }
 
-        private bool HasCapacity(double addedMass, int stacks)
+        private static bool HasCapacity(Pawn pawn, double addedMass, int stacks)
         {
             return stacks <= InventoryStackLimit - pawn.inventory.innerContainer.Count
                 && double.IsFinite(addedMass) && addedMass >= 0
@@ -177,7 +179,7 @@ namespace AyameICCT
         private void PickUpKeys()
         {
             Thing source = job.targetB.Thing;
-            if (!SourceAvailable(source) || job.count <= 0 || source.stackCount < job.count
+            if (!SourceAvailable(pawn, source, keyDef) || job.count <= 0 || source.stackCount < job.count
                 || !pawn.Map.reservationManager.ReservedBy(source, pawn, job)
                 || !pawn.CanReachImmediate(source.SpawnedParentOrMe, PathEndMode.ClosestTouch))
             {
@@ -187,7 +189,7 @@ namespace AyameICCT
             if (!batchMode)
             {
                 float mass = source.GetStatValue(StatDefOf.Mass);
-                if (float.IsFinite(mass) && mass >= 0f && HasCapacity((double)job.count * mass, 1))
+                if (float.IsFinite(mass) && mass >= 0f && HasCapacity(pawn, (double)job.count * mass, 1))
                 {
                     ThingOwner originalOwner = source.holdingOwner;
                     IntVec3 originalPosition = source.PositionHeld;
@@ -228,7 +230,7 @@ namespace AyameICCT
         // without depending on a specific toil index. Native carry space is independent of inventory mass.
         private void StartCarry(Thing source)
         {
-            if (!SourceAvailable(source) || job.count <= 0 || source.stackCount < job.count
+            if (!SourceAvailable(pawn, source, keyDef) || job.count <= 0 || source.stackCount < job.count
                 || !pawn.Map.reservationManager.ReservedBy(source, pawn, job)
                 || !pawn.CanReachImmediate(source.SpawnedParentOrMe, PathEndMode.ClosestTouch))
             {

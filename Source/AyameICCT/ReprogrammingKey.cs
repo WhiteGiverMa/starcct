@@ -67,14 +67,16 @@ namespace AyameICCT
                 SendCannotUseMessage(pawn, report.Reason);
                 return;
             }
-            report = ReprogrammingKeyUtility.GetCost(extraTarget.Thing as Corpse, out int cost);
+            report = JobDriver_ReprogramMech.Plan(pawn, extraTarget.Thing as Corpse, parent, out var plan);
             if (!report)
             {
                 SendCannotUseMessage(pawn, report.Reason);
                 return;
             }
             Job job = JobMaker.MakeJob(Props.useJob, extraTarget, parent);
-            job.count = cost;
+            job.count = plan.Cost;
+            job.targetQueueB = plan.Sources;
+            job.countQueue = plan.Counts;
             job.checkEncumbrance = true;
             if (!pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc))
             {
