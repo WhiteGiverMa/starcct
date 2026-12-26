@@ -1,0 +1,48 @@
+{
+  "version": "v1-dms-clean-energy-pylon",
+  "determinism_verified": true,
+  "sha256": {
+    "NewEnergyCharger.png": "24e8e2389c000c1cbbb997ee29018d4aa92427ee8cf19727332c9a195ff3c9a2",
+    "NewEnergyCharger_MenuIcon.png": "fed7227802032a6d378f693eabab05d0f6026feb167d1fbc2c8104756dfa5fa8"
+  },
+  "metrics": {
+    "NewEnergyCharger.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        103,
+        29,
+        408,
+        408
+      ],
+      "span": [
+        306,
+        380
+      ],
+      "coverage_pct": 40.28,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    },
+    "NewEnergyCharger_MenuIcon.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        38,
+        16,
+        217,
+        239
+      ],
+      "span": [
+        180,
+        224
+      ],
+      "coverage_pct": 56.03,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    }
+  }
+}

@@ -29,7 +29,7 @@ SS = 4  # 2048x2048 internal supersampling -> 512x512 output
 HI_PX = CANVAS_PX * SS
 TILE_PX = 128.0
 ELEV_PX = 60.0
-GROUND_Y_BIAS = 22.0
+GROUND_Y_BIAS = 0.0  # h=0 baseplate sits strictly centered on footprint cells; tall upper towers extend naturally above north edge
 
 # Authentic DMS low-saturation industrial metal & matte ceramic palette
 C_PLINTH_TOP = (56, 59, 64)
@@ -792,14 +792,21 @@ def draw_contact_ao(hi: Image.Image, wpoly: Sequence[tuple[float, float]], h_bas
 
 def apply_black_outline_and_clean_alpha(hi_img: Image.Image, outline_px_512: float = 4.2) -> Image.Image:
     arr_hi = np.array(hi_img, dtype=np.uint8)
-    alpha_hi = Image.fromarray(arr_hi[:, :, 3], mode="L")
+    alpha_np = arr_hi[:, :, 3]
 
     radius_hi = max(1, int(round(outline_px_512 * SS)))
-    ksize = radius_hi * 2 + 1
-    dilated = alpha_hi.filter(ImageFilter.MaxFilter(ksize))
+    pad_a = np.pad(alpha_np, radius_hi, mode="constant", constant_values=0)
+    h, w = alpha_np.shape
+    horiz = np.zeros_like(pad_a)
+    win = 2 * radius_hi + 1
+    for dx in range(win):
+        horiz[:, radius_hi : radius_hi + w] = np.maximum(horiz[:, radius_hi : radius_hi + w], pad_a[:, dx : dx + w])
+    dil_np = np.zeros_like(alpha_np)
+    for dy in range(win):
+        dil_np = np.maximum(dil_np, horiz[dy : dy + h, radius_hi : radius_hi + w])
 
     out_hi = np.zeros_like(arr_hi)
-    out_hi[:, :, 3] = np.array(dilated, dtype=np.uint8)
+    out_hi[:, :, 3] = dil_np
 
     fg_a = arr_hi[:, :, 3:4].astype(np.float32) / 255.0
     bg_a = out_hi[:, :, 3:4].astype(np.float32) / 255.0

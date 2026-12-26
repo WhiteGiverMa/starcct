@@ -1,23 +1,17 @@
-"""Deterministic procedural vector texture generator for Zhuhai Airshow 14.5mm
-Anti-Drone Weapon Stations in RimWorld DMS (The Dead Man's Switch) art style.
+"""Fast, deterministic DMS-grade hard-planar vector texture generator for
+StarCCT's original "超轻型近防系统" (Zhuhai Airshow 14.5mm Programmable Anti-Drone RWS
+& 3-Barrel Frustum Rotary CIWS).
 
-Generates 2 distinct weapon systems x 3 color schemes = 6 formal 1024x1024 RGBA PNGs:
-  1. 3-Barrel Rotary 14.5mm CIWS (Tri-Barrel):
-     - CIWS145_TriBarrel_DesertShow.png    (Zhuhai Airshow matte desert sand-tan)
-     - CIWS145_TriBarrel_DMSBlackIron.png  (DMS classic matte charcoal / black-iron)
-     - CIWS145_TriBarrel_MilitaryOlive.png (Field olive-green subtle digital camo + low-vis stencil)
-  2. Single-Barrel 14.5mm RWS (Single-Barrel):
-     - RWS145_SingleBarrel_DesertCamo.png    (Zhuhai Airshow desert sand + green/brown pixel camo)
-     - RWS145_SingleBarrel_DMSBlackIron.png  (DMS classic matte charcoal / black-iron)
-     - RWS145_SingleBarrel_MilitaryOlive.png (Field olive-green subtle digital camo + low-vis stencil)
-
-Design & QA Invariants:
-  - 4x SSAA (4096x4096 -> 1024x1024) Lanczos RGB + INTER_AREA Alpha downsampling.
-  - Horizontal facing right, muzzle aligned near right edge (x ~ 978/1024).
-  - Clean DMS outer black silhouette stroke (~7.6px @1024) & thinner inner cutout stroke (~3.8px @1024).
-  - Zero internal dead-black hard lines; soft grey-value seams (0.76-0.84x) & matte planar/cylindrical shading.
-  - RimWorld black-matted AA invariants: trans_rgb_nonzero == 0, semi_nonblack == 0.
-  - Strictly deterministic (fixed PRNG seeds, byte-identical SHA256 across independent runs).
+Art & Industrial Design Identity:
+  1. Original PLA / Zhuhai Airshow / StarCCT Red-Banner Guard silhouette (NOT a Soviet Kord clone!):
+     - Stealth-faceted octagonal slewing cradle (echoing Yangtze Tortoise's 12-gon hull & Red Gun 105mm).
+     - Signature rear-top tilted square Flat-Panel AESA Anti-Drone Radar (with cross microstrip array seams & elevation actuators).
+     - Flush port-side stealth-chamfered enclosed programmable-ammo cassette & armored feed bridge (no exposed Soviet curved brass belt or cantilevered Kord box).
+     - Compact starboard-forward faceted gimbaled EO/IR + laser fire-control sight turret.
+     - Exposed slender high-velocity 14.5x114mm KPV heavy barrel with tapered frustum root shroud, perforated cooling jacket, muzzle electromagnetic fuze-programmer coil, and rectangular multi-port brake.
+  2. Zero-plastic hard-planar metallic rendering:
+     - ~85-90% pure flat hard-edged steel facets + crisp dark structural part-separation borders.
+     - Zero pillow-emboss bevels, zero Gaussian drop-shadow blur, zero grain noise, zero neon toy glass.
 """
 
 from __future__ import annotations
@@ -30,42 +24,53 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import distance_transform_edt
 
-DEFAULT_OUT_DIR = Path(
-    r"C:\Users\A1337\AppData\Local\Temp\opencode\145mm_ciws\final"
-)
-WS = Path(r"A:\SteamLibrary\steamapps\workshop\content\294100")
-REF_GATEKEEPER = WS / r"3819799478\1.7\Textures\Things\Turrets\DMS_Gun_GateKeeper.png"
-REF_GAU19 = WS / r"3819799478\1.7\Textures\Things\Weapons\DMS_Weapon_GAU19.png"
-REF_VULCAN = WS / r"3819799478\1.7\Textures\Things\Weapons\DMS_Weapon_M61Vulcan.png"
-REF_KPV = WS / r"3469398006\Textures\Things\Weapons\DMS_Weapon_KPV.png"
+REPO_ROOT = Path(r"G:\dev\starcct")
+DRAFT_ROOT = REPO_ROOT / "Assets" / "draft" / "145mm_ciws"
+DEFAULT_OUT_DIR = DRAFT_ROOT / "final"
+RUNTIME_WEAP_DIR = REPO_ROOT / "Textures" / "Things" / "Item" / "Equipment" / "WeaponRanged"
+RUNTIME_ICON_DIR = REPO_ROOT / "Textures" / "UI" / "Icons"
+PIKEMAN_TEX_DIR = REPO_ROOT / "Textures" / "Things" / "Pawn" / "Mech" / "IndustrialPikeman"
+
+REF_KORD = REPO_ROOT / r"Ref\DMS-Core\1.7\Textures\Things\Turrets\DMS_Gun_Kord.png"
+REF_DAWNBLADE = REPO_ROOT / r"Ref\DMS-Core\1.7\Textures\Things\Turrets\DMS_Gun_DawnBlade.png"
+REF_GATEKEEPER = REPO_ROOT / r"Ref\DMS-Core\1.7\Textures\Things\Turrets\DMS_Gun_GateKeeper.png"
 
 OUT_SIZE = 1024
-SS = 4096
-K = SS / OUT_SIZE  # 4.0
+RUNTIME_SIZE = 512
+SS = 2048
+K = SS / OUT_SIZE  # 2.0
 
-# Tight Y-band for exact distance transforms (both weapons live inside y=240..730)
-DT_Y0 = int(220 * K)
-DT_Y1 = int(780 * K)
+DT_Y0 = int(170 * K)
+DT_Y1 = int(854 * K)
 
 TRI_VARIANTS = [
-    ("desert_show", "CIWS145_TriBarrel_DesertShow.png", "Tri-Barrel A: Desert Show"),
-    ("dms_black_iron", "CIWS145_TriBarrel_DMSBlackIron.png", "Tri-Barrel B: DMS Black-Iron"),
-    ("military_olive", "CIWS145_TriBarrel_MilitaryOlive.png", "Tri-Barrel C: Military Olive"),
+    ("desert_show", "CIWS145_TriBarrel_DesertShow.png", "Tri-Barrel A: Desert Camo (Frustum Truss)"),
+    ("dms_black_iron", "CIWS145_TriBarrel_DMSBlackIron.png", "Tri-Barrel B: Black-Iron (Frustum Truss)"),
+    ("military_olive", "CIWS145_TriBarrel_MilitaryOlive.png", "Tri-Barrel C: Military Olive (Frustum Truss)"),
 ]
 
 SINGLE_VARIANTS = [
-    ("desert_camo", "RWS145_SingleBarrel_DesertCamo.png", "Single-Barrel A: Desert Pixel Camo"),
-    ("dms_black_iron", "RWS145_SingleBarrel_DMSBlackIron.png", "Single-Barrel B: DMS Black-Iron"),
-    ("military_olive", "RWS145_SingleBarrel_MilitaryOlive.png", "Single-Barrel C: Military Olive"),
+    ("dms_black_iron", "RWS145_SingleBarrel_DMSBlackIron.png", "UltralightCIWS145_BlackIron.png", "BlackIron", "Original Zhuhai 14.5mm CIWS RWS: Black-Iron"),
+    ("military_olive", "RWS145_SingleBarrel_MilitaryOlive.png", "UltralightCIWS145_GreenCamo.png", "GreenCamo", "Original Zhuhai 14.5mm CIWS RWS: Military Olive"),
+    ("desert_camo", "RWS145_SingleBarrel_DesertCamo.png", "UltralightCIWS145_DesertCamo.png", "DesertCamo", "Original Zhuhai 14.5mm CIWS RWS: Desert Camo"),
+    ("red_white_mecha", "RWS145_SingleBarrel_RedWhiteMecha.png", "UltralightCIWS145_RedWhiteMecha.png", "RedWhiteMecha", "Original Zhuhai 14.5mm CIWS RWS: Red-White Mecha"),
 ]
 
 
-# ---------------------------------------------------------------------------
-# Vector & Matte Shading Primitives (design coordinates: 0..1024)
-# ---------------------------------------------------------------------------
+def hex_rgb(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def scale_rgb(rgb: tuple[int, int, int], f: float) -> tuple[int, int, int]:
+    return (
+        max(0, min(255, int(round(rgb[0] * f)))),
+        max(0, min(255, int(round(rgb[1] * f)))),
+        max(0, min(255, int(round(rgb[2] * f)))),
+    )
 
 
 def _S(pts, k: float = K) -> np.ndarray:
@@ -73,9 +78,21 @@ def _S(pts, k: float = K) -> np.ndarray:
     return np.round(arr).astype(np.int32)
 
 
-def poly_mask(pts, ss: int = SS, k: float = K) -> np.ndarray:
-    m = np.zeros((ss, ss), dtype=np.uint8)
-    cv2.fillPoly(m, [_S(pts, k)], 255, lineType=cv2.LINE_AA, shift=4)
+def _mask_roi(m: np.ndarray, pad: int = 0) -> tuple[int, int, int, int] | None:
+    ys_any = np.any(m > 0, axis=1)
+    if not np.any(ys_any):
+        return None
+    xs_any = np.any(m > 0, axis=0)
+    y0 = max(0, int(np.argmax(ys_any)) - pad)
+    y1 = min(SS, int(SS - np.argmax(ys_any[::-1])) + pad)
+    x0 = max(0, int(np.argmax(xs_any)) - pad)
+    x1 = min(SS, int(SS - np.argmax(xs_any[::-1])) + pad)
+    return x0, y0, x1, y1
+
+
+def poly_mask(pts) -> np.ndarray:
+    m = np.zeros((SS, SS), dtype=np.uint8)
+    cv2.fillPoly(m, [_S(pts, K)], 255, lineType=cv2.LINE_AA, shift=4)
     return m
 
 
@@ -84,6 +101,7 @@ def rect_pts(x0: float, y0: float, x1: float, y1: float):
 
 
 def chamfer_rect_pts(x0: float, y0: float, x1: float, y1: float, c: float):
+    c = min(c, abs(x1 - x0) * 0.48, abs(y1 - y0) * 0.48)
     return [
         (x0 + c, y0),
         (x1 - c, y0),
@@ -96,12 +114,20 @@ def chamfer_rect_pts(x0: float, y0: float, x1: float, y1: float, c: float):
     ]
 
 
-def circle_mask(cx: float, cy: float, r: float, ss: int = SS, k: float = K) -> np.ndarray:
-    m = np.zeros((ss, ss), dtype=np.uint8)
+def reg_ngon_pts(cx: float, cy: float, rx: float, ry: float, n: int = 12, phase_deg: float = 15.0):
+    pts = []
+    for i in range(n):
+        a = math.radians(phase_deg + i * (360.0 / n))
+        pts.append((cx + math.cos(a) * rx, cy + math.sin(a) * ry))
+    return pts
+
+
+def circle_mask(cx: float, cy: float, r: float) -> np.ndarray:
+    m = np.zeros((SS, SS), dtype=np.uint8)
     cv2.circle(
         m,
-        (int(round(cx * k * 16.0)), int(round(cy * k * 16.0))),
-        max(1, int(round(r * k * 16.0))),
+        (int(round(cx * K * 16.0)), int(round(cy * K * 16.0))),
+        max(1, int(round(r * K * 16.0))),
         255,
         thickness=-1,
         lineType=cv2.LINE_AA,
@@ -120,155 +146,97 @@ def rot_pts(pts, cx: float, cy: float, deg: float):
     return out
 
 
-def paint_layer(canvas: np.ndarray, fill, mask_u8: np.ndarray, opacity: float = 1.0):
-    a = ((mask_u8.astype(np.float32) / 255.0) * opacity)[:, :, None]
-    if isinstance(fill, (tuple, list, np.ndarray)) and np.ndim(fill) == 1:
-        col = np.array(fill, dtype=np.float32)[None, None, :]
-        canvas[:] = canvas * (1.0 - a) + col * a
-    else:
-        canvas[:] = canvas * (1.0 - a) + fill * a
+def fill_flat(canvas: np.ndarray, mask_u8: np.ndarray, color: tuple[int, int, int], opacity: float = 1.0):
+    box = _mask_roi(mask_u8)
+    if box is None:
+        return
+    x0, y0, x1, y1 = box
+    a = ((mask_u8[y0:y1, x0:x1].astype(np.float32) / 255.0) * opacity)[:, :, None]
+    col = np.array(color, dtype=np.float32)[None, None, :]
+    sub = canvas[y0:y1, x0:x1]
+    sub[:] = sub * (1.0 - a) + col * a
 
 
-def modulate_layer(canvas: np.ndarray, factor: float, mask_u8: np.ndarray):
-    a = (mask_u8.astype(np.float32) / 255.0)[:, :, None]
-    canvas[:] = canvas * (1.0 - a + a * factor)
-
-
-def stroke_poly(
+def stroke_line(
     canvas: np.ndarray,
     pts,
-    color,
+    color: tuple[int, int, int],
     width_design: float,
-    closed: bool = True,
-    clip_mask=None,
+    closed: bool = False,
+    clip_mask: np.ndarray | None = None,
     opacity: float = 1.0,
 ):
     if width_design <= 0:
         return
     m = np.zeros((SS, SS), dtype=np.uint8)
     px_w = max(1, int(round(width_design * K)))
-    cv2.polylines(
-        m,
-        [_S(pts, K)],
-        isClosed=closed,
-        color=255,
-        thickness=px_w,
-        lineType=cv2.LINE_AA,
-        shift=4,
-    )
+    cv2.polylines(m, [_S(pts, K)], isClosed=closed, color=255, thickness=px_w, lineType=cv2.LINE_AA, shift=4)
     if clip_mask is not None:
         m = np.minimum(m, clip_mask)
-    paint_layer(canvas, color, m, opacity=opacity)
+    fill_flat(canvas, m, color, opacity=opacity)
 
 
-def modulate_stroke(
+def paint_dms_part(
     canvas: np.ndarray,
+    sil: np.ndarray,
     pts,
-    factor: float,
-    width_design: float,
-    closed: bool = False,
-    clip_mask=None,
-):
-    if width_design <= 0:
-        return
-    m = np.zeros((SS, SS), dtype=np.uint8)
-    px_w = max(1, int(round(width_design * K)))
-    cv2.polylines(
-        m,
-        [_S(pts, K)],
-        isClosed=closed,
-        color=255,
-        thickness=px_w,
-        lineType=cv2.LINE_AA,
-        shift=4,
-    )
-    if clip_mask is not None:
-        m = np.minimum(m, clip_mask)
-    modulate_layer(canvas, factor, m)
-
-
-def matte_cyl_y_mult(
-    y_top: float, y_bot: float, top_gain: float = 1.09, bot_dark: float = 0.78
+    fill_rgb: tuple[int, int, int],
+    sep_rgb: tuple[int, int, int] = (20, 20, 20),
+    sep_px: float = 3.2,
+    light_strip_pts=None,
+    shadow_facet_pts=None,
+    mask_override: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Gentle DMS matte cylinder vertical lighting multiplier (zero glossy hotspot)."""
-    ys = np.arange(SS, dtype=np.float32) / K
-    t = np.clip((ys - y_top) / max(1e-3, y_bot - y_top), 0.0, 1.0)
-    t_hi = np.clip(t / 0.28, 0.0, 1.0)
-    t_lo = np.maximum(0.0, (t - 0.28) / 0.72)
-    g = np.where(
-        t < 0.28,
-        1.02 + (top_gain - 1.02) * np.sin(t_hi * (math.pi * 0.5)),
-        top_gain - (top_gain - bot_dark) * (t_lo ** 1.25),
-    )
-    return g[:, None, None].astype(np.float32)
-
-
-def paint_shaded_poly(
-    canvas: np.ndarray,
-    pts,
-    base_rgb,
-    y_top: float,
-    y_bot: float,
-    top_gain: float = 1.08,
-    bot_dark: float = 0.80,
-    mask_override=None,
-):
+    """Hard-planar cold steel component with crisp dark structural separation against lower layers."""
     m = mask_override if mask_override is not None else poly_mask(pts)
-    mult = matte_cyl_y_mult(y_top, y_bot, top_gain=top_gain, bot_dark=bot_dark)
-    col = np.array(base_rgb, dtype=np.float32)[None, None, :] * mult
-    paint_layer(canvas, col, m)
+    if sep_px > 0:
+        k_rad = max(1, int(round(sep_px * K)))
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_rad * 2 + 1, k_rad * 2 + 1))
+        box = _mask_roi(m, pad=k_rad + 3)
+        if box is not None:
+            x0, y0, x1, y1 = box
+            dil = cv2.dilate(m[y0:y1, x0:x1], ker)
+            under = np.minimum(dil, sil[y0:y1, x0:x1])
+            if np.any(under):
+                a = (under.astype(np.float32) / 255.0)[:, :, None]
+                col = np.array(sep_rgb, dtype=np.float32)[None, None, :]
+                sub = canvas[y0:y1, x0:x1]
+                sub[:] = sub * (1.0 - a) + col * a
+
+    fill_flat(canvas, m, fill_rgb)
+
+    if shadow_facet_pts is not None:
+        sf_m = np.minimum(poly_mask(shadow_facet_pts), m)
+        fill_flat(canvas, sf_m, scale_rgb(fill_rgb, 0.84))
+
+    if light_strip_pts is not None:
+        ls_m = np.minimum(poly_mask(light_strip_pts), m)
+        fill_flat(canvas, ls_m, scale_rgb(fill_rgb, 1.13))
+
+    np.maximum(sil, m, out=sil)
     return m
 
 
-def apply_digital_camo(
+def apply_flat_camo(
     canvas: np.ndarray,
     target_mask: np.ndarray,
-    patches: list[tuple[tuple[float, float, float], float]],
-    cell_px: float = 22.0,
-    seed: int = 101,
-    y_top: float = 260.0,
-    y_bot: float = 720.0,
+    camo_defs: list[tuple[tuple[int, int, int], list[list[tuple[float, float]]]]],
 ):
-    """Bake crisp pixel/digital camo blocks into target_mask BEFORE final lighting."""
-    rng = np.random.default_rng(seed)
-    gw = int(math.ceil(OUT_SIZE / cell_px))
-    gh = int(math.ceil(OUT_SIZE / cell_px))
-    grid = np.zeros((gh, gw), dtype=np.int32)
-    for idx, (_col, density) in enumerate(patches, start=1):
-        n_blocks = int(gw * gh * density * 0.30)
-        for _ in range(n_blocks):
-            bx = int(rng.integers(0, gw))
-            by = int(rng.integers(0, gh))
-            bw = int(rng.choice([1, 2, 2]))
-            bh = int(rng.choice([1, 1, 2]))
-            grid[by : min(gh, by + bh), bx : min(gw, bx + bw)] = idx
-
-    grid_ss = cv2.resize(grid.astype(np.uint8), (SS, SS), interpolation=cv2.INTER_NEAREST)
-    mult = matte_cyl_y_mult(y_top, y_bot, top_gain=1.06, bot_dark=0.84)
-    for idx, (col_rgb, _density) in enumerate(patches, start=1):
-        pm = np.where((grid_ss == idx) & (target_mask > 0), target_mask, 0).astype(np.uint8)
-        if pm.any():
-            col = np.array(col_rgb, dtype=np.float32)[None, None, :] * mult
-            paint_layer(canvas, col, pm, opacity=0.92)
-
-
-def apply_micro_grain(canvas: np.ndarray, sil_mask: np.ndarray, strength: float = 2.4, seed: int = 42):
-    """Very subtle matte powder-coat grain (deterministic)."""
-    rng = np.random.default_rng(seed)
-    noise_low = rng.normal(0.0, strength, size=(OUT_SIZE, OUT_SIZE, 1)).astype(np.float32)
-    noise_ss = cv2.resize(noise_low, (SS, SS), interpolation=cv2.INTER_LINEAR)[:, :, None]
-    a = (sil_mask.astype(np.float32) / 255.0)[:, :, None]
-    canvas[:] = np.clip(canvas + noise_ss * a, 0.0, 255.0)
+    for col_rgb, poly_list in camo_defs:
+        acc = np.zeros((SS, SS), dtype=np.uint8)
+        for pts in poly_list:
+            np.maximum(acc, poly_mask(pts), out=acc)
+        pm = np.minimum(acc, target_mask)
+        fill_flat(canvas, pm, col_rgb, opacity=0.95)
 
 
 def apply_dms_outlines_and_downsample(
     canvas: np.ndarray,
     sil_mask: np.ndarray,
-    outer_stroke_px: float = 7.6,
-    inner_stroke_px: float = 3.8,
-) -> Image.Image:
-    """Apply clean DMS black outer silhouette outline & thinner inner-cutout outline,
-    then downsample 4x SSAA -> 1024x1024 with strict RimWorld black-matted AA."""
+    out_px_list: tuple[int, ...] = (OUT_SIZE,),
+    outer_stroke_px: float = 8.6,
+    inner_stroke_px: float = 4.2,
+) -> list[Image.Image]:
     solid = sil_mask >= 128
 
     bg_u8 = (~solid).astype(np.uint8)
@@ -287,31 +255,29 @@ def apply_dms_outlines_and_downsample(
     alpha_f = np.zeros((SS, SS), dtype=np.float32)
     alpha_f[solid] = 1.0
 
-    ext_band = ext_bg & (dist_from_solid <= r_out + 1.5)
-    alpha_ext = np.clip((r_out + 0.75 - dist_from_solid) / 1.5, 0.0, 1.0)
+    ext_band = ext_bg & (dist_from_solid <= r_out + 1.2)
+    alpha_ext = np.clip((r_out + 0.6 - dist_from_solid) / 1.2, 0.0, 1.0)
     alpha_f = np.where(ext_band, np.maximum(alpha_f, alpha_ext), alpha_f)
 
     if holes_bg.any():
-        hole_band = holes_bg & (dist_from_solid <= r_in + 1.5)
-        alpha_in = np.clip((r_in + 0.75 - dist_from_solid) / 1.5, 0.0, 1.0)
+        hole_band = holes_bg & (dist_from_solid <= r_in + 1.2)
+        alpha_in = np.clip((r_in + 0.6 - dist_from_solid) / 1.2, 0.0, 1.0)
         alpha_f = np.where(hole_band, np.maximum(alpha_f, alpha_in), alpha_f)
 
-    sil_a = sil_mask.astype(np.float32) / 255.0
+    sil_a = (sil_mask >= 128).astype(np.float32)
     rgb_final = canvas * sil_a[:, :, None]
 
     rgb_ss = np.clip(np.round(rgb_final), 0, 255).astype(np.uint8)
     a_ss = np.clip(np.round(alpha_f * 255.0), 0, 255).astype(np.uint8)
+    pil_rgb_ss = Image.fromarray(rgb_ss, mode="RGB")
 
-    out_rgb = np.array(
-        Image.fromarray(rgb_ss, mode="RGB").resize(
-            (OUT_SIZE, OUT_SIZE), Image.Resampling.LANCZOS
-        ),
-        dtype=np.uint8,
-    )
-    out_a = cv2.resize(a_ss, (OUT_SIZE, OUT_SIZE), interpolation=cv2.INTER_AREA)
-
-    out_rgb[out_a < 255] = 0
-    return Image.fromarray(np.dstack([out_rgb, out_a]), mode="RGBA")
+    results: list[Image.Image] = []
+    for out_px in out_px_list:
+        out_rgb = np.array(pil_rgb_ss.resize((out_px, out_px), Image.Resampling.BILINEAR), dtype=np.uint8)
+        out_a = cv2.resize(a_ss, (out_px, out_px), interpolation=cv2.INTER_AREA)
+        out_rgb[out_a < 255] = 0
+        results.append(Image.fromarray(np.dstack([out_rgb, out_a]), mode="RGBA"))
+    return results
 
 
 def inspect_sprite(im: Image.Image) -> dict:
@@ -323,20 +289,18 @@ def inspect_sprite(im: Image.Image) -> dict:
     semi_px = int(((a > 0) & (a < 255)).sum())
     ys, xs = np.where(a > 0)
     bbox = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
-    cc_any, _ = cv2.connectedComponents((a > 0).astype(np.uint8))
-    cc_solid, _ = cv2.connectedComponents((a >= 128).astype(np.uint8))
-    bg_cc, _ = cv2.connectedComponents((a == 0).astype(np.uint8))
+    dy_diff = np.abs(rgb[1:, :, :].astype(int) - rgb[:-1, :, :].astype(int)).max(axis=2)
+    in_solid = (a[1:, :] == 255) & (a[:-1, :] == 255) & (rgb[1:, :, :].max(axis=2) > 30) & (rgb[:-1, :, :].max(axis=2) > 30)
+    flat_ratio = round(float((dy_diff[in_solid] <= 1).mean()), 3) if np.any(in_solid) else 0.0
     mask_int = (a == 255) & (rgb.max(axis=2) >= 25)
     return {
         "size": list(im.size),
         "bbox": bbox,
         "bbox_wh": [bbox[2] - bbox[0] + 1, bbox[3] - bbox[1] + 1],
+        "flat_fill_ratio": flat_ratio,
         "trans_rgb_nonzero": trans_nz,
         "semi_nonblack": semi_nz,
         "semi_px": semi_px,
-        "cc_alpha_gt_0": int(cc_any - 1),
-        "cc_alpha_ge_128": int(cc_solid - 1),
-        "transparent_regions": int(bg_cc - 1),
         "rgb_p10": np.percentile(rgb[mask_int], 10, axis=0).astype(int).tolist(),
         "rgb_p50": np.percentile(rgb[mask_int], 50, axis=0).astype(int).tolist(),
         "rgb_p90": np.percentile(rgb[mask_int], 90, axis=0).astype(int).tolist(),
@@ -344,87 +308,118 @@ def inspect_sprite(im: Image.Image) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Color Palettes
+# Palettes: Pure Neutral Gunmetal + Yangtze Tortoise Matched Liveries
 # ---------------------------------------------------------------------------
 
 
 def get_palette(scheme: str) -> dict:
-    if scheme in ("desert_show", "desert_camo"):
-        return {
-            "armor": (182, 172, 145),
-            "armor_light": (196, 187, 160),
-            "armor_dark": (146, 138, 114),
-            "radome": (200, 192, 168),
-            "radome_frame": (162, 154, 130),
-            "truss": (188, 179, 152),
-            "chute": (172, 162, 134),
-            "chute_dark": (114, 106, 84),
-            "barrel": (70, 74, 78),
-            "barrel_hi": (92, 96, 100),
-            "barrel_dark": (50, 53, 57),
-            "cavity": (26, 28, 30),
-            "lens_outer": (42, 46, 50),
-            "lens_glass": (34, 52, 62),
-            "lens_inner": (52, 78, 90),
-            "laser_win": (62, 112, 76),
-            "stencil": (116, 108, 86),
-            "camo": [
-                ((88, 110, 64), 0.24),
-                ((144, 134, 104), 0.20),
-                ((198, 190, 166), 0.14),
-            ],
-        }
     if scheme == "dms_black_iron":
         return {
-            "armor": (88, 91, 93),
-            "armor_light": (106, 109, 111),
-            "armor_dark": (66, 68, 70),
-            "radome": (128, 130, 132),
-            "radome_frame": (82, 84, 86),
-            "truss": (106, 109, 112),
-            "chute": (118, 108, 84),
-            "chute_dark": (74, 68, 54),
-            "barrel": (66, 69, 72),
-            "barrel_hi": (88, 91, 94),
-            "barrel_dark": (46, 48, 51),
-            "cavity": (24, 26, 28),
-            "lens_outer": (44, 46, 48),
-            "lens_glass": (34, 54, 66),
-            "lens_inner": (56, 84, 98),
-            "laser_win": (66, 116, 82),
-            "stencil": (132, 134, 130),
+            "sep": (20, 20, 20),
+            "base_dark": (68, 68, 68),
+            "base_mid": (84, 84, 84),
+            "plate_mid": (100, 100, 100),
+            "plate_light": (118, 118, 118),
+            "radome": (136, 136, 136),
+            "radome_grid": (104, 104, 104),
+            "seam": (54, 54, 54),
+            "gun_dark": (36, 36, 36),
+            "gun_mid": (52, 52, 52),
+            "gun_hi": (76, 76, 76),
+            "cavity": (22, 22, 22),
+            "aperture": (34, 34, 34),
+            "chute": (80, 80, 80),
+            "brass": (146, 118, 56),
+            "accent": (178, 62, 54),   # Subtle Red-Banner Guard crimson mark!
+            "coil_accent": (176, 134, 56),
             "camo": [],
         }
     if scheme == "military_olive":
         return {
-            "armor": (98, 108, 84),
-            "armor_light": (114, 124, 98),
-            "armor_dark": (74, 82, 64),
-            "radome": (120, 128, 104),
-            "radome_frame": (84, 92, 72),
-            "truss": (108, 118, 94),
-            "chute": (110, 106, 84),
-            "chute_dark": (70, 68, 54),
-            "barrel": (64, 67, 70),
-            "barrel_hi": (86, 89, 92),
-            "barrel_dark": (46, 48, 51),
-            "cavity": (24, 26, 28),
-            "lens_outer": (42, 46, 44),
-            "lens_glass": (32, 50, 58),
-            "lens_inner": (50, 76, 86),
-            "laser_win": (68, 118, 76),
-            "stencil": (146, 148, 124),
+            "sep": (20, 22, 18),
+            "base_dark": hex_rgb("#464F38"),
+            "base_mid": hex_rgb("#5A6547"),
+            "plate_mid": hex_rgb("#737E58"),
+            "plate_light": hex_rgb("#8B966C"),
+            "radome": hex_rgb("#A3AC8A"),
+            "radome_grid": hex_rgb("#767F60"),
+            "seam": hex_rgb("#3A422E"),
+            "gun_dark": (36, 38, 36),
+            "gun_mid": (52, 55, 52),
+            "gun_hi": (74, 78, 74),
+            "cavity": (22, 24, 22),
+            "aperture": (34, 36, 34),
+            "chute": (76, 80, 68),
+            "brass": (146, 118, 56),
+            "accent": hex_rgb("#C9BE96"),
+            "coil_accent": hex_rgb("#C9BE96"),
             "camo": [
-                ((76, 86, 66), 0.26),
-                ((118, 124, 98), 0.20),
-                ((88, 86, 72), 0.14),
+                (hex_rgb("#495437"), [
+                    [(325, 340), (455, 340), (430, 465), (315, 450)],
+                    [(495, 550), (615, 550), (635, 655), (515, 655)],
+                ]),
+                (hex_rgb("#9A946C"), [
+                    [(450, 350), (575, 365), (550, 460), (435, 450)],
+                    [(390, 565), (485, 565), (465, 655), (375, 645)],
+                ]),
             ],
+        }
+    if scheme in ("desert_camo", "desert_show"):
+        return {
+            "sep": (24, 21, 18),
+            "base_dark": hex_rgb("#857055"),
+            "base_mid": hex_rgb("#9E8769"),
+            "plate_mid": hex_rgb("#C2B094"),
+            "plate_light": hex_rgb("#D5C5AA"),
+            "radome": hex_rgb("#E3D7C3"),
+            "radome_grid": hex_rgb("#B3A288"),
+            "seam": hex_rgb("#6B5842"),
+            "gun_dark": (38, 38, 38),
+            "gun_mid": (54, 54, 54),
+            "gun_hi": (76, 76, 76),
+            "cavity": (24, 23, 22),
+            "aperture": (36, 35, 34),
+            "chute": (96, 88, 76),
+            "brass": (146, 118, 56),
+            "accent": hex_rgb("#614F3D"),
+            "coil_accent": hex_rgb("#8C6C49"),
+            "camo": [
+                (hex_rgb("#8C6C49"), [
+                    [(325, 340), (455, 340), (430, 465), (315, 450)],
+                    [(500, 550), (615, 550), (635, 655), (520, 655)],
+                ]),
+                (hex_rgb("#6D7D57"), [
+                    [(450, 350), (575, 365), (550, 460), (435, 450)],
+                    [(390, 565), (485, 565), (465, 655), (375, 645)],
+                ]),
+            ],
+        }
+    if scheme == "red_white_mecha":
+        return {
+            "sep": (22, 22, 24),
+            "base_dark": hex_rgb("#8A2623"),
+            "base_mid": hex_rgb("#B23531"),
+            "plate_mid": hex_rgb("#CFD5DC"),
+            "plate_light": hex_rgb("#E3E7EC"),
+            "radome": hex_rgb("#F0F2F5"),
+            "radome_grid": hex_rgb("#B4BCC6"),
+            "seam": hex_rgb("#8E96A0"),
+            "gun_dark": (36, 38, 40),
+            "gun_mid": (52, 55, 58),
+            "gun_hi": (78, 82, 86),
+            "cavity": (20, 22, 24),
+            "aperture": (34, 38, 40),
+            "chute": (88, 92, 96),
+            "brass": (148, 120, 58),
+            "accent": hex_rgb("#B23531"),
+            "coil_accent": hex_rgb("#D99B38"),
+            "camo": [],
         }
     raise ValueError(f"Unknown scheme: {scheme}")
 
 
 # ---------------------------------------------------------------------------
-# WEAPON 1: 14.5mm 3-Barrel Rotary Anti-Drone CIWS (三管近防版)
+# WEAPON 1: 14.5mm 3-Barrel Rotary CIWS (Truncated-Pyramid Frustum X-Truss)
 # ---------------------------------------------------------------------------
 
 
@@ -432,542 +427,532 @@ def build_tri_barrel_ciws(scheme: str) -> Image.Image:
     pal = get_palette(scheme)
     canvas = np.zeros((SS, SS, 3), dtype=np.float32)
     sil = np.zeros((SS, SS), dtype=np.uint8)
-
-    def add_sil(m: np.ndarray):
-        np.maximum(sil, m, out=sil)
-
     y_mid = 540.0
 
-    # --- 1. Rear-Upper Tilted Compact Flat-Panel AESA Radar (Tighter, sleeker AESA profile!) ---
-    arm_pts = [
-        (178, 496),
-        (232, 496),
-        (246, 446),
-        (200, 434),
-        (166, 468),
-    ]
-    m_arm = paint_shaded_poly(canvas, arm_pts, pal["armor_dark"], 430, 502, 1.06, 0.80)
-    add_sil(m_arm)
-    m_hinge = circle_mask(204, 464, 13)
-    paint_shaded_poly(canvas, [], pal["armor"], 448, 480, 1.08, 0.82, mask_override=m_hinge)
-    modulate_layer(canvas, 0.78, circle_mask(204, 464, 6))
+    rcx, rcy, ang = 192.0, 392.0, 34.0
+    arm_pts = [(182, 496), (236, 496), (248, 446), (204, 434), (172, 468)]
+    paint_dms_part(canvas, sil, arm_pts, pal["base_dark"], pal["sep"], sep_px=0)
 
-    # Sleeker flat-panel AESA slab tilted ~34 deg backward (facing up-right)
-    rcx, rcy = 186.0, 386.0
-    ang = 34.0
-    r_back = rot_pts(chamfer_rect_pts(rcx - 66, rcy - 34, rcx + 58, rcy + 44, 7), rcx, rcy, ang)
-    m_rback = paint_shaded_poly(canvas, r_back, pal["radome_frame"], 305, 455, 1.06, 0.78)
-    add_sil(m_rback)
+    r_back = rot_pts(chamfer_rect_pts(rcx - 62, rcy - 32, rcx + 54, rcy + 40, 6), rcx, rcy, ang)
+    paint_dms_part(canvas, sil, r_back, pal["base_mid"], pal["sep"], sep_px=3.0)
+    r_face = rot_pts(chamfer_rect_pts(rcx - 70, rcy - 62, rcx + 70, rcy - 18, 5), rcx, rcy, ang)
+    m_rf = paint_dms_part(canvas, sil, r_face, pal["radome"], pal["sep"], sep_px=2.8)
+    stroke_line(canvas, rot_pts(rect_pts(rcx - 58, rcy - 54, rcx + 58, rcy - 26), rcx, rcy, ang), pal["radome_grid"], 2.2, closed=True, clip_mask=m_rf)
 
-    # Prominent bright flat-panel AESA radome face
-    r_face = rot_pts(chamfer_rect_pts(rcx - 74, rcy - 66, rcx + 74, rcy - 18, 6), rcx, rcy, ang)
-    m_rface = paint_shaded_poly(canvas, r_face, pal["radome"], 290, 425, 1.08, 0.86)
-    add_sil(m_rface)
-
-    r_bezel = rot_pts(rect_pts(rcx - 64, rcy - 58, rcx + 64, rcy - 26), rcx, rcy, ang)
-    modulate_stroke(canvas, r_bezel, 0.82, 2.2, closed=True, clip_mask=m_rface)
-    for lx in range(-42, 36, 12):
-        lp = rot_pts([(rcx + lx, rcy - 4), (rcx + lx, rcy + 26)], rcx, rcy, ang)
-        modulate_stroke(canvas, lp, 0.74, 2.8, closed=False, clip_mask=m_rback)
-
-    # --- 2. Arched Exposed Metallic Ammo-Feed Chute (with crisp ribbed link teeth!) ---
-    chute_center = []
-    n_seg = 16
-    for i in range(n_seg + 1):
-        t = i / n_seg
-        px = 294.0 + t * 220.0
-        py = 486.0 - math.sin(t * math.pi) * 102.0 - t * 6.0
-        chute_center.append((px, py))
-
-    chute_half_w = 24.0
-    upper_edge, lower_edge = [], []
-    normals = []
+    chute_center = [(298.0 + (i / 16.0) * 208.0, 488.0 - math.sin((i / 16.0) * math.pi) * 92.0 - (i / 16.0) * 4.0) for i in range(17)]
+    hw = 21.0
+    u_edge, l_edge = [], []
     for i, (px, py) in enumerate(chute_center):
-        if i == 0:
-            dx, dy = chute_center[1][0] - px, chute_center[1][1] - py
-        elif i == len(chute_center) - 1:
-            dx, dy = px - chute_center[i - 1][0], py - chute_center[i - 1][1]
-        else:
-            dx, dy = chute_center[i + 1][0] - chute_center[i - 1][0], chute_center[i + 1][1] - chute_center[i - 1][1]
+        p0, p1 = chute_center[max(0, i - 1)], chute_center[min(16, i + 1)]
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         ln = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / ln, dx / ln
-        normals.append((nx, ny))
-        upper_edge.append((px + nx * chute_half_w, py + ny * chute_half_w))
-        lower_edge.append((px - nx * chute_half_w, py - ny * chute_half_w))
+        u_edge.append((px + nx * hw, py + ny * hw))
+        l_edge.append((px - nx * hw, py - ny * hw))
+    m_chute = paint_dms_part(canvas, sil, u_edge + list(reversed(l_edge)), pal["chute"], pal["sep"], sep_px=3.0)
+    for i in range(1, 16):
+        u0, l0 = u_edge[i], l_edge[i]
+        stroke_line(canvas, [(u0[0] * 0.85 + l0[0] * 0.15, u0[1] * 0.85 + l0[1] * 0.15), (u0[0] * 0.15 + l0[0] * 0.85, u0[1] * 0.15 + l0[1] * 0.85)], pal["cavity"], 3.8, clip_mask=m_chute)
+        stroke_line(canvas, [(u0[0] * 0.62 + l0[0] * 0.38, u0[1] * 0.62 + l0[1] * 0.38), (u0[0] * 0.38 + l0[0] * 0.62, u0[1] * 0.38 + l0[1] * 0.62)], pal["brass"], 4.2, clip_mask=m_chute)
 
-    chute_poly = upper_edge + list(reversed(lower_edge))
-    m_chute = paint_shaded_poly(canvas, chute_poly, pal["chute"], 355, 505, 1.08, 0.80)
-    add_sil(m_chute)
+    base_pts = [(216, 616), (488, 616), (506, 640), (494, 676), (232, 676), (208, 648)]
+    paint_dms_part(canvas, sil, base_pts, pal["base_dark"], pal["sep"], sep_px=3.0)
+    paint_dms_part(canvas, sil, chamfer_rect_pts(166, 510, 206, 594, 6), pal["base_mid"], pal["sep"], sep_px=3.0)
 
-    # Subtle articulated outer rib notches & crisp dark link grooves
-    for i in range(1, n_seg):
-        u0, l0 = upper_edge[i], lower_edge[i]
-        p_top = (u0[0] * 0.88 + l0[0] * 0.12, u0[1] * 0.88 + l0[1] * 0.12)
-        p_bot = (u0[0] * 0.12 + l0[0] * 0.88, u0[1] * 0.12 + l0[1] * 0.88)
-        modulate_stroke(canvas, [p_top, p_bot], 0.62, 4.0, closed=False, clip_mask=m_chute)
-        p_mid_a = (u0[0] * 0.58 + l0[0] * 0.42, u0[1] * 0.58 + l0[1] * 0.42)
-        p_mid_b = (u0[0] * 0.42 + l0[0] * 0.58, u0[1] * 0.42 + l0[1] * 0.58)
-        stroke_poly(canvas, [p_mid_a, p_mid_b], pal["chute_dark"], 5.8, closed=False, clip_mask=m_chute, opacity=0.80)
-
-    modulate_stroke(canvas, chute_center, 0.78, 2.8, closed=False, clip_mask=m_chute)
-
-    # --- 3. Main Breech / Electric Drive Receiver & Lower Turret Cradle ---
-    base_pts = [
-        (215, 622),
-        (492, 622),
-        (510, 646),
-        (498, 686),
-        (232, 686),
-        (206, 654),
-    ]
-    m_base = paint_shaded_poly(canvas, base_pts, pal["armor_dark"], 618, 690, 1.04, 0.76)
-    add_sil(m_base)
-
-    recv_pts = [
-        (198, 494),
-        (308, 476),
-        (498, 476),
-        (536, 496),
-        (536, 594),
-        (498, 624),
-        (218, 624),
-        (188, 590),
-        (188, 520),
-    ]
-    m_recv = paint_shaded_poly(canvas, recv_pts, pal["armor"], 472, 628, 1.08, 0.79)
-    add_sil(m_recv)
-
-    recv_top = [(310, 478), (496, 478), (528, 498), (304, 502)]
-    paint_shaded_poly(canvas, recv_top, pal["armor_light"], 476, 504, 1.04, 0.94)
-
-    motor_pts = chamfer_rect_pts(166, 508, 208, 598, 8)
-    m_motor = paint_shaded_poly(canvas, motor_pts, pal["armor_dark"], 506, 600, 1.06, 0.78)
-    add_sil(m_motor)
-
-    # Apply Military Olive camo to receiver/base/radar BEFORE drawing EO turret so EO stays razor-clean!
-    if scheme == "military_olive" and pal["camo"]:
-        camo_target = np.maximum(np.maximum(m_recv, m_rback), m_base)
-        apply_digital_camo(canvas, camo_target, pal["camo"], cell_px=22.0, seed=303, y_top=290, y_bot=690)
-        chev = [(392, 524), (414, 524), (428, 542), (414, 560), (392, 560), (406, 542)]
-        paint_layer(canvas, pal["stencil"], poly_mask(chev), opacity=0.44)
-        chev2 = [(434, 524), (452, 524), (466, 542), (452, 560), (434, 560), (448, 542)]
-        paint_layer(canvas, pal["stencil"], poly_mask(chev2), opacity=0.44)
-
-    # Clean DMS grey-value panel seams on receiver & base
-    modulate_stroke(canvas, [(368, 482), (368, 618)], 0.80, 2.8, closed=False, clip_mask=m_recv)
-    modulate_stroke(canvas, [(484, 482), (484, 618)], 0.80, 2.8, closed=False, clip_mask=m_recv)
-    modulate_stroke(canvas, [(372, 578), (480, 578)], 0.80, 2.4, closed=False, clip_mask=m_recv)
-    for vx in [276, 336, 412]:
-        modulate_layer(canvas, 0.78, poly_mask(rect_pts(vx, 646, vx + 38, 660)))
-
-    # --- 4. Exposed 3-Barrel Rotary Cluster ---
-    truss_x0, truss_x1 = 516.0, 748.0
-    truss_y0, truss_y1 = y_mid - 44.0, y_mid + 44.0
-    m_truss_cav = paint_shaded_poly(
-        canvas,
-        rect_pts(truss_x0, truss_y0 + 6, truss_x1, truss_y1 - 6),
-        pal["cavity"],
-        truss_y0,
-        truss_y1,
-        1.04,
-        0.86,
+    recv_pts = [(198, 496), (308, 478), (498, 478), (528, 488), (528, 592), (498, 618), (218, 618), (190, 588), (190, 518)]
+    m_recv = paint_dms_part(
+        canvas, sil, recv_pts, pal["plate_mid"], pal["sep"], sep_px=3.4,
+        light_strip_pts=[(308, 478), (498, 478), (524, 492), (302, 498)],
+        shadow_facet_pts=[(190, 578), (528, 578), (528, 618), (190, 618)],
     )
-    add_sil(m_truss_cav)
+    if pal["camo"]:
+        apply_flat_camo(canvas, m_recv, pal["camo"])
+    stroke_line(canvas, [(368, 480), (368, 616)], pal["seam"], 2.8, clip_mask=m_recv)
+    stroke_line(canvas, [(480, 480), (480, 616)], pal["seam"], 2.8, clip_mask=m_recv)
 
-    barrel_ys = [y_mid - 16.5, y_mid, y_mid + 16.5]
-    barrel_r = 6.3
-    for by in barrel_ys:
-        bp = rect_pts(518, by - barrel_r, 972, by + barrel_r)
-        mb = paint_shaded_poly(canvas, bp, pal["barrel"], by - barrel_r, by + barrel_r, 1.20, 0.74)
-        add_sil(mb)
-        hl = rect_pts(522, by - barrel_r + 1.5, 968, by - 1.0)
-        paint_layer(canvas, pal["barrel_hi"], poly_mask(hl), opacity=0.42)
+    tx0, tx1 = 520.0, 756.0
+    h_rear, h_front = 52.0, 27.0
 
-    for gy in [y_mid - 8.2, y_mid + 8.2]:
-        stroke_poly(canvas, [(748, gy), (966, gy)], pal["cavity"], 3.8, closed=False)
+    def f_hh(x: float) -> float:
+        t = max(0.0, min(1.0, (x - tx0) / (tx1 - tx0)))
+        return h_rear + (h_front - h_rear) * t
 
-    clamp1 = chamfer_rect_pts(838, y_mid - 25, 860, y_mid + 25, 3)
-    m_c1 = paint_shaded_poly(canvas, clamp1, pal["barrel_hi"], y_mid - 25, y_mid + 25, 1.10, 0.74)
-    add_sil(m_c1)
-    modulate_stroke(canvas, [(849, y_mid - 23), (849, y_mid + 23)], 0.76, 2.2, closed=False, clip_mask=m_c1)
+    frustum_cav = [(tx0, y_mid - h_rear + 6), (tx1, y_mid - h_front + 4), (tx1, y_mid + h_front - 4), (tx0, y_mid + h_rear - 6)]
+    fill_flat(canvas, poly_mask(frustum_cav), pal["cavity"])
+    np.maximum(sil, poly_mask(frustum_cav), out=sil)
 
-    mclamp = chamfer_rect_pts(926, y_mid - 27, 962, y_mid + 27, 4)
-    m_mc = paint_shaded_poly(canvas, mclamp, pal["barrel_hi"], y_mid - 27, y_mid + 27, 1.12, 0.74)
-    add_sil(m_mc)
-    modulate_stroke(canvas, [(940, y_mid - 25), (940, y_mid + 25)], 0.72, 3.0, closed=False, clip_mask=m_mc)
-    modulate_stroke(canvas, [(952, y_mid - 25), (952, y_mid + 25)], 0.76, 2.2, closed=False, clip_mask=m_mc)
-    for by in barrel_ys:
-        tip = chamfer_rect_pts(960, by - 6.8, 978, by + 6.8, 2)
-        mt = paint_shaded_poly(canvas, tip, pal["barrel"], by - 7, by + 7, 1.12, 0.74)
-        add_sil(mt)
-        paint_layer(canvas, pal["cavity"], poly_mask(rect_pts(966, by - 2.6, 974, by + 2.6)))
+    brl_r = 5.2
+    for off in (-14.5, 0.0, +14.5):
+        by0, by1 = y_mid + off * 1.10, y_mid + off * 0.94
+        bp = [(518, by0 - brl_r), (982, by1 - brl_r), (982, by1 + brl_r), (518, by0 + brl_r)]
+        m_b = poly_mask(bp)
+        fill_flat(canvas, m_b, pal["gun_dark"])
+        hl = [(520, by0 - brl_r), (980, by1 - brl_r), (980, by1 - 1.5), (520, by0 - 1.5)]
+        fill_flat(canvas, np.minimum(poly_mask(hl), m_b), pal["gun_mid"])
+        np.maximum(sil, m_b, out=sil)
 
-    # --- 5. Open-Lattice Diamond/X-Truss Cylindrical Shroud ---
-    rear_collar = chamfer_rect_pts(504, truss_y0 - 4, 534, truss_y1 + 4, 5)
-    m_rc = paint_shaded_poly(canvas, rear_collar, pal["truss"], truss_y0 - 4, truss_y1 + 4, 1.08, 0.78)
-    add_sil(m_rc)
-    modulate_stroke(canvas, [(519, truss_y0 - 2), (519, truss_y1 + 2)], 0.80, 2.4, closed=False, clip_mask=m_rc)
+    for gy in (y_mid - 7.0, y_mid + 7.0):
+        stroke_line(canvas, [(756, gy), (976, gy)], pal["cavity"], 3.2)
 
-    front_collar = chamfer_rect_pts(732, truss_y0 - 2, 756, truss_y1 + 2, 4)
-    m_fc = paint_shaded_poly(canvas, front_collar, pal["truss"], truss_y0 - 2, truss_y1 + 2, 1.10, 0.78)
-    add_sil(m_fc)
-    modulate_stroke(canvas, [(744, truss_y0), (744, truss_y1)], 0.78, 2.5, closed=False, clip_mask=m_fc)
+    paint_dms_part(canvas, sil, chamfer_rect_pts(852, y_mid - 22, 870, y_mid + 22, 2), pal["gun_hi"], pal["sep"], sep_px=2.4)
+    m_mc = paint_dms_part(canvas, sil, chamfer_rect_pts(936, y_mid - 24, 968, y_mid + 24, 3), pal["gun_hi"], pal["sep"], sep_px=2.4)
+    stroke_line(canvas, [(952, y_mid - 22), (952, y_mid + 22)], pal["cavity"], 2.6, clip_mask=m_mc)
+    for off in (-14.5, 0.0, +14.5):
+        by = y_mid + off * 0.94
+        paint_dms_part(canvas, sil, rect_pts(968, by - 5.6, 986, by + 5.6), pal["gun_dark"], pal["sep"], sep_px=1.6)
 
-    top_rail = rect_pts(530, truss_y0, 736, truss_y0 + 11)
-    bot_rail = rect_pts(530, truss_y1 - 11, 736, truss_y1)
-    add_sil(paint_shaded_poly(canvas, top_rail, pal["armor_light"], truss_y0, truss_y0 + 14, 1.05, 0.90))
-    add_sil(paint_shaded_poly(canvas, bot_rail, pal["armor_dark"], truss_y1 - 14, truss_y1, 1.02, 0.80))
-
-    bay_edges = [534.0, 600.0, 666.0, 732.0]
-    truss_mask = np.zeros((SS, SS), dtype=np.uint8)
+    rail_w = 9.5
+    top_rail = [(tx0 + 4, y_mid - h_rear), (tx1 - 2, y_mid - h_front), (tx1 - 2, y_mid - h_front + rail_w), (tx0 + 4, y_mid - h_rear + rail_w + 1.0)]
+    bot_rail = [(tx0 + 4, y_mid + h_rear - rail_w - 1.0), (tx1 - 2, y_mid + h_front - rail_w), (tx1 - 2, y_mid + h_front), (tx0 + 4, y_mid + h_rear)]
+    bay_xs = [532.0, 603.0, 674.0, 745.0]
+    tm = np.zeros((SS, SS), dtype=np.uint8)
     for i in range(3):
-        bx0, bx1 = bay_edges[i], bay_edges[i + 1]
+        bx0, bx1 = bay_xs[i], bay_xs[i + 1]
+        h0, h1 = f_hh(bx0) - 5.0, f_hh(bx1) - 5.0
         if i > 0:
-            cv2.polylines(
-                truss_mask,
-                [_S([(bx0, truss_y0 + 6), (bx0, truss_y1 - 6)])],
-                False,
-                255,
-                max(1, int(round(8.5 * K))),
-                cv2.LINE_AA,
-                shift=4,
-            )
-        cv2.polylines(
-            truss_mask,
-            [_S([(bx0 + 2, truss_y0 + 7), (bx1 - 2, truss_y1 - 7)])],
-            False,
-            255,
-            max(1, int(round(9.5 * K))),
-            cv2.LINE_AA,
-            shift=4,
-        )
-        cv2.polylines(
-            truss_mask,
-            [_S([(bx0 + 2, truss_y1 - 7), (bx1 - 2, truss_y0 + 7)])],
-            False,
-            255,
-            max(1, int(round(9.5 * K))),
-            cv2.LINE_AA,
-            shift=4,
-        )
-    paint_shaded_poly(canvas, [], pal["truss"], truss_y0, truss_y1, 1.10, 0.78, mask_override=truss_mask)
-    add_sil(truss_mask)
+            cv2.polylines(tm, [_S([(bx0, y_mid - h0), (bx0, y_mid + h0)])], False, 255, max(1, int(round(7.5 * K))), cv2.LINE_AA, shift=4)
+        cv2.polylines(tm, [_S([(bx0 + 2, y_mid - h0 + 1), (bx1 - 2, y_mid + h1 - 1)])], False, 255, max(1, int(round(8.2 * K))), cv2.LINE_AA, shift=4)
+        cv2.polylines(tm, [_S([(bx0 + 2, y_mid + h0 - 1), (bx1 - 2, y_mid - h1 + 1)])], False, 255, max(1, int(round(8.2 * K))), cv2.LINE_AA, shift=4)
 
-    # --- 6. Left-Side Dual-Lens EO/IR Tracking Turret (Drawn AFTER camo so lenses & housing stay crisp!) ---
-    yoke_pts = chamfer_rect_pts(204, 526, 356, 634, 10)
-    m_yoke = paint_shaded_poly(canvas, yoke_pts, pal["armor_dark"], 526, 636, 1.04, 0.76)
-    add_sil(m_yoke)
+    paint_dms_part(canvas, sil, [], pal["plate_mid"], pal["sep"], sep_px=2.4, mask_override=tm)
+    paint_dms_part(canvas, sil, top_rail, pal["plate_light"], pal["sep"], sep_px=2.2)
+    paint_dms_part(canvas, sil, bot_rail, pal["base_mid"], pal["sep"], sep_px=2.2)
+    paint_dms_part(canvas, sil, chamfer_rect_pts(504, y_mid - h_rear - 3, 530, y_mid + h_rear + 3, 4), pal["plate_light"], pal["sep"], sep_px=2.6)
+    paint_dms_part(canvas, sil, chamfer_rect_pts(744, y_mid - h_front - 2, 764, y_mid + h_front + 2, 3), pal["plate_light"], pal["sep"], sep_px=2.4)
 
-    eo_pts = chamfer_rect_pts(218, 514, 344, 616, 10)
-    m_eo = paint_shaded_poly(canvas, eo_pts, pal["armor_light"], 514, 618, 1.08, 0.80)
-    add_sil(m_eo)
-    modulate_stroke(canvas, chamfer_rect_pts(222, 518, 340, 612, 8), 0.84, 2.2, closed=True, clip_mask=m_eo)
+    paint_dms_part(canvas, sil, chamfer_rect_pts(208, 524, 352, 626, 8), pal["base_dark"], pal["sep"], sep_px=3.2)
+    m_eo = paint_dms_part(canvas, sil, chamfer_rect_pts(220, 514, 342, 612, 8), pal["radome"], pal["sep"], sep_px=3.0)
+    fill_flat(canvas, circle_mask(266, 564, 32.0), pal["seam"])
+    fill_flat(canvas, circle_mask(266, 564, 24.0), pal["aperture"])
+    fill_flat(canvas, circle_mask(318, 546, 12.0), pal["aperture"])
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(311, 570, 325, 592)), m_eo), pal["aperture"])
 
-    lcx, lcy = 266.0, 566.0
-    m_lring = circle_mask(lcx, lcy, 38.0)
-    paint_shaded_poly(canvas, [], pal["lens_outer"], lcy - 38, lcy + 38, 1.12, 0.74, mask_override=m_lring)
-    m_lglass = circle_mask(lcx, lcy, 30.0)
-    paint_shaded_poly(canvas, [], pal["lens_glass"], lcy - 30, lcy + 30, 1.15, 0.75, mask_override=m_lglass)
-    m_linner = circle_mask(lcx, lcy, 17.0)
-    paint_shaded_poly(canvas, [], pal["lens_inner"], lcy - 17, lcy + 17, 1.18, 0.80, mask_override=m_linner)
-    m_ref = circle_mask(lcx - 9, lcy - 9, 6.5)
-    paint_layer(canvas, (118, 148, 158), np.minimum(m_ref, m_lglass), opacity=0.45)
-
-    s_cx, s_cy = 320.0, 546.0
-    paint_shaded_poly(canvas, [], pal["lens_outer"], s_cy - 16, s_cy + 16, 1.10, 0.76, mask_override=circle_mask(s_cx, s_cy, 15.0))
-    paint_shaded_poly(canvas, [], pal["lens_glass"], s_cy - 11, s_cy + 11, 1.14, 0.78, mask_override=circle_mask(s_cx, s_cy, 10.5))
-
-    lw_pts = chamfer_rect_pts(312, 572, 330, 598, 3)
-    paint_shaded_poly(canvas, lw_pts, pal["lens_outer"], 572, 598, 1.06, 0.82)
-    paint_layer(canvas, pal["laser_win"], poly_mask(rect_pts(315, 575, 327, 595)))
-
-    apply_micro_grain(canvas, sil, strength=2.4, seed=1451)
-    return apply_dms_outlines_and_downsample(canvas, sil, outer_stroke_px=7.6, inner_stroke_px=3.8)
+    return apply_dms_outlines_and_downsample(canvas, sil, out_px_list=(OUT_SIZE,), outer_stroke_px=8.6, inner_stroke_px=4.2)[0]
 
 
 # ---------------------------------------------------------------------------
-# WEAPON 2: 14.5mm Single-Barrel Heavy Machine Gun RWS (单管版)
+# WEAPON 2: StarCCT Original "超轻型近防系统" (Zhuhai Airshow 14.5mm Anti-Drone RWS)
+#           - Faceted Stealth Octagonal Cradle (matching Yangtze Tortoise & Red Gun)
+#           - Flush Stealth Chamfered Programmable-Ammo Cassette on Port Side (-Y)
+#           - Compact Faceted Gimbaled EO/IR Sight Pod on Starboard Forward Cheek (+Y)
+#           - Signature Rear-Top Tilted Square Flat-Panel AESA Radar (Cross Microstrip!)
+#           - Tapered Frustum Root Rib + Slender 14.5mm KPV Perforated Barrel + Induction Coil
+#           - Pivot strictly at (512, 512), muzzle pointing +X right
 # ---------------------------------------------------------------------------
 
 
-def build_single_barrel_rws(scheme: str) -> Image.Image:
+def build_single_barrel_topdown_turret(scheme: str) -> tuple[Image.Image, Image.Image]:
     pal = get_palette(scheme)
     canvas = np.zeros((SS, SS, 3), dtype=np.float32)
     sil = np.zeros((SS, SS), dtype=np.uint8)
 
-    def add_sil(m: np.ndarray):
-        np.maximum(sil, m, out=sil)
+    cx, cy = 512.0, 512.0
 
-    y_mid = 520.0
-
-    # --- 1. Tightened, Hunkered-Down Polygonal RWS Turret Hull (y=574..678) ---
-    hull_pts = [
-        (124, 594),
-        (168, 574),
-        (466, 574),
-        (508, 600),
-        (508, 654),
-        (472, 680),
-        (164, 680),
-        (124, 654),
+    # --- 1. Stealth-Faceted Octagonal/12-Gon Slewing Cradle Base centered at (512, 512) ---
+    # Matches Yangtze Tortoise's 12-gon cupola ring (distinct from Kord's plain Soviet round disk!)
+    cradle_oct = [
+        (396, 442), (452, 396), (568, 396), (628, 448),
+        (628, 576), (568, 628), (452, 628), (396, 582),
     ]
-    m_hull = paint_shaded_poly(canvas, hull_pts, pal["armor"], 572, 682, 1.08, 0.77)
-    add_sil(m_hull)
+    m_cradle = paint_dms_part(
+        canvas, sil, cradle_oct, pal["base_mid"], pal["sep"], sep_px=0,
+        light_strip_pts=[(396, 442), (452, 396), (568, 396), (620, 442), (452, 422)],
+        shadow_facet_pts=[(452, 594), (628, 560), (628, 576), (568, 628), (452, 628), (396, 582)],
+    )
+    # Inner dark turret-ring recess & angular servo cheek bolsters
+    fill_flat(canvas, poly_mask(reg_ngon_pts(cx, cy, 86.0, 86.0, n=8, phase_deg=22.5)), pal["base_dark"])
+    stroke_line(canvas, [(452, 398), (452, 626)], pal["seam"], 2.4, clip_mask=m_cradle)
+    stroke_line(canvas, [(568, 398), (568, 626)], pal["seam"], 2.4, clip_mask=m_cradle)
 
-    ring_pts = chamfer_rect_pts(216, 678, 418, 706, 6)
-    m_ring = paint_shaded_poly(canvas, ring_pts, pal["armor_dark"], 676, 708, 1.04, 0.74)
-    add_sil(m_ring)
-
-    # --- 2. Central Cylindrical Pedestal Column ---
-    col_pts = chamfer_rect_pts(284, 434, 408, 580, 8)
-    m_col = paint_shaded_poly(canvas, col_pts, pal["armor_light"], 432, 582, 1.07, 0.80)
-    add_sil(m_col)
-
-    # --- 3. Top-Mounted Square Flat-Panel AESA Radar (y=282..424, compact & punchy!) ---
-    rneck = chamfer_rect_pts(298, 416, 394, 444, 4)
-    m_rneck = paint_shaded_poly(canvas, rneck, pal["armor_dark"], 414, 446, 1.04, 0.78)
-    add_sil(m_rneck)
-
-    rad_pts = chamfer_rect_pts(270, 282, 422, 424, 7)
-    m_rad = paint_shaded_poly(canvas, rad_pts, pal["radome"], 280, 426, 1.08, 0.84)
-    add_sil(m_rad)
-    rad_in = rect_pts(282, 294, 410, 412)
-    modulate_stroke(canvas, rad_in, 0.83, 2.4, closed=True, clip_mask=m_rad)
-
-    # --- 4. Rear-Left Rectangular Ammo Box & Feed Chute ---
-    boot_pts = [(256, 472), (298, 478), (298, 544), (256, 554)]
-    m_boot = paint_shaded_poly(canvas, boot_pts, pal["chute_dark"], 470, 556, 1.06, 0.78)
-    add_sil(m_boot)
-
-    ammo_pts = [
-        (76, 464),
-        (94, 446),
-        (256, 446),
-        (272, 462),
-        (272, 582),
-        (254, 594),
-        (90, 594),
-        (76, 576),
+    # --- 2. Port-Side (-Y, Upper) Stealth-Chamfered Enclosed Programmable-Ammo Cassette ---
+    # Flush, angular PLA Zhuhai RWS cassette tucked cleanly along port flank (x = 316..556, y = 338..466)
+    ammo_cassette = [
+        (316, 376),
+        (348, 342),
+        (518, 342),
+        (566, 384),
+        (566, 462),
+        (328, 462),
+        (316, 444),
     ]
-    m_ammo = paint_shaded_poly(canvas, ammo_pts, pal["armor"], 444, 596, 1.08, 0.78)
-    add_sil(m_ammo)
-
-    # --- 5. Scheme-Specific Same-Layer Pixel Camo (Applied BEFORE EO pod & latch seams!) ---
-    if scheme == "desert_camo" and pal["camo"]:
-        # Photo 4 deliberate clean blocky green/brown pixel camo clusters on lower hull & ammo box
-        camo_target = np.maximum(m_hull, m_ammo)
-        apply_digital_camo(canvas, camo_target, pal["camo"], cell_px=28.0, seed=408, y_top=444, y_bot=682)
-        # Subtle light-khaki pixel cross on the square AESA radome (Photo 4!)
-        cross_h = poly_mask(rect_pts(294, 338, 398, 368))
-        cross_v = poly_mask(rect_pts(331, 301, 361, 405))
-        m_cross = np.minimum(np.maximum(cross_h, cross_v), m_rad)
-        paint_layer(canvas, (182, 174, 150), m_cross, opacity=0.48)
-
-    elif scheme == "military_olive" and pal["camo"]:
-        camo_target = np.maximum(np.maximum(m_hull, m_ammo), m_col)
-        apply_digital_camo(canvas, camo_target, pal["camo"], cell_px=24.0, seed=505, y_top=430, y_bot=682)
-        bar1 = poly_mask(rect_pts(204, 622, 260, 632))
-        bar2 = poly_mask(rect_pts(204, 640, 242, 648))
-        paint_layer(canvas, pal["stencil"], np.maximum(bar1, bar2), opacity=0.44)
-
-    # Ammo box side reinforcement latch bar & seams
-    latch_pts = chamfer_rect_pts(192, 502, 268, 524, 3)
-    paint_shaded_poly(canvas, latch_pts, pal["armor_light"], 500, 526, 1.06, 0.86)
-    modulate_stroke(canvas, [(96, 466), (252, 466)], 0.80, 2.6, closed=False, clip_mask=m_ammo)
-    modulate_stroke(canvas, [(182, 452), (182, 588)], 0.80, 2.6, closed=False, clip_mask=m_ammo)
-
-    # Hull & pedestal clean grey seams
-    modulate_stroke(canvas, [(168, 580), (168, 674)], 0.80, 2.8, closed=False, clip_mask=m_hull)
-    modulate_stroke(canvas, [(462, 580), (462, 674)], 0.80, 2.8, closed=False, clip_mask=m_hull)
-    modulate_stroke(canvas, [(174, 606), (456, 606)], 0.82, 2.4, closed=False, clip_mask=m_hull)
-    modulate_stroke(canvas, [(288, 510), (404, 510)], 0.80, 2.6, closed=False, clip_mask=m_col)
-
-    # --- 6. Bold 14.5mm Heavy Barrel & Meatier Multi-Port Muzzle Brake ---
-    root_pts = chamfer_rect_pts(454, y_mid - 23, 560, y_mid + 23, 5)
-    m_root = paint_shaded_poly(canvas, root_pts, pal["barrel_dark"], y_mid - 23, y_mid + 23, 1.12, 0.75)
-    add_sil(m_root)
-
-    # Bolder tapered 14.5mm heavy barrel (26px -> 21px for crisp 96px/144px readability!)
-    brl_pts = [
-        (554, y_mid - 13.0),
-        (900, y_mid - 10.5),
-        (900, y_mid + 10.5),
-        (554, y_mid + 13.0),
-    ]
-    m_brl = paint_shaded_poly(canvas, brl_pts, pal["barrel"], y_mid - 13, y_mid + 13, 1.20, 0.72)
-    add_sil(m_brl)
-    paint_layer(
-        canvas,
-        pal["barrel_hi"],
-        poly_mask([(560, y_mid - 9.8), (894, y_mid - 7.8), (894, y_mid - 2.2), (560, y_mid - 3.2)]),
-        opacity=0.42,
+    m_ammo = paint_dms_part(
+        canvas, sil, ammo_cassette, pal["plate_mid"], pal["sep"], sep_px=3.4,
+        light_strip_pts=[(316, 376), (348, 342), (518, 342), (562, 380), (346, 366)],
+        shadow_facet_pts=[(316, 440), (566, 440), (566, 462), (328, 462)],
     )
 
-    # Barrel muzzle-velocity programmer / reinforcement collar
-    ring_b = chamfer_rect_pts(856, y_mid - 15, 884, y_mid + 15, 2)
-    add_sil(paint_shaded_poly(canvas, ring_b, pal["barrel_hi"], y_mid - 15, y_mid + 15, 1.12, 0.74))
+    # Enclosed Armored Feed-Bridge Cover linking Cassette into KPV Left Feed Port (x = 462..546, y = 442..490)
+    feed_bridge = chamfer_rect_pts(460, 436, 548, 492, 6)
+    m_bridge = paint_dms_part(
+        canvas, sil, feed_bridge, pal["plate_light"], pal["sep"], sep_px=3.0,
+        light_strip_pts=rect_pts(460, 436, 548, 452),
+    )
 
-    # Iconic chunky multi-port 14.5mm muzzle brake (x=896..978, height=44px)
-    mb_pts = [
-        (896, y_mid - 15),
-        (912, y_mid - 22),
-        (966, y_mid - 22),
-        (978, y_mid - 15),
-        (978, y_mid + 15),
-        (966, y_mid + 22),
-        (912, y_mid + 22),
-        (896, y_mid + 15),
-    ]
-    m_mb = paint_shaded_poly(canvas, mb_pts, pal["barrel"], y_mid - 22, y_mid + 22, 1.15, 0.72)
-    add_sil(m_mb)
-    for px in [916, 935, 954]:
-        port = chamfer_rect_pts(px, y_mid - 13, px + 11, y_mid + 13, 2)
-        paint_layer(canvas, pal["cavity"], poly_mask(port))
+    # --- 3. Starboard-Forward (+Y, Lower-Right) Faceted Gimbaled EO/IR + Laser Fire-Control Pod ---
+    # Compact modern Chinese RWS hexagonal sensor pod tucked tightly against starboard cheek (x = 468..618, y = 554..664)
+    eo_mount = [(436, 550), (596, 550), (610, 568), (586, 650), (452, 650), (426, 616)]
+    m_eom = paint_dms_part(
+        canvas, sil, eo_mount, pal["plate_mid"], pal["sep"], sep_px=3.4,
+        shadow_facet_pts=rect_pts(426, 624, 610, 650),
+    )
 
-    # --- 7. Forward-Side EO/IR Optical Sight Pod (Drawn AFTER camo so lenses & bezels stay crisp!) ---
-    eo_pts = chamfer_rect_pts(402, 460, 528, 584, 9)
-    m_eo = paint_shaded_poly(canvas, eo_pts, pal["armor_light"], 458, 586, 1.08, 0.80)
-    add_sil(m_eo)
-    modulate_stroke(canvas, [(456, 466), (456, 578)], 0.80, 2.4, closed=False, clip_mask=m_eo)
+    if pal["camo"]:
+        apply_flat_camo(canvas, np.maximum(np.maximum(m_ammo, m_eom), m_cradle), pal["camo"])
 
-    eo_face = chamfer_rect_pts(466, 470, 518, 574, 5)
-    paint_shaded_poly(canvas, eo_face, pal["armor_dark"], 470, 574, 1.05, 0.78)
-    paint_layer(canvas, pal["lens_outer"], poly_mask(chamfer_rect_pts(474, 480, 510, 514, 4)))
-    paint_layer(canvas, pal["lens_glass"], poly_mask(rect_pts(478, 484, 506, 510)))
-    paint_layer(canvas, pal["lens_inner"], poly_mask(rect_pts(482, 487, 497, 499)), opacity=0.55)
-    tcx, tcy = 492.0, 544.0
-    paint_shaded_poly(canvas, [], pal["lens_outer"], tcy - 20, tcy + 20, 1.10, 0.74, mask_override=circle_mask(tcx, tcy, 19.5))
-    paint_shaded_poly(canvas, [], pal["lens_glass"], tcy - 14, tcy + 14, 1.15, 0.76, mask_override=circle_mask(tcx, tcy, 14.0))
-    paint_shaded_poly(canvas, [], pal["lens_inner"], tcy - 8, tcy + 8, 1.18, 0.80, mask_override=circle_mask(tcx, tcy, 7.8))
+    # Crisp cassette ribs, quick-release latches & Red-Banner Guard tactical stripe on Ammo Cassette
+    stroke_line(canvas, [(386, 346), (386, 458)], pal["seam"], 2.6, clip_mask=m_ammo)
+    stroke_line(canvas, [(454, 346), (454, 458)], pal["seam"], 2.6, clip_mask=m_ammo)
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(334, 360, 346, 444)), m_ammo), pal["accent"])
+    for lx in (482, 504, 526):
+        stroke_line(canvas, [(lx, 444), (lx, 482)], pal["seam"], 2.4, clip_mask=m_bridge)
 
-    apply_micro_grain(canvas, sil, strength=2.4, seed=1452)
-    return apply_dms_outlines_and_downsample(canvas, sil, outer_stroke_px=7.6, inner_stroke_px=3.8)
+    # Gimbaled EO/IR Optical Turret Ball / Octagon Cap on Starboard Pod + Forward Shrouded Dark Apertures
+    eo_ball = reg_ngon_pts(540.0, 602.0, 46.0, 42.0, n=8, phase_deg=22.5)
+    m_eob = paint_dms_part(
+        canvas, sil, eo_ball, pal["plate_light"], pal["sep"], sep_px=3.0,
+        light_strip_pts=rect_pts(490, 558, 590, 582),
+        shadow_facet_pts=rect_pts(490, 622, 590, 648),
+    )
+    # Forward (+X) armored sun-hood & matte charcoal optical slits
+    hood_pts = [(578, 574), (618, 580), (618, 626), (578, 632)]
+    m_hood = paint_dms_part(canvas, sil, hood_pts, pal["gun_dark"], pal["sep"], sep_px=2.6)
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(602, 584, 615, 604)), m_hood), pal["gun_hi"])
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(602, 610, 615, 622)), m_hood), pal["seam"])
+    stroke_line(canvas, [(540, 562), (540, 642)], pal["seam"], 2.0, clip_mask=m_eob)
+
+    # --- 4. CENTRAL SLENDER 14.5x114mm KPV HEAVY MACHINE GUN + FRUSTUM BARREL RIB ---
+    # Rear Recoil Buffer & Solenoid Breech Tail (compact & sharp: x = 294..376, half-h = 18px)
+    rear_tail = chamfer_rect_pts(294, cy - 18.0, 378, cy + 18.0, 5)
+    paint_dms_part(
+        canvas, sil, rear_tail, pal["gun_dark"], pal["sep"], sep_px=3.2,
+        light_strip_pts=rect_pts(294, cy - 18.0, 378, cy - 8.0),
+    )
+
+    # Exposed Long Narrow KPV Receiver (x = 374..612, half-h = 21.5px)
+    recv_pts = chamfer_rect_pts(374, cy - 21.5, 612, cy + 21.5, 4)
+    m_recv = paint_dms_part(
+        canvas, sil, recv_pts, pal["gun_dark"], pal["sep"], sep_px=3.6,
+        light_strip_pts=rect_pts(374, cy - 21.5, 612, cy - 11.0),
+        shadow_facet_pts=rect_pts(374, cy + 11.0, 612, cy + 21.5),
+    )
+    # Recessed dark bolt-carrier well & twin steel guide rails (signature mechanical detail)
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(454, cy - 14.0, 536, cy + 14.0)), m_recv), pal["gun_mid"])
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(542, cy - 11.5, 602, cy + 11.5)), m_recv), pal["cavity"])
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(546, cy - 4.5, 598, cy + 4.5)), m_recv), pal["gun_hi"])
+
+    # Sleek Tapered Frustum (Truncated-Pyramid) Barrel Trunnion Shroud (x = 608..708, half-h 28 -> 15.5)
+    # Bridges modern stealth RWS cradle cleanly into the slender KPV barrel!
+    frustum_outer = [(608, cy - 28.0), (708, cy - 15.5), (708, cy + 15.5), (608, cy + 28.0)]
+    m_frus = paint_dms_part(
+        canvas, sil, frustum_outer, pal["plate_light"], pal["sep"], sep_px=3.0,
+        light_strip_pts=[(608, cy - 28.0), (708, cy - 15.5), (708, cy - 7.0), (608, cy - 16.0)],
+        shadow_facet_pts=[(608, cy + 16.0), (708, cy + 7.0), (708, cy + 15.5), (608, cy + 28.0)],
+    )
+    # Two crisp trapezoidal lightening/cooling cutouts exposing the dark KPV barrel inside
+    cut1 = [(622, cy - 16.0), (654, cy - 12.0), (654, cy + 12.0), (622, cy + 16.0)]
+    cut2 = [(666, cy - 11.0), (696, cy - 8.0), (696, cy + 8.0), (666, cy + 11.0)]
+    fill_flat(canvas, np.minimum(poly_mask(cut1), m_frus), pal["cavity"])
+    fill_flat(canvas, np.minimum(poly_mask(cut2), m_frus), pal["cavity"])
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(616, cy - 6.0, 702, cy + 6.0)), m_frus), pal["gun_dark"])
+
+    # Slender Perforated KPV Barrel Jacket Extension (x = 706..788, half-h = 12.2px)
+    m_jkt = paint_dms_part(
+        canvas, sil, rect_pts(706, cy - 12.2, 788, cy + 12.2), pal["gun_dark"], pal["sep"], sep_px=2.4,
+        light_strip_pts=rect_pts(706, cy - 12.2, 788, cy - 5.0),
+    )
+    for hx in (722, 746, 770):
+        fill_flat(canvas, np.minimum(circle_mask(hx, cy - 4.8, 2.8), m_jkt), pal["cavity"])
+        fill_flat(canvas, np.minimum(circle_mask(hx, cy + 4.8, 2.8), m_jkt), pal["cavity"])
+
+    # High-Slenderness Exposed 14.5mm Barrel (x = 786..940, half-h = 8.8px -> 7.8px @1024 = slim 9px core @512!)
+    brl_pts = [(786, cy - 8.8), (940, cy - 7.8), (940, cy + 7.8), (786, cy + 8.8)]
+    m_brl = poly_mask(brl_pts)
+    fill_flat(canvas, m_brl, pal["gun_dark"])
+    fill_flat(canvas, np.minimum(poly_mask([(786, cy - 7.5), (940, cy - 6.5), (940, cy - 2.0), (786, cy - 2.4)]), m_brl), pal["gun_mid"])
+    fill_flat(canvas, np.minimum(poly_mask([(786, cy + 3.6), (940, cy + 3.2), (940, cy + 7.8), (786, cy + 8.8)]), m_brl), pal["cavity"])
+    np.maximum(sil, m_brl, out=sil)
+
+    # Signature Zhuhai 2026 Programmable Proximity-Fuze Electromagnetic Induction Setter Drum (x = 886..924, half-h = 11.8px)
+    m_prog = paint_dms_part(
+        canvas, sil, chamfer_rect_pts(886, cy - 11.8, 924, cy + 11.8, 2.5), pal["gun_hi"], pal["sep"], sep_px=2.2,
+        shadow_facet_pts=rect_pts(886, cy + 4.0, 924, cy + 11.8),
+    )
+    fill_flat(canvas, np.minimum(poly_mask(rect_pts(901, cy - 11.0, 909, cy + 11.0)), m_prog), pal["coil_accent"])
+
+    # Crisp Modern PLA Rectangular Dual-Chamber Muzzle Brake (x = 936..992, half-h = 13.0px)
+    mb_pts = chamfer_rect_pts(936, cy - 13.0, 992, cy + 13.0, 3.5)
+    m_mb = paint_dms_part(
+        canvas, sil, mb_pts, pal["gun_dark"], pal["sep"], sep_px=2.0,
+        light_strip_pts=rect_pts(936, cy - 13.0, 992, cy - 5.5),
+    )
+    for px in (948, 968):
+        fill_flat(canvas, np.minimum(poly_mask(rect_pts(px, cy - 7.5, px + 10.0, cy + 7.5)), m_mb), pal["cavity"])
+
+    # --- 5. SIGNATURE CROWN PIECE: Top-Rear Tilted Square Flat-Panel AESA Anti-Drone Radar! ---
+    # Mounted elevated on a twin-strut mast over the rear-center/right of the turret (x = 328..454, y = 472..608)
+    # Seen from top-down tilted ~40 deg skyward (+X): crisp chamfered ceramic-grey square array with cross microstrip seams!
+    mast_base = chamfer_rect_pts(318, 488, 368, 594, 6)
+    paint_dms_part(canvas, sil, mast_base, pal["base_dark"], pal["sep"], sep_px=3.4)
+
+    aesa_frame = chamfer_rect_pts(340, 476, 448, 606, 10)
+    m_af = paint_dms_part(
+        canvas, sil, aesa_frame, pal["base_mid"], pal["sep"], sep_px=3.8,
+        shadow_facet_pts=rect_pts(340, 582, 448, 606),
+    )
+    # Bright ceramic AESA active array face tilted toward +X skyward
+    aesa_face = chamfer_rect_pts(354, 488, 440, 594, 7)
+    m_rad = paint_dms_part(
+        canvas, sil, aesa_face, pal["radome"], pal["sep"], sep_px=2.4,
+        light_strip_pts=rect_pts(354, 488, 440, 508),
+    )
+    # Iconic Zhuhai AESA 4-quadrant cross microstrip array divider & perimeter bezel
+    stroke_line(canvas, chamfer_rect_pts(364, 498, 430, 584, 4), pal["radome_grid"], 2.0, closed=True, clip_mask=m_rad)
+    stroke_line(canvas, [(397, 498), (397, 584)], pal["radome_grid"], 2.2, clip_mask=m_rad)
+    stroke_line(canvas, [(364, 541), (430, 541)], pal["radome_grid"], 2.2, clip_mask=m_rad)
+
+    im_1024, im_512 = apply_dms_outlines_and_downsample(
+        canvas, sil, out_px_list=(OUT_SIZE, RUNTIME_SIZE), outer_stroke_px=8.6, inner_stroke_px=4.2
+    )
+    return im_1024, im_512
 
 
 # ---------------------------------------------------------------------------
-# Showcase & Detail Closeup Builders
+# UI Gizmo Icons (128x128)
 # ---------------------------------------------------------------------------
 
 
-def build_showcase(
-    tri_sprites: dict[str, Image.Image],
-    single_sprites: dict[str, Image.Image],
-    out_path: Path,
-):
+def build_ammo_icons() -> dict[str, Image.Image]:
+    icons: dict[str, Image.Image] = {}
+    S = 512
+
+    for mode in ("AP", "Prox"):
+        img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([36, 36, S - 36, S - 36], radius=48, fill=(28, 30, 32, 238), outline=(96, 100, 104, 255), width=10)
+
+        if mode == "Prox":
+            for rad, alpha in [(176, 95), (134, 150), (94, 205)]:
+                d.arc([296 - rad, 216 - rad, 296 + rad, 216 + rad], start=-65, end=55, fill=(226, 152, 54, alpha), width=12)
+                d.arc([296 - rad, 216 - rad, 296 + rad, 216 + rad], start=115, end=235, fill=(226, 152, 54, alpha // 2), width=8)
+            for dx in (-42, 0, 42):
+                for dy in (-42, 0, 42):
+                    if abs(dx) + abs(dy) > 0:
+                        d.rectangle([334 + dx - 6, 178 + dy - 6, 334 + dx + 6, 178 + dy + 6], fill=(234, 172, 68, 170))
+        else:
+            d.line([(290, 110), (392, 212)], fill=(180, 192, 204, 215), width=14)
+            d.line([(324, 88), (414, 178)], fill=(180, 192, 204, 145), width=10)
+
+        cx0, cy0 = 236.0, 276.0
+        ang = -45.0
+
+        def rpoly(pts):
+            return [(round(x), round(y)) for x, y in rot_pts(pts, cx0, cy0, ang)]
+
+        case_pts = [
+            (cx0 - 150, cy0 - 34), (cx0 - 12, cy0 - 32), (cx0 + 18, cy0 - 20), (cx0 + 38, cy0 - 20),
+            (cx0 + 38, cy0 + 20), (cx0 + 18, cy0 + 20), (cx0 - 12, cy0 + 32), (cx0 - 150, cy0 + 34),
+        ]
+        d.polygon(rpoly(rect_pts(cx0 - 164, cy0 - 36, cx0 - 148, cy0 + 36)), fill=(122, 98, 52, 255), outline=(14, 16, 18, 255))
+        d.polygon(rpoly(case_pts), fill=(168, 136, 74, 255), outline=(14, 16, 18, 255))
+        d.polygon(rpoly(rect_pts(cx0 - 144, cy0 - 22, cx0 - 16, cy0 - 6)), fill=(204, 174, 104, 180))
+
+        if mode == "AP":
+            proj_pts = [(cx0 + 38, cy0 - 19), (cx0 + 116, cy0 - 15), (cx0 + 192, cy0), (cx0 + 116, cy0 + 15), (cx0 + 38, cy0 + 19)]
+            d.polygon(rpoly(proj_pts), fill=(72, 76, 80, 255), outline=(14, 16, 18, 255))
+            d.polygon(rpoly([(cx0 + 110, cy0 - 10), (cx0 + 190, cy0), (cx0 + 110, cy0 + 10)]), fill=(208, 214, 220, 255))
+            d.polygon(rpoly(rect_pts(cx0 + 64, cy0 - 17, cx0 + 80, cy0 + 17)), fill=(184, 58, 52, 255))
+        else:
+            proj_pts = [(cx0 + 38, cy0 - 20), (cx0 + 126, cy0 - 17), (cx0 + 180, cy0 - 6), (cx0 + 180, cy0 + 6), (cx0 + 126, cy0 + 17), (cx0 + 38, cy0 + 20)]
+            d.polygon(rpoly(proj_pts), fill=(84, 88, 82, 255), outline=(14, 16, 18, 255))
+            d.polygon(rpoly(rect_pts(cx0 + 72, cy0 - 19, cx0 + 92, cy0 + 19)), fill=(228, 164, 58, 255))
+            d.polygon(rpoly([(cx0 + 134, cy0 - 14), (cx0 + 180, cy0 - 6), (cx0 + 180, cy0 + 6), (cx0 + 134, cy0 + 14)]), fill=(214, 118, 42, 255))
+
+        arr = np.array(img.resize((128, 128), Image.Resampling.LANCZOS))
+        arr[arr[:, :, 3] == 0, :3] = 0
+        icons[mode] = Image.fromarray(arr, mode="RGBA")
+
+    return icons
+
+
+# ---------------------------------------------------------------------------
+# QA Showcases
+# ---------------------------------------------------------------------------
+
+
+def load_font(size: int):
+    for p in [r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\arial.ttf"]:
+        if Path(p).exists():
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def build_showcase(tri_sprites: dict[str, Image.Image], single_sprites: dict[str, Image.Image], out_path: Path):
     refs = []
     for lbl, p in [
+        ("DMS REF: Killdozer Kord RWS (Contrast: Soviet Round Disk & Exposed Brass Belt)", REF_KORD),
+        ("DMS REF: DawnBlade (TurretTop)", REF_DAWNBLADE),
         ("DMS REF: GateKeeper CIWS (TurretTop)", REF_GATEKEEPER),
-        ("DMS REF: GAU-19 3-Barrel 12.7mm", REF_GAU19),
-        ("DMS REF: M61 Vulcan (Mech/Turret)", REF_VULCAN),
-        ("DMS REF: KPV 14.5mm Heavy MG", REF_KPV),
     ]:
         if p.exists():
             refs.append((lbl, Image.open(p).convert("RGBA")))
 
     entries = [
-        ("TRI-BARREL A: Desert Show (Zhuhai 14.5mm CIWS)", tri_sprites["desert_show"]),
-        ("TRI-BARREL B: DMS Black-Iron (14.5mm CIWS)", tri_sprites["dms_black_iron"]),
-        ("TRI-BARREL C: Military Olive Camo (14.5mm CIWS)", tri_sprites["military_olive"]),
-        ("SINGLE-BARREL A: Desert Pixel Camo (Zhuhai 14.5mm RWS)", single_sprites["desert_camo"]),
-        ("SINGLE-BARREL B: DMS Black-Iron (14.5mm RWS)", single_sprites["dms_black_iron"]),
-        ("SINGLE-BARREL C: Military Olive Camo (14.5mm RWS)", single_sprites["military_olive"]),
+        ("STARCCT ORIGINAL [BlackIron]: 超轻型近防系统 (珠海14.5mm相控阵隐身折面RWS)", single_sprites["dms_black_iron"]),
+        ("STARCCT ORIGINAL [GreenCamo]: 超轻型近防系统 (军绿几何迷彩)", single_sprites["military_olive"]),
+        ("STARCCT ORIGINAL [DesertCamo]: 超轻型近防系统 (戈壁沙漠迷彩)", single_sprites["desert_camo"]),
+        ("STARCCT ORIGINAL [RedWhiteMecha]: 超轻型近防系统 (红白机甲风)", single_sprites["red_white_mecha"]),
+        ("TRI-BARREL A [Frustum Truss]: 14.5mm 3-Barrel Rotary CIWS (Desert)", tri_sprites["desert_show"]),
+        ("TRI-BARREL B [Frustum Truss]: 14.5mm 3-Barrel Rotary CIWS (Black-Iron)", tri_sprites["dms_black_iron"]),
+        ("TRI-BARREL C [Frustum Truss]: 14.5mm 3-Barrel Rotary CIWS (Military Olive)", tri_sprites["military_olive"]),
     ] + refs
 
+    f_lbl = load_font(16)
     W = 1660
-    row_h = 200
-    H = len(entries) * row_h + 310
-    sheet = Image.new("RGBA", (W, H), (26, 29, 34, 255))
+    row_h = 184
+    H = len(entries) * row_h + 24
+    sheet = Image.new("RGBA", (W, H), (24, 27, 31, 255))
     draw = ImageDraw.Draw(sheet)
 
     col_w = 810
     for idx, (title, im) in enumerate(entries):
-        y0 = 14 + idx * row_h
-        draw.rectangle([14, y0, 14 + col_w, y0 + row_h - 10], fill=(214, 218, 222, 255), outline=(88, 94, 102, 255))
-        draw.text((24, y0 + 7), title + "  [Light UI]", fill=(20, 22, 26, 255))
+        y0 = 12 + idx * row_h
+        draw.rectangle([14, y0, 14 + col_w, y0 + row_h - 10], fill=(210, 214, 218, 255), outline=(84, 90, 98, 255))
+        draw.text((24, y0 + 7), title + "  [Light UI]", fill=(20, 22, 26, 255), font=f_lbl)
         rx0 = 14 + col_w + 12
-        draw.rectangle([rx0, y0, rx0 + col_w, y0 + row_h - 10], fill=(96, 89, 72, 255), outline=(62, 58, 48, 255))
-        draw.text((rx0 + 10, y0 + 7), title + "  [RimWorld Terrain]", fill=(238, 234, 222, 255))
+        draw.rectangle([rx0, y0, rx0 + col_w, y0 + row_h - 10], fill=(92, 86, 70, 255), outline=(58, 54, 44, 255))
+        draw.text((rx0 + 12, y0 + 7), title + "  [RimWorld Terrain]", fill=(238, 234, 222, 255), font=f_lbl)
 
         crop = im.crop(im.getbbox())
-        sc = min((col_w - 36) / crop.width, (row_h - 44) / crop.height)
+        sc = min((col_w - 48) / crop.width, (row_h - 46) / crop.height)
         rs = crop.resize((max(1, int(round(crop.width * sc))), max(1, int(round(crop.height * sc)))), Image.Resampling.LANCZOS)
-        py = y0 + 26 + (row_h - 36 - rs.height) // 2
+        py = y0 + 28 + (row_h - 38 - rs.height) // 2
         sheet.alpha_composite(rs, (14 + (col_w - rs.width) // 2, py))
         sheet.alpha_composite(rs, (rx0 + (col_w - rs.width) // 2, py))
-
-    by0 = 14 + len(entries) * row_h + 6
-    draw.rectangle([14, by0, W - 14, H - 12], fill=(86, 94, 68, 255), outline=(54, 60, 44, 255))
-    draw.text(
-        (24, by0 + 8),
-        "In-Game Scale Preview on RimWorld Soil (Row 1: 288px | Row 2: 144px | Row 3: 96px)",
-        fill=(242, 240, 230, 255),
-    )
-
-    scale_items = [
-        ("Tri: Desert", tri_sprites["desert_show"]),
-        ("Tri: DMS Iron", tri_sprites["dms_black_iron"]),
-        ("Tri: Olive", tri_sprites["military_olive"]),
-        ("Sgl: DesertCamo", single_sprites["desert_camo"]),
-        ("Sgl: DMS Iron", single_sprites["dms_black_iron"]),
-        ("Sgl: Olive", single_sprites["military_olive"]),
-    ]
-    if refs:
-        scale_items.append(("REF: GateKeeper", refs[0][1]))
-        if len(refs) > 1:
-            scale_items.append(("REF: GAU-19", refs[1][1]))
-
-    slot_w = (W - 36) // len(scale_items)
-    for i, (lbl, im) in enumerate(scale_items):
-        sx = 18 + i * slot_w
-        draw.text((sx + 8, by0 + 28), lbl, fill=(238, 236, 226, 255))
-        for _row_idx, (sz, oy, box_h) in enumerate([(288, 50, 108), (144, 166, 62), (96, 236, 46)]):
-            rs = im.resize((sz, sz), Image.Resampling.LANCZOS)
-            c = rs.crop(rs.getbbox())
-            if c.width > slot_w - 10:
-                f = (slot_w - 10) / c.width
-                c = c.resize((max(1, int(round(c.width * f))), max(1, int(round(c.height * f)))), Image.Resampling.LANCZOS)
-            sheet.alpha_composite(c, (sx + (slot_w - c.width) // 2, by0 + oy + max(0, (box_h - c.height) // 2)))
 
     sheet.convert("RGB").save(out_path)
 
 
-def build_detail_closeups(
-    tri_sprites: dict[str, Image.Image],
-    single_sprites: dict[str, Image.Image],
-    out_path: Path,
-):
+def build_detail_closeups(tri_sprites: dict[str, Image.Image], single_sprites: dict[str, Image.Image], out_path: Path):
     panels = [
-        ("1. Tri-Barrel: Diamond X-Truss & 3-Barrel Muzzle (Desert)", tri_sprites["desert_show"], (490, 460, 995, 620)),
-        ("2. Tri-Barrel: Arched Ammo Chute & EO/Radar (Desert)", tri_sprites["desert_show"], (75, 275, 550, 695)),
-        ("3. Tri-Barrel: Military Olive Clean EO + Stencil + Truss", tri_sprites["military_olive"], (160, 355, 995, 695)),
-        ("4. Single-Barrel: Square AESA Radar & Pixel Camo Hull", single_sprites["desert_camo"], (60, 265, 550, 720)),
-        ("5. Single-Barrel: Multi-Port 14.5mm Muzzle Brake (Desert)", single_sprites["desert_camo"], (755, 455, 995, 585)),
-        ("6. Single-Barrel: DMS Black-Iron EO Pod & Barrel Root", single_sprites["dms_black_iron"], (250, 415, 610, 635)),
+        ("1. 茶餐厅原创构型 (黑铁): 斜仰十字相控阵方板 + 隐身切角弹箱 + 八角光电球", single_sprites["dms_black_iron"], (280, 320, 735, 680)),
+        ("2. 细长14.5mm枪管组: 梯形锥台护肋 + 穿孔套筒 + 枪口电磁编程线圈 + 矩形制退器", single_sprites["dms_black_iron"], (590, 415, 1005, 610)),
+        ("3. 军绿迷彩全貌: 现代国产信息化近防RWS (完全区别于毛系Kord圆盘外露铜链)", single_sprites["military_olive"], (280, 320, 1005, 680)),
+        ("4. 红白机甲风全貌: 与扬子龟12面圆堡一脉相承的冷白+暗绯红隐身折面", single_sprites["red_white_mecha"], (280, 320, 1005, 680)),
+        ("5. 三管版升级: 削平金字塔梯形锥台 (Frustum) X桁架护框 (黑铁)", tri_sprites["dms_black_iron"], (490, 450, 995, 630)),
+        ("6. 三管版升级: 梯形锥台桁架 + 纯硬切平面去塑料感 (沙漠)", tri_sprites["desert_show"], (490, 450, 995, 630)),
     ]
 
+    f_lbl = load_font(15)
     cols, rows = 3, 2
     cw, ch = 560, 380
-    sheet = Image.new("RGBA", (cols * cw + 24, rows * ch + 24), (28, 31, 36, 255))
+    sheet = Image.new("RGBA", (cols * cw + 24, rows * ch + 24), (26, 29, 34, 255))
     draw = ImageDraw.Draw(sheet)
 
     for idx, (title, im, box) in enumerate(panels):
         r, c = divmod(idx, cols)
         x0 = 12 + c * cw
         y0 = 12 + r * ch
-        draw.rectangle([x0 + 4, y0 + 4, x0 + cw - 4, y0 + ch - 4], fill=(208, 212, 216, 255), outline=(80, 86, 94, 255))
-        draw.text((x0 + 12, y0 + 10), title, fill=(18, 20, 24, 255))
+        draw.rectangle([x0 + 4, y0 + 4, x0 + cw - 4, y0 + ch - 4], fill=(58, 62, 66, 255), outline=(96, 102, 110, 255))
+        draw.text((x0 + 12, y0 + 10), title, fill=(238, 240, 244, 255), font=f_lbl)
         sub = im.crop(box)
-        sc = min((cw - 28) / sub.width, (ch - 48) / sub.height)
-        rs = sub.resize((max(1, int(round(sub.width * sc))), max(1, int(round(sub.height * sc)))), Image.Resampling.LANCZOS)
-        sheet.alpha_composite(rs, (x0 + (cw - rs.width) // 2, y0 + 34 + (ch - 42 - rs.height) // 2))
+        sc = min((cw - 28) / sub.width, (ch - 52) / sub.height)
+        rs = sub.resize((max(1, int(round(sub.width * sc))), max(1, int(round(sub.height * sc)))), Image.Resampling.NEAREST if sub.width < 460 else Image.Resampling.LANCZOS)
+        sheet.alpha_composite(rs, (x0 + (cw - rs.width) // 2, y0 + 36 + (ch - 44 - rs.height) // 2))
 
     sheet.convert("RGB").save(out_path)
 
 
+def composite_pikeman_with_turret(
+    hull_512: Image.Image,
+    turret_512: Image.Image,
+    facing: str,
+    aim_deg_rimworld: float,
+    turret_draw_ratio: float = 1.50 / 2.25,
+) -> Image.Image:
+    canvas_sz = 640
+    pad = (canvas_sz - 512) // 2
+    out = Image.new("RGBA", (canvas_sz, canvas_sz), (0, 0, 0, 0))
+
+    hull = hull_512.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if facing == "west" else hull_512
+    out.alpha_composite(hull, (pad, pad))
+
+    ring_centers = {
+        "south": (256.0, 184.0),
+        "north": (256.0, 182.0),
+        "east": (244.0, 166.0),
+        "west": (512.0 - 244.0, 166.0),
+    }
+    rcx, rcy = ring_centers[facing]
+
+    tsz = int(round(512 * turret_draw_ratio))
+    t_scaled = turret_512.resize((tsz, tsz), Image.Resampling.LANCZOS)
+    pil_ccw = 90.0 - aim_deg_rimworld
+    t_rot = t_scaled.rotate(pil_ccw, resample=Image.Resampling.BICUBIC, expand=True)
+
+    px = int(round(pad + rcx - t_rot.width / 2.0))
+    py = int(round(pad + rcy - t_rot.height / 2.0))
+    out.alpha_composite(t_rot, (px, py))
+    return out
+
+
+def build_pikeman_mounted_qa(runtime_turrets: dict[str, Image.Image], icons: dict[str, Image.Image], out_path: Path):
+    f_title = load_font(22)
+    f_sub = load_font(15)
+
+    liveries = [
+        ("BlackIron", "黑铁涂装 (BlackIron)"),
+        ("GreenCamo", "军绿迷彩 (GreenCamo)"),
+        ("DesertCamo", "沙漠迷彩 (DesertCamo)"),
+        ("RedWhiteMecha", "红白相间机甲风 (RedWhiteMecha)"),
+    ]
+    poses = [
+        ("south", 180.0, "朝南待机 (180°)"),
+        ("east", 90.0, "朝东推进 (90°)"),
+        ("north", 0.0, "朝北推进 (0° 车顶置顶)"),
+        ("west", 270.0, "朝西推进 (270° 纯旋转)"),
+        ("south", 128.0, "斜向索敌开火 (128°)"),
+        ("east", 38.0, "防空/侧翼迎击 (38°)"),
+    ]
+
+    cell_w, cell_h = 264, 264
+    W = 28 + len(poses) * cell_w
+    H = 96 + len(liveries) * cell_h + 16
+    board = Image.new("RGBA", (W, H), (30, 33, 38, 255))
+    d = ImageDraw.Draw(board)
+
+    d.text((24, 18), "扬子龟 × 超轻型近防系统 (珠海航展14.5mm相控阵隐身折面RWS原创构型 · 零塑料纯硬切钢板)", fill=(242, 244, 248, 255), font=f_title)
+    d.text((24, 52), "八角隐身底座 + 顶后斜仰十字相控阵方板 + 紧贴式切角封闭供弹箱 + 右前紧凑光电球 + 梯形枪根护肋与细长可编程14.5mm重枪管", fill=(176, 184, 194, 255), font=f_sub)
+
+    board.alpha_composite(icons["AP"].resize((68, 68), Image.Resampling.LANCZOS), (W - 180, 14))
+    board.alpha_composite(icons["Prox"].resize((68, 68), Image.Resampling.LANCZOS), (W - 98, 14))
+
+    terrains = [(82, 78, 66, 255), (72, 78, 62, 255), (108, 96, 76, 255), (66, 70, 76, 255)]
+    for r_idx, (liv_key, liv_title) in enumerate(liveries):
+        turret = runtime_turrets[liv_key]
+        h_south = Image.open(PIKEMAN_TEX_DIR / f"{liv_key}_south.png").convert("RGBA")
+        h_north = Image.open(PIKEMAN_TEX_DIR / f"{liv_key}_north.png").convert("RGBA")
+        h_east = Image.open(PIKEMAN_TEX_DIR / f"{liv_key}_east.png").convert("RGBA")
+        hulls = {"south": h_south, "north": h_north, "east": h_east, "west": h_east}
+
+        for c_idx, (facing, aim_deg, pose_lbl) in enumerate(poses):
+            x0 = 14 + c_idx * cell_w
+            y0 = 90 + r_idx * cell_h
+            d.rectangle([x0 + 4, y0 + 4, x0 + cell_w - 4, y0 + cell_h - 4], fill=terrains[r_idx], outline=(102, 108, 116, 255))
+            comp = composite_pikeman_with_turret(hulls[facing], turret, facing, aim_deg)
+            rs = comp.resize((236, 236), Image.Resampling.LANCZOS)
+            board.alpha_composite(rs, (x0 + (cell_w - 236) // 2, y0 + 22))
+            hdr = f"{liv_title.split(' ')[0]} · {pose_lbl}"
+            d.rectangle([x0 + 5, y0 + 5, x0 + cell_w - 5, y0 + 29], fill=(22, 25, 29, 200))
+            d.text((x0 + 10, y0 + 7), hdr, fill=(236, 238, 242, 255), font=f_sub)
+
+    board.convert("RGB").save(out_path)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Generate 14.5mm Anti-Drone CIWS & RWS DMS textures.")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for final PNGs")
-    parser.add_argument("--no-showcase", action="store_true", help="Skip showcase and closeup generation")
+    parser = argparse.ArgumentParser(description="Generate StarCCT original Zhuhai 14.5mm CIWS/RWS textures.")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for 1024 archival PNGs")
+    parser.add_argument("--deploy-runtime", action="store_true", default=True, help="Write 512x512 runtime textures & UI icons")
+    parser.add_argument("--no-showcase", action="store_true", default=False, help="Skip showcase boards")
     args = parser.parse_args()
 
     out_dir: Path = args.out
@@ -976,6 +961,7 @@ def main():
 
     tri_sprites: dict[str, Image.Image] = {}
     single_sprites: dict[str, Image.Image] = {}
+    runtime_turrets: dict[str, Image.Image] = {}
     report: dict[str, dict] = {}
 
     for key, fname, _lbl in TRI_VARIANTS:
@@ -987,28 +973,49 @@ def main():
         m["sha256"] = sha
         report[fname] = m
         tri_sprites[key] = im
-        print(f"[{fname}] bbox={m['bbox']} wh={m['bbox_wh']} trans_nz={m['trans_rgb_nonzero']} semi_nb={m['semi_nonblack']} cc={m['cc_alpha_gt_0']}/{m['cc_alpha_ge_128']} bg={m['transparent_regions']} sha={sha[:16]}")
+        print(f"[TRI {fname}] wh={m['bbox_wh']} flat={m['flat_fill_ratio']} trans_nz={m['trans_rgb_nonzero']} semi_nb={m['semi_nonblack']} sha={sha[:12]}")
 
-    for key, fname, _lbl in SINGLE_VARIANTS:
-        im = build_single_barrel_rws(key)
-        p = out_dir / fname
-        im.save(p)
-        sha = hashlib.sha256(p.read_bytes()).hexdigest()
-        m = inspect_sprite(im)
-        m["sha256"] = sha
-        report[fname] = m
-        single_sprites[key] = im
-        print(f"[{fname}] bbox={m['bbox']} wh={m['bbox_wh']} trans_nz={m['trans_rgb_nonzero']} semi_nb={m['semi_nonblack']} cc={m['cc_alpha_gt_0']}/{m['cc_alpha_ge_128']} bg={m['transparent_regions']} sha={sha[:16]}")
+    if args.deploy_runtime:
+        RUNTIME_WEAP_DIR.mkdir(parents=True, exist_ok=True)
+        RUNTIME_ICON_DIR.mkdir(parents=True, exist_ok=True)
+
+    for key, archival_fname, runtime_fname, liv_key, _lbl in SINGLE_VARIANTS:
+        im_1024, im_512 = build_single_barrel_topdown_turret(key)
+        p_arch = out_dir / archival_fname
+        im_1024.save(p_arch)
+        sha_arch = hashlib.sha256(p_arch.read_bytes()).hexdigest()
+        m_arch = inspect_sprite(im_1024)
+        m_arch["sha256"] = sha_arch
+        report[archival_fname] = m_arch
+        single_sprites[key] = im_1024
+        runtime_turrets[liv_key] = im_512
+
+        if args.deploy_runtime:
+            p_rt = RUNTIME_WEAP_DIR / runtime_fname
+            im_512.save(p_rt)
+            sha_rt = hashlib.sha256(p_rt.read_bytes()).hexdigest()
+            m_rt = inspect_sprite(im_512)
+            m_rt["sha256"] = sha_rt
+            report[runtime_fname] = m_rt
+            print(f"[TOP {runtime_fname}] wh={m_rt['bbox_wh']} flat={m_rt['flat_fill_ratio']} trans_nz={m_rt['trans_rgb_nonzero']} semi_nb={m_rt['semi_nonblack']} sha={sha_rt[:12]}")
+
+    icons = build_ammo_icons()
+    if args.deploy_runtime:
+        for mode, icon_im in icons.items():
+            p_ic = RUNTIME_ICON_DIR / f"CIWS145_Ammo_{mode}.png"
+            icon_im.save(p_ic)
+            report[p_ic.name] = {"size": list(icon_im.size), "sha256": hashlib.sha256(p_ic.read_bytes()).hexdigest()}
 
     (root_dir / "texture_metrics.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if not args.no_showcase:
         sc_path = root_dir / "ciws145_showcase.png"
         dt_path = root_dir / "ciws145_detail_closeups.png"
+        pk_path = root_dir / "pikeman_mounted_ciws_qa.png"
         build_showcase(tri_sprites, single_sprites, sc_path)
         build_detail_closeups(tri_sprites, single_sprites, dt_path)
-        print("Saved showcase:", sc_path)
-        print("Saved closeups:", dt_path)
+        build_pikeman_mounted_qa(runtime_turrets, icons, pk_path)
+        print("Saved showcases:", sc_path.name, dt_path.name, pk_path.name)
 
 
 if __name__ == "__main__":

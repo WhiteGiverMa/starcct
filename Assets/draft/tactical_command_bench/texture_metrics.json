@@ -2,10 +2,10 @@
   "version": "v2-industrial-metal",
   "determinism_verified": true,
   "sha256": {
-    "TacticalCommandBench_north.png": "30e5f8f34026571a2f1639f9623e7b2e81fa45dd36cf65960cba5485056d66f2",
-    "TacticalCommandBench_south.png": "f040ae1a4fbde2b40b002dadacdb0348ec5637172f5215b3798c0db7bd594aac",
-    "TacticalCommandBench_east.png": "77a59ef85573a47eff144467872ac4cbf569ee80daafaf5b80ed36e62a52e8a2",
-    "TacticalCommandBench_west.png": "45f60ab5c541907491e7b9234a24356ff24416620b37909ca9df7d33db904e8b",
+    "TacticalCommandBench_north.png": "f43f6ac090212921fa13240ced19c2aed82c90c913b15a94bb0fd9d82b4bb898",
+    "TacticalCommandBench_south.png": "fc9c419a4c820b80eaa7c7010ed9f4c43b44945703352ed5802753cf1ed672fb",
+    "TacticalCommandBench_east.png": "70dd5fb81f853d8ec1dba5dce2f3ab270eb1ccfe4bc61341cb0972a958a6c4d7",
+    "TacticalCommandBench_west.png": "90d7ba5a355f155491f3568eab59aa0dbfe3d1779dfef26353ac5642c305ef9d",
     "TacticalCommandBench_MenuIcon.png": "f67684d1f977eab6ddcaf322611a819613119528b3bdbdda8b8e213e2a90c681"
   },
   "metrics": {
@@ -16,9 +16,9 @@
       ],
       "bbox": [
         65,
-        117,
+        95,
         446,
-        401
+        379
       ],
       "span": [
         382,
@@ -35,9 +35,9 @@
       ],
       "bbox": [
         65,
-        117,
+        95,
         446,
-        398
+        376
       ],
       "span": [
         382,
@@ -54,9 +54,9 @@
       ],
       "bbox": [
         132,
-        48,
+        26,
         377,
-        468
+        446
       ],
       "span": [
         246,
@@ -73,9 +73,9 @@
       ],
       "bbox": [
         134,
-        57,
+        35,
         379,
-        468
+        446
       ],
       "span": [
         246,
