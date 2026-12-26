@@ -1,0 +1,108 @@
+{
+  "version": "v2-industrial-metal",
+  "determinism_verified": true,
+  "sha256": {
+    "TacticalCommandBench_north.png": "30e5f8f34026571a2f1639f9623e7b2e81fa45dd36cf65960cba5485056d66f2",
+    "TacticalCommandBench_south.png": "f040ae1a4fbde2b40b002dadacdb0348ec5637172f5215b3798c0db7bd594aac",
+    "TacticalCommandBench_east.png": "77a59ef85573a47eff144467872ac4cbf569ee80daafaf5b80ed36e62a52e8a2",
+    "TacticalCommandBench_west.png": "45f60ab5c541907491e7b9234a24356ff24416620b37909ca9df7d33db904e8b",
+    "TacticalCommandBench_MenuIcon.png": "f67684d1f977eab6ddcaf322611a819613119528b3bdbdda8b8e213e2a90c681"
+  },
+  "metrics": {
+    "TacticalCommandBench_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        65,
+        117,
+        446,
+        401
+      ],
+      "span": [
+        382,
+        285
+      ],
+      "coverage_pct": 39.76,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    },
+    "TacticalCommandBench_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        65,
+        117,
+        446,
+        398
+      ],
+      "span": [
+        382,
+        282
+      ],
+      "coverage_pct": 39.56,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    },
+    "TacticalCommandBench_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        132,
+        48,
+        377,
+        468
+      ],
+      "span": [
+        246,
+        421
+      ],
+      "coverage_pct": 38.73,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    },
+    "TacticalCommandBench_west.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        134,
+        57,
+        379,
+        468
+      ],
+      "span": [
+        246,
+        412
+      ],
+      "coverage_pct": 37.91,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    },
+    "TacticalCommandBench_MenuIcon.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        14,
+        43,
+        241,
+        212
+      ],
+      "span": [
+        228,
+        170
+      ],
+      "coverage_pct": 56.74,
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0
+    }
+  }
+}

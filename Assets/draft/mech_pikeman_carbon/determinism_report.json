@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "python": "3.15.2",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "isolated_hashseed": "4099",
+  "sprite_count": 12,
+  "sha256": {
+    "MechPikeman_BlackIron_east.png": "8e3ee4cd8b2c9e5c8e74474d4c51fae02daa76c28b16b5fe5fbb4d78bb91e110",
+    "MechPikeman_BlackIron_north.png": "df82dcf5ada2f6b3d9bfdc39e957bb4a5d7de099d865255e21091d6943c93381",
+    "MechPikeman_BlackIron_south.png": "92690064bccb951ded5daa5ed22fe4a8670f6ed5ac6a26efa01bf05c7af22bf5",
+    "MechPikeman_DesertCamo_east.png": "25745bae473f260bc5b56be1deb3e777b43ba70930683ab13ffcdd46d5a13f6b",
+    "MechPikeman_DesertCamo_north.png": "a8389d5256453a8593b6aa1cd5dad34ba5f7c7e4ebbe00142c8ddee667cee52e",
+    "MechPikeman_DesertCamo_south.png": "5a2c5fd3b9bfe16940cd789b9539f3595dfca5df4e6161862f229619ad911e0f",
+    "MechPikeman_GreenCamo_east.png": "f6d84457a8013de8e7f0c7b53100f0fccb0de13cea7c17e05c910c5f1609ab48",
+    "MechPikeman_GreenCamo_north.png": "b7f3ad18bfca17ceaa532b0054958b8aa97bde82e16d3aad91875aa12a769a79",
+    "MechPikeman_GreenCamo_south.png": "776ebbb5133a19dc538ffa3f3457dd66cf49a8ed7d214dca315c55962ad3f586",
+    "MechPikeman_RedWhiteMecha_east.png": "4b72f295eff9e9a2e0db60386695f79fcaac2d97bbb0edf3d121341965ee12d6",
+    "MechPikeman_RedWhiteMecha_north.png": "35b00ffe30c5e19d88eff0f6a1e256f2707e10e91114f7a9b20c5f564147e8d3",
+    "MechPikeman_RedWhiteMecha_south.png": "9f9127ed57c3bf8e55ec290581901a282d27e25d3889a3f2b047fabb2a05642b"
+  }
+}

@@ -1,0 +1,984 @@
+{
+  "generator": "generate_hkht_units_carbon.py",
+  "version": "v3-celestia-final",
+  "canvas": [
+    512,
+    512
+  ],
+  "supersample_k": 6,
+  "outer_outline_px": 6.8,
+  "humanlike_mech_contract": {
+    "thingClass": "Fortified.HumanlikeMech",
+    "bodyTypeOverride": "Male",
+    "head_center_px": [
+      256,
+      252
+    ],
+    "head_offset_px": {
+      "south": [
+        0,
+        -116
+      ],
+      "north": [
+        0,
+        -116
+      ],
+      "east": [
+        12,
+        -116
+      ]
+    },
+    "dms_apparel_fit_verification": {
+      "BionicSuit": {
+        "south": {
+          "suit_x_span": [
+            148,
+            358
+          ],
+          "body_x_span": [
+            158,
+            353
+          ],
+          "suit_y_max": 439,
+          "body_y_max": 426,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        },
+        "east": {
+          "suit_x_span": [
+            168,
+            342
+          ],
+          "body_x_span": [
+            182,
+            333
+          ],
+          "suit_y_max": 430,
+          "body_y_max": 424,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        }
+      },
+      "UnitSuit": {
+        "south": {
+          "suit_x_span": [
+            150,
+            361
+          ],
+          "body_x_span": [
+            158,
+            353
+          ],
+          "suit_y_max": 439,
+          "body_y_max": 426,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        },
+        "east": {
+          "suit_x_span": [
+            170,
+            345
+          ],
+          "body_x_span": [
+            182,
+            333
+          ],
+          "suit_y_max": 430,
+          "body_y_max": 424,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        }
+      },
+      "GarrisonCoat": {
+        "south": {
+          "suit_x_span": [
+            124,
+            381
+          ],
+          "body_x_span": [
+            158,
+            353
+          ],
+          "suit_y_max": 463,
+          "body_y_max": 426,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        },
+        "east": {
+          "suit_x_span": [
+            120,
+            379
+          ],
+          "body_x_span": [
+            182,
+            333
+          ],
+          "suit_y_max": 463,
+          "body_y_max": 424,
+          "lateral_overflow_px": 0,
+          "bottom_overflow_px": 0
+        }
+      }
+    }
+  },
+  "files": {
+    "final/HKHT_HumanoidBare_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        174,
+        36,
+        360,
+        425
+      ],
+      "bbox_wh": [
+        186,
+        389
+      ],
+      "uv": [
+        0.3398,
+        0.0703,
+        0.7031,
+        0.8301
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "2f49ebbea0a7c3519d4347b166a1a359f1afbc02c10d7d001008ca0b283b6e90"
+    },
+    "final/HKHT_HumanoidBare_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        36,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        391
+      ],
+      "uv": [
+        0.3086,
+        0.0703,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "5f4e146cab6fef884aa30d0263a8c3f666c341419eb3f45920da7140a8399e43"
+    },
+    "final/HKHT_HumanoidBare_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        36,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        391
+      ],
+      "uv": [
+        0.3086,
+        0.0703,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "70ffb5d26b93d120411e4596c8f417be2a27e127f068e60037c88c7c58cf405a"
+    },
+    "final/HKHT_HumanoidSoldier_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        157,
+        14,
+        369,
+        425
+      ],
+      "bbox_wh": [
+        212,
+        411
+      ],
+      "uv": [
+        0.3066,
+        0.0273,
+        0.7207,
+        0.8301
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "91f27088d97b87c076b51d5c1e880e075faf9f7fbd2bd2e5b61e65a8fa31199e"
+    },
+    "final/HKHT_HumanoidSoldier_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        148,
+        14,
+        359,
+        427
+      ],
+      "bbox_wh": [
+        211,
+        413
+      ],
+      "uv": [
+        0.2891,
+        0.0273,
+        0.7012,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "8570252053dcee7f7ef66765b57800676f6bb1d31e58ce9d16cf406ca89b3aff"
+    },
+    "final/HKHT_HumanoidSoldier_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        14,
+        359,
+        427
+      ],
+      "bbox_wh": [
+        206,
+        413
+      ],
+      "uv": [
+        0.2988,
+        0.0273,
+        0.7012,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "b6d91e8902633b2d63d6add412ec57000199b2c455ac162d719b26b3efa351fe"
+    },
+    "final/HKHT_RoboDog_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        69,
+        157,
+        453,
+        390
+      ],
+      "bbox_wh": [
+        384,
+        233
+      ],
+      "uv": [
+        0.1348,
+        0.3066,
+        0.8848,
+        0.7617
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "a2bc6c0ec456fec21fcd4e6447041fea424bacb3c4b485044924150adc3f2685"
+    },
+    "final/HKHT_RoboDog_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        131,
+        359,
+        374
+      ],
+      "bbox_wh": [
+        206,
+        243
+      ],
+      "uv": [
+        0.2988,
+        0.2559,
+        0.7012,
+        0.7305
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "4961632a0d8a0ef7d30574c806ea4157941d993dae24907256193e8ebdb1ecf5"
+    },
+    "final/HKHT_RoboDog_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        148,
+        139,
+        364,
+        392
+      ],
+      "bbox_wh": [
+        216,
+        253
+      ],
+      "uv": [
+        0.2891,
+        0.2715,
+        0.7109,
+        0.7656
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "5362801e18905b569a0d2abbfb760bde5d822606916205285b86d3283169c6dd"
+    },
+    "final/modular/HKHT_HumanoidBare_Body_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        181,
+        175,
+        335,
+        425
+      ],
+      "bbox_wh": [
+        154,
+        250
+      ],
+      "uv": [
+        0.3535,
+        0.3418,
+        0.6543,
+        0.8301
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "9c176c96b3028f3cb594fe91e5ce587ea7bdd668c011876c30fe3febd1d5b5ac"
+    },
+    "final/modular/HKHT_HumanoidBare_Body_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        175,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        252
+      ],
+      "uv": [
+        0.3086,
+        0.3418,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "9d5fdef5ebf5c7618e30210d7e03e9c5856fa199f66c843f5fdf51952832c2b4"
+    },
+    "final/modular/HKHT_HumanoidBare_Body_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        175,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        252
+      ],
+      "uv": [
+        0.3086,
+        0.3418,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "15cb7654078fb6dc15ffad1add9e34689f191e6ff5abd3bdf679caf097386386"
+    },
+    "final/modular/HKHT_HumanoidBare_Head_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        162,
+        152,
+        348,
+        344
+      ],
+      "bbox_wh": [
+        186,
+        192
+      ],
+      "uv": [
+        0.3164,
+        0.2969,
+        0.6797,
+        0.6719
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "a7e50d4b0fdba7cdb057816d07a4d6483894941319ae5d8281b40f8db4673452"
+    },
+    "final/modular/HKHT_HumanoidBare_Head_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        167,
+        152,
+        345,
+        345
+      ],
+      "bbox_wh": [
+        178,
+        193
+      ],
+      "uv": [
+        0.3262,
+        0.2969,
+        0.6738,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "29c44a8fd2de0cdcd5ac246dad714e26c648db0c22a493f4d55b66643e08f79e"
+    },
+    "final/modular/HKHT_HumanoidBare_Head_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        167,
+        152,
+        345,
+        345
+      ],
+      "bbox_wh": [
+        178,
+        193
+      ],
+      "uv": [
+        0.3262,
+        0.2969,
+        0.6738,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "06e97e89a9884c3fbc8f6395e1cc45569835f96248bd4d2357509df6c206032d"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Body_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        157,
+        141,
+        347,
+        425
+      ],
+      "bbox_wh": [
+        190,
+        284
+      ],
+      "uv": [
+        0.3066,
+        0.2754,
+        0.6777,
+        0.8301
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "2faa5503c508f0be36235b2f82f9f0eaa1f94a8f8e8d13527c2ad2b66ef28d23"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Body_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        148,
+        127,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        206,
+        300
+      ],
+      "uv": [
+        0.2891,
+        0.248,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "8dddd01c58639196c95e1fd031076952166210e4540e6c5504950160b33c327d"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Body_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        175,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        252
+      ],
+      "uv": [
+        0.3086,
+        0.3418,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "38d7e912482e5921fac1719e328a914bd6924166286399e899eac784f938fbd1"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Head_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        147,
+        130,
+        357,
+        344
+      ],
+      "bbox_wh": [
+        210,
+        214
+      ],
+      "uv": [
+        0.2871,
+        0.2539,
+        0.6973,
+        0.6719
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "2d31c7a001ffa8fe883517c18eeea3677a49710a0b92b6e6f7ebd7e943d59832"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Head_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        130,
+        359,
+        345
+      ],
+      "bbox_wh": [
+        206,
+        215
+      ],
+      "uv": [
+        0.2988,
+        0.2539,
+        0.7012,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "6bdc43daf7da5bc1b6afd0aa20934d09833f5f14a11dfcf99d29d3965d14d45b"
+    },
+    "final/modular/HKHT_HumanoidSoldier_Head_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        130,
+        359,
+        345
+      ],
+      "bbox_wh": [
+        206,
+        215
+      ],
+      "uv": [
+        0.2988,
+        0.2539,
+        0.7012,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "2218b25217a7f89d90a8fd8f5fe9f9db6e62fd672cc52213702c4bb80387ff9b"
+    },
+    "final/synthroid/HKHT_Apparel_Helmet_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        147,
+        130,
+        357,
+        293
+      ],
+      "bbox_wh": [
+        210,
+        163
+      ],
+      "uv": [
+        0.2871,
+        0.2539,
+        0.6973,
+        0.5723
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "300427b1a7c8e1b7018e9aa7eb074f2e3a1b640583fcd8c4694921cce4e10a69"
+    },
+    "final/synthroid/HKHT_Apparel_Helmet_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        130,
+        359,
+        303
+      ],
+      "bbox_wh": [
+        206,
+        173
+      ],
+      "uv": [
+        0.2988,
+        0.2539,
+        0.7012,
+        0.5918
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "7affc6daf09849a7eb316309dd33a40a7b8d964d3f98a25b38ca8f822300f3e5"
+    },
+    "final/synthroid/HKHT_Apparel_Helmet_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        153,
+        130,
+        359,
+        332
+      ],
+      "bbox_wh": [
+        206,
+        202
+      ],
+      "uv": [
+        0.2988,
+        0.2539,
+        0.7012,
+        0.6484
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "161fd23f58dd0e1149f39035e39cf9b6595db3c0d5a28b98295381170a254031"
+    },
+    "final/synthroid/HKHT_Apparel_VestPack_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        157,
+        141,
+        347,
+        365
+      ],
+      "bbox_wh": [
+        190,
+        224
+      ],
+      "uv": [
+        0.3066,
+        0.2754,
+        0.6777,
+        0.7129
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "f9341b69ea4aba60b9a0cda81e56e231993be57d82a31b182be64dd593629f61"
+    },
+    "final/synthroid/HKHT_Apparel_VestPack_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        148,
+        127,
+        343,
+        373
+      ],
+      "bbox_wh": [
+        195,
+        246
+      ],
+      "uv": [
+        0.2891,
+        0.248,
+        0.6699,
+        0.7285
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "cdb7bc2c2644a476c0ea882986434d60c63ba6dbc93a24295a8bd218e5eacce5"
+    },
+    "final/synthroid/HKHT_Apparel_VestPack_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        169,
+        187,
+        343,
+        381
+      ],
+      "bbox_wh": [
+        174,
+        194
+      ],
+      "uv": [
+        0.3301,
+        0.3652,
+        0.6699,
+        0.7441
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "fee7aeea22c11b7447dfa536aeb00b1c2e05cef10655291af61616801ef30275"
+    },
+    "final/synthroid/HKHT_SynthBody_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        181,
+        175,
+        335,
+        425
+      ],
+      "bbox_wh": [
+        154,
+        250
+      ],
+      "uv": [
+        0.3535,
+        0.3418,
+        0.6543,
+        0.8301
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "9c176c96b3028f3cb594fe91e5ce587ea7bdd668c011876c30fe3febd1d5b5ac"
+    },
+    "final/synthroid/HKHT_SynthBody_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        175,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        252
+      ],
+      "uv": [
+        0.3086,
+        0.3418,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "9d5fdef5ebf5c7618e30210d7e03e9c5856fa199f66c843f5fdf51952832c2b4"
+    },
+    "final/synthroid/HKHT_SynthBody_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        158,
+        175,
+        354,
+        427
+      ],
+      "bbox_wh": [
+        196,
+        252
+      ],
+      "uv": [
+        0.3086,
+        0.3418,
+        0.6914,
+        0.834
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "15cb7654078fb6dc15ffad1add9e34689f191e6ff5abd3bdf679caf097386386"
+    },
+    "final/synthroid/HKHT_SynthHead_east.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        162,
+        152,
+        348,
+        344
+      ],
+      "bbox_wh": [
+        186,
+        192
+      ],
+      "uv": [
+        0.3164,
+        0.2969,
+        0.6797,
+        0.6719
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "a7e50d4b0fdba7cdb057816d07a4d6483894941319ae5d8281b40f8db4673452"
+    },
+    "final/synthroid/HKHT_SynthHead_north.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        167,
+        152,
+        345,
+        345
+      ],
+      "bbox_wh": [
+        178,
+        193
+      ],
+      "uv": [
+        0.3262,
+        0.2969,
+        0.6738,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "29c44a8fd2de0cdcd5ac246dad714e26c648db0c22a493f4d55b66643e08f79e"
+    },
+    "final/synthroid/HKHT_SynthHead_south.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        167,
+        152,
+        345,
+        345
+      ],
+      "bbox_wh": [
+        178,
+        193
+      ],
+      "uv": [
+        0.3262,
+        0.2969,
+        0.6738,
+        0.6738
+      ],
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "sha256": "06e97e89a9884c3fbc8f6395e1cc45569835f96248bd4d2357509df6c206032d"
+    }
+  }
+}

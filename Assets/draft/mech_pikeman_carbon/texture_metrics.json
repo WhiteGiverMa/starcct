@@ -1,0 +1,377 @@
+{
+  "generator": "generate_mech_pikeman_carbon.py",
+  "version": "v3-final",
+  "canvas_size": [
+    512,
+    512
+  ],
+  "supersample_factor": 6,
+  "outer_outline_px": 6.4,
+  "alpha_consistent_across_liveries": {
+    "south": true,
+    "north": true,
+    "east": true
+  },
+  "sprites": {
+    "MechPikeman_BlackIron_south.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        31,
+        81,
+        450,
+        349
+      ],
+      "opaque_px": 120819,
+      "semi_px": 2099,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 74.3,
+      "visor_px_154": 150,
+      "visor_px_96": 66,
+      "visor_px_64": 37,
+      "file": "final/MechPikeman_BlackIron_south.png",
+      "livery": "BlackIron",
+      "livery_cn": "黑铁涂装",
+      "orientation": "south",
+      "bytes": 65826,
+      "sha256": "92690064bccb951ded5daa5ed22fe4a8670f6ed5ac6a26efa01bf05c7af22bf5"
+    },
+    "MechPikeman_BlackIron_north.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        32,
+        77,
+        449,
+        348
+      ],
+      "opaque_px": 120045,
+      "semi_px": 2049,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 74.3,
+      "visor_px_154": 6,
+      "visor_px_96": 4,
+      "visor_px_64": 4,
+      "file": "final/MechPikeman_BlackIron_north.png",
+      "livery": "BlackIron",
+      "livery_cn": "黑铁涂装",
+      "orientation": "north",
+      "bytes": 65277,
+      "sha256": "df82dcf5ada2f6b3d9bfdc39e957bb4a5d7de099d865255e21091d6943c93381"
+    },
+    "MechPikeman_BlackIron_east.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        30,
+        113,
+        449,
+        304
+      ],
+      "opaque_px": 108306,
+      "semi_px": 1746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 75.23,
+      "visor_px_154": 74,
+      "visor_px_96": 31,
+      "visor_px_64": 20,
+      "file": "final/MechPikeman_BlackIron_east.png",
+      "livery": "BlackIron",
+      "livery_cn": "黑铁涂装",
+      "orientation": "east",
+      "bytes": 39767,
+      "sha256": "8e3ee4cd8b2c9e5c8e74474d4c51fae02daa76c28b16b5fe5fbb4d78bb91e110"
+    },
+    "MechPikeman_GreenCamo_south.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        31,
+        81,
+        450,
+        349
+      ],
+      "opaque_px": 120819,
+      "semi_px": 2099,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 80.35,
+      "visor_px_154": 148,
+      "visor_px_96": 64,
+      "visor_px_64": 34,
+      "file": "final/MechPikeman_GreenCamo_south.png",
+      "livery": "GreenCamo",
+      "livery_cn": "军绿迷彩涂装",
+      "orientation": "south",
+      "bytes": 74259,
+      "sha256": "776ebbb5133a19dc538ffa3f3457dd66cf49a8ed7d214dca315c55962ad3f586"
+    },
+    "MechPikeman_GreenCamo_north.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        32,
+        77,
+        449,
+        348
+      ],
+      "opaque_px": 120045,
+      "semi_px": 2049,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 80.35,
+      "visor_px_154": 6,
+      "visor_px_96": 2,
+      "visor_px_64": 3,
+      "file": "final/MechPikeman_GreenCamo_north.png",
+      "livery": "GreenCamo",
+      "livery_cn": "军绿迷彩涂装",
+      "orientation": "north",
+      "bytes": 74242,
+      "sha256": "b7f3ad18bfca17ceaa532b0054958b8aa97bde82e16d3aad91875aa12a769a79"
+    },
+    "MechPikeman_GreenCamo_east.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        30,
+        113,
+        449,
+        304
+      ],
+      "opaque_px": 108306,
+      "semi_px": 1746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 88.78,
+      "visor_px_154": 73,
+      "visor_px_96": 30,
+      "visor_px_64": 17,
+      "file": "final/MechPikeman_GreenCamo_east.png",
+      "livery": "GreenCamo",
+      "livery_cn": "军绿迷彩涂装",
+      "orientation": "east",
+      "bytes": 44611,
+      "sha256": "f6d84457a8013de8e7f0c7b53100f0fccb0de13cea7c17e05c910c5f1609ab48"
+    },
+    "MechPikeman_DesertCamo_south.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        31,
+        81,
+        450,
+        349
+      ],
+      "opaque_px": 120819,
+      "semi_px": 2099,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 136.05,
+      "visor_px_154": 146,
+      "visor_px_96": 62,
+      "visor_px_64": 31,
+      "file": "final/MechPikeman_DesertCamo_south.png",
+      "livery": "DesertCamo",
+      "livery_cn": "沙漠迷彩",
+      "orientation": "south",
+      "bytes": 82271,
+      "sha256": "5a2c5fd3b9bfe16940cd789b9539f3595dfca5df4e6161862f229619ad911e0f"
+    },
+    "MechPikeman_DesertCamo_north.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        32,
+        77,
+        449,
+        348
+      ],
+      "opaque_px": 120045,
+      "semi_px": 2049,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 136.05,
+      "visor_px_154": 6,
+      "visor_px_96": 2,
+      "visor_px_64": 0,
+      "file": "final/MechPikeman_DesertCamo_north.png",
+      "livery": "DesertCamo",
+      "livery_cn": "沙漠迷彩",
+      "orientation": "north",
+      "bytes": 82238,
+      "sha256": "a8389d5256453a8593b6aa1cd5dad34ba5f7c7e4ebbe00142c8ddee667cee52e"
+    },
+    "MechPikeman_DesertCamo_east.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        30,
+        113,
+        449,
+        304
+      ],
+      "opaque_px": 108306,
+      "semi_px": 1746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 113.63,
+      "visor_px_154": 69,
+      "visor_px_96": 29,
+      "visor_px_64": 12,
+      "file": "final/MechPikeman_DesertCamo_east.png",
+      "livery": "DesertCamo",
+      "livery_cn": "沙漠迷彩",
+      "orientation": "east",
+      "bytes": 48550,
+      "sha256": "25745bae473f260bc5b56be1deb3e777b43ba70930683ab13ffcdd46d5a13f6b"
+    },
+    "MechPikeman_RedWhiteMecha_south.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        31,
+        81,
+        450,
+        349
+      ],
+      "opaque_px": 120819,
+      "semi_px": 2099,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 87.3,
+      "visor_px_154": 158,
+      "visor_px_96": 68,
+      "visor_px_64": 32,
+      "file": "final/MechPikeman_RedWhiteMecha_south.png",
+      "livery": "RedWhiteMecha",
+      "livery_cn": "红白相间机甲风",
+      "orientation": "south",
+      "bytes": 79672,
+      "sha256": "9f9127ed57c3bf8e55ec290581901a282d27e25d3889a3f2b047fabb2a05642b"
+    },
+    "MechPikeman_RedWhiteMecha_north.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        32,
+        77,
+        449,
+        348
+      ],
+      "opaque_px": 120045,
+      "semi_px": 2049,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 110.77,
+      "visor_px_154": 9,
+      "visor_px_96": 10,
+      "visor_px_64": 1,
+      "file": "final/MechPikeman_RedWhiteMecha_north.png",
+      "livery": "RedWhiteMecha",
+      "livery_cn": "红白相间机甲风",
+      "orientation": "north",
+      "bytes": 79049,
+      "sha256": "35b00ffe30c5e19d88eff0f6a1e256f2707e10e91114f7a9b20c5f564147e8d3"
+    },
+    "MechPikeman_RedWhiteMecha_east.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "bbox": [
+        30,
+        113,
+        449,
+        304
+      ],
+      "opaque_px": 108306,
+      "semi_px": 1746,
+      "trans_rgb_nonzero": 0,
+      "semi_nonblack": 0,
+      "interior_pure_black": 0,
+      "max_black_depth_px": 6.403,
+      "cc_alpha_gt_0": 1,
+      "cc_alpha_ge_128": 1,
+      "colored_luma_median": 119.37,
+      "visor_px_154": 73,
+      "visor_px_96": 31,
+      "visor_px_64": 10,
+      "file": "final/MechPikeman_RedWhiteMecha_east.png",
+      "livery": "RedWhiteMecha",
+      "livery_cn": "红白相间机甲风",
+      "orientation": "east",
+      "bytes": 45466,
+      "sha256": "4b72f295eff9e9a2e0db60386695f79fcaac2d97bbb0edf3d121341965ee12d6"
+    }
+  }
+}
