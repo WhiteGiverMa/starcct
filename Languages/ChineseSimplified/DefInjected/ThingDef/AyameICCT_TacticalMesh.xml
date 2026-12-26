@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AyameICCT_TacticalCommandBench.label>战术装配与司令总台</AyameICCT_TacticalCommandBench.label>
-  <AyameICCT_TacticalCommandBench.description>兼作无线电中继的精密加工台，可装配和翻修机械体。通电后为战术网提供 12 点带宽和两个控制组，给本地图上的联网机械体充电，并维修附近的机体。</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_TacticalCommandBench.description>兼作无线电中继的精密加工台，可装配和翻修机械体。通电后为战术网提供 12 点带宽和两个控制组，并维修 6 格内的联网机械体。</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_NewEnergyCharger.label>新能源充电桩</AyameICCT_NewEnergyCharger.label>
+  <AyameICCT_NewEnergyCharger.description>供模块化机器犬、宇宙员和扬子龟使用的充电桩。机体可在相邻的空地接线充电，每格一台，最多同时充八台。充电时不产生有毒废料包。</AyameICCT_NewEnergyCharger.description>
   <AyameICCT_Apparel_TacticalFastHelmet.label>战术高切头盔</AyameICCT_Apparel_TacticalFastHelmet.label>
   <AyameICCT_Apparel_TacticalFastHelmet.description>复合材料头盔，眉沿装有辅助瞄具。两侧的高切口为耳机留出了空间。</AyameICCT_Apparel_TacticalFastHelmet.description>
   <AyameICCT_Apparel_TacticalCommsRig.label>战术通信背心</AyameICCT_Apparel_TacticalCommsRig.label>

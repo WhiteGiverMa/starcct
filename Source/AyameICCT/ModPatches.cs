@@ -45,6 +45,7 @@ namespace AyameICCT
             if (ModsConfig.BiotechActive)
             {
                 harmony.CreateClassProcessor(typeof(TacticalCommands)).Patch();
+                harmony.CreateClassProcessor(typeof(NewEnergyCharging)).Patch();
                 harmony.CreateClassProcessor(typeof(AssemblyWorker)).Patch();
                 harmony.CreateClassProcessor(typeof(MeshCaravans)).Patch();
             }
@@ -80,6 +81,10 @@ namespace AyameICCT
             ChangfenIntegration.Apply();
             PackagingFoodFilter.Apply(AyameICCTMod.Settings);
             CSLR4Integration.ApplyStatParts();
+            if (ModsConfig.BiotechActive)
+            {
+                NewEnergyCharging.ResetCache();
+            }
         }
 
         private static void ChangfenTraderPurchase(ThingDef thingDef, ref bool __result)

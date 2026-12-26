@@ -136,14 +136,13 @@ public sealed class GameComponent_TacticalMesh : GameComponent
         bool pulse = Find.TickManager.TicksGame % 60 == 0;
         if (!pulse && !dirty) return;
         Refresh();
-        if (!pulse) return;
-        if (Find.TickManager.TicksGame % 600 == 0) PruneOrders();
+        if (Find.TickManager.TicksGame % 600 != 0) return;
+        PruneOrders();
         if (dummyPawn == null) return;
         foreach (Pawn mech in dummyPawn.mechanitor.ControlledPawns)
         {
-            if (!mech.Spawned || mech.Dead || !stations.Any(t => t.Map == mech.Map)) continue;
-            if (mech.needs?.energy is { } battery) battery.CurLevel += 0.025f;
-            if (Find.TickManager.TicksGame % 600 == 0 && MechRepairUtility.CanRepair(mech)
+            if (!mech.Spawned || mech.Dead) continue;
+            if (MechRepairUtility.CanRepair(mech)
                 && stations.Any(t => t.Map == mech.Map && t.Position.InHorDistOf(mech.Position, 6f)))
                 MechRepairUtility.RepairTick(mech);
         }

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AyameICCT_TacticalCommandBench.label>tactical assembly and command bench</AyameICCT_TacticalCommandBench.label>
-  <AyameICCT_TacticalCommandBench.description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh, charges linked mechs on this map and repairs nearby units.</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_TacticalCommandBench.description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh and repairs linked mechs within six cells.</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_NewEnergyCharger.label>new energy charging post</AyameICCT_NewEnergyCharger.label>
+  <AyameICCT_NewEnergyCharger.description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</AyameICCT_NewEnergyCharger.description>
   <AyameICCT_Apparel_TacticalFastHelmet.label>tactical high-cut helmet</AyameICCT_Apparel_TacticalFastHelmet.label>
   <AyameICCT_Apparel_TacticalFastHelmet.description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</AyameICCT_Apparel_TacticalFastHelmet.description>
   <AyameICCT_Apparel_TacticalCommsRig.label>tactical comms rig</AyameICCT_Apparel_TacticalCommsRig.label>

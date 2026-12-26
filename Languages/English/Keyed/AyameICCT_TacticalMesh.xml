@@ -19,4 +19,11 @@
   <ICCT_DesertCamo>Desert camouflage</ICCT_DesertCamo>
   <ICCT_RedWhiteMecha>Red and white</ICCT_RedWhiteMecha>
   <ICCT_RefitFailed>Refurbishment failed. The remains must belong to your colony.</ICCT_RefitFailed>
+  <ICCT_ChargingCount>Mechs charging: {0} / 8</ICCT_ChargingCount>
+  <ICCT_ChargerOffline>Charging post offline</ICCT_ChargerOffline>
+  <ICCT_ChargeHere>Recharge here</ICCT_ChargeHere>
+  <ICCT_UndraftCharge>Undraft and recharge here</ICCT_UndraftCharge>
+  <ICCT_FullyCharged>fully charged</ICCT_FullyCharged>
+  <ICCT_NoChargingSlot>No charging spot available</ICCT_NoChargingSlot>
+  <ICCT_NewEnergyWaste>New energy system: x0%</ICCT_NewEnergyWaste>
 </LanguageData>

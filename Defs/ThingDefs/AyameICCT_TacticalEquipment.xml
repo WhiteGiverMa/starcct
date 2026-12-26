@@ -3,7 +3,7 @@
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BenchBase">
     <defName>AyameICCT_TacticalCommandBench</defName>
     <label>tactical assembly and command bench</label>
-    <description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh, charges linked mechs on this map and repairs nearby units.</description>
+    <description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh and repairs linked mechs within six cells.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>Things/Building/TacticalCommandBench/TacticalCommandBench</texPath>
@@ -42,6 +42,46 @@
       <li Class="CompProperties_Flickable"/>
       <li Class="CompProperties_Breakdownable"/>
       <li><compClass>AyameICCT.CompTacticalCommandNode</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BuildingBase">
+    <defName>AyameICCT_NewEnergyCharger</defName>
+    <label>new energy charging post</label>
+    <description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</description>
+    <thingClass>AyameICCT.Building_NewEnergyCharger</thingClass>
+    <graphicData>
+      <texPath>Things/Building/NewEnergyCharger/NewEnergyCharger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.45, 1.45)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/NewEnergyCharger/NewEnergyCharger_MenuIcon</uiIconPath>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories Inherit="False"><li>BuildingsProduction</li></thingCategories>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <WorkToBuild>3600</WorkToBuild>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Mass>25</Mass>
+    </statBases>
+    <costList><Steel>120</Steel><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li><li>Machining</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>600</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Forbiddable"/>
     </comps>
   </ThingDef>
 

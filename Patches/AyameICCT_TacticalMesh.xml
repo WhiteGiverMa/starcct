@@ -13,6 +13,15 @@
           <order>Prepend</order>
           <value><li Class="AyameICCT.JobGiver_TacticalCombat"/></value>
         </li>
+        <li Class="PatchOperationInsert">
+          <xpath>Defs/ThinkTreeDef[defName="Mechanoid"]/thinkRoot/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalNotFormingCaravan"]/subNodes/li[@Class="ThinkNode_ConditionalRecharging"]</xpath>
+          <order>Prepend</order>
+          <value><li Class="AyameICCT.JobGiver_NewEnergyCharge"/></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/StatDef[defName="WastepacksPerRecharge"]/parts</xpath>
+          <value><li Class="AyameICCT.StatPart_NewEnergyWaste"/></value>
+        </li>
       </operations>
     </match>
   </Operation>

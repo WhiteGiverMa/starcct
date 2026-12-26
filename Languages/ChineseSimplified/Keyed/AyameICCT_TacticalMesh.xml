@@ -19,4 +19,11 @@
   <ICCT_DesertCamo>沙漠迷彩</ICCT_DesertCamo>
   <ICCT_RedWhiteMecha>红白机甲</ICCT_RedWhiteMecha>
   <ICCT_RefitFailed>翻修失败。只能翻修己方机械体的残骸。</ICCT_RefitFailed>
+  <ICCT_ChargingCount>充电中的机体：{0} / 8</ICCT_ChargingCount>
+  <ICCT_ChargerOffline>充电桩已离线</ICCT_ChargerOffline>
+  <ICCT_ChargeHere>在此充电</ICCT_ChargeHere>
+  <ICCT_UndraftCharge>解除征召并在此充电</ICCT_UndraftCharge>
+  <ICCT_FullyCharged>电量已满</ICCT_FullyCharged>
+  <ICCT_NoChargingSlot>没有可用的充电位置</ICCT_NoChargingSlot>
+  <ICCT_NewEnergyWaste>新能源系统：x0%</ICCT_NewEnergyWaste>
 </LanguageData>
