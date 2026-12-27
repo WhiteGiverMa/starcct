@@ -113,8 +113,6 @@ internal static class TacticalCommands
             if (group.WorkMode == MechWorkModeDefOf.Escort && IsController(group.Tracker.Pawn))
                 yield return Button("Escort", "SetAnchor", () => Target(group, true));
         }
-        if (SoldierApparel.IsSoldier(p) && (p.equipment.Primary != null || p.apparel.WornApparelCount > 0))
-            yield return Button("Drop", "TransferOverseer", () => SoldierApparel.Drop(p));
     }
 
     internal static Command_Action Button(string key, string icon, Action action) => new()

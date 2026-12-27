@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,6 +15,12 @@ public sealed class SoldierApparel : DynamicPawnRenderNodeSetup_Apparel
 {
     public override bool HumanlikeOnly => false;
     internal static bool IsSoldier(Pawn p) => p?.def.defName == "AyameICCT_Mech_HumanoidSoldier";
+
+    internal static bool IsControlledSoldier(Pawn p) =>
+        IsSoldier(p) && p.IsColonyMechPlayerControlled && !p.InMentalState && !GameComponent_TacticalMesh.IsOffline(p);
+
+    public static bool CanControlApparelVerb(Pawn p) =>
+        p != null && (p.IsColonistPlayerControlled || IsControlledSoldier(p));
 
     public override IEnumerable<(PawnRenderNode node, PawnRenderNode parent)> GetDynamicNodes(Pawn pawn, PawnRenderTree tree)
     {
@@ -103,30 +112,153 @@ public sealed class SoldierApparel : DynamicPawnRenderNodeSetup_Apparel
             }
         }
     }
-
-    internal static void Drop(Pawn p)
-    {
-        var menu = new List<FloatMenuOption>();
-        if (p.equipment.Primary is { } gun)
-            menu.Add(new FloatMenuOption(gun.LabelCap, () => p.equipment.TryDropEquipment(gun, out _, p.Position, false)));
-        foreach (Apparel item in p.apparel.WornApparel)
-            menu.Add(new FloatMenuOption(item.LabelCap, () => p.apparel.TryDrop(item, out _, p.Position, false)));
-        Find.WindowStack.Add(new FloatMenu(menu));
-    }
 }
 
 public sealed class SoldierWear : FloatMenuOptionProvider_Wear
 {
     protected override bool MechanoidCanDo => true;
     protected override bool AppliesInt(FloatMenuContext context) =>
-        SoldierApparel.IsSoldier(context.FirstSelectedPawn) && base.AppliesInt(context);
+        SoldierApparel.IsControlledSoldier(context.FirstSelectedPawn) && base.AppliesInt(context);
 }
 
 public sealed class SoldierEquip : FloatMenuOptionProvider_Equip
 {
     protected override bool MechanoidCanDo => true;
     protected override bool AppliesInt(FloatMenuContext context) =>
-        SoldierApparel.IsSoldier(context.FirstSelectedPawn) && base.AppliesInt(context);
+        SoldierApparel.IsControlledSoldier(context.FirstSelectedPawn) && base.AppliesInt(context);
+}
+
+public sealed class SoldierReload : FloatMenuOptionProvider_Reload
+{
+    protected override bool MechanoidCanDo => true;
+    protected override bool AppliesInt(FloatMenuContext context) =>
+        SoldierApparel.IsControlledSoldier(context.FirstSelectedPawn) && base.AppliesInt(context);
+}
+
+[HarmonyPatch]
+internal static class SoldierPatches
+{
+    private static readonly Func<ITab_Pawn_Character, Pawn> CharacterTabPawn =
+        AccessTools.MethodDelegate<Func<ITab_Pawn_Character, Pawn>>(
+            AccessTools.PropertyGetter(typeof(ITab_Pawn_Character), "PawnToShowInfoAbout"));
+
+    private static readonly Func<ITab_Pawn_Gear, bool> GearTabCanControl =
+        AccessTools.MethodDelegate<Func<ITab_Pawn_Gear, bool>>(
+            AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), "CanControl"));
+
+    private static readonly Func<ITab_Pawn_Gear, Pawn> GearTabPawn =
+        AccessTools.MethodDelegate<Func<ITab_Pawn_Gear, Pawn>>(
+            AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), "SelPawnForGear"));
+
+    private static readonly MethodInfo ColonistControlled =
+        AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.IsColonistPlayerControlled));
+
+    private static readonly MethodInfo SoldierControlled =
+        AccessTools.Method(typeof(SoldierApparel), nameof(SoldierApparel.CanControlApparelVerb));
+
+    private static Type manPortableSamReloadType;
+
+    internal static void InstallOptional(Harmony harmony)
+    {
+        MethodInfo sandyCanControl = AccessTools.Method(
+            "Sandy_Detailed_RPG_Inventory.Sandy_Detailed_RPG_GearTab:get_CanControlColonist");
+        if (sandyCanControl != null)
+            harmony.Patch(sandyCanControl, postfix: new HarmonyMethod(typeof(SoldierPatches), nameof(SandyGearTabControl)));
+
+        Type samType = AccessTools.TypeByName("Fortified.CompManPortableSAM");
+        if (samType != null)
+        {
+            var transpiler = new HarmonyMethod(typeof(SoldierPatches), nameof(AllowSoldierApparelVerb));
+            MethodInfo ready = AccessTools.PropertyGetter(samType, "ReadyForTerminalDefense");
+            if (ready != null)
+                harmony.Patch(ready, transpiler: transpiler);
+            MethodInfo gizmos = AccessTools.Method(samType, "CompGetWornGizmosExtra");
+            MethodInfo moveNext = gizmos != null ? AccessTools.EnumeratorMoveNext(gizmos) : null;
+            if (moveNext != null)
+                harmony.Patch(moveNext, transpiler: transpiler);
+        }
+
+        manPortableSamReloadType = AccessTools.TypeByName("Fortified.FloatMenuOptionProvider_ManPortableSAMReload");
+        if (manPortableSamReloadType != null)
+        {
+            harmony.Patch(AccessTools.Method(typeof(FloatMenuOptionProvider), nameof(FloatMenuOptionProvider.SelectedPawnValid)),
+                postfix: new HarmonyMethod(typeof(SoldierPatches), nameof(AllowManPortableSamReload)));
+        }
+    }
+
+    // Cosmoneer initializes Pawn_StoryTracker solely for apparel rendering while leaving skills null.
+    [HarmonyPrefix, HarmonyPatch(typeof(StatWorker), nameof(StatWorker.IsDisabledFor))]
+    private static bool StatDisabled(Thing thing, ref bool __result)
+    {
+        if (thing is Pawn { skills: null } p && SoldierApparel.IsSoldier(p))
+        {
+            __result = false;
+            return false;
+        }
+        return true;
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(ITab_Pawn_Character), nameof(ITab_Pawn_Character.IsVisible), MethodType.Getter)]
+    private static void HideCharacterTab(ITab_Pawn_Character __instance, ref bool __result)
+    {
+        if (__result && SoldierApparel.IsSoldier(CharacterTabPawn(__instance)))
+            __result = false;
+    }
+
+    [HarmonyTranspiler, HarmonyPatch(typeof(CompApparelVerbOwner), "CreateVerbTargetCommand")]
+    private static IEnumerable<CodeInstruction> AllowSoldierApparelVerb(IEnumerable<CodeInstruction> instructions)
+    {
+        foreach (CodeInstruction ci in instructions)
+        {
+            if (ci.Calls(ColonistControlled))
+            {
+                yield return new CodeInstruction(OpCodes.Call, SoldierControlled)
+                {
+                    labels = ci.labels,
+                    blocks = ci.blocks
+                };
+            }
+            else
+            {
+                yield return ci;
+            }
+        }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(Ability), nameof(Ability.GizmoDisabled))]
+    private static void AbilityOffline(Ability __instance, ref string reason, ref bool __result)
+    {
+        if (!__result && GameComponent_TacticalMesh.IsOffline(__instance.pawn))
+        {
+            reason = "CannotOrderNonControlled".Translate();
+            __result = true;
+        }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(ITab_Pawn_Gear), "get_CanControlColonist")]
+    private static void GearTabControl(ITab_Pawn_Gear __instance, ref bool __result)
+    {
+        if (!__result && GearTabCanControl(__instance) && SoldierApparel.IsControlledSoldier(GearTabPawn(__instance)))
+            __result = true;
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(ITab_Pawn_Gear), "InterfaceDrop")]
+    private static bool BlockDropCIWS(Thing t) => t?.def.defName != CIWSMount.Weapon;
+
+    private static void SandyGearTabControl(ref bool __result)
+    {
+        if (!__result && Find.Selector.SingleSelectedThing is Pawn pawn && !pawn.Downed &&
+            pawn.CarriedBy == null && SoldierApparel.IsControlledSoldier(pawn))
+            __result = true;
+    }
+
+    private static void AllowManPortableSamReload(FloatMenuOptionProvider __instance, Pawn pawn, ref bool __result)
+    {
+        if (!__result && __instance.GetType() == manPortableSamReloadType &&
+            SoldierApparel.IsControlledSoldier(pawn) && !pawn.IsMutant &&
+            pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+            __result = true;
+    }
 }
 
 public sealed class CompSoldierFrame : ThingComp
@@ -144,6 +276,7 @@ public sealed class CompSoldierFrame : ThingComp
         pawn.story.bodyType = BodyTypeDefOf.Male;
         pawn.story.headType = DefDatabase<HeadTypeDef>.GetNamed("Male_AverageNormal");
         pawn.story.hairDef = HairDefOf.Bald;
+        pawn.abilities ??= new Pawn_AbilityTracker(pawn);
     }
 }
 
@@ -159,6 +292,7 @@ public sealed class CompPikemanLivery : ThingComp
     internal static readonly string[] Paints = { "BlackIron", "GreenCamo", "DesertCamo", "RedWhiteMecha" };
     private string paint = "BlackIron";
     internal string Path => "Things/Pawn/Mech/IndustrialPikeman/" + paint;
+    internal string MovingPath => Path + "_Moving";
 
     private Graphic turret;
 
@@ -206,9 +340,18 @@ public sealed class CompPikemanLivery : ThingComp
 public sealed class PikemanHull : PawnRenderNode_AnimalPart_Body
 {
     public PikemanHull(Pawn pawn, PawnRenderNodeProperties props, PawnRenderTree tree) : base(pawn, props, tree) { }
-    public override Graphic GraphicFor(Pawn pawn) => GraphicDatabase.Get<Graphic_Multi>(
-        pawn.GetComp<CompPikemanLivery>().Path, ShaderDatabase.Cutout,
-        pawn.ageTracker.CurKindLifeStage.bodyGraphicData.drawSize, Color.white);
+
+    private static Graphic Load(Pawn pawn, string path) => GraphicDatabase.Get<Graphic_Multi>(
+        path, ShaderDatabase.Cutout, pawn.ageTracker.CurKindLifeStage.bodyGraphicData.drawSize, Color.white);
+
+    public override Graphic GraphicFor(Pawn pawn) => Load(pawn, pawn.GetComp<CompPikemanLivery>().Path);
+
+    protected override IEnumerable<Graphic> GraphicsFor(Pawn pawn)
+    {
+        var livery = pawn.GetComp<CompPikemanLivery>();
+        yield return Load(pawn, livery.Path);
+        yield return Load(pawn, livery.MovingPath);
+    }
 }
 
 public sealed class PikemanHullWorker : PawnRenderNodeWorker_AnimalBody
@@ -221,6 +364,12 @@ public sealed class PikemanHullWorker : PawnRenderNodeWorker_AnimalBody
         2 => new Vector3(0f, 0f, 0.3164f),
         _ => new Vector3(0.0527f, 0f, 0.3955f)
     };
+
+    protected override Graphic GetGraphic(PawnRenderNode node, PawnDrawParms parms) =>
+        !parms.Portrait && parms.pawn is { Spawned: true, Downed: false, Dead: false } p &&
+        p.pather?.Moving == true && node.Graphics.Count > 1
+            ? node.Graphics[1]
+            : node.PrimaryGraphic;
 
     // PostDraw runs on the draw thread after the hull, outside ParallelPreDraw.
     public override void PostDraw(PawnRenderNode node, PawnDrawParms parms, Mesh mesh, Matrix4x4 matrix)

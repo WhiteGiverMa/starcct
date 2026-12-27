@@ -25,17 +25,47 @@ public sealed class TacticalOrder : IExposable
     }
 }
 
+public sealed class WorldComponent_TacticalMesh : WorldComponent
+{
+    private Pawn controller;
+    private bool externalController;
+
+    public WorldComponent_TacticalMesh(World world) : base(world) { }
+
+    internal Pawn Controller => controller;
+    internal void SetController(Pawn pawn) => controller = pawn;
+
+    public override void ExposeData()
+    {
+        GameComponent_TacticalMesh mesh = GameComponent_TacticalMesh.Mesh;
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            controller = mesh?.RawController;
+            externalController = controller != null && (controller.Spawned || controller.IsWorldPawn());
+        }
+        Scribe_Values.Look(ref externalController, "externalController");
+        if (externalController) Scribe_References.Look(ref controller, "controller");
+        else Scribe_Deep.Look(ref controller, "controller");
+        if (Scribe.mode != LoadSaveMode.Saving && controller != null)
+            mesh?.AdoptController(controller);
+    }
+}
+
 public sealed class GameComponent_TacticalMesh : GameComponent
 {
     internal static GameComponent_TacticalMesh Mesh => Current.Game?.GetComponent<GameComponent_TacticalMesh>();
     private Pawn dummyPawn;
     private bool externalController;
+    private bool legacyHasController;
+    private readonly List<ThingComp> deferredLegacyComps = new();
     private List<TacticalOrder> orders = new();
     private readonly List<Thing> stations = new();
     private readonly HashSet<Pawn> overflow = new();
     private readonly Dictionary<(MechanitorControlGroup, Map), IntVec3> rallyCells = new();
     private int rigs;
     private bool dirty;
+    internal Pawn RawController => dummyPawn;
+    internal void AdoptController(Pawn pawn) => dummyPawn = pawn;
     internal void Invalidate() => dirty = true;
     internal int Bandwidth => stations.Count * 12 + rigs * 4;
     internal int Groups => Math.Clamp(stations.Count * 2, 2, 10);
@@ -49,23 +79,54 @@ public sealed class GameComponent_TacticalMesh : GameComponent
 
     public override void ExposeData()
     {
-        if (Scribe.mode == LoadSaveMode.Saving)
-            externalController = dummyPawn != null && (dummyPawn.Spawned || dummyPawn.IsWorldPawn());
-        Scribe_Values.Look(ref externalController, "externalController");
-        if (externalController) Scribe_References.Look(ref dummyPawn, "controller");
-        else Scribe_Deep.Look(ref dummyPawn, "controller");
+        // Persist controller in WorldComponent_TacticalMesh (loaded after World & FactionManager) so Pawn
+        // comps like ImprovedWorkbenches.CompPawnOriginalMap see a resolved Faction during LoadingVars.
+        // For pre-migration saves that still have <controller> under GameComponent, read and migrate it
+        // while deferring CompPawnOriginalMap past ResolvingCrossRefs to suppress the mismatched /OriginMap error.
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+            legacyHasController = Scribe.loader.curXmlParent?["controller"] != null;
+
+        if (Scribe.mode != LoadSaveMode.Saving && legacyHasController)
+        {
+            Scribe_Values.Look(ref externalController, "externalController");
+            if (externalController) Scribe_References.Look(ref dummyPawn, "controller");
+            else Scribe_Deep.Look(ref dummyPawn, "controller");
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars && !externalController && dummyPawn?.AllComps is { } comps)
+            {
+                for (int i = comps.Count - 1; i >= 0; i--)
+                {
+                    if (comps[i].GetType().FullName == "ImprovedWorkbenches.CompPawnOriginalMap")
+                    {
+                        deferredLegacyComps.Add(comps[i]);
+                        comps.RemoveAt(i);
+                    }
+                }
+            }
+        }
+
         Scribe_Collections.Look(ref orders, "orders", LookMode.Deep);
         orders ??= new();
     }
 
     public override void FinalizeInit()
     {
+        if (deferredLegacyComps.Count > 0)
+        {
+            dummyPawn?.AllComps?.AddRange(deferredLegacyComps);
+            deferredLegacyComps.Clear();
+        }
+        legacyHasController = false;
         if (!ModsConfig.BiotechActive) return;
+        var worldMesh = Find.World?.GetComponent<WorldComponent_TacticalMesh>();
+        if (dummyPawn == null && worldMesh?.Controller != null)
+            dummyPawn = worldMesh.Controller;
         if (dummyPawn != null)
         {
             if (dummyPawn.Spawned) dummyPawn.DeSpawn();
             if (dummyPawn.IsWorldPawn()) Find.WorldPawns.RemovePawn(dummyPawn);
             dummyPawn.Name = new NameSingle("ICCT_MeshName".Translate());
+            worldMesh?.SetController(dummyPawn);
         }
         orders.RemoveAll(o => o.owner == null || o.owner.Dead);
         Refresh();
@@ -75,6 +136,8 @@ public sealed class GameComponent_TacticalMesh : GameComponent
     {
         get
         {
+            if (dummyPawn == null && Find.World?.GetComponent<WorldComponent_TacticalMesh>() is { Controller: { } saved })
+                dummyPawn = saved;
             if (dummyPawn == null)
             {
                 dummyPawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,
@@ -85,6 +148,7 @@ public sealed class GameComponent_TacticalMesh : GameComponent
                 dummyPawn.health.AddHediff(HediffDefOf.MechlinkImplant, dummyPawn.health.hediffSet.GetBrain());
                 dummyPawn.mechanitor ??= new Pawn_MechanitorTracker(dummyPawn);
                 SyncGroups(dummyPawn.mechanitor);
+                Find.World?.GetComponent<WorldComponent_TacticalMesh>()?.SetController(dummyPawn);
             }
             return dummyPawn;
         }
@@ -170,11 +234,12 @@ public sealed class GameComponent_TacticalMesh : GameComponent
         UpdateControl(tracker);
     }
 
-    // A populated group retains its index across a power cut. Trim only empty trailing groups.
+    // A populated group retains its index across a power cut. Trim only empty trailing groups once playing.
     internal void SyncGroups(Pawn_MechanitorTracker tracker)
     {
         List<MechanitorControlGroup> groups = tracker.controlGroups;
         while (groups.Count < Groups) groups.Add(new MechanitorControlGroup(tracker));
+        if (Scribe.mode != LoadSaveMode.Inactive) return;
         while (groups.Count > Groups && groups[^1].AssignedMechs.Count == 0) groups.RemoveAt(groups.Count - 1);
     }
 

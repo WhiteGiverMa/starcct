@@ -10,8 +10,6 @@
   <ICCT_AnchorDesc>指定一处阵地，让控制组进入阵地驻防模式。</ICCT_AnchorDesc>
   <ICCT_Escort>指定护卫对象</ICCT_Escort>
   <ICCT_EscortDesc>让控制组跟随并保护指定的己方成员。</ICCT_EscortDesc>
-  <ICCT_Drop>卸下装备</ICCT_Drop>
-  <ICCT_DropDesc>选择要卸下并放在脚边的武器或服装。</ICCT_DropDesc>
   <ICCT_Paint>更换涂装</ICCT_Paint>
   <ICCT_PaintDesc>同时更换车体和炮塔的涂装。</ICCT_PaintDesc>
   <ICCT_BlackIron>黑铁涂装</ICCT_BlackIron>

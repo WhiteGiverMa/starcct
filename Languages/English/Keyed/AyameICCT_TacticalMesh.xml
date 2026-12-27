@@ -10,8 +10,6 @@
   <ICCT_AnchorDesc>Choose a position and switch the group to tactical overwatch.</ICCT_AnchorDesc>
   <ICCT_Escort>Assign escort target</ICCT_Escort>
   <ICCT_EscortDesc>Choose a friendly pawn for this group to follow and defend.</ICCT_EscortDesc>
-  <ICCT_Drop>Drop gear</ICCT_Drop>
-  <ICCT_DropDesc>Choose a weapon or piece of apparel to drop here.</ICCT_DropDesc>
   <ICCT_Paint>Change livery</ICCT_Paint>
   <ICCT_PaintDesc>Choose a paint scheme for the hull and turret.</ICCT_PaintDesc>
   <ICCT_BlackIron>Black iron</ICCT_BlackIron>
