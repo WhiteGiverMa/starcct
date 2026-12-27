@@ -1,0 +1,420 @@
+{
+  "mod_root": "G:\\dev\\starcct",
+  "strict_sources": [
+    "Defs/",
+    "Textures/",
+    "Languages/"
+  ],
+  "excluded_draft_dirs": [
+    "Assets/draft/"
+  ],
+  "discovered_installed_thing_defs": {
+    "AyameICCT_Apparel_TacticalCommsRig": {
+      "category": "apparel",
+      "zh_label": "战术通信背心",
+      "en_label": "tactical comms rig",
+      "tex_path": "Things/Item/Equipment/Apparel/TacticalCommsRig/Rig",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 19,
+      "style_variant_count": 0
+    },
+    "AyameICCT_Apparel_TacticalFastHelmet": {
+      "category": "apparel",
+      "zh_label": "战术高切头盔",
+      "en_label": "tactical high-cut helmet",
+      "tex_path": "Things/Item/Equipment/Apparel/TacticalFastHelmet/Helmet",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 4,
+      "style_variant_count": 0
+    },
+    "AyameICCT_BolivarSMG": {
+      "category": "weapon",
+      "zh_label": "玻利瓦尔卫队冲锋枪",
+      "en_label": "Bolivar Guard SMG",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/BolivarSMG_WalnutBlued",
+      "draw_size": [
+        1.04,
+        1.04
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_CSLR49_SniperRifle": {
+      "category": "weapon",
+      "zh_label": "CS/LR49微声狙击枪",
+      "en_label": "CS/LR49 suppressed sniper rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/CSLR49_LongScope_TacticalBlack",
+      "draw_size": [
+        1.18,
+        1.18
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 6
+    },
+    "AyameICCT_CSLR4_SniperRifle": {
+      "category": "weapon",
+      "zh_label": "CS/LR4狙击步枪",
+      "en_label": "CS/LR4 sniper rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/CSLR4",
+      "draw_size": [
+        1.42,
+        1.42
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_Changfen": {
+      "category": "meal",
+      "zh_label": "肠粉条",
+      "en_label": "plain rice noodle rolls",
+      "tex_path": "Things/Item/Meal/Changfen",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 4,
+      "style_variant_count": 0
+    },
+    "AyameICCT_Gun_UltralightCIWS": {
+      "category": "weapon",
+      "zh_label": "超轻型近防系统",
+      "en_label": "ultralight close-in weapon system",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron",
+      "draw_size": [
+        2.05,
+        2.05
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_HoloSignboard": {
+      "category": "building",
+      "zh_label": "全息茶餐厅加盟招牌",
+      "en_label": "holographic cha chaan teng franchise sign",
+      "tex_path": "Things/Building/HoloSignboard/HoloSignboardBase",
+      "draw_size": [
+        2.4,
+        1.6
+      ],
+      "landed_png_count": 4,
+      "style_variant_count": 0
+    },
+    "AyameICCT_LingxingBR": {
+      "category": "weapon",
+      "zh_label": "凌星战斗步枪",
+      "en_label": "Lingxing battle rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/LingxingBR",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_MWH_HeavyAMR": {
+      "category": "weapon",
+      "zh_label": "MWH重型反器材步枪",
+      "en_label": "MWH heavy anti-materiel rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_BlackIron",
+      "draw_size": [
+        1.9,
+        1.9
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_MWH_HeavyAMR_Mounted": {
+      "category": "weapon",
+      "zh_label": "机载MWH重型反器材步枪",
+      "en_label": "mounted MWH heavy anti-materiel rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_BlackIron",
+      "draw_size": [
+        1.9,
+        1.9
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_MWM_AMR": {
+      "category": "weapon",
+      "zh_label": "MWM反器材步枪",
+      "en_label": "MWM anti-materiel rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_BlackIron",
+      "draw_size": [
+        1.75,
+        1.75
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_MWM_AMR_Mounted": {
+      "category": "weapon",
+      "zh_label": "机载MWM反器材步枪",
+      "en_label": "mounted MWM anti-materiel rifle",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_BlackIron",
+      "draw_size": [
+        1.75,
+        1.75
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_MWSAC_Autocannon": {
+      "category": "weapon",
+      "zh_label": "MWSAC半自动机炮",
+      "en_label": "MWSAC semi-auto autocannon",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_BlackIron",
+      "draw_size": [
+        2.1,
+        2.1
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_MWSAC_Autocannon_Mounted": {
+      "category": "weapon",
+      "zh_label": "机载MWSAC半自动机炮",
+      "en_label": "mounted MWSAC semi-auto autocannon",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_BlackIron",
+      "draw_size": [
+        2.1,
+        2.1
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 3
+    },
+    "AyameICCT_Mech_HumanoidSoldier": {
+      "category": "mech",
+      "zh_label": "宇宙员",
+      "en_label": "cosmoneer",
+      "tex_path": "Things/Pawn/Mech/HumanoidSoldier/Body",
+      "draw_size": [
+        1.5,
+        1.5
+      ],
+      "landed_png_count": 3,
+      "style_variant_count": 0
+    },
+    "AyameICCT_Mech_IndustrialPikeman": {
+      "category": "mech",
+      "zh_label": "扬子龟",
+      "en_label": "Yangtze turtle",
+      "tex_path": "Things/Pawn/Mech/IndustrialPikeman/BlackIron",
+      "draw_size": [
+        2.25,
+        2.25
+      ],
+      "landed_png_count": 6,
+      "style_variant_count": 0
+    },
+    "AyameICCT_Mech_RoboDog": {
+      "category": "mech",
+      "zh_label": "模块化机器犬",
+      "en_label": "modular robodog",
+      "tex_path": "Things/Pawn/Mech/RoboDog/RoboDog",
+      "draw_size": [
+        1.25,
+        1.25
+      ],
+      "landed_png_count": 3,
+      "style_variant_count": 0
+    },
+    "AyameICCT_NewEnergyCharger": {
+      "category": "building",
+      "zh_label": "新能源充电桩",
+      "en_label": "new energy charging post",
+      "tex_path": "Things/Building/NewEnergyCharger/NewEnergyCharger",
+      "draw_size": [
+        1.45,
+        1.45
+      ],
+      "landed_png_count": 2,
+      "style_variant_count": 0
+    },
+    "AyameICCT_PlasticGranule": {
+      "category": "resource",
+      "zh_label": "食品级塑料颗粒",
+      "en_label": "food-grade plastic granules",
+      "tex_path": "Things/Item/Resource/PlasticGranule",
+      "draw_size": [
+        0.9,
+        0.9
+      ],
+      "landed_png_count": 8,
+      "style_variant_count": 0
+    },
+    "AyameICCT_PlasticSheet": {
+      "category": "resource",
+      "zh_label": "食品级塑料片",
+      "en_label": "food-grade plastic sheet",
+      "tex_path": "Things/Item/Resource/PlasticSheet",
+      "draw_size": [
+        0.9,
+        0.9
+      ],
+      "landed_png_count": 8,
+      "style_variant_count": 0
+    },
+    "AyameICCT_RedCannon105mm": {
+      "category": "weapon",
+      "zh_label": "105毫米「红炮」",
+      "en_label": "105mm \"Red Cannon\"",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_BlackIron_NoEmblem",
+      "draw_size": [
+        3.5,
+        3.5
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_ReprogrammingKey": {
+      "category": "special",
+      "zh_label": "重构密钥",
+      "en_label": "refactor key",
+      "tex_path": "Things/Item/Special/ReprogrammingKey",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_TacticalCommandBench": {
+      "category": "building",
+      "zh_label": "战术装配与司令总台",
+      "en_label": "tactical assembly and command bench",
+      "tex_path": "Things/Building/TacticalCommandBench/TacticalCommandBench",
+      "draw_size": [
+        4.0,
+        4.0
+      ],
+      "landed_png_count": 5,
+      "style_variant_count": 0
+    },
+    "AyameICCT_VectorPDW": {
+      "category": "weapon",
+      "zh_label": "短剑PDW",
+      "en_label": "Vector PDW",
+      "tex_path": "Things/Item/Equipment/WeaponRanged/VectorPDW_DesertCamo",
+      "draw_size": [
+        1.25,
+        1.25
+      ],
+      "landed_png_count": 1,
+      "style_variant_count": 0
+    },
+    "AyameICCT_WallHoloSignboard": {
+      "category": "building",
+      "zh_label": "壁挂全息茶餐厅加盟招牌",
+      "en_label": "wall-mounted holographic cha chaan teng sign",
+      "tex_path": "Things/Building/WallHoloSignboard/WallHoloSignboardBase",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 4,
+      "style_variant_count": 0
+    },
+    "AyameICCT_ZhuChangfen": {
+      "category": "meal",
+      "zh_label": "猪肠粉",
+      "en_label": "chee cheong fun",
+      "tex_path": "Things/Item/Meal/ZhuChangfen",
+      "draw_size": [
+        1.0,
+        1.0
+      ],
+      "landed_png_count": 3,
+      "style_variant_count": 0
+    }
+  },
+  "total_textures_png_on_disk": 199,
+  "generated_boards": [
+    {
+      "file": "00_StarCCT_Master_Preview.png",
+      "bytes": 860932,
+      "audit": {
+        "board": "00_StarCCT_Master_Preview.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "registered_elements": 85,
+        "out_of_bounds_count": 0,
+        "overlap_count": 0,
+        "out_of_bounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "file": "01_Arsenal_Weapons.png",
+      "bytes": 920321,
+      "audit": {
+        "board": "01_Arsenal_Weapons.png",
+        "size": [
+          1920,
+          2392
+        ],
+        "registered_elements": 194,
+        "out_of_bounds_count": 0,
+        "overlap_count": 0,
+        "out_of_bounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "file": "02_Tactical_Mechs_and_Gear.png",
+      "bytes": 966439,
+      "audit": {
+        "board": "02_Tactical_Mechs_and_Gear.png",
+        "size": [
+          1920,
+          1764
+        ],
+        "registered_elements": 141,
+        "out_of_bounds_count": 0,
+        "overlap_count": 0,
+        "out_of_bounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "file": "03_Buildings_Food_and_Items.png",
+      "bytes": 1381729,
+      "audit": {
+        "board": "03_Buildings_Food_and_Items.png",
+        "size": [
+          1920,
+          1976
+        ],
+        "registered_elements": 155,
+        "out_of_bounds_count": 0,
+        "overlap_count": 0,
+        "out_of_bounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "file": "04_MechWarfare_AMR_Arsenal.png",
+      "bytes": 422665,
+      "audit": {
+        "board": "04_MechWarfare_AMR_Arsenal.png",
+        "size": [
+          1920,
+          1450
+        ],
+        "registered_elements": 122,
+        "out_of_bounds_count": 0,
+        "overlap_count": 0,
+        "out_of_bounds": [],
+        "overlaps": []
+      }
+    }
+  ]
+}
