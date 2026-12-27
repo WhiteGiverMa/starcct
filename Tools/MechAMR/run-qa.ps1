@@ -106,7 +106,10 @@ foreach ($spec in $expectedWeaponSpecs) {
 
     if ($spec.mounted) {
         Assert-Check ($td.SelectSingleNode('tradeability')?.InnerText?.Trim() -eq 'None') "$dn tradeability = None"
+        Assert-Check ($null -eq $td.SelectSingleNode('recipeMaker')) "$dn has no recipeMaker"
     }
+    $costNode = $td.SelectSingleNode('costList')
+    Assert-Check ($null -ne $costNode -and $costNode.ChildNodes.Count -gt 0) "$dn defines costList for smelting"
 }
 
 # 2. Verify Styles (18 ThingStyleDefs for the 6 weapons x 3 liveries) & 54 formal PNGs

@@ -471,6 +471,13 @@ Retains the same 12.7x108mm ballistic performance, GM6 Lynx long-recoil barrel a
       <AccuracyMedium>0.85</AccuracyMedium>
       <AccuracyLong>0.85</AccuracyLong>
     </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>50</Plasteel>
+      <AyameICCT_PlasticGranule>300</AyameICCT_PlasticGranule>
+      <ComponentIndustrial>20</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -580,6 +587,13 @@ Retains the same 14.5x114mm ballistic performance, long-recoil barrel assembly, 
       <AccuracyMedium>0.89</AccuracyMedium>
       <AccuracyLong>0.89</AccuracyLong>
     </statBases>
+    <costList>
+      <Steel>170</Steel>
+      <Plasteel>55</Plasteel>
+      <AyameICCT_PlasticGranule>320</AyameICCT_PlasticGranule>
+      <ComponentIndustrial>24</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -689,6 +703,13 @@ Retains the same 20x102mm ballistic performance, long-recoil barrel assembly, an
       <AccuracyMedium>0.93</AccuracyMedium>
       <AccuracyLong>0.93</AccuracyLong>
     </statBases>
+    <costList>
+      <Steel>210</Steel>
+      <Plasteel>70</Plasteel>
+      <AyameICCT_PlasticGranule>380</AyameICCT_PlasticGranule>
+      <ComponentIndustrial>30</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
