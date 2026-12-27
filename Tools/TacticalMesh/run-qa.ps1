@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 [CmdletBinding()]
 param([string]$GameRoot = 'A:\SteamLibrary\steamapps\common\RimWorld')
 $ErrorActionPreference = 'Stop'
@@ -82,11 +82,21 @@ $hooks = @{
     'AyameICCT.JobDriver_ReprogramMech' = 'Plan','TryMakePreToilReservations'
     Pawn_EquipmentTracker = 'AddEquipment','TryDropEquipment','TryTransferEquipmentToContainer'
     JobDriver_Equip = 'TryMakePreToilReservations'
-    'AyameICCT.PikemanHullWorker' = 'PostDraw','Socket'
+    'AyameICCT.PikemanHullWorker' = 'GetGraphic','PostDraw','Socket'
+    'AyameICCT.WorldComponent_TacticalMesh' = 'ExposeData'
     'AyameICCT.Projectile_CIWSProximity' = 'TickInterval','get_UpdateRateTicks'
     'AyameICCT.CompUltralightCIWS' = 'PostExposeData','AmmoCommand'
     Pawn_DraftController = 'set_Drafted'
-    Pawn = 'GetGizmos','GetInspectString'
+    Pawn = 'GetGizmos','GetInspectString','get_IsColonistPlayerControlled'
+    StatWorker = 'IsDisabledFor'
+    ITab_Pawn_Character = 'get_IsVisible','get_PawnToShowInfoAbout'
+    CompApparelVerbOwner = 'CreateVerbTargetCommand'
+    Ability = 'GizmoDisabled'
+    ITab_Pawn_Gear = 'get_CanControl','get_CanControlColonist','get_SelPawnForGear','InterfaceDrop'
+    FloatMenuOptionProvider = 'SelectedPawnValid'
+    'AyameICCT.SoldierApparel' = 'IsSoldier','IsControlledSoldier','CanControlApparelVerb'
+    'AyameICCT.SoldierReload' = 'get_MechanoidCanDo','AppliesInt'
+    'AyameICCT.SoldierPatches' = 'InstallOptional','StatDisabled','HideCharacterTab','AllowSoldierApparelVerb','AbilityOffline','GearTabControl','BlockDropCIWS'
     WorkModeDrawer_Escort = 'GetTargetForLine'
     TransferableUIUtility = 'DrawOverseerIcon'
     Dialog_FormCaravan = 'ShouldShowWarningForMechWithoutMechanitor','Notify_TransferablesChanged'
@@ -101,7 +111,8 @@ foreach ($class in $hooks.Keys) {
 $bill = Resolve-MeshType Bill
 Assert-Mesh ($bill.GetMethod('IsFixedOrAllowedIngredient',[type[]]@((Resolve-MeshType Thing)))) 'Missing bill instance filter'
 Assert-Mesh ((Resolve-MeshType Need).GetField('pawn',$flags)) 'Missing energy need owner'
-'Mechanitor, draft, charging, caravan and bill hook targets OK'
+Assert-Mesh (!(Resolve-MeshType AyameICCT.SoldierApparel).GetMethod('Drop',$flags)) 'Legacy SoldierApparel.Drop should be removed'
+'Mechanitor, draft, gear, charging, caravan and bill hook targets OK'
 foreach ($ref in $mod.GetReferencedAssemblies()) {
     Assert-Mesh ($ref.Name -match '^(System(\.|$)|netstandard$|Assembly-CSharp$|UnityStubs$|Waylith$|0Harmony$)') "Unexpected dependency $ref"
 }
@@ -225,7 +236,7 @@ $verb = $gun.verbs.li
 Assert-Mesh ($gun.ParentName -eq 'BaseGun' -and !$gun.recipeMaker -and $gun.tradeability -eq 'None' -and
     $gun.smeltable -eq 'false' -and $gun.destroyOnDrop -eq 'true' -and $gun.statBases.Mass -eq '120' -and
     $gun.graphicData.texPath -ceq 'Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron' -and
-    $gun.graphicData.drawSize -eq '1.5' -and $gun.weaponTags.li -ceq $local['PawnKindDef/AyameICCT_Mech_IndustrialPikeman'].weaponTags.li) 'Invalid CIWS mount'
+    $gun.graphicData.drawSize -eq '2.05' -and $gun.weaponTags.li -ceq $local['PawnKindDef/AyameICCT_Mech_IndustrialPikeman'].weaponTags.li) 'Invalid CIWS mount'
 Assert-Mesh ($verb.verbClass -ceq 'AyameICCT.Verb_ShootCIWS' -and $verb.range -eq '40' -and $verb.warmupTime -eq '0.45' -and
     $verb.burstShotCount -eq '3' -and $verb.ticksBetweenBurstShots -eq '9' -and $gun.statBases.RangedWeapon_Cooldown -eq '3' -and
     [double]$gun.statBases.AccuracyTouch -eq 0.60 -and [double]$gun.statBases.AccuracyShort -eq 0.75 -and
@@ -298,7 +309,10 @@ foreach ($n in $tactical) {
         } else { [void]$paths.Add($p.InnerText) }
     }
 }
-foreach ($paint in 'BlackIron','GreenCamo','RedWhiteMecha','DesertCamo') { Add-MeshDirections "Things/Pawn/Mech/IndustrialPikeman/$paint" }
+foreach ($paint in 'BlackIron','GreenCamo','RedWhiteMecha','DesertCamo') {
+    Add-MeshDirections "Things/Pawn/Mech/IndustrialPikeman/$paint"
+    Add-MeshDirections "Things/Pawn/Mech/IndustrialPikeman/${paint}_Moving"
+}
 foreach ($shape in 'Male','Female','Thin','Fat','Hulk') { Add-MeshDirections "Things/Item/Equipment/Apparel/TacticalCommsRig/Rig_$shape" }
 Add-MeshDirections 'Things/Pawn/Mech/HumanoidSoldier/Head'
 foreach ($icon in 'SetAnchor','TransferOverseer','Overwatch','Assault') { [void]$paths.Add("UI/Icons/WorkMode/$icon") }
@@ -367,7 +381,7 @@ foreach ($key in $plans.Keys) {
     $summary = "RecipeDef/$($recipe.defName).ingredients.$index.filter.customSummary"
     Assert-Mesh ($lang.ChineseSimplified[$summary] -ceq '航天级钢材' -and $lang.English[$summary] -ceq 'aerospace-grade steel') "Missing $summary"
 }
-foreach ($k in 'MeshName','MeshStatus','OverCapacity','Transfer','NoMechanitor','Anchor','Escort','Drop','Paint','BlackIron','GreenCamo','DesertCamo','RedWhiteMecha','RefitFailed','TransferDesc','AnchorDesc','EscortDesc','DropDesc','PaintDesc',
+foreach ($k in 'MeshName','MeshStatus','OverCapacity','Transfer','NoMechanitor','Anchor','Escort','Paint','BlackIron','GreenCamo','DesertCamo','RedWhiteMecha','RefitFailed','TransferDesc','AnchorDesc','EscortDesc','PaintDesc',
         'CIWSAmmo','CIWSAmmoDesc','CIWSProxDesc','CIWSMounted','CargoModule','ChargingCount','ChargerOffline','ChargeHere','UndraftCharge','FullyCharged','NoChargingSlot','NewEnergyWaste') {
     Assert-Mesh $lang.English["Keyed/ICCT_$k"] "Missing ICCT_$k"
 }

@@ -188,7 +188,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.5</drawSize>
+      <drawSize>2.05</drawSize>
     </graphicData>
     <techLevel>Spacer</techLevel>
     <tradeability>None</tradeability>

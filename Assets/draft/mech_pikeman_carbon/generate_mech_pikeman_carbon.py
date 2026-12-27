@@ -61,6 +61,7 @@ LIVERIES = [
 ]
 
 ORIENTATIONS = ["south", "north", "east"]
+STANCES = ["braced", "moving"]
 
 
 def hex_rgb(h: str) -> tuple[int, int, int]:
@@ -551,7 +552,9 @@ def draw_track_pod_3q(
     side_sign: int,
     livery_key: str,
     depth_mul: float = 1.0,
+    parallel_hub: bool = False,
 ):
+    """3/4 oblique quad-track pod supporting both angled braced stance and deg=0 parallel moving stance."""
     hw, hh = 0.5 * w, 0.5 * h
     t_hi = darken(pal["track_hi"], depth_mul)
     t_main = darken(pal["track_main"], depth_mul)
@@ -559,33 +562,51 @@ def draw_track_pod_3q(
     sep = darken(pal["major_sep"], depth_mul)
     seam = darken(pal["seam"], depth_mul)
 
-    belt_pts = rot_pts(chamfer_rect(cx - hw, cy - hh, cx + hw, cy + hh, 7.0), cx, cy, deg)
+    belt_pts = rot_pts(chamfer_rect(cx - hw, cy - hh, cx + hw, cy + hh, 6.5), cx, cy, deg)
     draw_beveled_plate(cv, belt_pts, t_hi, t_main, t_low, sep, bevel=3.8, seam_w=2.6, add_alpha=True)
 
+    # Track grouser teeth: symmetrical on both inner/outer sides when parallel, outer-emphasized when angled
     for ty in np.linspace(-hh + 15.0, hh - 15.0, 5):
-        lug = rot_pts(
-            rect_pts(
-                cx + (hw - 1.5 if side_sign > 0 else -hw - 3.8),
-                cy + ty - 4.5,
-                cx + (hw + 3.8 if side_sign > 0 else -hw + 1.5),
-                cy + ty + 4.5,
-            ),
-            cx,
-            cy,
-            deg,
-        )
-        cv.fill_poly(lug, t_low, add_alpha=True)
+        if parallel_hub:
+            lug_ranges = [(-hw - 3.0, -hw + 1.2), (hw - 1.2, hw + 3.0)]
+        else:
+            lug_ranges = [(hw - 1.5, hw + 3.8)] if side_sign > 0 else [(-hw - 3.8, -hw + 1.5)]
+        for lx0, lx1 in lug_ranges:
+            lug = rot_pts(rect_pts(cx + lx0, cy + ty - 4.2, cx + lx1, cy + ty + 4.2), cx, cy, deg)
+            cv.fill_poly(lug, t_low, add_alpha=True)
 
-    tread_offsets = [hh - 36.0, hh - 25.0, hh - 14.0, hh - 4.5] if viewer_end else [-hh + 9.0, hh - 18.0, hh - 7.5]
+    if parallel_hub:
+        hub_y = cy + (4.0 if viewer_end else -2.0)
+        hub_x0 = cx + (hw - 3.0 if side_sign < 0 else -hw - 4.5)
+        hub_x1 = cx + (hw + 4.5 if side_sign < 0 else -hw + 3.0)
+        hub_pts = chamfer_rect(hub_x0, hub_y - 16.0, hub_x1, hub_y + 16.0, 2.5)
+        draw_beveled_plate(
+            cv,
+            hub_pts,
+            darken(pal["metal_hi"], depth_mul),
+            darken(pal["metal_main"], depth_mul),
+            darken(pal["metal_low"], depth_mul),
+            sep,
+            bevel=2.0,
+            seam_w=1.8,
+            add_alpha=True,
+        )
+
+    tread_offsets = [hh - 36.0, hh - 25.0, hh - 14.0, hh - 4.5] if viewer_end else [-hh + 8.5, hh - 17.5, hh - 7.0]
     for ty in tread_offsets:
         bar = rot_pts(rect_pts(cx - hw + 4.5, cy + ty - 2.6, cx + hw - 4.5, cy + ty + 2.6), cx, cy, deg)
         cv.fill_poly(bar, darken(pal["recess"], depth_mul), add_alpha=False)
         hi_bar = rot_pts(rect_pts(cx - hw + 5.5, cy + ty - 4.4, cx + hw - 5.5, cy + ty - 2.6), cx, cy, deg)
         cv.fill_poly(hi_bar, t_hi, add_alpha=False)
 
+    if parallel_hub:
+        groove_y0 = cy + (hh - 40.0 if viewer_end else hh - 21.0)
+        groove_y1 = cy + hh - 2.5
+        cv.fill_poly(rect_pts(cx - 2.0, groove_y0, cx + 2.0, groove_y1), sep, add_alpha=False)
+
     f_y0 = -hh + 10.0
     f_y1 = hh - (42.0 if viewer_end else 22.0)
-    fender_pts = rot_pts(chamfer_rect(cx - hw + 4.5, cy + f_y0, cx + hw - 4.5, cy + f_y1, 6.0), cx, cy, deg)
+    fender_pts = rot_pts(chamfer_rect(cx - hw + 4.5, cy + f_y0, cx + hw - 4.5, cy + f_y1, 5.5), cx, cy, deg)
     f_hi = darken(pal["hull_hi"] if livery_key == "RedWhiteMecha" else pal["sec_hi"], depth_mul)
     f_main = darken(pal["hull_main"] if livery_key == "RedWhiteMecha" else pal["sec_main"], depth_mul)
     f_low = darken(pal["hull_low"] if livery_key == "RedWhiteMecha" else pal["sec_low"], depth_mul)
@@ -604,7 +625,7 @@ def draw_track_pod_3q(
     del f_mask
 
     tip_y0 = f_y1 - 15.0
-    tip_pts = rot_pts(chamfer_rect(cx - hw + 5.5, cy + tip_y0, cx + hw - 5.5, cy + f_y1, 4.0), cx, cy, deg)
+    tip_pts = rot_pts(chamfer_rect(cx - hw + 5.5, cy + tip_y0, cx + hw - 5.5, cy + f_y1, 3.8), cx, cy, deg)
     draw_beveled_plate(
         cv,
         tip_pts,
@@ -623,36 +644,41 @@ def draw_track_pod_3q(
 
 
 # ---------------------------------------------------------------------------
-# View 1: _south (True ~48-deg RimWorld 3/4 Top-South Oblique with Perspective Foreshortening)
+# View 1: _south (Supports "braced" X-stance & "moving" parallel quad-tracks)
 # ---------------------------------------------------------------------------
 
 
-def render_south(pal: dict, livery_key: str) -> CanvasSS:
+def render_south(pal: dict, livery_key: str, stance: str = "braced") -> CanvasSS:
     cv = CanvasSS()
+    moving = stance == "moving"
 
-    # 1. Far-north rear crawler feet: perspective-foreshortened, tucked narrower & slightly darker
-    draw_swing_arm(cv, (170, 158), (116, 144), 21.0, pal, depth_mul=0.80)
-    draw_swing_arm(cv, (342, 158), (396, 144), 21.0, pal, depth_mul=0.80)
-    draw_track_pod_3q(cv, 108.0, 146.0, 56.0, 108.0, -8.5, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.82)
-    draw_track_pod_3q(cv, 404.0, 146.0, 56.0, 108.0, +8.5, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.82)
+    # 1. Rear crawler feet: angled outriggers when braced vs strictly parallel co-linear when moving
+    if moving:
+        draw_swing_arm(cv, (154.0, 156.0), (112.0, 156.0), 25.0, pal, depth_mul=0.84)
+        draw_swing_arm(cv, (358.0, 156.0), (400.0, 156.0), 25.0, pal, depth_mul=0.84)
+        draw_track_pod_3q(cv, 86.0, 154.0, 60.0, 112.0, 0.0, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.86, parallel_hub=True)
+        draw_track_pod_3q(cv, 426.0, 154.0, 60.0, 112.0, 0.0, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.86, parallel_hub=True)
+    else:
+        draw_swing_arm(cv, (170.0, 158.0), (114.0, 144.0), 21.0, pal, depth_mul=0.80)
+        draw_swing_arm(cv, (342.0, 158.0), (398.0, 144.0), 21.0, pal, depth_mul=0.80)
+        draw_track_pod_3q(cv, 106.0, 146.0, 56.0, 108.0, -9.5, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.82, parallel_hub=False)
+        draw_track_pod_3q(cv, 406.0, 146.0, 56.0, 108.0, +9.5, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.82, parallel_hub=False)
 
-    # 2. Lower hull chassis with tapered north rear & broad heavy south front glacis
+    # 2. Lower hull chassis (identical across stances so body & turret never jitter on start/stop!)
     chassis_pts = [
         (184, 88), (328, 88),
-        (368, 122), (388, 236),
-        (376, 370), (324, 416),
-        (188, 416), (136, 370),
-        (124, 236), (144, 122),
+        (372, 122), (378, 236),
+        (374, 370), (324, 416),
+        (188, 416), (138, 370),
+        (134, 236), (140, 122),
     ]
     draw_beveled_plate(cv, chassis_pts, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["major_sep"], bevel=6.8, seam_w=2.6, add_alpha=True)
 
-    # Subtle foreshortened rear engine vents at north edge
     for gx0 in (192, 272):
         cv.fill_poly(chamfer_rect(gx0, 95, gx0 + 48, 111, 2.5), pal["recess"], add_alpha=False)
         for gy in (100, 106):
             cv.fill_poly(rect_pts(gx0 + 4, gy - 1.1, gx0 + 44, gy + 1.1), pal["metal_low"], add_alpha=False)
 
-    # Steep lower pike-nose glacis wall + heavy tow shackles
     glacis_wall = [
         (138, 294), (374, 294),
         (366, 372), (318, 410),
@@ -668,71 +694,75 @@ def render_south(pal: dict, livery_key: str) -> CanvasSS:
         draw_beveled_plate(cv, sh, pal["metal_hi"], pal["metal_main"], pal["metal_low"], pal["major_sep"], bevel=2.2, seam_w=1.9, add_alpha=True)
         cv.fill_circle(tx, 413.0, 2.7, pal["recess"], add_alpha=False)
 
-    # 3. 3/4 Oblique Faceted Pillbox Casemate (shifted north so south sloped glacis has true 3D height)
+    # 3. 3/4 Oblique Faceted Pillbox Casemate (clean unobstructed upper glacis above visor!)
     moat_pts = [
         (193, 105), (319, 105),
-        (364, 142), (382, 218),
-        (370, 296), (316, 344),
-        (196, 344), (142, 296),
-        (130, 218), (148, 142),
+        (362, 142), (374, 218),
+        (368, 296), (316, 344),
+        (196, 344), (144, 296),
+        (138, 218), (150, 142),
     ]
     cv.fill_poly(moat_pts, pal["major_sep"], add_alpha=False)
 
     casemate_pts = [
         (196, 104), (316, 104),
-        (360, 139), (377, 214),
-        (365, 288), (313, 336),
-        (199, 336), (147, 288),
-        (135, 214), (152, 139),
+        (358, 139), (370, 214),
+        (363, 288), (313, 336),
+        (199, 336), (149, 288),
+        (142, 214), (154, 139),
     ]
     casemate_mask = cv.make_poly_mask(casemate_pts)
     draw_beveled_plate(cv, casemate_pts, pal["hull_hi"], pal["hull_main"], pal["hull_low"], pal["major_sep"], bevel=11.5, seam_w=2.7, add_alpha=True, record_tiers=True)
 
-    # Distinct 3-plane 3D lighting on casemate: bright top roof deck (tier 0) + shaded south sloped glacis (tier 2)
-    roof_top = [(196, 104), (316, 104), (350, 146), (336, 224), (176, 224), (152, 139)]
+    roof_top = [(196, 104), (316, 104), (348, 146), (336, 224), (176, 224), (154, 139)]
     cv.fill_poly(roof_top, pal["hull_hi"], add_alpha=False, clip_mask=casemate_mask, tier_val=0)
 
-    south_slope = [(147, 266), (186, 246), (326, 246), (365, 266), (365, 288), (313, 336), (199, 336), (147, 288)]
+    south_slope = [(149, 266), (186, 246), (326, 246), (363, 266), (363, 288), (313, 336), (199, 336), (149, 288)]
     cv.fill_poly(south_slope, pal["hull_low"], add_alpha=False, clip_mask=casemate_mask, tier_val=2)
 
     camo_south = [
-        ("dark", [(130, 152), (222, 126), (238, 174), (168, 222), (130, 206)]),
-        ("light", [(274, 102), (366, 126), (352, 184), (286, 162)]),
-        ("dark", [(284, 210), (382, 192), (372, 282), (296, 304)]),
-        ("light", [(140, 250), (212, 236), (226, 318), (156, 334)]),
+        ("dark", [(136, 152), (222, 126), (238, 174), (168, 222), (136, 206)]),
+        ("light", [(274, 102), (362, 126), (348, 184), (286, 162)]),
+        ("dark", [(284, 210), (374, 192), (366, 282), (296, 304)]),
+        ("light", [(144, 250), (212, 236), (226, 318), (156, 334)]),
     ]
     apply_camo_list(cv, pal, casemate_mask, camo_south)
     del casemate_mask
 
-    # Crisp minimal structural chine line separating top roof deck from south glacis slope
-    cv.stroke_poly([(154, 258), (188, 244), (324, 244), (358, 258)], pal["seam"], 1.8, closed=False, add_alpha=False)
+    cv.stroke_poly([(155, 258), (188, 244), (324, 244), (357, 258)], pal["seam"], 1.8, closed=False, add_alpha=False)
 
     if livery_key == "RedWhiteMecha":
         for chev in [
-            [(152, 142), (196, 109), (212, 125), (166, 160)],
-            [(360, 142), (316, 109), (300, 125), (346, 160)],
+            [(154, 142), (196, 109), (212, 125), (168, 160)],
+            [(358, 142), (316, 109), (300, 125), (344, 160)],
         ]:
             draw_beveled_plate(cv, chev, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["seam"], bevel=2.4, seam_w=1.7, add_alpha=False)
     else:
         st = [(166, 268), (180, 260), (180, 266), (171, 271), (180, 276), (180, 282)]
         cv.fill_poly(st, pal["stencil"], add_alpha=False)
 
-    # Foreshortened elliptical turret ring shifted north (cy=184, rx=70, ry=49) for authentic ~48-deg 3/4 tilt!
+    # Exact match with PikemanHullWorker.Socket(South): cx=256, cy=184
     draw_turret_ring(cv, 256.0, 184.0, 70.0, 49.0, pal, rot_deg=0.0)
 
-    # Side-sponson ERA skirts
-    draw_era_rack(cv, 126.0, 212.0, count=3, brick_w=21.0, brick_h=24.0, deg=-3.0, pal=pal, gap=1.5, along_y=True)
-    draw_era_rack(cv, 386.0, 212.0, count=3, brick_w=21.0, brick_h=24.0, deg=+3.0, pal=pal, gap=1.5, along_y=True)
+    # Mid-hull side-skirt ERA racks (3 bricks along vertical side skirt, identical across _south/_north/_east)
+    draw_era_rack(cv, 130.0, 240.0, count=3, brick_w=20.0, brick_h=22.0, deg=0.0, pal=pal, gap=1.5, along_y=True)
+    draw_era_rack(cv, 382.0, 240.0, count=3, brick_w=20.0, brick_h=22.0, deg=0.0, pal=pal, gap=1.5, along_y=True)
 
-    # 4. Near-south front crawler feet: broader, bolder, forward-planted 3D track pods
-    draw_swing_arm(cv, (154, 314), (96, 344), 27.0, pal, depth_mul=0.96)
-    draw_swing_arm(cv, (358, 314), (416, 344), 27.0, pal, depth_mul=0.96)
-    draw_track_pod_3q(cv, 88.0, 348.0, 68.0, 134.0, +13.5, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0)
-    draw_track_pod_3q(cv, 424.0, 348.0, 68.0, 134.0, -13.5, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0)
+    # 4. Front crawler feet: splayed outrigger braced stance vs parallel co-linear rolling stance
+    if moving:
+        draw_swing_arm(cv, (154.0, 344.0), (112.0, 344.0), 28.0, pal, depth_mul=0.96)
+        draw_swing_arm(cv, (358.0, 344.0), (400.0, 344.0), 28.0, pal, depth_mul=0.96)
+        draw_track_pod_3q(cv, 86.0, 344.0, 60.0, 122.0, 0.0, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0, parallel_hub=True)
+        draw_track_pod_3q(cv, 426.0, 344.0, 60.0, 122.0, 0.0, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0, parallel_hub=True)
+    else:
+        draw_swing_arm(cv, (154.0, 316.0), (94.0, 346.0), 27.0, pal, depth_mul=0.96)
+        draw_swing_arm(cv, (358.0, 316.0), (418.0, 346.0), 27.0, pal, depth_mul=0.96)
+        draw_track_pod_3q(cv, 86.0, 350.0, 66.0, 132.0, +13.5, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0, parallel_hub=False)
+        draw_track_pod_3q(cv, 426.0, 350.0, 66.0, 132.0, -13.5, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0, parallel_hub=False)
 
-    # Heavy V-angled front cheek ERA racks mounted prominently on the sloped south glacis
-    draw_era_rack(cv, 166.0, 336.0, count=3, brick_w=22.5, brick_h=36.0, deg=+22.0, pal=pal, gap=1.6, along_y=False)
-    draw_era_rack(cv, 346.0, 336.0, count=3, brick_w=22.5, brick_h=36.0, deg=-22.0, pal=pal, gap=1.6, along_y=False)
+    # Lower front cheek ERA racks (3 bricks/side, flanking the observation visor at the EXACT same vertical band y~344!)
+    draw_era_rack(cv, 165.0, 345.0, count=3, brick_w=20.5, brick_h=34.0, deg=+15.0, pal=pal, gap=1.5, along_y=False)
+    draw_era_rack(cv, 347.0, 345.0, count=3, brick_w=20.5, brick_h=34.0, deg=-15.0, pal=pal, gap=1.5, along_y=False)
 
     # 5. Signature Armored Bunker Observation Casemate Window (prominent overhanging blast hood + 3-pane armored optics)
     visor_housing = [
@@ -764,29 +794,35 @@ def render_south(pal: dict, livery_key: str) -> CanvasSS:
 
 
 # ---------------------------------------------------------------------------
-# View 2: _north (True ~48-deg RimWorld 3/4 Top-North Oblique)
+# View 2: _north (Supports "braced" X-stance & "moving" parallel quad-tracks)
 # ---------------------------------------------------------------------------
 
 
-def render_north(pal: dict, livery_key: str) -> CanvasSS:
+def render_north(pal: dict, livery_key: str, stance: str = "braced") -> CanvasSS:
     cv = CanvasSS()
+    moving = stance == "moving"
 
-    # 1. Far-north (actually front-facing) crawler feet: foreshortened & tucked in background
-    draw_swing_arm(cv, (170, 154), (116, 140), 21.0, pal, depth_mul=0.80)
-    draw_swing_arm(cv, (342, 154), (396, 140), 21.0, pal, depth_mul=0.80)
-    draw_track_pod_3q(cv, 108.0, 142.0, 56.0, 106.0, -8.5, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.82)
-    draw_track_pod_3q(cv, 404.0, 142.0, 56.0, 106.0, +8.5, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.82)
+    # 1. Front (far-north) crawler feet
+    if moving:
+        draw_swing_arm(cv, (154.0, 152.0), (112.0, 152.0), 25.0, pal, depth_mul=0.84)
+        draw_swing_arm(cv, (358.0, 152.0), (400.0, 152.0), 25.0, pal, depth_mul=0.84)
+        draw_track_pod_3q(cv, 86.0, 150.0, 60.0, 110.0, 0.0, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.86, parallel_hub=True)
+        draw_track_pod_3q(cv, 426.0, 150.0, 60.0, 110.0, 0.0, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.86, parallel_hub=True)
+    else:
+        draw_swing_arm(cv, (170.0, 154.0), (114.0, 140.0), 21.0, pal, depth_mul=0.80)
+        draw_swing_arm(cv, (342.0, 154.0), (398.0, 140.0), 21.0, pal, depth_mul=0.80)
+        draw_track_pod_3q(cv, 106.0, 142.0, 56.0, 106.0, -9.5, pal, viewer_end=False, side_sign=-1, livery_key=livery_key, depth_mul=0.82, parallel_hub=False)
+        draw_track_pod_3q(cv, 406.0, 142.0, 56.0, 106.0, +9.5, pal, viewer_end=False, side_sign=+1, livery_key=livery_key, depth_mul=0.82, parallel_hub=False)
 
-    # Subtle peeking front pike-nose hood crest at far north edge
     front_crest = chamfer_rect(210.0, 84.0, 302.0, 108.0, 4.0)
     draw_beveled_plate(cv, front_crest, pal["hull_hi"], pal["hull_main"], pal["hull_low"], pal["major_sep"], bevel=3.0, seam_w=2.2, add_alpha=True)
 
     chassis_pts = [
         (184, 90), (328, 90),
-        (368, 122), (388, 236),
-        (376, 368), (326, 414),
-        (186, 414), (136, 368),
-        (124, 236), (144, 122),
+        (372, 122), (378, 236),
+        (374, 368), (326, 414),
+        (186, 414), (138, 368),
+        (134, 236), (140, 122),
     ]
     draw_beveled_plate(cv, chassis_pts, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["major_sep"], bevel=6.8, seam_w=2.6, add_alpha=True)
 
@@ -801,61 +837,69 @@ def render_north(pal: dict, livery_key: str) -> CanvasSS:
 
     moat_pts = [
         (193, 105), (319, 105),
-        (364, 142), (382, 218),
-        (370, 294), (316, 338),
-        (196, 338), (142, 294),
-        (130, 218), (148, 142),
+        (362, 142), (374, 218),
+        (368, 294), (316, 338),
+        (196, 338), (144, 294),
+        (138, 218), (150, 142),
     ]
     cv.fill_poly(moat_pts, pal["major_sep"], add_alpha=False)
 
     casemate_pts = [
         (196, 104), (316, 104),
-        (360, 139), (377, 214),
-        (365, 286), (313, 330),
-        (199, 330), (147, 286),
-        (135, 214), (152, 139),
+        (358, 139), (370, 214),
+        (363, 286), (313, 330),
+        (199, 330), (149, 286),
+        (142, 214), (154, 139),
     ]
     casemate_mask = cv.make_poly_mask(casemate_pts)
     draw_beveled_plate(cv, casemate_pts, pal["hull_hi"], pal["hull_main"], pal["hull_low"], pal["major_sep"], bevel=11.5, seam_w=2.7, add_alpha=True, record_tiers=True)
 
-    roof_top = [(196, 104), (316, 104), (350, 146), (336, 222), (176, 222), (152, 139)]
+    roof_top = [(196, 104), (316, 104), (348, 146), (336, 222), (176, 222), (154, 139)]
     cv.fill_poly(roof_top, pal["hull_hi"], add_alpha=False, clip_mask=casemate_mask, tier_val=0)
 
-    rear_slope = [(147, 262), (186, 242), (326, 242), (365, 262), (365, 286), (313, 330), (199, 330), (147, 286)]
+    rear_slope = [(149, 262), (186, 242), (326, 242), (363, 262), (363, 286), (313, 330), (199, 330), (149, 286)]
     cv.fill_poly(rear_slope, pal["hull_low"], add_alpha=False, clip_mask=casemate_mask, tier_val=2)
 
     camo_north = [
-        ("light", [(132, 148), (218, 122), (234, 174), (168, 216), (132, 202)]),
-        ("dark", [(270, 104), (364, 128), (350, 188), (282, 166)]),
-        ("light", [(282, 214), (380, 198), (370, 284), (298, 304)]),
-        ("dark", [(140, 248), (214, 236), (226, 314), (156, 326)]),
+        ("light", [(136, 148), (218, 122), (234, 174), (168, 216), (136, 202)]),
+        ("dark", [(270, 104), (360, 128), (346, 188), (282, 166)]),
+        ("light", [(282, 214), (374, 198), (366, 284), (298, 304)]),
+        ("dark", [(144, 248), (214, 236), (226, 314), (156, 326)]),
     ]
     apply_camo_list(cv, pal, casemate_mask, camo_north)
     del casemate_mask
 
-    cv.stroke_poly([(154, 256), (188, 242), (324, 242), (358, 256)], pal["seam"], 1.8, closed=False, add_alpha=False)
+    cv.stroke_poly([(155, 256), (188, 242), (324, 242), (357, 256)], pal["seam"], 1.8, closed=False, add_alpha=False)
 
     if livery_key == "RedWhiteMecha":
         for chev in [
-            [(152, 142), (196, 109), (212, 125), (166, 160)],
-            [(360, 142), (316, 109), (300, 125), (346, 160)],
+            [(154, 142), (196, 109), (212, 125), (168, 160)],
+            [(358, 142), (316, 109), (300, 125), (344, 160)],
         ]:
             draw_beveled_plate(cv, chev, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["seam"], bevel=2.4, seam_w=1.7, add_alpha=False)
 
+    # Exact match with PikemanHullWorker.Socket(North): cy=182
     draw_turret_ring(cv, 256.0, 182.0, 70.0, 49.0, pal, rot_deg=180.0)
 
-    draw_era_rack(cv, 126.0, 210.0, count=3, brick_w=21.0, brick_h=24.0, deg=-3.0, pal=pal, gap=1.5, along_y=True)
-    draw_era_rack(cv, 386.0, 210.0, count=3, brick_w=21.0, brick_h=24.0, deg=+3.0, pal=pal, gap=1.5, along_y=True)
+    # Mid-hull side-skirt ERA racks (3 bricks, matching _south & _east)
+    draw_era_rack(cv, 130.0, 238.0, count=3, brick_w=20.0, brick_h=22.0, deg=0.0, pal=pal, gap=1.5, along_y=True)
+    draw_era_rack(cv, 382.0, 238.0, count=3, brick_w=20.0, brick_h=22.0, deg=0.0, pal=pal, gap=1.5, along_y=True)
 
-    # Near-south (rear) crawler feet
-    draw_swing_arm(cv, (154, 312), (96, 342), 27.0, pal, depth_mul=0.96)
-    draw_swing_arm(cv, (358, 312), (416, 342), 27.0, pal, depth_mul=0.96)
-    draw_track_pod_3q(cv, 88.0, 346.0, 68.0, 132.0, +13.5, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0)
-    draw_track_pod_3q(cv, 424.0, 346.0, 68.0, 132.0, -13.5, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0)
+    # Rear (near-south) crawler feet
+    if moving:
+        draw_swing_arm(cv, (154.0, 342.0), (112.0, 342.0), 28.0, pal, depth_mul=0.96)
+        draw_swing_arm(cv, (358.0, 342.0), (400.0, 342.0), 28.0, pal, depth_mul=0.96)
+        draw_track_pod_3q(cv, 86.0, 342.0, 60.0, 120.0, 0.0, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0, parallel_hub=True)
+        draw_track_pod_3q(cv, 426.0, 342.0, 60.0, 120.0, 0.0, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0, parallel_hub=True)
+    else:
+        draw_swing_arm(cv, (154.0, 314.0), (94.0, 344.0), 27.0, pal, depth_mul=0.96)
+        draw_swing_arm(cv, (358.0, 314.0), (418.0, 344.0), 27.0, pal, depth_mul=0.96)
+        draw_track_pod_3q(cv, 86.0, 348.0, 66.0, 130.0, +13.5, pal, viewer_end=True, side_sign=-1, livery_key=livery_key, depth_mul=1.0, parallel_hub=False)
+        draw_track_pod_3q(cv, 426.0, 348.0, 66.0, 130.0, -13.5, pal, viewer_end=True, side_sign=+1, livery_key=livery_key, depth_mul=1.0, parallel_hub=False)
 
-    # Rear-quarter ERA packs + Armored Engine Exhaust Louver Module
-    draw_era_rack(cv, 162.0, 340.0, count=2, brick_w=23.0, brick_h=34.0, deg=+21.0, pal=pal, gap=1.6, along_y=False)
-    draw_era_rack(cv, 350.0, 340.0, count=2, brick_w=23.0, brick_h=34.0, deg=-21.0, pal=pal, gap=1.6, along_y=False)
+    # Rear-quarter cheek ERA packs (2 bricks/side, flanking the engine deck at y~346)
+    draw_era_rack(cv, 163.0, 346.0, count=2, brick_w=21.5, brick_h=33.0, deg=+15.0, pal=pal, gap=1.5, along_y=False)
+    draw_era_rack(cv, 349.0, 346.0, count=2, brick_w=21.5, brick_h=33.0, deg=-15.0, pal=pal, gap=1.5, along_y=False)
 
     engine_deck = [
         (194, 312), (318, 312),
@@ -1042,124 +1086,143 @@ def draw_near_track_pod_east(
     cv.fill_circle(px, y0 + 21.0, 3.5, sep, add_alpha=False)
 
 
-def render_east(pal: dict, livery_key: str) -> CanvasSS:
+def render_east(pal: dict, livery_key: str, stance: str = "braced") -> CanvasSS:
     cv = CanvasSS()
+    moving = stance == "moving"
 
-    # 1. Far-side (north) crawler track-feet grounded on the ~48-deg oblique far ground plane!
-    # Staggered forward/aft so they peek cleanly beneath the belly arch & front/rear overhangs (zero roof ears!).
-    draw_swing_arm(cv, (176.0, 274.0), (154.0, 286.0), 22.0, pal, depth_mul=0.72)
-    draw_swing_arm(cv, (356.0, 274.0), (384.0, 286.0), 22.0, pal, depth_mul=0.72)
-    draw_far_track_pod_east(cv, 84.0, 270.0, 142.0, 92.0, pal, is_front=False, livery_key=livery_key)
-    draw_far_track_pod_east(cv, 326.0, 270.0, 142.0, 92.0, pal, is_front=True, livery_key=livery_key)
+    # 1. Far-side (north) crawler track-feet:
+    #    - moving: X-aligned with near-side feet (parallel straight ahead!)
+    #    - braced: slightly splayed fore/aft outrigger stance peeking under front/rear belly
+    if moving:
+        draw_far_track_pod_east(cv, 54.0, 274.0, 152.0, 92.0, pal, is_front=False, livery_key=livery_key)
+        draw_far_track_pod_east(cv, 294.0, 274.0, 152.0, 92.0, pal, is_front=True, livery_key=livery_key)
+    else:
+        draw_swing_arm(cv, (176.0, 274.0), (146.0, 286.0), 22.0, pal, depth_mul=0.72)
+        draw_swing_arm(cv, (356.0, 274.0), (386.0, 286.0), 22.0, pal, depth_mul=0.72)
+        draw_far_track_pod_east(cv, 76.0, 270.0, 144.0, 92.0, pal, is_front=False, livery_key=livery_key)
+        draw_far_track_pod_east(cv, 322.0, 270.0, 144.0, 92.0, pal, is_front=True, livery_key=livery_key)
 
     # 2. Lower armored chassis with low-slung tank posture & sculpted ground-clearance belly arch
     lower_hull = [
         (66, 192), (134, 152),
         (376, 152), (448, 206),
         (464, 266), (436, 306),
-        (356, 310), (316, 290),
-        (184, 290), (144, 310),
+        (356, 310), (312, 290),
+        (188, 290), (144, 310),
         (68, 294), (54, 240),
     ]
     draw_beveled_plate(cv, lower_hull, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["major_sep"], bevel=6.0, seam_w=2.5, add_alpha=True)
 
-    cv.fill_poly(chamfer_rect(70.0, 216.0, 106.0, 268.0, 3.0), pal["recess"], add_alpha=False)
-    for gy in (225.0, 236.0, 247.0, 258.0):
-        cv.fill_poly(rect_pts(74.0, gy - 1.6, 102.0, gy + 1.6), pal["metal_low"], add_alpha=False)
-    cv.fill_poly(rect_pts(64.0, 273.0, 74.0, 280.0), pal["tail_light"], add_alpha=False)
+    # Rear engine exhaust louver grille + red tail light + rear tow shackle (matching _north!)
+    cv.fill_poly(chamfer_rect(68.0, 218.0, 102.0, 270.0, 3.0), pal["recess"], add_alpha=False)
+    for gy in (227.0, 238.0, 249.0, 260.0):
+        cv.fill_poly(rect_pts(72.0, gy - 1.6, 98.0, gy + 1.6), pal["metal_low"], add_alpha=False)
+    cv.fill_poly(rect_pts(64.0, 274.0, 74.0, 281.0), pal["tail_light"], add_alpha=False)
     rear_tow = chamfer_rect(44.0, 256.0, 62.0, 276.0, 3.0)
     draw_beveled_plate(cv, rear_tow, pal["metal_hi"], pal["metal_main"], pal["metal_low"], pal["major_sep"], bevel=2.0, seam_w=1.9, add_alpha=True)
 
-    # 3. Broad 3/4 Top-Oblique Faceted Pillbox Casemate (clean unobstructed dome roof + crisp side chine)
+    # 3. Broad 3/4 Top-Oblique Faceted Pillbox Casemate
+    # Clean sloped upper glacis above visor (matching _south 100% — NO ERA blocks on top of the upper glacis!)
     moat_east = [
         (139, 121), (339, 121),
-        (405, 157), (436, 212),
-        (416, 276), (348, 294),
-        (140, 294), (99, 256),
+        (408, 162), (438, 212),
+        (416, 276), (348, 292),
+        (134, 292), (99, 256),
         (101, 170),
     ]
     cv.fill_poly(moat_east, pal["major_sep"], add_alpha=False)
 
     casemate_east = [
         (142, 120), (336, 120),
-        (400, 154), (430, 208),
-        (412, 270), (345, 288),
-        (141, 288), (104, 252),
+        (404, 160), (432, 208),
+        (412, 270), (345, 286),
+        (135, 286), (104, 252),
         (106, 168),
     ]
     casemate_mask = cv.make_poly_mask(casemate_east)
     draw_beveled_plate(cv, casemate_east, pal["hull_hi"], pal["hull_main"], pal["hull_low"], pal["major_sep"], bevel=10.5, seam_w=2.7, add_alpha=True, record_tiers=True)
 
-    # Wide 3/4 oblique roof deck (tier 0 bright top) vs vertical side skirt wall (tier 2 shadow)
     roof_deck = [
         (142, 120), (336, 120),
-        (400, 154), (370, 222),
-        (142, 222), (106, 180),
+        (372, 214), (142, 214),
+        (106, 176),
     ]
     cv.fill_poly(roof_deck, pal["hull_hi"], add_alpha=False, clip_mask=casemate_mask, tier_val=0)
 
+    upper_glacis_east = [
+        (336, 120), (404, 160),
+        (432, 208), (372, 214),
+    ]
+    cv.fill_poly(upper_glacis_east, pal["hull_main"], add_alpha=False, clip_mask=casemate_mask, tier_val=1)
+
     lower_side_plane = [
-        (104, 222), (370, 222),
-        (430, 208), (412, 270),
-        (345, 288), (141, 288),
+        (104, 214), (372, 214),
+        (432, 208), (412, 270),
+        (345, 286), (135, 286),
         (104, 252),
     ]
     cv.fill_poly(lower_side_plane, pal["hull_low"], add_alpha=False, clip_mask=casemate_mask, tier_val=2)
 
-    mid_facet = [(142, 222), (370, 222), (400, 154), (424, 198), (382, 232), (136, 232)]
-    cv.fill_poly(mid_facet, pal["hull_main"], add_alpha=False, clip_mask=casemate_mask, tier_val=1)
+    cv.stroke_poly([(176, 214), (176, 284)], pal["seam"], 1.8, closed=False, add_alpha=False)
+    cv.stroke_poly([(324, 214), (334, 284)], pal["seam"], 1.8, closed=False, add_alpha=False)
 
     camo_east = [
-        ("dark", [(104, 158), (206, 120), (186, 228), (116, 254)]),
+        ("dark", [(104, 158), (206, 120), (186, 224), (116, 254)]),
         ("light", [(248, 120), (338, 120), (314, 214), (232, 202)]),
-        ("dark", [(332, 166), (426, 184), (414, 268), (316, 286)]),
-        ("light", [(172, 216), (254, 210), (238, 288), (154, 288)]),
+        ("dark", [(332, 162), (428, 184), (414, 268), (318, 284)]),
+        ("light", [(172, 214), (254, 210), (238, 286), (154, 286)]),
     ]
     apply_camo_list(cv, pal, casemate_mask, camo_east)
     del casemate_mask
 
-    # Crisp longitudinal chine line separating oblique top deck from vertical side wall
-    cv.stroke_poly([(108, 182), (142, 222), (370, 222), (425, 204)], pal["seam"], 2.0, closed=False, add_alpha=False)
+    cv.stroke_poly([(108, 178), (142, 214), (372, 214), (428, 208)], pal["seam"], 2.0, closed=False, add_alpha=False)
+    cv.stroke_poly([(336, 122), (372, 214)], pal["seam"], 1.8, closed=False, add_alpha=False)
 
     if livery_key == "RedWhiteMecha":
         chev_e = [(148, 124), (204, 124), (178, 168), (132, 168)]
         draw_beveled_plate(cv, chev_e, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["seam"], bevel=2.2, seam_w=1.7, add_alpha=False)
     else:
-        st = [(328, 238), (340, 244), (328, 250), (328, 245), (334, 243), (328, 241)]
+        st = [(378, 176), (392, 183), (378, 190), (378, 185), (385, 183), (378, 181)]
         cv.fill_poly(st, pal["stencil"], add_alpha=False)
 
+    # Exact match with PikemanHullWorker.Socket(East): cx=244, cy=166
     draw_turret_ring(cv, 244.0, 166.0, 72.0, 44.0, pal, rot_deg=-90.0)
 
-    # 4. Prominent 3D Extruded Tank ERA Racks in _east View
-    draw_era_rack(cv, 234.0, 255.0, count=4, brick_w=35.0, brick_h=34.0, deg=0.0, pal=pal, gap=1.6)
-    draw_era_rack(cv, 398.0, 184.0, count=2, brick_w=22.0, brick_h=20.0, deg=+33.0, pal=pal, gap=1.5)
+    # 4. Orthographically Consistent 3-Zone ERA Belt along y~250 (exact 1:1 match with _south & _north!)
+    draw_era_rack(cv, 140.0, 250.0, count=2, brick_w=17.5, brick_h=32.0, deg=0.0, pal=pal, gap=1.5, depth_mul=0.92)
+    draw_era_rack(cv, 250.0, 250.0, count=3, brick_w=36.0, brick_h=34.0, deg=0.0, pal=pal, gap=1.8)
+    draw_era_rack(cv, 368.0, 250.0, count=3, brick_w=18.0, brick_h=32.0, deg=0.0, pal=pal, gap=1.5, depth_mul=0.96)
 
-    # 5. Hooded Front Bunker Observation Slit facing +x right
+    # 5. Hooded Front Bunker Observation Casemate Window facing +x right (co-planar in height with front-cheek ERA!)
     visor_box = [
-        (398, 224), (456, 224),
-        (460, 264), (398, 266),
+        (408, 228), (458, 228),
+        (462, 268), (408, 270),
     ]
     draw_beveled_plate(cv, visor_box, pal["sec_hi"], pal["sec_main"], pal["sec_low"], pal["major_sep"], bevel=3.0, seam_w=2.4, add_alpha=True)
 
     visor_brow = [
-        (392, 206), (458, 214),
-        (464, 229), (396, 229),
+        (402, 210), (460, 216),
+        (466, 232), (404, 232),
     ]
     draw_beveled_plate(cv, visor_brow, pal["hull_hi"], pal["hull_main"], pal["hull_low"], pal["major_sep"], bevel=3.4, seam_w=2.2, add_alpha=True)
 
-    cv.fill_poly([(404, 233), (453, 233), (455, 254), (404, 254)], pal["recess"], add_alpha=False)
-    cv.fill_poly([(407, 236), (451, 236), (452, 251), (407, 251)], pal["visor_deep"], add_alpha=False)
-    cv.fill_poly([(408, 238), (450, 238), (451, 249), (408, 249)], pal["visor_main"], add_alpha=False)
-    cv.fill_poly([(409, 237), (440, 237), (436, 242), (409, 242)], pal["visor_hi"], add_alpha=False)
-    cv.fill_poly(rect_pts(430.0, 234.0, 433.5, 253.0), pal["recess"], add_alpha=False)
+    cv.fill_poly([(413, 236), (455, 236), (457, 257), (413, 257)], pal["recess"], add_alpha=False)
+    cv.fill_poly([(416, 239), (453, 239), (454, 254), (416, 254)], pal["visor_deep"], add_alpha=False)
+    cv.fill_poly([(417, 241), (452, 241), (453, 252), (417, 252)], pal["visor_main"], add_alpha=False)
+    cv.fill_poly([(418, 240), (444, 240), (440, 245), (418, 245)], pal["visor_hi"], add_alpha=False)
+    cv.fill_poly(rect_pts(435.0, 237.0, 438.5, 256.0), pal["recess"], add_alpha=False)
 
-    cv.fill_poly(rect_pts(438.0, 270.0, 447.0, 276.0), pal["stencil"], add_alpha=False)
-    front_tow = chamfer_rect(450.0, 276.0, 472.0, 296.0, 3.0)
+    cv.fill_poly(rect_pts(440.0, 272.0, 449.0, 278.0), pal["stencil"], add_alpha=False)
+    front_tow = chamfer_rect(450.0, 278.0, 472.0, 298.0, 3.0)
     draw_beveled_plate(cv, front_tow, pal["metal_hi"], pal["metal_main"], pal["metal_low"], pal["major_sep"], bevel=2.0, seam_w=1.9, add_alpha=True)
 
-    # 6. Near-side Low-Slung Articulated Crawler Track-Feet (grounded at y=300..406, staggering cleanly below far feet y=270..362!)
-    draw_near_track_pod_east(cv, 40.0, 300.0, 166.0, 106.0, pal, is_front=False, livery_key=livery_key, hull_anchor=(160.0, 286.0))
-    draw_near_track_pod_east(cv, 282.0, 300.0, 166.0, 106.0, pal, is_front=True, livery_key=livery_key, hull_anchor=(332.0, 286.0))
+    # 6. Near-side Low-Slung Crawler Track-Feet (wide braced stance vs parallel X-aligned rolling stance)
+    if moving:
+        draw_near_track_pod_east(cv, 48.0, 300.0, 162.0, 106.0, pal, is_front=False, livery_key=livery_key, hull_anchor=(156.0, 286.0))
+        draw_near_track_pod_east(cv, 290.0, 300.0, 162.0, 106.0, pal, is_front=True, livery_key=livery_key, hull_anchor=(342.0, 286.0))
+    else:
+        draw_near_track_pod_east(cv, 38.0, 300.0, 166.0, 106.0, pal, is_front=False, livery_key=livery_key, hull_anchor=(158.0, 286.0))
+        draw_near_track_pod_east(cv, 292.0, 300.0, 166.0, 106.0, pal, is_front=True, livery_key=livery_key, hull_anchor=(340.0, 286.0))
 
     return cv
 
@@ -1446,6 +1509,54 @@ def build_detail_closeups(sprites: dict[tuple[str, str], Image.Image], out_path:
 # ---------------------------------------------------------------------------
 
 
+def build_dual_stance_board(
+    sprites_braced: dict[tuple[str, str], Image.Image],
+    sprites_moving: dict[tuple[str, str], Image.Image],
+    out_path: Path,
+):
+    f_title = load_font(20, bold=True)
+    f_sub = load_font(14, bold=True)
+    f_lbl = load_font(12, bold=False)
+
+    terrains = [
+        ("RimWorld 板岩地砖", (56, 60, 65)),
+        ("RimWorld 泥地地表", (76, 67, 56)),
+        ("RimWorld 荒漠沙地", (146, 130, 102)),
+        ("RimWorld 极地雪原", (196, 204, 210)),
+    ]
+
+    W = 1660
+    H = 92 + len(LIVERIES) * 282
+    board = Image.new("RGB", (W, H), (28, 31, 35))
+    dr = ImageDraw.Draw(board)
+    dr.text((24, 16), "扬子龟 (IndustrialPikeman) · 静止八字驻定态 vs 行进四足平行态 & 正侧视爆反/观察窗对齐总览板", fill=(238, 242, 246), font=f_title)
+    dr.text((24, 48), "静止/开火：四足八字外展抓地抗后坐力 ｜ 行进中：四足自动转正 0° 共轨平行推进 ｜ 正/侧/背三视图观察窗与 3+3+2 爆反腰线 1:1 严格对齐", fill=(168, 176, 186), font=f_lbl)
+
+    for row_idx, (liv_key, liv_cn, liv_en) in enumerate(LIVERIES):
+        ry0 = 84 + row_idx * 282
+        bg_name, bg_col = terrains[row_idx]
+        txt_col = (26, 30, 34) if row_idx >= 2 else (238, 242, 246)
+        dr.rectangle([20, ry0, W - 20, ry0 + 268], fill=bg_col, outline=(88, 94, 102), width=2)
+        dr.text((32, ry0 + 8), f"{row_idx + 1}. {liv_cn} ({liv_en})  —  {bg_name}", fill=txt_col, font=f_sub)
+
+        cols = [
+            ("静止驻定 _south", sprites_braced[(liv_key, "south")]),
+            ("行进平行 _Moving_south", sprites_moving[(liv_key, "south")]),
+            ("静止驻定 _east (爆反对齐)", sprites_braced[(liv_key, "east")]),
+            ("行进平行 _Moving_east", sprites_moving[(liv_key, "east")]),
+            ("静止驻定 _north", sprites_braced[(liv_key, "north")]),
+            ("行进平行 _Moving_north", sprites_moving[(liv_key, "north")]),
+        ]
+        for ci, (clbl, cim) in enumerate(cols):
+            tx0 = 32 + ci * 266
+            ty0 = ry0 + 36
+            dr.rectangle([tx0, ty0, tx0 + 254, ty0 + 222], outline=(105, 110, 118), width=1)
+            paste_centered(board, cim, (tx0, ty0 + 18, tx0 + 254, ty0 + 220), target_px=196)
+            dr.text((tx0 + 8, ty0 + 4), clbl, fill=txt_col, font=f_lbl)
+
+    board.save(out_path, format="PNG", optimize=True)
+
+
 def build_all(out_root: Path, textures_only: bool = False) -> dict:
     final_dir = out_root / "final"
     final_dir.mkdir(parents=True, exist_ok=True)
@@ -1457,41 +1568,49 @@ def build_all(out_root: Path, textures_only: bool = False) -> dict:
     }
 
     sprites: dict[tuple[str, str], Image.Image] = {}
+    sprites_moving: dict[tuple[str, str], Image.Image] = {}
     metrics_report: dict[str, dict] = {}
 
-    for liv_key, liv_cn, liv_en in LIVERIES:
-        pal = PALETTES[liv_key]
-        for ori in ORIENTATIONS:
-            fname = f"MechPikeman_{liv_key}_{ori}.png"
-            fpath = final_dir / fname
-            cv = render_fns[ori](pal, liv_key)
-            im, m = finalize_sprite(cv)
-            del cv
-            gc.collect()
-            im.save(fpath, format="PNG", optimize=False, compress_level=9)
-            raw = fpath.read_bytes()
-            m["file"] = f"final/{fname}"
-            m["livery"] = liv_key
-            m["livery_cn"] = liv_cn
-            m["orientation"] = ori
-            m["bytes"] = len(raw)
-            m["sha256"] = hashlib.sha256(raw).hexdigest()
-            sprites[(liv_key, ori)] = im
-            metrics_report[fname] = m
+    for stance in STANCES:
+        for liv_key, liv_cn, liv_en in LIVERIES:
+            pal = PALETTES[liv_key]
+            for ori in ORIENTATIONS:
+                suffix = "_Moving" if stance == "moving" else ""
+                fname = f"MechPikeman_{liv_key}{suffix}_{ori}.png"
+                fpath = final_dir / fname
+                cv = render_fns[ori](pal, liv_key, stance=stance)
+                im, m = finalize_sprite(cv)
+                del cv
+                gc.collect()
+                im.save(fpath, format="PNG", optimize=False, compress_level=9)
+                raw = fpath.read_bytes()
+                m["file"] = f"final/{fname}"
+                m["livery"] = liv_key
+                m["livery_cn"] = liv_cn
+                m["stance"] = stance
+                m["orientation"] = ori
+                m["bytes"] = len(raw)
+                m["sha256"] = hashlib.sha256(raw).hexdigest()
+                if stance == "moving":
+                    sprites_moving[(liv_key, ori)] = im
+                else:
+                    sprites[(liv_key, ori)] = im
+                metrics_report[fname] = m
 
     alpha_consistency = {}
-    for ori in ORIENTATIONS:
-        ref_a = np.array(sprites[(LIVERIES[0][0], ori)])[:, :, 3]
-        same = all(
-            np.array_equal(ref_a, np.array(sprites[(lk, ori)])[:, :, 3])
-            for lk, _, _ in LIVERIES[1:]
-        )
-        assert same, f"Alpha mismatch across liveries on _{ori}"
-        alpha_consistency[ori] = True
+    for stance, sp_map in [("braced", sprites), ("moving", sprites_moving)]:
+        for ori in ORIENTATIONS:
+            ref_a = np.array(sp_map[(LIVERIES[0][0], ori)])[:, :, 3]
+            same = all(
+                np.array_equal(ref_a, np.array(sp_map[(lk, ori)])[:, :, 3])
+                for lk, _, _ in LIVERIES[1:]
+            )
+            assert same, f"Alpha mismatch across liveries on {stance} _{ori}"
+            alpha_consistency[f"{stance}_{ori}"] = True
 
     metrics_payload = {
         "generator": "generate_mech_pikeman_carbon.py",
-        "version": "v3-final",
+        "version": "v4-dual-stance",
         "canvas_size": [OUT_SIZE, OUT_SIZE],
         "supersample_factor": K,
         "outer_outline_px": OUTER_OUTLINE_PX,
@@ -1507,6 +1626,7 @@ def build_all(out_root: Path, textures_only: bool = False) -> dict:
         build_showcase_multibg(sprites, out_root / "Pikeman_Showcase_MultiBG.png")
         build_dms_cinders_lineup(sprites, out_root / "Pikeman_DMS_Cinders_Lineup.png")
         build_detail_closeups(sprites, out_root / "Pikeman_Detail_Closeups.png")
+        build_dual_stance_board(sprites, sprites_moving, out_root / "Pikeman_DualStance_Showcase.png")
 
     return metrics_payload
 
