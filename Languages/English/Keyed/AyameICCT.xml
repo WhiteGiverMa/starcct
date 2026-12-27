@@ -108,4 +108,10 @@
   <AyameICCT_CSLR49_Paint_DesertTan>Desert Tan</AyameICCT_CSLR49_Paint_DesertTan>
   <AyameICCT_CSLR49_Optic_LongScope>Long Scope</AyameICCT_CSLR49_Optic_LongScope>
   <AyameICCT_CSLR49_Optic_ShortScope>Short Scope</AyameICCT_CSLR49_Optic_ShortScope>
+  <AyameICCT_EquipReq_Label>Equipment requirement</AyameICCT_EquipReq_Label>
+  <AyameICCT_EquipReq_Desc>Equip when body size >= {0}, or Moving >= {1}, or Manipulation >= {2}.</AyameICCT_EquipReq_Desc>
+  <AyameICCT_EquipReq_Failure>requires body size >= {0} (current {3}), Moving >= {1} (current {4}), or Manipulation >= {2} (current {5})</AyameICCT_EquipReq_Failure>
+  <AyameICCT_MechAMR_Paint_BlackIron>Black Iron</AyameICCT_MechAMR_Paint_BlackIron>
+  <AyameICCT_MechAMR_Paint_DesertTan>Desert Tan</AyameICCT_MechAMR_Paint_DesertTan>
+  <AyameICCT_MechAMR_Paint_MilitaryOlive>Military Olive</AyameICCT_MechAMR_Paint_MilitaryOlive>
 </LanguageData>

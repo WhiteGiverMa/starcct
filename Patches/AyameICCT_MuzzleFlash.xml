@@ -216,4 +216,220 @@
       </nomatch>
     </match>
   </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(1.8,1.3)</drawSize>
+            <offsets>
+              <li>(0.72,0.03)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(1.8,1.3)</drawSize>
+              <offsets>
+                <li>(0.72,0.03)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(2.1,1.5)</drawSize>
+            <offsets>
+              <li>(0.84,0.03)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(2.1,1.5)</drawSize>
+              <offsets>
+                <li>(0.84,0.03)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(2.5,1.8)</drawSize>
+            <offsets>
+              <li>(1.00,0.04)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(2.5,1.8)</drawSize>
+              <offsets>
+                <li>(1.00,0.04)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR_Mounted"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR_Mounted"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(1.8,1.3)</drawSize>
+            <offsets>
+              <li>(0.72,0.03)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR_Mounted"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(1.8,1.3)</drawSize>
+              <offsets>
+                <li>(0.72,0.03)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR_Mounted"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR_Mounted"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(2.1,1.5)</drawSize>
+            <offsets>
+              <li>(0.84,0.03)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR_Mounted"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(2.1,1.5)</drawSize>
+              <offsets>
+                <li>(0.84,0.03)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Muzzle Flash</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon_Mounted"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon_Mounted"]/modExtensions</xpath>
+        <value>
+          <li Class="MuzzleFlash.MuzzleFlashProps">
+            <type>All</type>
+            <def>MF_StandardMuzzleFalsh</def>
+            <drawSize>(2.5,1.8)</drawSize>
+            <offsets>
+              <li>(1.00,0.04)</li>
+            </offsets>
+          </li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon_Mounted"]</xpath>
+        <value>
+          <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps">
+              <type>All</type>
+              <def>MF_StandardMuzzleFalsh</def>
+              <drawSize>(2.5,1.8)</drawSize>
+              <offsets>
+                <li>(1.00,0.04)</li>
+              </offsets>
+            </li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
 </Patch>

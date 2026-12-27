@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Bullet_127x108mm.label>12.7x108mm反器材弹</AyameICCT_Bullet_127x108mm.label>
+  <AyameICCT_Bullet_145x114mm.label>14.5x114mm重型反器材弹</AyameICCT_Bullet_145x114mm.label>
+  <AyameICCT_Bullet_20x102mm.label>20x102mm机炮弹</AyameICCT_Bullet_20x102mm.label>
+
+  <AyameICCT_MWM_AMR.label>MWM反器材步枪</AyameICCT_MWM_AMR.label>
+  <AyameICCT_MWM_AMR.description><![CDATA[IO/LA-SA12 机械战争中型半自动反器材步枪。几乎是人类战士不穿外骨骼能拿起的极限。发射标准的12.7x108mm机枪弹。
+
+从Lynx反器材步枪的无托设计演化而来，它的枪管在射击时会往后移动来抵消后坐力，诚可称之为巧思，但之后的军工人也在图纸上为后坐问题和精度的取舍上反复拉扯。
+
+MW系列的武器最终还是保留了枪管后坐的设计，它被设计为让机械士兵在正面战场和反渗透作战中使用，而非射击即转移的狙击用途。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWM_AMR.description>
+
+  <AyameICCT_MWH_HeavyAMR.label>MWH重型反器材步枪</AyameICCT_MWH_HeavyAMR.label>
+  <AyameICCT_MWH_HeavyAMR.description><![CDATA[IO/LA-SA14 机械战争重型半自动反器材步枪。用于装备机械士兵，人类需要穿戴外骨骼才能拿起。
+
+它的设计原本是栓动式单发装填、使用14.5x114mm反器材弹的狙击步枪，后来被改装成半自动战斗步枪。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#E6B85C>装备条件</color>：支持体型&gt;=<color=#E6E64D>1.1</color>，或移动能力&gt;=<color=#7BE88C>110%</color>，或操作能力&gt;=<color=#7BE88C>110%</color>，任一满足即可装备。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWH_HeavyAMR.description>
+
+  <AyameICCT_MWSAC_Autocannon.label>MWSAC半自动机炮</AyameICCT_MWSAC_Autocannon.label>
+  <AyameICCT_MWSAC_Autocannon.description><![CDATA[IO/SAC-20 机械战争半自动机炮。使用20x102mm机炮弹，基本上是把战车用的机炮微缩成轻武器了。
+
+它的机炮弹能把机械蜈蚣的装甲像布一样撕开，但对主战坦克级别的装甲无力。不幸的是，在你需要用到它时，通常你的敌人偏偏就有这种玩意。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#E6B85C>装备条件</color>：支持体型&gt;=<color=#E6E64D>1.4</color>，或移动能力&gt;=<color=#7BE88C>125%</color>，或操作能力&gt;=<color=#7BE88C>125%</color>，任一满足即可装备。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWSAC_Autocannon.description>
+
+  <AyameICCT_MWM_AMR_Mounted.label>机载MWM反器材步枪</AyameICCT_MWM_AMR_Mounted.label>
+  <AyameICCT_MWM_AMR_Mounted.description><![CDATA[IO/LA-SA12 机械战争中型半自动反器材步枪的无握把后击发机载构型，取消肩托与握把、改为耳轴挂架与电磁击发，直接集成至机械体武器挂点。
+
+弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWM_AMR_Mounted.description>
+
+  <AyameICCT_MWH_HeavyAMR_Mounted.label>机载MWH重型反器材步枪</AyameICCT_MWH_HeavyAMR_Mounted.label>
+  <AyameICCT_MWH_HeavyAMR_Mounted.description><![CDATA[IO/LA-SA14 机械战争重型半自动反器材步枪的无握把后击发机载构型，采用重型方盒机匣与底部耳轴座，专为机械体直接搭载而设。
+
+弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#E6B85C>装备条件</color>：支持体型&gt;=<color=#E6E64D>1.1</color>，或移动能力&gt;=<color=#7BE88C>110%</color>，或操作能力&gt;=<color=#7BE88C>110%</color>，任一满足即可装备。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWH_HeavyAMR_Mounted.description>
+
+  <AyameICCT_MWSAC_Autocannon_Mounted.label>机载MWSAC半自动机炮</AyameICCT_MWSAC_Autocannon_Mounted.label>
+  <AyameICCT_MWSAC_Autocannon_Mounted.description><![CDATA[IO/SAC-20 机械战争半自动机炮的无握把后击发机载构型，配备一体双孔前节套与底部耳轴挂架，可直接集成于重型机械体平台。
+
+弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。
+
+<color=#E6E64D>特殊机制</color>
+· <color=#87F6F6>精益求精</color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%</color>。
+· <color=#87F6F6>信息化火控</color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。
+· <color=#E6B85C>装备条件</color>：支持体型&gt;=<color=#E6E64D>1.4</color>，或移动能力&gt;=<color=#7BE88C>125%</color>，或操作能力&gt;=<color=#7BE88C>125%</color>，任一满足即可装备。
+· <color=#7BE88C>涂装切换</color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。]]></AyameICCT_MWSAC_Autocannon_Mounted.description>
+</LanguageData>

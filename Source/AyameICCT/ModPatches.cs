@@ -40,6 +40,8 @@ namespace AyameICCT
             PlasteelSaveCompatibility.Install(harmony);
             CSLR4Integration.Install(harmony);
             RedGunIntegration.Install(harmony);
+            EquipmentRequirementIntegration.Install(harmony);
+            LongRecoilBarrelIntegration.Install(harmony);
             ExactFireRate.InstallUnlessYaceActive(harmony);
             LifeSupportRecycling.Install(harmony);
             if (ModsConfig.BiotechActive)
@@ -49,6 +51,8 @@ namespace AyameICCT
                 harmony.CreateClassProcessor(typeof(AssemblyWorker)).Patch();
                 harmony.CreateClassProcessor(typeof(CIWSMount)).Patch();
                 harmony.CreateClassProcessor(typeof(MeshCaravans)).Patch();
+                harmony.CreateClassProcessor(typeof(SoldierPatches)).Patch();
+                SoldierPatches.InstallOptional(harmony);
             }
             installed = true;
         }
@@ -82,6 +86,7 @@ namespace AyameICCT
             ChangfenIntegration.Apply();
             PackagingFoodFilter.Apply(AyameICCTMod.Settings);
             CSLR4Integration.ApplyStatParts();
+            LongRecoilBarrelIntegration.ResetCache();
             if (ModsConfig.BiotechActive)
             {
                 NewEnergyCharging.ResetCache();

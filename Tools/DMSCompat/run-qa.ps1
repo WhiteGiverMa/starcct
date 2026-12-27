@@ -54,7 +54,13 @@ $expectedWeapons = @(
     'AyameICCT_BolivarSMG',
     'AyameICCT_LingxingBR',
     'AyameICCT_CSLR4_SniperRifle',
-    'AyameICCT_CSLR49_SniperRifle'
+    'AyameICCT_CSLR49_SniperRifle',
+    'AyameICCT_MWM_AMR',
+    'AyameICCT_MWM_AMR_Mounted',
+    'AyameICCT_MWH_HeavyAMR',
+    'AyameICCT_MWH_HeavyAMR_Mounted',
+    'AyameICCT_MWSAC_Autocannon',
+    'AyameICCT_MWSAC_Autocannon_Mounted'
 )
 
 $patchedWeapons = @{}
@@ -86,9 +92,9 @@ foreach ($pf in $patchFiles) {
 }
 
 foreach ($w in $expectedWeapons) {
-    Assert-Check ($patchedWeapons.ContainsKey($w)) "Light weapon $w is covered by Compat/DMS patch"
+    Assert-Check ($patchedWeapons.ContainsKey($w)) "Weapon $w is covered by Compat/DMS patch"
 }
-Assert-Check ($patchedWeapons.Count -eq $expectedWeapons.Count) "Exactly 5 light weapons are patched (got $($patchedWeapons.Count))"
+Assert-Check ($patchedWeapons.Count -eq $expectedWeapons.Count) "Exactly $($expectedWeapons.Count) weapons are patched (got $($patchedWeapons.Count))"
 
 # 4. If DMS II is installed locally, verify patched weapons against live DMS II MechWeaponExtension configs
 $dmsRaceDir = 'A:\SteamLibrary\steamapps\workshop\content\294100\3819799478\1.7\Defs\Things_Race'

@@ -374,4 +374,283 @@
       <AyameICCT_VectorPDW>1</AyameICCT_VectorPDW>
     </products>
   </RecipeDef>
+
+  <!-- MWM Anti-Materiel Rifle: Main Battle Weapons + Precision Rifling -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_MWM_AMR</defName>
+    <label>make MWM anti-materiel rifle</label>
+    <description>Fabricate an MWM semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</description>
+    <jobString>Making MWM anti-materiel rifle.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_MainBattleWeapons</li>
+      <li>PrecisionRifling</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <workAmount>84000</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>150</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_MWM_AMR>1</AyameICCT_MWM_AMR>
+    </products>
+  </RecipeDef>
+
+  <!-- MWH Heavy Anti-Materiel Rifle: Main Battle Weapons + Precision Rifling -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_MWH_HeavyAMR</defName>
+    <label>make MWH heavy anti-materiel rifle</label>
+    <description>Fabricate an MWH heavy semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</description>
+    <jobString>Making MWH heavy anti-materiel rifle.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_MainBattleWeapons</li>
+      <li>PrecisionRifling</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <workAmount>90000</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>170</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>320</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>24</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_MWH_HeavyAMR>1</AyameICCT_MWH_HeavyAMR>
+    </products>
+  </RecipeDef>
+
+  <!-- MWSAC Semi-Auto Autocannon: Main Battle Weapons + Precision Rifling -->
+  <RecipeDef>
+    <defName>AyameICCT_Make_MWSAC_Autocannon</defName>
+    <label>make MWSAC semi-auto autocannon</label>
+    <description>Fabricate an MWSAC 20mm semi-automatic autocannon from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</description>
+    <jobString>Making MWSAC semi-auto autocannon.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <researchPrerequisites>
+      <li>AyameICCT_MainBattleWeapons</li>
+      <li>PrecisionRifling</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+    </skillRequirements>
+    <workAmount>102000</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="Aoba.DeadManSwitch.Core">DMS_TableMachinePrinter</li>
+    </recipeUsers>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>210</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>aerospace-grade steel</customSummary>
+          <thingDefs>
+            <li>Plasteel</li>
+            <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>70</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AyameICCT_PlasticGranule</li>
+          </thingDefs>
+        </filter>
+        <count>380</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li>
+        <li>AyameICCT_PlasticGranule</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <AyameICCT_MWSAC_Autocannon>1</AyameICCT_MWSAC_Autocannon>
+    </products>
+  </RecipeDef>
 </Defs>

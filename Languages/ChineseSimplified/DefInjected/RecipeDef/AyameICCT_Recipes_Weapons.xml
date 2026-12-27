@@ -19,4 +19,19 @@
   <AyameICCT_Make_VectorPDW.description>使用钢铁、航天级钢材、食品级塑料粒、零部件与化合燃料制造短剑PDW。</AyameICCT_Make_VectorPDW.description>
   <AyameICCT_Make_VectorPDW.jobString>正在制造短剑PDW。</AyameICCT_Make_VectorPDW.jobString>
   <AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWM_AMR.label>制造MWM反器材步枪</AyameICCT_Make_MWM_AMR.label>
+  <AyameICCT_Make_MWM_AMR.description>使用钢铁、航天级钢材、食品级塑料粒、零部件与高级零部件制造MWM反器材步枪。</AyameICCT_Make_MWM_AMR.description>
+  <AyameICCT_Make_MWM_AMR.jobString>正在制造MWM反器材步枪。</AyameICCT_Make_MWM_AMR.jobString>
+  <AyameICCT_Make_MWM_AMR.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_MWM_AMR.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWH_HeavyAMR.label>制造MWH重型反器材步枪</AyameICCT_Make_MWH_HeavyAMR.label>
+  <AyameICCT_Make_MWH_HeavyAMR.description>使用钢铁、航天级钢材、食品级塑料粒、零部件与高级零部件制造MWH重型反器材步枪。</AyameICCT_Make_MWH_HeavyAMR.description>
+  <AyameICCT_Make_MWH_HeavyAMR.jobString>正在制造MWH重型反器材步枪。</AyameICCT_Make_MWH_HeavyAMR.jobString>
+  <AyameICCT_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWSAC_Autocannon.label>制造MWSAC半自动机炮</AyameICCT_Make_MWSAC_Autocannon.label>
+  <AyameICCT_Make_MWSAC_Autocannon.description>使用钢铁、航天级钢材、食品级塑料粒、零部件与高级零部件制造MWSAC半自动机炮。</AyameICCT_Make_MWSAC_Autocannon.description>
+  <AyameICCT_Make_MWSAC_Autocannon.jobString>正在制造MWSAC半自动机炮。</AyameICCT_Make_MWSAC_Autocannon.jobString>
+  <AyameICCT_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>
 </LanguageData>

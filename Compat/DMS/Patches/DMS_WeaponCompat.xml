@@ -50,4 +50,54 @@
       <li>DMS_MechWeaponLongRifle</li>
     </value>
   </Operation>
+
+  <!-- MWM Anti-Materiel Rifle (handheld + mounted): medium mech / long-rifle DMS tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponMedium</li>
+      <li>DMS_MechWeaponLongRifle</li>
+      <li>A_SR_LongRifle</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWM_AMR_Mounted"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponMedium</li>
+      <li>DMS_MechWeaponLongRifle</li>
+    </value>
+  </Operation>
+
+  <!-- MWH Heavy Anti-Materiel Rifle (handheld + mounted): heavy mech / anti-materiel DMS tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponHeavy</li>
+      <li>DMS_MechWeaponLongRifle</li>
+      <li>A_SR_LongRifle</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWH_HeavyAMR_Mounted"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponHeavy</li>
+      <li>DMS_MechWeaponLongRifle</li>
+    </value>
+  </Operation>
+
+  <!-- MWSAC Semi-Auto Autocannon (handheld + mounted): heavy / trans-heavy mech DMS tags -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponHeavy</li>
+      <li>DMS_MechWeaponTransHeavy</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AyameICCT_MWSAC_Autocannon_Mounted"]/weaponTags</xpath>
+    <value>
+      <li>DMS_MechWeaponHeavy</li>
+      <li>DMS_MechWeaponTransHeavy</li>
+    </value>
+  </Operation>
 </Patch>

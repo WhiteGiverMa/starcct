@@ -108,4 +108,10 @@
   <AyameICCT_CSLR49_Paint_DesertTan>沙漠沙</AyameICCT_CSLR49_Paint_DesertTan>
   <AyameICCT_CSLR49_Optic_LongScope>长倍镜</AyameICCT_CSLR49_Optic_LongScope>
   <AyameICCT_CSLR49_Optic_ShortScope>短倍镜</AyameICCT_CSLR49_Optic_ShortScope>
+  <AyameICCT_EquipReq_Label>装备条件</AyameICCT_EquipReq_Label>
+  <AyameICCT_EquipReq_Desc>支持体型>={0}，或移动能力>={1}，或操作能力>={2}，任一满足即可装备。</AyameICCT_EquipReq_Desc>
+  <AyameICCT_EquipReq_Failure>需要体型>={0}（当前{3}）、移动能力>={1}（当前{4}）或操作能力>={2}（当前{5}）</AyameICCT_EquipReq_Failure>
+  <AyameICCT_MechAMR_Paint_BlackIron>冷锻黑铁</AyameICCT_MechAMR_Paint_BlackIron>
+  <AyameICCT_MechAMR_Paint_DesertTan>沙漠沙</AyameICCT_MechAMR_Paint_DesertTan>
+  <AyameICCT_MechAMR_Paint_MilitaryOlive>军工橄榄绿</AyameICCT_MechAMR_Paint_MilitaryOlive>
 </LanguageData>

@@ -1,0 +1,1406 @@
+{
+  "MechAMR_Bullpup_127mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      460,
+      310
+    ],
+    "bbox_wh": [
+      397,
+      123
+    ],
+    "flat_fill_ratio": 0.514,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "8c38532c622f17109d23ea1eaf10429f5bb4e495d2de5659695c7a806a2d006f"
+  },
+  "MechAMR_Bullpup_127mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      322,
+      310
+    ],
+    "bbox_wh": [
+      259,
+      123
+    ],
+    "flat_fill_ratio": 0.533,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "4692193f87f7f6102f0f5a52517b2f21f7f92c9def8c464bdacfd656e22cd467"
+  },
+  "MechAMR_Bullpup_127mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      297,
+      227,
+      460,
+      254
+    ],
+    "bbox_wh": [
+      164,
+      28
+    ],
+    "flat_fill_ratio": 0.307,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      64,
+      65,
+      67
+    ],
+    "chroma_med": 3,
+    "sha256_512": "c3b88efb043d87f611c8232f7812e28225bb4d8641bafae293ac526851bdcae2"
+  },
+  "MechAMR_Bullpup_127mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      460,
+      310
+    ],
+    "bbox_wh": [
+      397,
+      123
+    ],
+    "flat_fill_ratio": 0.493,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      76,
+      75,
+      66
+    ],
+    "chroma_med": 17,
+    "sha256_512": "729eda557da9d1cb3d7f0dde3f7442d03d84b588542000f9d60b44a392ae12b2"
+  },
+  "MechAMR_Bullpup_127mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      322,
+      310
+    ],
+    "bbox_wh": [
+      259,
+      123
+    ],
+    "flat_fill_ratio": 0.508,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      85,
+      78,
+      67
+    ],
+    "chroma_med": 18,
+    "sha256_512": "e2616a3c497321a5d7f85a9486dad21351e86c15880f74a072fa606d35e7ae05"
+  },
+  "MechAMR_Bullpup_127mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      297,
+      227,
+      460,
+      254
+    ],
+    "bbox_wh": [
+      164,
+      28
+    ],
+    "flat_fill_ratio": 0.331,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      58,
+      59,
+      60
+    ],
+    "chroma_med": 2,
+    "sha256_512": "5a9faffd0d7466030775e8d20a550d30bb3d9ad80bad8c0727165ad5d2ef7997"
+  },
+  "MechAMR_Bullpup_127mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      460,
+      310
+    ],
+    "bbox_wh": [
+      397,
+      123
+    ],
+    "flat_fill_ratio": 0.515,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      59,
+      57
+    ],
+    "chroma_med": 4,
+    "sha256_512": "1da6b5950cb404b1c09d51574e973e3f4d735cbb4c682a80b7d1d629fa2a0f57"
+  },
+  "MechAMR_Bullpup_127mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      64,
+      188,
+      322,
+      310
+    ],
+    "bbox_wh": [
+      259,
+      123
+    ],
+    "flat_fill_ratio": 0.532,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      59,
+      57
+    ],
+    "chroma_med": 5,
+    "sha256_512": "dbf2d9f8bb1df32e6577f2a7b8d546f98ec307c5d1e5c2409746ab481f9028ac"
+  },
+  "MechAMR_Bullpup_127mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      297,
+      227,
+      460,
+      254
+    ],
+    "bbox_wh": [
+      164,
+      28
+    ],
+    "flat_fill_ratio": 0.338,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      59,
+      58
+    ],
+    "chroma_med": 2,
+    "sha256_512": "c4d22fa5c6c2731d0890007c005b9d7ab51b9a22e458d8a0c3fd21ef90464327"
+  },
+  "MechAMR_Bullpup_145mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      488,
+      323
+    ],
+    "bbox_wh": [
+      451,
+      138
+    ],
+    "flat_fill_ratio": 0.564,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "85d1a104dc200776ebb7398be2093c739ca1fbc27004a6b27d6b7585b06fd312"
+  },
+  "MechAMR_Bullpup_145mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      361,
+      323
+    ],
+    "bbox_wh": [
+      324,
+      138
+    ],
+    "flat_fill_ratio": 0.583,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "ee049f633beda59e168235e80f700385cf06d2bd3424449271b320064ddbe756"
+  },
+  "MechAMR_Bullpup_145mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      336,
+      225,
+      488,
+      256
+    ],
+    "bbox_wh": [
+      153,
+      32
+    ],
+    "flat_fill_ratio": 0.349,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      58,
+      59,
+      61
+    ],
+    "chroma_med": 3,
+    "sha256_512": "5b93fc4fbc00030a52338539178cdbebae8593dada2160eadccc04c62919f957"
+  },
+  "MechAMR_Bullpup_145mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      488,
+      323
+    ],
+    "bbox_wh": [
+      451,
+      138
+    ],
+    "flat_fill_ratio": 0.544,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      76,
+      75,
+      66
+    ],
+    "chroma_med": 17,
+    "sha256_512": "98ab2fd63500676c2290969f1227dd88d374851220afb09cd4521c4169c6ea54"
+  },
+  "MechAMR_Bullpup_145mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      361,
+      323
+    ],
+    "bbox_wh": [
+      324,
+      138
+    ],
+    "flat_fill_ratio": 0.564,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      85,
+      78,
+      67
+    ],
+    "chroma_med": 18,
+    "sha256_512": "5810eae998f6565596ef401c15791eaa68bf2cf3cf76f9d13de0df8c5b302e00"
+  },
+  "MechAMR_Bullpup_145mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      336,
+      225,
+      488,
+      256
+    ],
+    "bbox_wh": [
+      153,
+      32
+    ],
+    "flat_fill_ratio": 0.326,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      53,
+      54,
+      55
+    ],
+    "chroma_med": 2,
+    "sha256_512": "c50c904055f2fc5f25d62c3f4fdc6168b02a5370a1f0f27da120d05e46ea98c6"
+  },
+  "MechAMR_Bullpup_145mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      488,
+      323
+    ],
+    "bbox_wh": [
+      451,
+      138
+    ],
+    "flat_fill_ratio": 0.563,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      56,
+      58,
+      56
+    ],
+    "chroma_med": 3,
+    "sha256_512": "e92ecd2ecfbf2741346baf76002d087dc44d5b976bba3b98e95aef5c93aff7fa"
+  },
+  "MechAMR_Bullpup_145mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      38,
+      186,
+      361,
+      323
+    ],
+    "bbox_wh": [
+      324,
+      138
+    ],
+    "flat_fill_ratio": 0.583,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      56,
+      58,
+      56
+    ],
+    "chroma_med": 4,
+    "sha256_512": "1f81fcd4ec10408475741764d93e1fcc43480cb7d4b52f264330c797ca1d2792"
+  },
+  "MechAMR_Bullpup_145mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      336,
+      225,
+      488,
+      256
+    ],
+    "bbox_wh": [
+      153,
+      32
+    ],
+    "flat_fill_ratio": 0.334,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      52,
+      54,
+      53
+    ],
+    "chroma_med": 2,
+    "sha256_512": "7ba13b8520e30cfa5da34648987583f1a5ae501af1229ad017f46bf07960841d"
+  },
+  "MechAMR_Bullpup_20mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      507,
+      334
+    ],
+    "bbox_wh": [
+      494,
+      157
+    ],
+    "flat_fill_ratio": 0.607,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "b5c118142d7f07a1ec764da78e16925729ccf2c88206cada832ecc93b61fe262"
+  },
+  "MechAMR_Bullpup_20mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      377,
+      334
+    ],
+    "bbox_wh": [
+      364,
+      157
+    ],
+    "flat_fill_ratio": 0.621,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      54,
+      55,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "713af6990e8bc6030abf341412ceafa5560f012d85b55547eb0230766e3fa9c6"
+  },
+  "MechAMR_Bullpup_20mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      352,
+      221,
+      507,
+      258
+    ],
+    "bbox_wh": [
+      156,
+      38
+    ],
+    "flat_fill_ratio": 0.432,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      61,
+      62,
+      64
+    ],
+    "chroma_med": 3,
+    "sha256_512": "d5f9944f8e57466253dcd6a26779470478e922bbc58f257a2036c583d06a591a"
+  },
+  "MechAMR_Bullpup_20mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      507,
+      334
+    ],
+    "bbox_wh": [
+      494,
+      157
+    ],
+    "flat_fill_ratio": 0.58,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      76,
+      72,
+      65
+    ],
+    "chroma_med": 17,
+    "sha256_512": "31b082f73f9aaf9fc16f1a9412dfea0997dd8f39be31b37117ac26a8255adae6"
+  },
+  "MechAMR_Bullpup_20mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      377,
+      334
+    ],
+    "bbox_wh": [
+      364,
+      157
+    ],
+    "flat_fill_ratio": 0.592,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      83,
+      77,
+      66
+    ],
+    "chroma_med": 17,
+    "sha256_512": "f74466d86a25d03685c9d4b6ba723f7e9459ca9042720a999217ae7e0a981214"
+  },
+  "MechAMR_Bullpup_20mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      352,
+      221,
+      507,
+      258
+    ],
+    "bbox_wh": [
+      156,
+      38
+    ],
+    "flat_fill_ratio": 0.429,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      56,
+      57,
+      58
+    ],
+    "chroma_med": 2,
+    "sha256_512": "b899596714a4d0082f1df55d8cd846fcca1165fd0f43bad6356f89f0c6347275"
+  },
+  "MechAMR_Bullpup_20mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      507,
+      334
+    ],
+    "bbox_wh": [
+      494,
+      157
+    ],
+    "flat_fill_ratio": 0.604,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      56,
+      58,
+      57
+    ],
+    "chroma_med": 2,
+    "sha256_512": "691e6a903232ffc9cbcd32d3c5cceac7ee0350994e7ae47fc377c97394a9d68d"
+  },
+  "MechAMR_Bullpup_20mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      14,
+      178,
+      377,
+      334
+    ],
+    "bbox_wh": [
+      364,
+      157
+    ],
+    "flat_fill_ratio": 0.619,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      59,
+      57
+    ],
+    "chroma_med": 3,
+    "sha256_512": "ba17fe986e70ba67a530aa52de5950db03780ccd17ede1268d058b90082120be"
+  },
+  "MechAMR_Bullpup_20mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      352,
+      221,
+      507,
+      258
+    ],
+    "bbox_wh": [
+      156,
+      38
+    ],
+    "flat_fill_ratio": 0.431,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      55,
+      57,
+      56
+    ],
+    "chroma_med": 2,
+    "sha256_512": "7c57882bc5810819676c1b04ee08199b8ef76563300b55b149834317c5daabd4"
+  },
+  "MechAMR_Integrated_127mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      461,
+      300
+    ],
+    "bbox_wh": [
+      400,
+      119
+    ],
+    "flat_fill_ratio": 0.505,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      58,
+      60
+    ],
+    "chroma_med": 3,
+    "sha256_512": "a7a2a312e9dec310171bf38166eb88461423ad727055175e1d2bb4b793336864"
+  },
+  "MechAMR_Integrated_127mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      299,
+      300
+    ],
+    "bbox_wh": [
+      238,
+      119
+    ],
+    "flat_fill_ratio": 0.528,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      56,
+      57,
+      59
+    ],
+    "chroma_med": 3,
+    "sha256_512": "939d5668458b911ae6c2d8136c59574e78c51802d6097ead8c3b738a5d584bf5"
+  },
+  "MechAMR_Integrated_127mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      274,
+      228,
+      461,
+      255
+    ],
+    "bbox_wh": [
+      188,
+      28
+    ],
+    "flat_fill_ratio": 0.327,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      64,
+      65,
+      67
+    ],
+    "chroma_med": 3,
+    "sha256_512": "92f9253a3cbc7da90b6a3ea0dab426dccd8ce7f96b1caf54561117663d39986b"
+  },
+  "MechAMR_Integrated_127mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      461,
+      300
+    ],
+    "bbox_wh": [
+      400,
+      119
+    ],
+    "flat_fill_ratio": 0.49,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      78,
+      76,
+      67
+    ],
+    "chroma_med": 17,
+    "sha256_512": "e7ab6174c265cd58bcd7cbe041d9612a5497257f4cf415943723417b6c76f9e7"
+  },
+  "MechAMR_Integrated_127mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      299,
+      300
+    ],
+    "bbox_wh": [
+      238,
+      119
+    ],
+    "flat_fill_ratio": 0.507,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      86,
+      81,
+      71
+    ],
+    "chroma_med": 18,
+    "sha256_512": "334ed8d24a3c28039ef1439f68b275ade00206ffde93aad55fffac4ea9700dc3"
+  },
+  "MechAMR_Integrated_127mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      274,
+      228,
+      461,
+      255
+    ],
+    "bbox_wh": [
+      188,
+      28
+    ],
+    "flat_fill_ratio": 0.354,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      58,
+      59,
+      60
+    ],
+    "chroma_med": 2,
+    "sha256_512": "0868894698295e6131be8b4f19fd6ee194d6db756aa6f0a3857f9b8be84c9f2c"
+  },
+  "MechAMR_Integrated_127mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      461,
+      300
+    ],
+    "bbox_wh": [
+      400,
+      119
+    ],
+    "flat_fill_ratio": 0.518,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      59,
+      63,
+      58
+    ],
+    "chroma_med": 3,
+    "sha256_512": "d366cb60f4b3cca8ce17ef15d34d6c5cd2044aaa9c9d93b9538369a3e7251522"
+  },
+  "MechAMR_Integrated_127mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      62,
+      182,
+      299,
+      300
+    ],
+    "bbox_wh": [
+      238,
+      119
+    ],
+    "flat_fill_ratio": 0.539,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      63,
+      67,
+      59
+    ],
+    "chroma_med": 8,
+    "sha256_512": "b357a0068d99af1d49105f724c707bda1266b769751646e626f1a41a0ff2bf80"
+  },
+  "MechAMR_Integrated_127mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      274,
+      228,
+      461,
+      255
+    ],
+    "bbox_wh": [
+      188,
+      28
+    ],
+    "flat_fill_ratio": 0.362,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      59,
+      58
+    ],
+    "chroma_med": 2,
+    "sha256_512": "0a1caebd955c05bb0825911494eb174ba6eb68e399a959d8be78a6e2d64b23b2"
+  },
+  "MechAMR_Integrated_145mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      489,
+      309
+    ],
+    "bbox_wh": [
+      453,
+      135
+    ],
+    "flat_fill_ratio": 0.554,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      58,
+      59
+    ],
+    "chroma_med": 3,
+    "sha256_512": "9dc469596081798a163dcd6b9ca9f6506bd472d16177977f9b838f26eb4c1262"
+  },
+  "MechAMR_Integrated_145mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      346,
+      309
+    ],
+    "bbox_wh": [
+      310,
+      135
+    ],
+    "flat_fill_ratio": 0.578,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      57,
+      58,
+      59
+    ],
+    "chroma_med": 3,
+    "sha256_512": "c2b0781b84ab7ae41edf26db0df51ae49ee152d14ff1f740fecf777a172efc3f"
+  },
+  "MechAMR_Integrated_145mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      321,
+      226,
+      489,
+      257
+    ],
+    "bbox_wh": [
+      169,
+      32
+    ],
+    "flat_fill_ratio": 0.331,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      58,
+      59,
+      60
+    ],
+    "chroma_med": 3,
+    "sha256_512": "5744ce3d58c60be070320820ad4fba2adef3582084293da7145c94d093329740"
+  },
+  "MechAMR_Integrated_145mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      489,
+      309
+    ],
+    "bbox_wh": [
+      453,
+      135
+    ],
+    "flat_fill_ratio": 0.535,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      85,
+      79,
+      72
+    ],
+    "chroma_med": 18,
+    "sha256_512": "ba9df606c21d04a0439917c87b56b8511e4452d9e4d3a80ef1209c08b2dc9162"
+  },
+  "MechAMR_Integrated_145mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      346,
+      309
+    ],
+    "bbox_wh": [
+      310,
+      135
+    ],
+    "flat_fill_ratio": 0.559,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      91,
+      87,
+      75
+    ],
+    "chroma_med": 20,
+    "sha256_512": "ecbebf99522b31010530b1fd4b3501d3e2133b4f9a89180e05c43fcc6189109e"
+  },
+  "MechAMR_Integrated_145mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      321,
+      226,
+      489,
+      257
+    ],
+    "bbox_wh": [
+      169,
+      32
+    ],
+    "flat_fill_ratio": 0.308,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      53,
+      54,
+      54
+    ],
+    "chroma_med": 2,
+    "sha256_512": "c5f3c8baf4550ed165b261e676b9470c1172fdf329944194f123bc7be6cea52b"
+  },
+  "MechAMR_Integrated_145mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      489,
+      309
+    ],
+    "bbox_wh": [
+      453,
+      135
+    ],
+    "flat_fill_ratio": 0.56,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      63,
+      66,
+      59
+    ],
+    "chroma_med": 7,
+    "sha256_512": "3fa792e629fcb68a003952e908098938ed91363c30c6ecc6c3075d79f6b01c9c"
+  },
+  "MechAMR_Integrated_145mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      37,
+      175,
+      346,
+      309
+    ],
+    "bbox_wh": [
+      310,
+      135
+    ],
+    "flat_fill_ratio": 0.588,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      65,
+      70,
+      60
+    ],
+    "chroma_med": 10,
+    "sha256_512": "12fd927b2786bba2c8a773610fc91e7589a5c6cbc1ca7c887907065ae58fa4a9"
+  },
+  "MechAMR_Integrated_145mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      321,
+      226,
+      489,
+      257
+    ],
+    "bbox_wh": [
+      169,
+      32
+    ],
+    "flat_fill_ratio": 0.315,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      52,
+      54,
+      53
+    ],
+    "chroma_med": 2,
+    "sha256_512": "24b39a8aab7a54c433ae5c1ee9977c1b5b0bad2875d255807a81dec4ec841815"
+  },
+  "MechAMR_Integrated_20mm_BlackIron.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      507,
+      319
+    ],
+    "bbox_wh": [
+      496,
+      153
+    ],
+    "flat_fill_ratio": 0.602,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      59,
+      60,
+      62
+    ],
+    "chroma_med": 3,
+    "sha256_512": "a70d5b35ef03c95a852afc63cfc5f2a596cb2ecaddeb83c6857918ff5cf2835e"
+  },
+  "MechAMR_Integrated_20mm_BlackIron_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      370,
+      319
+    ],
+    "bbox_wh": [
+      359,
+      153
+    ],
+    "flat_fill_ratio": 0.616,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      59,
+      60,
+      62
+    ],
+    "chroma_med": 3,
+    "sha256_512": "0025c53c2f461770b1e7aa50024be3e3f6edea6edcb20d2c174838d5544a3be1"
+  },
+  "MechAMR_Integrated_20mm_BlackIron_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      345,
+      224,
+      507,
+      260
+    ],
+    "bbox_wh": [
+      163,
+      37
+    ],
+    "flat_fill_ratio": 0.442,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      61,
+      62,
+      64
+    ],
+    "chroma_med": 3,
+    "sha256_512": "146be8b8a527ddcd6c6a59008374518d4fc18c70f9cc931373bc019aa3d56a6e"
+  },
+  "MechAMR_Integrated_20mm_DesertTan.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      507,
+      319
+    ],
+    "bbox_wh": [
+      496,
+      153
+    ],
+    "flat_fill_ratio": 0.583,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      87,
+      82,
+      73
+    ],
+    "chroma_med": 19,
+    "sha256_512": "7ce7fabf1f857eaa0be1e9eadbfff1280c18f4e090beadc870cc4b2618ba0474"
+  },
+  "MechAMR_Integrated_20mm_DesertTan_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      370,
+      319
+    ],
+    "bbox_wh": [
+      359,
+      153
+    ],
+    "flat_fill_ratio": 0.596,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      92,
+      88,
+      75
+    ],
+    "chroma_med": 20,
+    "sha256_512": "6dc71a7dd15efcf0e8577a6dae58a14456cb916e0f6a0db02360267601f1285c"
+  },
+  "MechAMR_Integrated_20mm_DesertTan_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      345,
+      224,
+      507,
+      260
+    ],
+    "bbox_wh": [
+      163,
+      37
+    ],
+    "flat_fill_ratio": 0.436,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      55,
+      56,
+      57
+    ],
+    "chroma_med": 2,
+    "sha256_512": "f5b62f24db409a2fcd221927e773cf5a955629c4a894a3603cf0c25566c6f5c5"
+  },
+  "MechAMR_Integrated_20mm_MilitaryOlive.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      507,
+      319
+    ],
+    "bbox_wh": [
+      496,
+      153
+    ],
+    "flat_fill_ratio": 0.61,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      63,
+      66,
+      60
+    ],
+    "chroma_med": 5,
+    "sha256_512": "0b2a4eb03866fd0b646763a44ac98355ce61e63d5b8b45e8a32a4b1b917b00a5"
+  },
+  "MechAMR_Integrated_20mm_MilitaryOlive_Chassis.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      12,
+      167,
+      370,
+      319
+    ],
+    "bbox_wh": [
+      359,
+      153
+    ],
+    "flat_fill_ratio": 0.625,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      65,
+      70,
+      60
+    ],
+    "chroma_med": 9,
+    "sha256_512": "13a0707e829720aa2512b737b790bd1e70c7b86925437199b70c9441eb99ab5c"
+  },
+  "MechAMR_Integrated_20mm_MilitaryOlive_Barrel.png": {
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      345,
+      224,
+      507,
+      260
+    ],
+    "bbox_wh": [
+      163,
+      37
+    ],
+    "flat_fill_ratio": 0.44,
+    "trans_rgb_nonzero": 0,
+    "semi_nonblack": 0,
+    "rgb_p50": [
+      55,
+      57,
+      56
+    ],
+    "chroma_med": 2,
+    "sha256_512": "3695970fecb7eafe19f08e24ca9a7d5a10d6344dda858f9401b6ca74d0bc54e2"
+  }
+}

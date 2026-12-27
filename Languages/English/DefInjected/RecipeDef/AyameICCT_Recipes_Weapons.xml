@@ -19,4 +19,19 @@
   <AyameICCT_Make_VectorPDW.description>Fabricate a Vector personal defense weapon from steel, aerospace-grade steel, food-grade plastic granules, components, and chemfuel.</AyameICCT_Make_VectorPDW.description>
   <AyameICCT_Make_VectorPDW.jobString>Making Vector PDW.</AyameICCT_Make_VectorPDW.jobString>
   <AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_VectorPDW.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWM_AMR.label>make MWM anti-materiel rifle</AyameICCT_Make_MWM_AMR.label>
+  <AyameICCT_Make_MWM_AMR.description>Fabricate an MWM semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</AyameICCT_Make_MWM_AMR.description>
+  <AyameICCT_Make_MWM_AMR.jobString>Making MWM anti-materiel rifle.</AyameICCT_Make_MWM_AMR.jobString>
+  <AyameICCT_Make_MWM_AMR.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_MWM_AMR.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWH_HeavyAMR.label>make MWH heavy anti-materiel rifle</AyameICCT_Make_MWH_HeavyAMR.label>
+  <AyameICCT_Make_MWH_HeavyAMR.description>Fabricate an MWH heavy semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</AyameICCT_Make_MWH_HeavyAMR.description>
+  <AyameICCT_Make_MWH_HeavyAMR.jobString>Making MWH heavy anti-materiel rifle.</AyameICCT_Make_MWH_HeavyAMR.jobString>
+  <AyameICCT_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>
+
+  <AyameICCT_Make_MWSAC_Autocannon.label>make MWSAC semi-auto autocannon</AyameICCT_Make_MWSAC_Autocannon.label>
+  <AyameICCT_Make_MWSAC_Autocannon.description>Fabricate an MWSAC 20mm semi-automatic autocannon from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</AyameICCT_Make_MWSAC_Autocannon.description>
+  <AyameICCT_Make_MWSAC_Autocannon.jobString>Making MWSAC semi-auto autocannon.</AyameICCT_Make_MWSAC_Autocannon.jobString>
+  <AyameICCT_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>
 </LanguageData>
