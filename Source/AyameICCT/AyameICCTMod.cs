@@ -69,6 +69,10 @@ namespace AyameICCT
             {
                 Settings.ResetDefaults();
             }
+            if (listing.ButtonText("AyameICCT_Codex_OpenFromSettings".Translate()))
+            {
+                Find.WindowStack.Add(new Dialog_Codex());
+            }
             listing.Gap();
             listing.Label("AyameICCT_FoodRules".Translate());
             listing.Gap();

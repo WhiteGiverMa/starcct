@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AyameICCT_Codex_Title>Interstellar Cha Chaan Teng Codex</AyameICCT_Codex_Title>
+  <AyameICCT_Codex_OpenFromSettings>Open StarCCT Codex</AyameICCT_Codex_OpenFromSettings>
+  <AyameICCT_Codex_CountTotal>{0} entries cataloged</AyameICCT_Codex_CountTotal>
+  <AyameICCT_Codex_CountFiltered>Showing {0} of {1} entries</AyameICCT_Codex_CountFiltered>
+  <AyameICCT_Codex_Empty>No matching codex entries.</AyameICCT_Codex_Empty>
+  <AyameICCT_Codex_CatAll>All</AyameICCT_Codex_CatAll>
+  <AyameICCT_Codex_CatWeapon>Weapons</AyameICCT_Codex_CatWeapon>
+  <AyameICCT_Codex_CatApparel>Apparel</AyameICCT_Codex_CatApparel>
+  <AyameICCT_Codex_CatMechanoid>Mechanoids</AyameICCT_Codex_CatMechanoid>
+  <AyameICCT_Codex_CatBuilding>Buildings</AyameICCT_Codex_CatBuilding>
+  <AyameICCT_Codex_CatItem>Items</AyameICCT_Codex_CatItem>
+  <AyameICCT_Codex_DescSection>Description</AyameICCT_Codex_DescSection>
+  <AyameICCT_Codex_NoDescription>No description available.</AyameICCT_Codex_NoDescription>
+  <AyameICCT_Codex_OpenInfoCard>Open info card: {0}</AyameICCT_Codex_OpenInfoCard>
+  <AyameICCT_Codex_OpenInfoCardTip>Open the standard RimWorld info card to view full stats and details.</AyameICCT_Codex_OpenInfoCardTip>
+  <AyameICCT_Codex_TierRuling>As ruled by the Interstellar Organic Corporation Council for Archotech Intelligence, this item's overpowered tier is: {0}</AyameICCT_Codex_TierRuling>
+  <AyameICCT_Codex_TierGuideTip>View overpowered tier rating guide</AyameICCT_Codex_TierGuideTip>
+  <AyameICCT_Codex_TierGuideTitle>Overpowered Tier Rating Guide</AyameICCT_Codex_TierGuideTitle>
+  <AyameICCT_Codex_TierGuideIntro>Tiers S, A, B, C, and D rank from wildly overpowered down to underpowered.</AyameICCT_Codex_TierGuideIntro>
+  <AyameICCT_Codex_TierDesc_SPlus>Special tier — way beyond even ordinary S-tier overpowered outliers.</AyameICCT_Codex_TierDesc_SPlus>
+  <AyameICCT_Codex_TierDesc_S>Cracked — far stronger than vanilla RimWorld, even outclassing other mods.</AyameICCT_Codex_TierDesc_S>
+  <AyameICCT_Codex_TierDesc_A>Top-tier — clearly stronger than the vanilla balance curve and holds its own against other mods.</AyameICCT_Codex_TierDesc_A>
+  <AyameICCT_Codex_TierDesc_B>Above average — slightly exceeds the vanilla balance curve.</AyameICCT_Codex_TierDesc_B>
+  <AyameICCT_Codex_TierDesc_C>Baseline — roughly on par with vanilla RimWorld.</AyameICCT_Codex_TierDesc_C>
+  <AyameICCT_Codex_TierDesc_D>Below the vanilla balance curve.</AyameICCT_Codex_TierDesc_D>
+  <AyameICCT_Codex_TierDesc_NA>Not applicable — excluded from balance/power-creep rating.</AyameICCT_Codex_TierDesc_NA>
+</LanguageData>

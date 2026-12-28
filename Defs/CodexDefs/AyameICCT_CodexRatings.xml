@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AyameICCT.CodexRatingConfigDef>
+    <defName>AyameICCT_CodexRatings</defName>
+    <ratings>
+      <!-- 武器 -->
+      <AyameICCT_RedCannon105mm>S</AyameICCT_RedCannon105mm> <!-- 105毫米「红炮」 -->
+      <AyameICCT_CSLR49_SniperRifle>B</AyameICCT_CSLR49_SniperRifle> <!-- CS/LR49微声狙击枪 -->
+      <AyameICCT_CSLR4_SniperRifle>B</AyameICCT_CSLR4_SniperRifle> <!-- CS/LR4狙击步枪 -->
+      <AyameICCT_MWH_HeavyAMR>S</AyameICCT_MWH_HeavyAMR> <!-- MWH重型反器材步枪 -->
+      <AyameICCT_MWM_AMR>S</AyameICCT_MWM_AMR> <!-- MWM反器材步枪 -->
+      <AyameICCT_MWSAC_Autocannon>S</AyameICCT_MWSAC_Autocannon> <!-- MWSAC半自动机炮 -->
+      <AyameICCT_LingxingBR>A</AyameICCT_LingxingBR> <!-- 凌星战斗步枪 -->
+      <AyameICCT_MWH_HeavyAMR_Mounted>S</AyameICCT_MWH_HeavyAMR_Mounted> <!-- 机载MWH重型反器材步枪 -->
+      <AyameICCT_MWM_AMR_Mounted>S</AyameICCT_MWM_AMR_Mounted> <!-- 机载MWM反器材步枪 -->
+      <AyameICCT_MWSAC_Autocannon_Mounted>S</AyameICCT_MWSAC_Autocannon_Mounted> <!-- 机载MWSAC半自动机炮 -->
+      <AyameICCT_BolivarSMG>S</AyameICCT_BolivarSMG> <!-- 玻利瓦尔卫队冲锋枪 -->
+      <AyameICCT_VectorPDW>S</AyameICCT_VectorPDW> <!-- 短剑PDW -->
+      <AyameICCT_Gun_UltralightCIWS>S+</AyameICCT_Gun_UltralightCIWS> <!-- 超轻型近防系统 -->
+      <!-- 装备 -->
+      <AyameICCT_Apparel_TacticalCommsRig>A</AyameICCT_Apparel_TacticalCommsRig> <!-- 战术通信背心 -->
+      <AyameICCT_Apparel_TacticalFastHelmet>A</AyameICCT_Apparel_TacticalFastHelmet> <!-- 战术高切头盔 -->
+      <!-- 机械体 -->
+      <AyameICCT_Mech_HumanoidSoldier>A</AyameICCT_Mech_HumanoidSoldier> <!-- 宇宙员 -->
+      <AyameICCT_Mech_IndustrialPikeman>S</AyameICCT_Mech_IndustrialPikeman> <!-- 扬子龟 -->
+      <AyameICCT_Mech_RoboDog>B</AyameICCT_Mech_RoboDog> <!-- 模块化机器犬 -->
+      <!-- 建筑 -->
+      <AyameICCT_HoloSignboard>N/A</AyameICCT_HoloSignboard> <!-- 全息茶餐厅加盟招牌 -->
+      <AyameICCT_WallHoloSignboard>N/A</AyameICCT_WallHoloSignboard> <!-- 壁挂全息茶餐厅加盟招牌 -->
+      <AyameICCT_TacticalCommandBench>A</AyameICCT_TacticalCommandBench> <!-- 战术装配与司令总台 -->
+      <AyameICCT_NewEnergyCharger>S</AyameICCT_NewEnergyCharger> <!-- 新能源充电桩 -->
+      <!-- 物品 -->
+      <AyameICCT_ZhuChangfen>A</AyameICCT_ZhuChangfen> <!-- 猪肠粉 -->
+      <AyameICCT_Changfen>A</AyameICCT_Changfen> <!-- 肠粉条 -->
+      <AyameICCT_ReprogrammingKey>S</AyameICCT_ReprogrammingKey> <!-- 重构密钥 -->
+      <AyameICCT_PlasticSheet>A</AyameICCT_PlasticSheet> <!-- 食品级塑料片 -->
+      <AyameICCT_PlasticGranule>A</AyameICCT_PlasticGranule> <!-- 食品级塑料颗粒 -->
+    </ratings>
+  </AyameICCT.CodexRatingConfigDef>
+</Defs>

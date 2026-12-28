@@ -87,6 +87,7 @@ namespace AyameICCT
             PackagingFoodFilter.Apply(AyameICCTMod.Settings);
             CSLR4Integration.ApplyStatParts();
             LongRecoilBarrelIntegration.ResetCache();
+            CodexRegistry.ResetCache();
             if (ModsConfig.BiotechActive)
             {
                 NewEnergyCharging.ResetCache();

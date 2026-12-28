@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星际茶餐厅图鉴 · 超模等级填写表</title>
+<style>
+  :root {
+    --bg: #111418;
+    --panel: #181d23;
+    --panel-2: #1f252e;
+    --border: #2e3642;
+    --text: #e6ebf0;
+    --muted: #93a0b0;
+    --accent: #6cb4ee;
+    --tier-splus: #ff73d9;
+    --tier-s: #ffc73d;
+    --tier-a: #f5735c;
+    --tier-b: #73c2fa;
+    --tier-c: #cbd5e1;
+    --tier-d: #94a3b8;
+    --tier-na: #8c99a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .stats-pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .rubric {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .rubric-head {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #dbe4ee;
+  }
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px 14px;
+    font-size: 13px;
+  }
+  .rubric-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tier-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    border: 1px solid currentColor;
+    background: rgba(255,255,255,0.04);
+    flex-shrink: 0;
+  }
+  .t-SPlus { color: var(--tier-splus); }
+  .t-S { color: var(--tier-s); }
+  .t-A { color: var(--tier-a); }
+  .t-B { color: var(--tier-b); }
+  .t-C { color: var(--tier-c); }
+  .t-D { color: var(--tier-d); }
+  .t-NA { color: var(--tier-na); }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 16px 0 12px;
+  }
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn:hover { background: #28303b; border-color: #465366; }
+  .btn.active {
+    background: #2b3c50;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.primary {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #fff;
+    font-weight: 600;
+  }
+  .btn.primary:hover { background: #1d4ed8; }
+  .btn.danger { color: #fca5a5; border-color: #5b2c2c; }
+  .btn.danger:hover { background: #3b1e1e; }
+  .search-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="search"], select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  input[type="search"]:focus, select:focus { border-color: var(--accent); }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .table-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    background: var(--panel-2);
+    color: var(--muted);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #232932;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  .cat-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    background: #232a34;
+    border: 1px solid #354050;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  .item-name {
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .item-meta {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    word-break: break-all;
+  }
+  .item-en {
+    font-size: 12px;
+    color: #7d8a9a;
+  }
+  .desc-text {
+    font-size: 12.5px;
+    color: #b8c4d0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+    white-space: pre-line;
+  }
+  .desc-text.expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+  .tier-group {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .tier-btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #14181e;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .tier-btn:hover { border-color: #5b697c; color: var(--text); }
+  .tier-btn.clear-btn { font-weight: 500; min-width: 42px; }
+  .tier-btn.selected-SPlus { background: rgba(255, 115, 217, 0.2); border-color: var(--tier-splus); color: var(--tier-splus); }
+  .tier-btn.selected-S { background: rgba(255, 199, 61, 0.2); border-color: var(--tier-s); color: var(--tier-s); }
+  .tier-btn.selected-A { background: rgba(245, 115, 92, 0.2); border-color: var(--tier-a); color: var(--tier-a); }
+  .tier-btn.selected-B { background: rgba(115, 194, 250, 0.2); border-color: var(--tier-b); color: var(--tier-b); }
+  .tier-btn.selected-C { background: rgba(203, 213, 225, 0.2); border-color: var(--tier-c); color: var(--tier-c); }
+  .tier-btn.selected-D { background: rgba(148, 163, 184, 0.2); border-color: var(--tier-d); color: var(--tier-d); }
+  .tier-btn.selected-NA { background: rgba(140, 153, 168, 0.2); border-color: var(--tier-na); color: var(--tier-na); }
+  .tier-btn.selected-empty { background: #262e38; border-color: #64748b; color: #e2e8f0; }
+  .export-card {
+    position: sticky;
+    top: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .export-card h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .export-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  pre.xml-out {
+    margin: 0;
+    background: #0d1014;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    color: #d1e3f8;
+    max-height: 460px;
+    overflow: auto;
+    white-space: pre;
+  }
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #1e293b;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  .import-box {
+    margin-top: 10px;
+    display: none;
+  }
+  .import-box.open { display: block; }
+  .import-box textarea {
+    width: 100%;
+    height: 110px;
+    background: #0d1014;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>星际茶餐厅图鉴 · 超模等级填写表</h1>
+      <div class="subtitle">与 C# 图鉴自动收集逻辑（<code>CodexRegistry</code>）保持一致 · 离线可用 · 自动暂存浏览器本地</div>
+    </div>
+    <div class="stats-pill" id="statsPill">已评级 0 / 27</div>
+  </header>
+
+  <section class="rubric">
+    <div class="rubric-head">评级说明：从 S、A、B、C、D 分别是从夯到拉。</div>
+    <div class="rubric-grid">
+      <div class="rubric-item"><span class="tier-tag t-SPlus">S+</span><span>特评超规格，远超常规 S 级的离谱存在。</span></div>
+      <div class="rubric-item"><span class="tier-tag t-S">S</span><span>夯，远远强于环世界原版/甚至强于其他mod。</span></div>
+      <div class="rubric-item"><span class="tier-tag t-A">A</span><span>顶级，明显强于原版数值模型/在和其他mod的数值对比中也可圈可点；</span></div>
+      <div class="rubric-item"><span class="tier-tag t-B">B</span><span>人上人，稍微超出原版数值模型。</span></div>
+      <div class="rubric-item"><span class="tier-tag t-C">C</span><span>NPC，和原版差不多。</span></div>
+      <div class="rubric-item"><span class="tier-tag t-D">D</span><span>低于原版数值模型。</span></div>
+      <div class="rubric-item"><span class="tier-tag t-NA">N/A</span><span>不适用，不参与数值超模评级。</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="cat-bar" id="catBar"></div>
+    <div class="search-wrap">
+      <select id="statusFilter" aria-label="评级状态筛选">
+        <option value="all">全部状态</option>
+        <option value="unrated">仅未评级</option>
+        <option value="rated">仅已评级</option>
+      </select>
+      <input type="search" id="searchInput" placeholder="搜索中文名 / defName / 简介…" />
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:76px;">分组</th>
+            <th style="width:240px;">名称 / defName</th>
+            <th>简介摘要（点击展开全文）</th>
+            <th style="width:310px;">超模等级</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <aside class="export-card">
+      <h2>XML 导出预览</h2>
+      <p class="export-hint">目标文件：<code>Defs/CodexDefs/AyameICCT_CodexRatings.xml</code>（留空条目不输出，游戏内自动隐藏裁定行）</p>
+      <div class="export-actions">
+        <button class="btn primary" id="copySnippetBtn">复制 &lt;ratings&gt; 片段</button>
+        <button class="btn" id="copyFullBtn">复制完整 XML</button>
+        <button class="btn" id="downloadBtn">下载 XML 文件</button>
+        <button class="btn" id="toggleImportBtn">导入 XML</button>
+        <button class="btn danger" id="clearAllBtn">清空全部</button>
+      </div>
+      <div class="import-box" id="importBox">
+        <textarea id="importArea" placeholder="粘贴现有的 &lt;ratings&gt; XML 片段或完整 AyameICCT_CodexRatings.xml…"></textarea>
+        <div style="margin-top:6px;display:flex;gap:8px;">
+          <button class="btn primary" id="applyImportBtn">应用导入</button>
+          <button class="btn" id="cancelImportBtn">取消</button>
+        </div>
+      </div>
+      <pre class="xml-out" id="xmlOut"></pre>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CODEX_ENTRIES = [
+  {
+    "defName": "AyameICCT_RedCannon105mm",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "105毫米「红炮」",
+    "enLabel": "105mm \"Red Cannon\"",
+    "description": "105毫米口径滑膛炮，为高度智能化的无人炮塔中型坦克设计，与装备它的100坦克一起在纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会上首次对外展示。\n\n自21世纪以来无人机在战争中的应用发展，对现代战争兵器提出了新的要求。中国的新型武器装备信息化智能化程度不断加深，摒弃了传统战争中甲弹对抗、装甲竞赛的思路。\n\n最初被认为对于主战坦克来说仅是「够用」的火力，随着第三世界国家逐步将中型坦克作为高机动性的战场信息支点加入作战体系，其性能在日后的战争中被不断验证。\n\n当前常见的型号保持了轻量化，便于随重型机械族一起通过穿梭机在12小时内部署到全球。轻盈的姿态，足以承接无数种战术可能，中型火炮很合各种地区武装的心意。它能击穿边缘世界<color=#E6E64D>绝大多数<\/color>的装甲。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#7BE88C>弹药切换<\/color>：默认<color=#E6B85C>破甲弹<\/color>，直击造成105伤害、8.0抑止能力与130%穿甲；命中点身后5格、45°扇形区域造成52伤害、4.0抑止能力与65%穿甲的后效伤害，已被直击的主目标不会重复承受后效。<color=#E8685A>高爆弹<\/color>在3格圆形爆炸范围内造成65伤害、5.0抑止能力与65%穿甲。\n· <color=#87F6F6>重型装备条件<\/color>：满足<color=#7BE88C>操作能力>=150%且移动能力>=150%<\/color>，或远行队载重>=武器重量，或体型>=<color=#E6E64D>2.75<\/color>，任一条件即可装备。\n· <color=#E6B85C>高压构件<\/color>：耐久度<=80%时开火可能<color=#E8685A>炸膛<\/color>。风险从80%耐久时的2%逐渐上升至濒临损毁时的50%，并伤及射手与武器。\n· <color=#87F6F6>信息化火控<\/color>：友方信息化武器持有者瞄准的敌人，会为持有同类武器的友方射手共享命中率加成。1名信息提供者最多+5%，2名最多+8%，3名及以上最多+10%，具体数值从原版89%基础精度时的0%加成，随提供者武器精度提升至100%时的+5%。\n· <color=#7BE88C>涂装与徽标<\/color>：选中地上的武器可切换黑铁、森林数码迷彩、阅兵数码迷彩三种涂装，以及无徽标、红星徽标或玩家文化徽标（需意识形态 DLC）。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_RedGun105mm.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_CSLR49_SniperRifle",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "CS/LR49微声狙击枪",
+    "enLabel": "CS/LR49 suppressed sniper rifle",
+    "description": "在2026届中国国际航空航天博览会首次展出的微声狙击步枪，受ASVAL/VSS的启发设计，发射改进后的9x39mm亚音速重弹。\n\n被星际食品公司红旗护卫军特种部队采用，它在敌后作战中是把可怕的武器，不仅可以用于中距离狙击，微声+全自动的特性尤其适合巷战。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#E6B85C>精密设备<\/color>：耐久度低于80%时会影响武器精度；选中小人右键这把武器时可进行免费维护。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#7BE88C>涂装与瞄具切换<\/color>：可通过按钮在3种配色（战术黑、战术橄榄绿、沙漠沙）与2种瞄准镜（长倍镜、短倍镜）间自由切换。",
+    "tier": "B",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_CSLR49.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_CSLR4_SniperRifle",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "CS/LR4狙击步枪",
+    "enLabel": "CS/LR4 sniper rifle",
+    "description": "一种古老的军用狙击步枪设计，采用浮动式枪管、栓动式、弹匣供弹设计。\n它最初被戏称为「26式」，因传言称这套武器系统的总造价在26万人民币左右。据说曾经这把枪因在某部电视剧中，被一位公安厅长选用，而在互联网上火了起来。\n\n作为一种过渡性的设计，在解放军正式列装20式枪族前它在治安和竞赛领域已有良好的表现。经过数千年星际殖民史的磨砺，如今的常见版本已将成本压缩到极致，结合边缘世界的实际，使用特种聚合物枪身减轻战斗全重，简易的光电火控系统保证其基础精度。在这里西部快枪手的年代似乎还没有结束，人们更常把它当作某种侦察步枪使用。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#7BE88C>射击模式切换<\/color>：可在<color=#7BE88C>侦察射击<\/color>（瞄准0.7秒，射程37）与<color=#E8685A>精确射击<\/color>（瞄准3.75秒，射程52）间切换。\n· <color=#87F6F6>精益求精<\/color>：溢出的武器精度可按25%直接转化为最终命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：瞄准敌人时，本枪与友方的信息化火控网络共享目标数据。1名信息提供者最多提供+5%命中率，2名最多+8%，3名及以上最多+10%，具体数值从原版89%基础精度时的0%加成，随提供者武器精度提升至100%时的+5%。\n· <color=#E6B85C>精密设备<\/color>：耐久度低于80%时影响武器精度；选中小人右键受损的这把武器时可进行免费维护。",
+    "tier": "B",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_CSLR4.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWH_HeavyAMR",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "MWH重型反器材步枪",
+    "enLabel": "MWH heavy anti-materiel rifle",
+    "description": "IO/LA-SA14 机械战争重型半自动反器材步枪。用于装备机械士兵，人类需要穿戴外骨骼才能拿起。\n\n它的设计原本是栓动式单发装填、使用14.5x114mm反器材弹的狙击步枪，后来被改装成半自动战斗步枪。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#E6B85C>装备条件<\/color>：支持体型&gt;=<color=#E6E64D>1.1<\/color>，或移动能力&gt;=<color=#7BE88C>110%<\/color>，或操作能力&gt;=<color=#7BE88C>110%<\/color>，任一满足即可装备。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWM_AMR",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "MWM反器材步枪",
+    "enLabel": "MWM anti-materiel rifle",
+    "description": "IO/LA-SA12 机械战争中型半自动反器材步枪。几乎是人类战士不穿外骨骼能拿起的极限。发射标准的12.7x108mm机枪弹。\n\n从Lynx反器材步枪的无托设计演化而来，它的枪管在射击时会往后移动来抵消后坐力，诚可称之为巧思，但之后的军工人也在图纸上为后坐问题和精度的取舍上反复拉扯。\n\nMW系列的武器最终还是保留了枪管后坐的设计，它被设计为让机械士兵在正面战场和反渗透作战中使用，而非射击即转移的狙击用途。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWSAC_Autocannon",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "MWSAC半自动机炮",
+    "enLabel": "MWSAC semi-auto autocannon",
+    "description": "IO/SAC-20 机械战争半自动机炮。使用20x102mm机炮弹，基本上是把战车用的机炮微缩成轻武器了。\n\n它的机炮弹能把机械蜈蚣的装甲像布一样撕开，但对主战坦克级别的装甲无力。不幸的是，在你需要用到它时，通常你的敌人偏偏就有这种玩意。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#E6B85C>装备条件<\/color>：支持体型&gt;=<color=#E6E64D>1.4<\/color>，或移动能力&gt;=<color=#7BE88C>125%<\/color>，或操作能力&gt;=<color=#7BE88C>125%<\/color>，任一满足即可装备。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_LingxingBR",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "凌星战斗步枪",
+    "enLabel": "Lingxing battle rifle",
+    "description": "为5.8mm机枪重弹等小口径穿甲弹开发的中距离单兵作战平台。\nNGSW计划中，使用6.8mm弹的RM-277作为一种落马的设计仍被认为有许多可参考的价值。\n而在21世纪20年代中新型重型防弹衣的出现为单兵武器的穿甲效能提出了更高的要求。\n\n美国除了以6.8mm NGSW枪族进行回应，也对5.56x45mm NATO的传统弹药构型进行进一步改进，开发了供突击步枪使用的超高膛压碳化钨弹芯穿甲弹。\n而同一时期中国和俄罗斯也相继改进了班用机枪使用的5.8mm、5.45mm穿甲重弹。\n小口径弹药的威力潜力被进一步发掘压榨的同时，单兵能够携带更多弹药也成为其不可替代的优势。\n\n而「凌星」战斗步枪则是基于QBU-88的无托结构，吸收了QBU-88「凌云」套件的人机工效改进，重新对齐20式枪族及其之后型号的模块化现代单兵武器开发的战斗步枪平台。在它身上也能看到RM-277的影子。\n更优的设计和工艺也使得它一改88狙的已有问题，精度高的同时，与精密的狙击系统相比更轻便、更可靠耐用。\n\n为星际殖民需求，凌星套件配备了3种口径、短管长管共6套的枪管配件更换，也可以自行制作枪管适配当地武装使用的口径。\n当前型号为适用于边缘世界丛林和山地地形作战的短管型。\n由于使用小口径弹，它的后坐力相比其他战斗步枪很低，可以快速射击，配备了全自动模式，但不知道为什么你打不开它。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#E8685A>次要伤害<\/color>：在特定条件下会额外造成伤害——对生物击穿时额外造成2点空腔伤害。\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_LingxingBR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWH_HeavyAMR_Mounted",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "机载MWH重型反器材步枪",
+    "enLabel": "mounted MWH heavy anti-materiel rifle",
+    "description": "IO/LA-SA14 机械战争重型半自动反器材步枪的无握把后击发机载构型，采用重型方盒机匣与底部耳轴座，专为机械体直接搭载而设。\n\n弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#E6B85C>装备条件<\/color>：支持体型&gt;=<color=#E6E64D>1.1<\/color>，或移动能力&gt;=<color=#7BE88C>110%<\/color>，或操作能力&gt;=<color=#7BE88C>110%<\/color>，任一满足即可装备。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWM_AMR_Mounted",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "机载MWM反器材步枪",
+    "enLabel": "mounted MWM anti-materiel rifle",
+    "description": "IO/LA-SA12 机械战争中型半自动反器材步枪的无握把后击发机载构型，取消肩托与握把、改为耳轴挂架与电磁击发，直接集成至机械体武器挂点。\n\n弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_MWSAC_Autocannon_Mounted",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "机载MWSAC半自动机炮",
+    "enLabel": "mounted MWSAC semi-auto autocannon",
+    "description": "IO/SAC-20 机械战争半自动机炮的无握把后击发机载构型，配备一体双孔前节套与底部耳轴挂架，可直接集成于重型机械体平台。\n\n弹道性能、枪管长行程后坐机构与信息化火控网络与手持无托版完全一致。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#87F6F6>精益求精<\/color>：溢出的精度乘数可直接转化为命中率，最多<color=#E6E64D>+5%<\/color>。\n· <color=#87F6F6>信息化火控<\/color>：该武器的火控系统会将信息在火控网络中共享。被武器持有者瞄准的敌人，受到持有同样有「信息化火控」武器的友方的命中率提高，值取决于信息提供者的射击精度，最高5%。可叠加，两个信息提供者最高8%，3个以上最高10%。\n· <color=#E6B85C>装备条件<\/color>：支持体型&gt;=<color=#E6E64D>1.4<\/color>，或移动能力&gt;=<color=#7BE88C>125%<\/color>，或操作能力&gt;=<color=#7BE88C>125%<\/color>，任一满足即可装备。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在3种涂装（冷锻黑铁、沙漠沙、军工橄榄绿）间自由切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_BolivarSMG",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "玻利瓦尔卫队冲锋枪",
+    "enLabel": "Bolivar Guard SMG",
+    "description": "由AR-57的独特设计演化而来，M579全尺寸冲锋枪使用和AR系列武器通用的下机匣，在上部使用一个经典的50发P90弹匣供弹。\n它的后坐力与同体积武器相比较高，使用自由枪机+惯性闭锁，结构简单可靠，构件体积也严格控制使小体积的枪身能够容纳；\n没有安装复杂瞄具的空间，但端起来就能使用大弹匣进行压制射击，出厂时甚至不附带手枪式后握把，外观稍微有点复古，如此压缩了它的高度，在军火箱中能同时装入更多把，便于携带，而且腰射时的人机工效也不错。长枪管保证它的弹道性能，也提高了手枪弹的利用率，使精度平衡。\n\n因为AR部件和独特供弹结构的原因，它没有便宜到随处可见的程度，但也很适合在战争来临时用它武装起一支游击队。\n从小就听着解放者们的故事长大，端上它保卫家园是边缘世界的铁血原住民男孩子们的梦想。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#E8685A>次要伤害<\/color>：在特定条件下会额外造成伤害——对生物击穿时额外造成1点空腔伤害，且此次伤害的抑止能力翻倍（0.9 → 1.8）。\n· <color=#7BE88C>涂装切换<\/color>：可通过按钮在胡桃木蓝钢、军绿黑铁、边缘工业三种配色间切换。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_BolivarSMG.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_VectorPDW",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "短剑PDW",
+    "enLabel": "Vector PDW",
+    "description": "一种特殊的冲锋枪设计，KRISS Vector因其独特的 Super V 后坐缓解系统闻名。\n它的枪机框连接一个低质量的滑块，滑块在枪身框架内的垂直轨道中运动。击发后，枪机先短暂向后，随后被导向向下运动，进入弹匣井后方的空间，以此降低可感后坐的同时缓解枪口上跳。\n早期的型号枪口有时反而下坠，并且复杂的结构使其较难维护。随着材料学的发展，这种激进的设计重新取得青睐，被不少指挥官收藏作为个人防卫武器。\n\n<color=#E6E64D>特殊机制<\/color>\n· <color=#E8685A>次要伤害<\/color>：在特定条件下会额外造成伤害——对生物击穿时额外造成2点空腔伤害，且此次伤害的抑止能力翻倍（2.0 → 4.0）。\n· <color=#E6B85C>精密设备<\/color>：耐久度低于80%时会影响武器精度；选中小人右键这把武器时可进行免费维护。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Weapons_VectorPDW.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_Gun_UltralightCIWS",
+    "category": "Weapon",
+    "categoryZh": "武器",
+    "zhLabel": "超轻型近防系统",
+    "enLabel": "ultralight close-in weapon system",
+    "description": "使用14.5mm KPV口径弹药的重机枪。\n14.5mm口径可编程弹药在2026届珠海航展中首次公开，作为中国应对日益增长的无人机威胁的方案之一。它的制作需要极高的微电子工业水平。虽然很贵，但能让所有的低空无人机黯然失色。\n此型号是适用于中型机械体的单管型。它对付地面单位也相当可怕，边缘世界的无人机威胁不多，星际有机公司红旗近卫军仍大量部署了携带这种重机枪的单位，意在敲打那些试图升级甲弹对抗规模的势力。",
+    "tier": "S+",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalEquipment.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_Apparel_TacticalCommsRig",
+    "category": "Apparel",
+    "categoryZh": "装备",
+    "zhLabel": "战术通信背心",
+    "enLabel": "tactical comms rig",
+    "description": "内置短波中继器的防弹插板背心。为机械师提供 4 点个人带宽。穿戴者没有机械神经连接时，这 4 点带宽归入战术网。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalEquipment.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_Apparel_TacticalFastHelmet",
+    "category": "Apparel",
+    "categoryZh": "装备",
+    "zhLabel": "战术高切头盔",
+    "enLabel": "tactical high-cut helmet",
+    "description": "复合材料头盔，眉沿装有辅助瞄具。两侧的高切口为耳机留出了空间。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalEquipment.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_Mech_HumanoidSoldier",
+    "category": "Mechanoid",
+    "categoryZh": "机械体",
+    "zhLabel": "宇宙员",
+    "enLabel": "cosmoneer",
+    "description": "基础的人形作战用机械体，这种机械技术路线需要较高的微电子工业技术水平，适合量产的同时质量可观。可以使用人类能装备的武器。\n自具身智能时代起解放军就开始应用这种机器人，人形机器人在21世纪中叶成为一种成熟的作战兵器。\n进入星际殖民时代后，大多数的军队都将机器人与人类在编制中混合。它的战斗力已经毋庸置疑，而人们也看到了它的政治和经济价值：\n短期来看，缩减军队人员编制带来了军费节省等一系列好处；在政治上，将军队编制扁平化降低了组织治理成本，加强了共产党对军队的领导。\n其实这种型号本来是叫「宇航员」的，但有一个主播一直将其称为「宇宙员」，并厚着脸皮解释说飞出去要回到地球的才是宇航员，不回地球的就叫宇宙员，于是大家取笑他久了，这个称呼就固定了下来。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalMechs.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_Mech_IndustrialPikeman",
+    "category": "Mechanoid",
+    "categoryZh": "机械体",
+    "zhLabel": "扬子龟",
+    "enLabel": "Yangtze turtle",
+    "description": "低矮的超轻型坦克，扬子龟作为类似机械蝎蝽的设计，配备了比蝎蝽更强的装甲。4个强化履带足适应边缘世界的崎岖地形作战。车身顶部有一个全向炮塔，提供了多种战术选择。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalMechs.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_Mech_RoboDog",
+    "category": "Mechanoid",
+    "categoryZh": "机械体",
+    "zhLabel": "模块化机器犬",
+    "enLabel": "modular robodog",
+    "description": "用于辅助作战和无人危险任务的模块化新能源机器犬，有着较高的战术扩展性。",
+    "tier": "B",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalMechs.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_HoloSignboard",
+    "category": "Building",
+    "categoryZh": "建筑",
+    "zhLabel": "全息茶餐厅加盟招牌",
+    "enLabel": "holographic cha chaan teng franchise sign",
+    "description": "星际茶餐厅加盟店的电子招牌，在这里可以线上点单并与茶餐厅联系。\n这个招牌的烟火气让人放心，但也偶尔会有行走于边缘世界的流浪艺术家吐槽它的审美。",
+    "tier": "N/A",
+    "source": "Defs/ThingDefs/AyameICCT_Buildings_HoloSignboard.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_WallHoloSignboard",
+    "category": "Building",
+    "categoryZh": "建筑",
+    "zhLabel": "壁挂全息茶餐厅加盟招牌",
+    "enLabel": "wall-mounted holographic cha chaan teng sign",
+    "description": "星际茶餐厅加盟店的壁挂式电子招牌，在这里可以线上点单并与茶餐厅联系。\n招牌上循环展示着主厨首推的「黯然销魂饭」，虽然依然是边缘世界流浪艺术家深恶痛绝的红绿配色，但浓郁的叉烧香气仿佛能穿透全息光幕。",
+    "tier": "N/A",
+    "source": "Defs/ThingDefs/AyameICCT_Buildings_HoloSignboard.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_TacticalCommandBench",
+    "category": "Building",
+    "categoryZh": "建筑",
+    "zhLabel": "战术装配与司令总台",
+    "enLabel": "tactical assembly and command bench",
+    "description": "兼作无线电中继的精密加工台，可装配和翻修机械体。通电后为战术网提供 12 点带宽和两个控制组，并维修 6 格内的联网机械体。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalEquipment.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_NewEnergyCharger",
+    "category": "Building",
+    "categoryZh": "建筑",
+    "zhLabel": "新能源充电桩",
+    "enLabel": "new energy charging post",
+    "description": "供模块化机器犬、宇宙员和扬子龟使用的充电桩。机体可在相邻的空地接线充电，每格一台，最多同时充八台。充电时不产生有毒废料包。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_TacticalEquipment.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_ZhuChangfen",
+    "category": "Item",
+    "categoryZh": "物品",
+    "zhLabel": "猪肠粉",
+    "enLabel": "chee cheong fun",
+    "description": "初步加工的猪肠粉，没有馅料、配菜和酱料。粉质白如雪、薄如纸、像少女肌肤一样嫩滑。\n它可以被进一步加工成其他食物，蘸着辣椒豉油或者甜口的酱料都很适合。\n它也可以热热直接吃，虽然这样味道一般。\n作为一种精制碳水加工食品，它也是商人乐意收购的硬通货。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_Items_Changfen.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_Changfen",
+    "category": "Item",
+    "categoryZh": "物品",
+    "zhLabel": "肠粉条",
+    "enLabel": "plain rice noodle rolls",
+    "description": "初步加工的抽屉式肠粉，没有馅料，没有配菜，甚至没有豉油酱汁包，俗称「斋肠粉」。软而不黏、松而不板结，嫩滑鲜美。\n它可以被进一步加工成其他食物，也可以热热直接吃，虽然这样味道一般。\n它在宇宙中的起源众说纷纭，但边缘世界的本地人民自己探索出了它的制作方法。\n作为一种精制碳水加工食品，它也是商人乐意收购的硬通货。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_Items_Changfen.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_ReprogrammingKey",
+    "category": "Item",
+    "categoryZh": "物品",
+    "zhLabel": "重构密钥",
+    "enLabel": "refactor key",
+    "description": "一次性授权密钥，可将非己方阵营的机械体尸体改写为己方归属（不负责复活或修复），方便机械师后续复活。每 1 点带宽需求消耗 1 个密钥（向上取整），密钥送达后约需 10 秒完成重组。",
+    "tier": "S",
+    "source": "Defs/ThingDefs/AyameICCT_Items_Reprogramming.xml",
+    "mayRequire": "Ludeon.RimWorld.Biotech"
+  },
+  {
+    "defName": "AyameICCT_PlasticSheet",
+    "category": "Item",
+    "categoryZh": "物品",
+    "zhLabel": "食品级塑料片",
+    "enLabel": "food-grade plastic sheet",
+    "description": "聚丙烯塑料片材，它看着就很像保鲜膜，虽然它们不是同一种塑料，但在边缘世界，没那么多可讲究的了。根据星际茶餐厅的 QB 4806.7-5498 规格制作，从茶餐厅买到的每一份饭的塑料餐盒都符合这个标准……希望如此吧。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_Items_Plastic.xml",
+    "mayRequire": ""
+  },
+  {
+    "defName": "AyameICCT_PlasticGranule",
+    "category": "Item",
+    "categoryZh": "物品",
+    "zhLabel": "食品级塑料颗粒",
+    "enLabel": "food-grade plastic granules",
+    "description": "5号PP塑料粒材，根据星际茶餐厅的《食品安全企业标准 食品接触用塑料材料及制品》规格制作。不久前茶餐厅发布了这份标准，用于规范茶餐厅殖民人员在边缘世界的食品经营事业。一些当地的工业派系也会以此作为指导性的参考。对于殖民地充满智慧的人民来说，掌握基本有机合成技术即可自行生产。这些粒材用相同材料的密封小塑料袋装好。",
+    "tier": "A",
+    "source": "Defs/ThingDefs/AyameICCT_Items_Plastic.xml",
+    "mayRequire": ""
+  }
+];
+const STORAGE_KEY = "ayame_icct_codex_tiers_v1";
+const CATEGORIES = [
+  { key: "All", label: "全部" },
+  { key: "Weapon", label: "武器" },
+  { key: "Apparel", label: "装备" },
+  { key: "Mechanoid", label: "机械体" },
+  { key: "Building", label: "建筑" },
+  { key: "Item", label: "物品" }
+];
+const TIERS = ["S+", "S", "A", "B", "C", "D", "N/A"];
+const TIER_CLASS = { "S+": "SPlus", "S": "S", "A": "A", "B": "B", "C": "C", "D": "D", "N/A": "NA" };
+
+let state = {};
+let activeCategory = "All";
+let statusFilter = "all";
+let searchQuery = "";
+
+function initState() {
+  const initial = {};
+  for (const e of CODEX_ENTRIES) {
+    if (e.tier) initial[e.defName] = e.tier;
+  }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") {
+        for (const [k, v] of Object.entries(parsed)) {
+          if (TIERS.includes(v)) initial[k] = v;
+        }
+      }
+    }
+  } catch (_) {}
+  state = initial;
+}
+
+function persistState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildRatingsSnippet() {
+  const lines = ["    <ratings>"];
+  let any = false;
+  for (const cat of CATEGORIES.slice(1)) {
+    const group = CODEX_ENTRIES.filter(e => e.category === cat.key && state[e.defName]);
+    if (group.length === 0) continue;
+    any = true;
+    lines.push(`      <!-- ${cat.label} -->`);
+    for (const e of group) {
+      lines.push(`      <${e.defName}>${state[e.defName]}</${e.defName}> <!-- ${e.zhLabel} -->`);
+    }
+  }
+  if (!any) {
+    lines.push("      <!-- 尚未选择任何等级 -->");
+  }
+  lines.push("    </ratings>");
+  return lines.join("\n");
+}
+
+function buildFullXml() {
+  return [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    "<Defs>",
+    "  <AyameICCT.CodexRatingConfigDef>",
+    "    <defName>AyameICCT_CodexRatings</defName>",
+    buildRatingsSnippet(),
+    "  </AyameICCT.CodexRatingConfigDef>",
+    "</Defs>",
+    ""
+  ].join("\n");
+}
+
+function renderCatBar() {
+  const bar = document.getElementById("catBar");
+  bar.innerHTML = "";
+  for (const cat of CATEGORIES) {
+    const count = cat.key === "All"
+      ? CODEX_ENTRIES.length
+      : CODEX_ENTRIES.filter(e => e.category === cat.key).length;
+    if (cat.key !== "All" && count === 0) continue;
+    const btn = document.createElement("button");
+    btn.className = "btn" + (activeCategory === cat.key ? " active" : "");
+    btn.textContent = `${cat.label} (${count})`;
+    btn.onclick = () => {
+      activeCategory = cat.key;
+      renderCatBar();
+      renderTable();
+    };
+    bar.appendChild(btn);
+  }
+}
+
+function updateStatsAndXml() {
+  const ratedCount = CODEX_ENTRIES.filter(e => Boolean(state[e.defName])).length;
+  document.getElementById("statsPill").textContent = `已评级 ${ratedCount} / ${CODEX_ENTRIES.length}`;
+  document.getElementById("xmlOut").textContent = buildRatingsSnippet();
+}
+
+function renderTable() {
+  const tbody = document.getElementById("tableBody");
+  const q = searchQuery.trim().toLowerCase();
+  const rows = CODEX_ENTRIES.filter(e => {
+    if (activeCategory !== "All" && e.category !== activeCategory) return false;
+    const rated = Boolean(state[e.defName]);
+    if (statusFilter === "rated" && !rated) return false;
+    if (statusFilter === "unrated" && rated) return false;
+    if (q) {
+      const hay = `${e.zhLabel} ${e.enLabel} ${e.defName} ${e.description}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px;">没有匹配的图鉴条目。</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(e => {
+    const cur = state[e.defName] || "";
+    const tierBtns = TIERS.map(t => {
+      const cls = cur === t ? `tier-btn selected-${TIER_CLASS[t]}` : "tier-btn";
+      return `<button type="button" class="${cls}" data-def="${escapeHtml(e.defName)}" data-tier="${t}">${t}</button>`;
+    }).join("") + `<button type="button" class="tier-btn clear-btn${cur === "" ? " selected-empty" : ""}" data-def="${escapeHtml(e.defName)}" data-tier="">留空</button>`;
+    const reqNote = e.mayRequire ? ` · ${escapeHtml(e.mayRequire)}` : "";
+    return `
+      <tr>
+        <td><span class="cat-badge">${escapeHtml(e.categoryZh)}</span></td>
+        <td title="${escapeHtml(e.source)}${reqNote}">
+          <div class="item-name">${escapeHtml(e.zhLabel)}</div>
+          <div class="item-en">${escapeHtml(e.enLabel)}</div>
+          <div class="item-meta">${escapeHtml(e.defName)}</div>
+        </td>
+        <td><div class="desc-text" title="点击展开/收起全文">${escapeHtml(e.description || "—")}</div></td>
+        <td><div class="tier-group">${tierBtns}</div></td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll(".tier-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const def = btn.dataset.def;
+      const tier = btn.dataset.tier;
+      if (tier) state[def] = tier;
+      else delete state[def];
+      persistState();
+      updateStatsAndXml();
+      const group = btn.parentElement;
+      group.querySelectorAll(".tier-btn").forEach(b => {
+        const bt = b.dataset.tier;
+        b.className = "tier-btn" + (bt === "" ? " clear-btn" : "");
+        if (bt === tier) {
+          b.classList.add(tier ? `selected-${TIER_CLASS[tier]}` : "selected-empty");
+        }
+      });
+    });
+  });
+
+  tbody.querySelectorAll(".desc-text").forEach(el => {
+    el.addEventListener("click", () => el.classList.toggle("expanded"));
+  });
+}
+
+async function copyText(text, okMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+      return;
+    }
+  } catch (_) {}
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast(okMsg);
+}
+
+document.getElementById("copySnippetBtn").onclick = () => copyText(buildRatingsSnippet(), "已复制 <ratings> XML 片段");
+document.getElementById("copyFullBtn").onclick = () => copyText(buildFullXml(), "已复制完整 AyameICCT_CodexRatings.xml");
+document.getElementById("downloadBtn").onclick = () => {
+  const blob = new Blob([buildFullXml()], { type: "application/xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "AyameICCT_CodexRatings.xml";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("已开始下载 AyameICCT_CodexRatings.xml");
+};
+document.getElementById("clearAllBtn").onclick = () => {
+  if (!confirm("确定清空所有已选择的超模等级吗？")) return;
+  state = {};
+  persistState();
+  updateStatsAndXml();
+  renderTable();
+  showToast("已清空全部评级");
+};
+document.getElementById("toggleImportBtn").onclick = () => {
+  document.getElementById("importBox").classList.toggle("open");
+};
+document.getElementById("cancelImportBtn").onclick = () => {
+  document.getElementById("importBox").classList.remove("open");
+};
+document.getElementById("applyImportBtn").onclick = () => {
+  const raw = document.getElementById("importArea").value || "";
+  const validDefs = new Set(CODEX_ENTRIES.map(e => e.defName));
+  const next = {};
+  const tagRe = /<([A-Za-z0-9_]+)\s*>\s*(S\+|[SABCDsabcd]|N\/A|NA)\s*<\/\1>/gi;
+  let m;
+  let count = 0;
+  while ((m = tagRe.exec(raw)) !== null) {
+    if (validDefs.has(m[1])) {
+      const rawTier = m[2].toUpperCase();
+      next[m[1]] = rawTier === "NA" ? "N/A" : rawTier;
+      count++;
+    }
+  }
+  state = next;
+  persistState();
+  updateStatsAndXml();
+  renderTable();
+  document.getElementById("importBox").classList.remove("open");
+  showToast(`已导入 ${count} 条评级`);
+};
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderTable();
+});
+document.getElementById("statusFilter").addEventListener("change", e => {
+  statusFilter = e.target.value;
+  renderTable();
+});
+
+initState();
+renderCatBar();
+updateStatsAndXml();
+renderTable();
+</script>
+</body>
+</html>
