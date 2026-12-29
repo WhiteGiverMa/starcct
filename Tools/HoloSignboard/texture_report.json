@@ -1,28 +1,100 @@
 {
   "anchors": {
     "standing": {
-      "base_slot_rows": [174, 211],
-      "base_slot_world_z": [0.075, -0.0792],
-      "holo_rows_of_slot": [688.5, 730.0],
+      "base_slot_rows": [
+        174,
+        211
+      ],
+      "base_slot_world_z": [
+        0.075,
+        -0.0792
+      ],
+      "holo_rows_of_slot": [
+        688.5,
+        730.0
+      ],
       "holo_emission_row": 717,
-      "holo_clip": [296, 140, 728, 752]
+      "holo_clip": [
+        296,
+        140,
+        728,
+        752
+      ]
     },
     "wall": {
-      "rotation_contract": "baked clockwise quarter turns; no UV mirror; quaternion identity",
-      "north_slot_world": [0.0, 0.8414],
-      "east_slot_world": [0.8414, 0.0],
-      "south_slot_world": [0.0, -0.8414],
-      "west_slot_world": [-0.8414, 0.0],
-      "panel_world_depth": 0.16,
-      "beam_world_depth": 0.0614,
-      "panel_world_width": 1.0
+      "rotation_contract": "four bespoke 2.5D wall-mounted views aligned to indoor +-0.50 wall borders; centered bases for MinifiedThing",
+      "north_slot_world": [
+        0.0,
+        0.7498
+      ],
+      "south_slot_world": [
+        0.0,
+        -0.3883
+      ],
+      "east_slot_world": [
+        0.4078,
+        0.08
+      ],
+      "west_slot_world": [
+        -0.4078,
+        0.08
+      ],
+      "base_offsets": {
+        "north": [
+          0.0,
+          0.66
+        ],
+        "south": [
+          0.0,
+          -0.4
+        ],
+        "east": [
+          0.4,
+          0.08
+        ],
+        "west": [
+          -0.4,
+          0.08
+        ]
+      },
+      "holo_offsets": {
+        "north": [
+          0.0,
+          1.17
+        ],
+        "south": [
+          0.0,
+          0.08
+        ],
+        "east": [
+          0.39,
+          0.56
+        ],
+        "west": [
+          -0.39,
+          0.56
+        ]
+      }
     }
   },
   "HoloSignboard/HoloSignboardBase_south.png": {
-    "size": [640, 384],
+    "size": [
+      640,
+      384
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [120, 147, 525, 319],
-    "bbox_alpha_ge32": [120, 147, 525, 319],
+    "bbox_alpha_gt0": [
+      120,
+      147,
+      525,
+      319
+    ],
+    "bbox_alpha_ge32": [
+      120,
+      147,
+      525,
+      319
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 85,
@@ -33,10 +105,23 @@
     "sha256": "6189ee5942a5f8581891fb25d66213243742c714f474e5ebbe264eb703a8f4bb"
   },
   "HoloSignboard/HoloSignboardBase_north.png": {
-    "size": [640, 384],
+    "size": [
+      640,
+      384
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [120, 147, 525, 319],
-    "bbox_alpha_ge32": [120, 147, 525, 319],
+    "bbox_alpha_gt0": [
+      120,
+      147,
+      525,
+      319
+    ],
+    "bbox_alpha_ge32": [
+      120,
+      147,
+      525,
+      319
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 85,
@@ -47,10 +132,23 @@
     "sha256": "6189ee5942a5f8581891fb25d66213243742c714f474e5ebbe264eb703a8f4bb"
   },
   "HoloSignboard/HoloSignboardBase_east.png": {
-    "size": [384, 640],
+    "size": [
+      384,
+      640
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [113, 147, 255, 552],
-    "bbox_alpha_ge32": [113, 147, 255, 552],
+    "bbox_alpha_gt0": [
+      113,
+      147,
+      255,
+      552
+    ],
+    "bbox_alpha_ge32": [
+      113,
+      147,
+      255,
+      552
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 57,
@@ -61,10 +159,23 @@
     "sha256": "c1c211dcf43a92144f56640bbdb81caba3711f9ba8a0fbb584b00d9e08e657df"
   },
   "HoloSignboard/HoloSignboardBase_west.png": {
-    "size": [384, 640],
+    "size": [
+      384,
+      640
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [129, 147, 271, 552],
-    "bbox_alpha_ge32": [129, 147, 271, 552],
+    "bbox_alpha_gt0": [
+      129,
+      147,
+      271,
+      552
+    ],
+    "bbox_alpha_ge32": [
+      129,
+      147,
+      271,
+      552
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 57,
@@ -75,10 +186,23 @@
     "sha256": "b55490099f7681bc40e099722b0280323a892190cc9b7d8c1fc289191b93eac1"
   },
   "HoloSignboard/HoloSignboardHologram_south.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [300, 143, 724, 743],
-    "bbox_alpha_ge32": [312, 155, 716, 735],
+    "bbox_alpha_gt0": [
+      300,
+      143,
+      724,
+      743
+    ],
+    "bbox_alpha_ge32": [
+      312,
+      155,
+      716,
+      735
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 254,
@@ -89,10 +213,23 @@
     "sha256": "a716aef079ee6c2926a931a0770b0cc48a57f40eb50c612cbb8545fc9709d053"
   },
   "HoloSignboard/HoloSignboardHologram_north.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [300, 143, 724, 743],
-    "bbox_alpha_ge32": [312, 155, 716, 735],
+    "bbox_alpha_gt0": [
+      300,
+      143,
+      724,
+      743
+    ],
+    "bbox_alpha_ge32": [
+      312,
+      155,
+      716,
+      735
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 254,
@@ -103,10 +240,23 @@
     "sha256": "a716aef079ee6c2926a931a0770b0cc48a57f40eb50c612cbb8545fc9709d053"
   },
   "HoloSignboard/HoloSignboardHologram_east.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [496, 19, 534, 706],
-    "bbox_alpha_ge32": [496, 20, 534, 706],
+    "bbox_alpha_gt0": [
+      496,
+      19,
+      534,
+      706
+    ],
+    "bbox_alpha_ge32": [
+      496,
+      20,
+      534,
+      706
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 232,
@@ -117,10 +267,23 @@
     "sha256": "63bbe21dafe71949a2d26eb2da080e0ae58da847b3f55ee809eee7cd107e9b29"
   },
   "HoloSignboard/HoloSignboardHologram_west.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [490, 19, 528, 706],
-    "bbox_alpha_ge32": [490, 20, 528, 706],
+    "bbox_alpha_gt0": [
+      490,
+      19,
+      528,
+      706
+    ],
+    "bbox_alpha_ge32": [
+      490,
+      20,
+      528,
+      706
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 232,
@@ -131,10 +294,23 @@
     "sha256": "4e14ef0bb908fb1889d3a1a49b18031aaa83a6fe1ca1a1a9a117cee2721b6bf1"
   },
   "HoloSignboard/HoloSignboard_UI.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [216, 15, 809, 1008],
-    "bbox_alpha_ge32": [229, 32, 802, 1004],
+    "bbox_alpha_gt0": [
+      216,
+      15,
+      809,
+      1008
+    ],
+    "bbox_alpha_ge32": [
+      229,
+      32,
+      802,
+      1004
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 256,
@@ -145,129 +321,246 @@
     "sha256": "9dc96288968632a8a5034c4334502d3303c08a578a6092dba1fd175d69876301"
   },
   "WallHoloSignboard/WallHoloSignboardBase_north.png": {
-    "size": [256, 256],
+    "size": [
+      256,
+      256
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [18, 122, 239, 223],
-    "bbox_alpha_ge32": [20, 124, 237, 221],
+    "bbox_alpha_gt0": [
+      22,
+      91,
+      235,
+      167
+    ],
+    "bbox_alpha_ge32": [
+      24,
+      92,
+      233,
+      165
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 100,
-    "transparent_pixels": 44986,
-    "semitransparent_pixels": 1741,
-    "opaque_pixels": 18809,
-    "coverage_percent": 30.159,
-    "sha256": "22d1872d44ada44d04397ba074be99851f5a8c200ad37afa8b247a1f7d29201f"
+    "alpha_levels": 81,
+    "transparent_pixels": 50564,
+    "semitransparent_pixels": 1547,
+    "opaque_pixels": 13425,
+    "coverage_percent": 21.783,
+    "sha256": "73c19a839087aeaa887f5df358dfb25f97bc24f7de2988a508a04dbc4b1d3062"
   },
   "WallHoloSignboard/WallHoloSignboardBase_south.png": {
-    "size": [256, 256],
+    "size": [
+      256,
+      256
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [17, 33, 238, 134],
-    "bbox_alpha_ge32": [19, 35, 236, 132],
+    "bbox_alpha_gt0": [
+      22,
+      103,
+      235,
+      154
+    ],
+    "bbox_alpha_ge32": [
+      24,
+      104,
+      233,
+      152
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 100,
-    "transparent_pixels": 44986,
-    "semitransparent_pixels": 1741,
-    "opaque_pixels": 18809,
-    "coverage_percent": 30.159,
-    "sha256": "e53ee6e6fc63c4e898e685b80fa411e07c78d6000d0922705b07e1eed618498d"
+    "alpha_levels": 71,
+    "transparent_pixels": 55409,
+    "semitransparent_pixels": 1446,
+    "opaque_pixels": 8681,
+    "coverage_percent": 14.438,
+    "sha256": "638bac4b7ac5bcdb0e835d68212c967e30a267b96f18395869913434c7fc083b"
   },
   "WallHoloSignboard/WallHoloSignboardBase_east.png": {
-    "size": [256, 256],
+    "size": [
+      256,
+      256
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [33, 18, 134, 239],
-    "bbox_alpha_ge32": [35, 20, 132, 237],
+    "bbox_alpha_gt0": [
+      102,
+      36,
+      154,
+      221
+    ],
+    "bbox_alpha_ge32": [
+      104,
+      38,
+      152,
+      219
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 100,
-    "transparent_pixels": 44986,
-    "semitransparent_pixels": 1741,
-    "opaque_pixels": 18809,
-    "coverage_percent": 30.159,
-    "sha256": "61b61347588c075cddaf434fecda9cc274d71c470bb46efedac9b899e4a696f9"
+    "alpha_levels": 62,
+    "transparent_pixels": 56833,
+    "semitransparent_pixels": 1295,
+    "opaque_pixels": 7408,
+    "coverage_percent": 12.368,
+    "sha256": "5af7a8a3b1ccd326b6c4034c9d0b61c14e95cec3c2f65c4411d01679c2bb1c61"
   },
   "WallHoloSignboard/WallHoloSignboardBase_west.png": {
-    "size": [256, 256],
+    "size": [
+      256,
+      256
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [122, 17, 223, 238],
-    "bbox_alpha_ge32": [124, 19, 221, 236],
+    "bbox_alpha_gt0": [
+      103,
+      36,
+      155,
+      221
+    ],
+    "bbox_alpha_ge32": [
+      105,
+      38,
+      153,
+      219
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 100,
-    "transparent_pixels": 44986,
-    "semitransparent_pixels": 1741,
-    "opaque_pixels": 18809,
-    "coverage_percent": 30.159,
-    "sha256": "ee1fac70b109e03ba266dd1a2b1064dee608dadcb588602284a5ad1ff5c4f2a4"
+    "alpha_levels": 65,
+    "transparent_pixels": 56846,
+    "semitransparent_pixels": 1295,
+    "opaque_pixels": 7395,
+    "coverage_percent": 12.368,
+    "sha256": "11ea79278d821f5b35a8b7102dc8a84f488fca3f8dcb2c1959d74b4ab7354069"
   },
   "WallHoloSignboard/WallHoloSignboardHologram_north.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [312, 461, 712, 554],
-    "bbox_alpha_ge32": [314, 463, 710, 552],
+    "bbox_alpha_gt0": [
+      322,
+      200,
+      702,
+      694
+    ],
+    "bbox_alpha_ge32": [
+      323,
+      201,
+      701,
+      688
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 238,
-    "transparent_pixels": 1014791,
-    "semitransparent_pixels": 29201,
-    "opaque_pixels": 4584,
-    "coverage_percent": 1.949,
-    "sha256": "9182be31f673ccdf0894a02d820b53114b01edc9be8d3d9eec08d1481487885a"
+    "alpha_levels": 254,
+    "transparent_pixels": 866739,
+    "semitransparent_pixels": 144570,
+    "opaque_pixels": 37267,
+    "coverage_percent": 11.434,
+    "sha256": "4591db0e0f30dace7eebaed1e2f6d2ea88e2bdbe467f959da42c46e9adeb840c"
   },
   "WallHoloSignboard/WallHoloSignboardHologram_south.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [312, 470, 712, 563],
-    "bbox_alpha_ge32": [314, 472, 710, 561],
+    "bbox_alpha_gt0": [
+      305,
+      300,
+      720,
+      711
+    ],
+    "bbox_alpha_ge32": [
+      319,
+      314,
+      705,
+      706
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 238,
-    "transparent_pixels": 1014791,
-    "semitransparent_pixels": 29201,
-    "opaque_pixels": 4584,
-    "coverage_percent": 1.949,
-    "sha256": "c1b2b491a2d1d2c06ef9ed920a00ec69a71baccdc93cc8713a5c182d55101d18"
+    "alpha_levels": 254,
+    "transparent_pixels": 885313,
+    "semitransparent_pixels": 163252,
+    "opaque_pixels": 11,
+    "coverage_percent": 8.444,
+    "sha256": "c905971e2438d6a4ccdbdec35f06a85dada3f5e460cf244c7d01ea3c5f9bb332"
   },
   "WallHoloSignboard/WallHoloSignboardHologram_east.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [470, 312, 563, 712],
-    "bbox_alpha_ge32": [472, 314, 561, 710],
+    "bbox_alpha_gt0": [
+      477,
+      231,
+      539,
+      789
+    ],
+    "bbox_alpha_ge32": [
+      491,
+      240,
+      526,
+      788
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 238,
-    "transparent_pixels": 1014791,
-    "semitransparent_pixels": 29201,
-    "opaque_pixels": 4584,
-    "coverage_percent": 1.949,
-    "sha256": "cab189dc81b1d632c8e5dec524f1aa73d13cc7b9c0f3d248c562c9157ff3aeca"
+    "alpha_levels": 239,
+    "transparent_pixels": 1021122,
+    "semitransparent_pixels": 26760,
+    "opaque_pixels": 694,
+    "coverage_percent": 0.94,
+    "sha256": "88e73938bc4641db71233d558db0869859c90aef4399a3482cfef02ee657990e"
   },
   "WallHoloSignboard/WallHoloSignboardHologram_west.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [461, 312, 554, 712],
-    "bbox_alpha_ge32": [463, 314, 552, 710],
+    "bbox_alpha_gt0": [
+      485,
+      231,
+      547,
+      789
+    ],
+    "bbox_alpha_ge32": [
+      499,
+      240,
+      534,
+      788
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
-    "alpha_levels": 238,
-    "transparent_pixels": 1014791,
-    "semitransparent_pixels": 29201,
-    "opaque_pixels": 4584,
-    "coverage_percent": 1.949,
-    "sha256": "cd8223f1527d94a1f48984b80eefae799f605cfa21872e058798c1306ea5c4a4"
+    "alpha_levels": 247,
+    "transparent_pixels": 1021132,
+    "semitransparent_pixels": 26893,
+    "opaque_pixels": 551,
+    "coverage_percent": 0.936,
+    "sha256": "add7695710800a487321b3fa9b5bdf6056440731224abf08a1bdfb067a742cfc"
   },
   "WallHoloSignboard/WallHoloSignboard_UI.png": {
-    "size": [1024, 1024],
+    "size": [
+      1024,
+      1024
+    ],
     "mode": "RGBA",
-    "bbox_alpha_gt0": [172, 21, 854, 998],
-    "bbox_alpha_ge32": [191, 42, 835, 993],
+    "bbox_alpha_gt0": [
+      223,
+      104,
+      801,
+      972
+    ],
+    "bbox_alpha_ge32": [
+      226,
+      107,
+      798,
+      966
+    ],
     "alpha_min": 0,
     "alpha_max": 255,
     "alpha_levels": 256,
-    "transparent_pixels": 430968,
-    "semitransparent_pixels": 436700,
-    "opaque_pixels": 180908,
-    "coverage_percent": 38.714,
-    "sha256": "f98982017ad8574974e29c395a8c64ecca3da8d25cf117d90a75c6551354d62c"
+    "transparent_pixels": 569953,
+    "semitransparent_pixels": 323120,
+    "opaque_pixels": 155503,
+    "coverage_percent": 32.546,
+    "sha256": "9582dd14946c9c852d42dc9e7ebaa62723513930282dce1eac6fd0b56c95d7c0"
   }
 }

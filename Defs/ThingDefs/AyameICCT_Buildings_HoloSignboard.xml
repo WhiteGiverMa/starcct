@@ -65,14 +65,14 @@
     <graphicData>
       <texPath>Things/Building/WallHoloSignboard/WallHoloSignboardBase</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <!-- All four PNGs bake rigid top-down rotations; never rotate or mirror them again. -->
+      <!-- Four distinct 2.5D wall-mounted views aligned to exact vanilla wall borders. -->
       <drawRotated>false</drawRotated>
       <allowFlip>false</allowFlip>
       <drawSize>(1, 1)</drawSize>
-      <drawOffsetNorth>(0,0,0.9)</drawOffsetNorth>
-      <drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
-      <drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
-      <drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+      <drawOffsetNorth>(0,0,0.66)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.40)</drawOffsetSouth>
+      <drawOffsetWest>(-0.40,0,0.08)</drawOffsetWest>
+      <drawOffsetEast>(0.40,0,0.08)</drawOffsetEast>
       <damageData><enabled>false</enabled></damageData>
     </graphicData>
     <size>(1, 1)</size>
@@ -115,10 +115,10 @@
           <allowFlip>false</allowFlip>
           <shaderType>TransparentPostLight</shaderType>
           <drawSize>(2.6, 2.6)</drawSize>
-          <drawOffsetNorth>(0,0,0.72)</drawOffsetNorth>
-          <drawOffsetSouth>(0,0,-0.72)</drawOffsetSouth>
-          <drawOffsetWest>(-0.72,0,0)</drawOffsetWest>
-          <drawOffsetEast>(0.72,0,0)</drawOffsetEast>
+          <drawOffsetNorth>(0,0,1.17)</drawOffsetNorth>
+          <drawOffsetSouth>(0,0,0.08)</drawOffsetSouth>
+          <drawOffsetWest>(-0.39,0,0.56)</drawOffsetWest>
+          <drawOffsetEast>(0.39,0,0.56)</drawOffsetEast>
         </graphicDataExtra>
       </li>
     </comps>

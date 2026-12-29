@@ -1,26 +1,25 @@
-# 壁挂全息招牌：顶视与旋转修复（2026-11-12）
+# 壁挂全息招牌：2.5D 附墙空间几何与贴图重制
 
-## 本机引擎核查
+## 实机像素标定与旧版根因
 
-直接用 `ilspycmd` 核查当前游戏 `Assembly-CSharp.dll`：
+通过 RimWorld 1.7 实机 `Wall` + `WallLamp` 像素标定（`49.091 px/cell`）：
 
-- `Placeworker_AttachedToWall.AllowsPlacing` 使用 `loc + GenAdj.CardinalDirections[rot.AsInt]`；四方向依次为北、东、南、西。建筑占用室内格，支撑墙在相邻格。
-- 原版 `WallLamp` 的 `Graphic_Multi` offset 为北 `+0.9z`、东 `+0.9x`、南 `-0.9z`、西 `-0.9x`。这是透明画布中心的平移，不改变占格。
-- `Graphic_Multi.Init` 四张 PNG 齐全时，四材质独立，`eastFlipped`/`westFlipped` 为 `false`，`extraAngle` 为 `0`。只有缺少方向贴图时才可能借用、镜像、追加角度。
-- `Graphic.MatAt` 按 N/E/S/W 索引选择材质。`MeshAt` 的横向处理只是交换 `drawSize` 的两个分量（正方形无变化），不是旋转 UV；四方向独立时 `ShouldDrawRotated=false`，`QuatFromRot` 返回 `identity`。
-- `Thing.Print → Graphic.Print` 打印底座；`MapMeshAndRealTime` 的已生成建筑不会在 `Thing.DrawAt` 再画一次底座，额外全息层由 comp 绘制。额外层使用引擎的 `QuatFromRot`。
-- `MinifiedThing.DrawAt/Print` 使用内部建筑的底座 `Graphic`，抵消 `Graphic.DrawOffset` 后使用 `minifiedDrawOffset`；不会调用内部 comp 的 `PostDraw`。`IsIlluminated` 的 `Spawned`/`Map` 门槛另确保未生成的内部建筑不会投影。
+- 原版墙体严格填满支撑墙格 `[cx - 0.50, cx + 0.50] × [cz - 0.50, cz + 0.50]`，其中北侧 `58%` 为深色水平墙顶（roof），南侧 `42%`（`z_rel ∈ [-0.50, -0.08]`）为亮色垂直南立面。
+- 原版 `WallLamp` 之所以能在 XML 使用 `±0.9` 对称偏移，是因为其 PNG 内部灯体像素向室内偏置了约 `0.4` 格，最终世界坐标落在 `±0.49` 的室内墙沿。
+- 旧版 `AyameICCT_WallHoloSignboard` 将画面压缩为 `0.16` 格宽的俯视扁带并按 `90°/180°/270°` 刚性旋转，再套用对称 `±0.9` 偏移，导致：
+  1. 北向正面菜单消失，变成扁条；
+  2. 南向底座与投影落入 `z = -0.90` 的南墙屋顶中央；
+  3. 东西向横向灯盒变成竖直贴墙条。
+- 同时 `MinifiedThing.DrawAt/Print` 会抵消 `Graphic.DrawOffset`，因此四向底座贴图质心必须保持在 `256×256` 画布中心 `(128, 128)`，依靠 XML 非对称 `drawOffset*` 对齐四面室内墙沿。
 
-## 根因与修复
+## 2.5D 四向独立重制契约
 
-旧生成器为南向重新写正立文字、东西向压缩并重新排版文字，西向还做左右镜像；这与「同一块画面刚性旋转」不同。
-
-现在只生成一个北向顶视投影：原有完整菜单纵向压缩到 `0.16` 格，`0.0614` 格扇形连接发射槽；含边缘与局部光晕约 `0.23` 格。底座与全息层均通过无损 transpose 生成其余方向，东/南/西分别顺时针 `90°`/`180°`/`270°`，不重新排版、不镜像。墙面法线方向变换为 `R(x,z)=(z,-x)`，XML offsets 同样按此旋转。北向槽 `z=0.8414`，画面 `z=0.78..0.62`，投射方向朝室内。
-
-XML 为壁挂两层显式设置 `drawRotated=false`、`allowFlip=false`，防止引擎二次旋转或镜像。底座四方向也统一旋转，避免沿用不一致的旧侧向发射槽。立式九张贴图与壁挂 UI 生成路径不变。
+- 四向均采用 `drawRotated=false`、`allowFlip=false`，底座 `drawSize=(1,1)`（居中于 `256×256`），全息层 `drawSize=(2.6,2.6)`（`1024×1024`，`TransparentPostLight`）：
+  - **North（北墙南立面）**：底座 `(0,0,0.66)` 挂于北墙南立面（`z ≥ +0.50`），全息层 `(0,0,1.17)` 向上投射完整正立港式「茶餐厅 · 黯然销魂饭」菜单。
+  - **South（南墙北沿室内立面）**：底座 `(0,0,-0.40)` 紧贴 `z = -0.50` 室内南墙北沿（`0 px` 侵入南墙屋顶），全息层 `(0,0,0.08)` 向上投射半透明水平镜像背面全息屏。
+  - **East / West（东墙西面 / 西墙东面）**：底座 `(±0.40,0,0.08)` 为紧贴 `x = ±0.50` 室内侧墙的 2.5D 横向发射盒（`0 px` 侵入侧墙芯），全息层 `(±0.39,0,0.56)` 从整条纵向发光槽均匀升起平行于侧墙的 2.5D 斜向平行四边形全息光幕。
 
 ## 回归与验证
 
-- `test_wall_rotation.py`：验证四方向两层逐像素刚性旋转以及实际 alpha 世界尺寸。
-- `run-qa.ps1`：先跑像素回归，再 Release `-warnaserror` 构建与完整真实 DLL 离线 QA（**939 项 PASS**）。
-- C# 新检查：实际原版四向附墙放置、材质索引、无镜像/无额外角、`identity` quaternion、未生成内部建筑不进入贴图解析；保留电力、太阳耀斑、订购和寻路检查。
+- `test_wall_rotation.py`：校验四向独立 2.5D 视图、透明像素零脏 RGB、底座画布居中（保障打包箱 `MinifiedThing` 居中）以及四向世界包围盒零侵入墙顶/墙芯且与发射槽精确衔接。
+- `run-qa.ps1`：像素几何回归 + Release `-warnaserror` 构建 + 真实 DLL 离线全量 QA。

@@ -67,9 +67,9 @@ internal static partial class Program
                 && xml.Element("building")!.Element("isEdifice")!.Value == "false", "wall sign is non-edifice attachment");
             Check(xml.Element("placeWorkers")!.Element("li")!.Value == "Placeworker_AttachedToWall"
                 && xml.Element("terrainAffordanceNeeded")!.Attribute("IsNull")!.Value == "True", "wall placement contract");
-            foreach (var pair in new Dictionary<string, string> { ["North"] = "(0,0,0.72)", ["South"] = "(0,0,-0.72)", ["West"] = "(-0.72,0,0)", ["East"] = "(0.72,0,0)" })
+            foreach (var pair in new Dictionary<string, string> { ["North"] = "(0,0,1.17)", ["South"] = "(0,0,0.08)", ["West"] = "(-0.39,0,0.56)", ["East"] = "(0.39,0,0.56)" })
                 Check(holoXml.Element("drawOffset" + pair.Key)!.Value == pair.Value, "wall projection offset " + pair.Key);
-            foreach (var pair in new Dictionary<string, string> { ["North"] = "(0,0,0.9)", ["South"] = "(0,0,-0.9)", ["West"] = "(-0.9,0,0)", ["East"] = "(0.9,0,0)" })
+            foreach (var pair in new Dictionary<string, string> { ["North"] = "(0,0,0.66)", ["South"] = "(0,0,-0.40)", ["West"] = "(-0.40,0,0.08)", ["East"] = "(0.40,0,0.08)" })
                 Check(xml.Element("graphicData")!.Element("drawOffset" + pair.Key)!.Value == pair.Value, "wall base offset " + pair.Key);
         }
         using (var assembly = Mono.Cecil.AssemblyDefinition.ReadAssembly(typeof(CompHoloSignboard).Assembly.Location))
@@ -153,10 +153,10 @@ internal static partial class Program
         var graphics = ((CompProperties_HoloSignboard)sign.GetComp<CompHoloSignboard>().props).graphicDataExtra;
         if (wallMounted)
         {
-            graphics.drawOffsetNorth = new UnityEngine.Vector3(0, 0, 0.72f);
-            graphics.drawOffsetSouth = new UnityEngine.Vector3(0, 0, -0.72f);
-            graphics.drawOffsetWest = new UnityEngine.Vector3(-0.72f, 0, 0f);
-            graphics.drawOffsetEast = new UnityEngine.Vector3(0.72f, 0, 0f);
+            graphics.drawOffsetNorth = new UnityEngine.Vector3(0, 0, 1.15f);
+            graphics.drawOffsetSouth = new UnityEngine.Vector3(0, 0, 0.08f);
+            graphics.drawOffsetWest = new UnityEngine.Vector3(-0.39f, 0, 0.56f);
+            graphics.drawOffsetEast = new UnityEngine.Vector3(0.39f, 0, 0.56f);
         }
         if (!wallMounted)
         {

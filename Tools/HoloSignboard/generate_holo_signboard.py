@@ -17,8 +17,10 @@ report are written beside this script.
 
 Wall rotation semantics follow vanilla Placeworker_AttachedToWall: the wall is
 the cell in the rotation's facing direction (Rot North = wall to the north).
-Map holograms are deliberately narrow top-down ribbons; the full frontal menu
-is retained only in WallHoloSignboard_UI.png and the detail preview crops.
+All four wall orientations render a consistent 2.5D horizontal emitter box
+Flush-mounted against the indoor face of the supporting wall (0 px overlap into
+the south wall roof or side wall cores), projecting an upright holographic sign
+parallel to the wall plane.
 """
 
 from __future__ import annotations
@@ -55,21 +57,18 @@ STAND_HOLO_OFFSET = 0.73
 WALL_BASE_DRAW = 1.0
 WALL_HOLO_DRAW = 2.6
 WALL_BASE_OFFSETS = {
-    "north": (0.0, 0.9),
-    "south": (0.0, -0.9),
-    "east": (0.9, 0.0),
-    "west": (-0.9, 0.0),
+    "north": (0.0, 0.66),
+    "south": (0.0, -0.40),
+    "east": (0.40, 0.08),
+    "west": (-0.40, 0.08),
 }
 WALL_HOLO_OFFSETS = {
-    # The square hologram canvas is centred just inside the room. The actual
-    # pixels are anchored to the base emitter below, rather than to this centre.
-    "north": (0.0, 0.72),
-    "south": (0.0, -0.72),
-    "east": (0.72, 0.0),
-    "west": (-0.72, 0.0),
+    "north": (0.0, 1.17),
+    "south": (0.0, 0.08),
+    "east": (0.39, 0.56),
+    "west": (-0.39, 0.56),
 }
-# The build-menu icon deliberately retains the old, full frontal composition.
-WALL_UI_HOLO_OFFSET = (0.0, 1.25)
+WALL_UI_HOLO_OFFSET = WALL_HOLO_OFFSETS["north"]
 # Direction of the supporting wall cell for each rotation (vanilla semantics).
 WALL_CELL = {"north": (0, 1), "south": (0, -1), "east": (1, 0), "west": (-1, 0)}
 RESAMPLE = Image.Resampling.LANCZOS
@@ -2043,322 +2042,404 @@ def draw_wall_panel_ss():
 
 
 def draw_wall_hologram_north(panel_ss):
-    """Rot North: mounted on a north wall, full front view rising off the
-    emitter on the wall face."""
+    """Rot North: mounted on the south facade of a north wall; upright front
+    hologram rises cleanly from the top optical slot of the wall-mounted emitter."""
     image = new_canvas(HOLO_SIZE, HOLO_SCALE)
-    ex0, ex1, ey = WALL_FRONT_EMIT
-    x0, _, x1, y1 = WALL_PANEL
-    skirt = [(x0 + 12, y1 - 8), (x1 - 12, y1 - 8), (ex1, ey + 1), (ex0, ey + 1)]
-    projection_skirt(image, skirt, ey, ex0, ex1, feather=20)
-    image.alpha_composite(panel_ss)
-    return clip_alpha(finish(image, HOLO_SIZE), (236, 52, 788, 700))
+    slot_z = wall_base_world("north", 128, 105)[1]  # ~ +0.7298
+    ex0, ey = wall_holo_xy("north", -0.242, slot_z)
+    ex1, _ = wall_holo_xy("north", 0.242, slot_z)
+
+    # Fit panel cleanly within 1-tile wall width (0.96 cells wide x 1.14 cells tall)
+    px0, py0 = wall_holo_xy("north", -0.48, 1.96)
+    px1, py1 = wall_holo_xy("north", 0.48, 0.82)
+    src_x0, src_y0, src_x1, src_y1 = WALL_PANEL
+    cropped = panel_ss.crop(
+        tuple(round(v * HOLO_SCALE) for v in (src_x0, src_y0, src_x1, src_y1))
+    )
+    scaled_panel = cropped.resize(
+        (
+            max(1, round((px1 - px0) * HOLO_SCALE)),
+            max(1, round((py1 - py0) * HOLO_SCALE)),
+        ),
+        RESAMPLE,
+    )
+
+    skirt = [
+        (px0 + 12, py1 - 6),
+        (px1 - 12, py1 - 6),
+        (ex1, ey + 1),
+        (ex0, ey + 1),
+    ]
+    projection_skirt(image, skirt, ey, ex0, ex1, feather=18)
+    image.alpha_composite(
+        scaled_panel, (round(px0 * HOLO_SCALE), round(py0 * HOLO_SCALE))
+    )
+    return clip_alpha(
+        finish(image, HOLO_SIZE),
+        (
+            max(0, int(px0) - 36),
+            max(0, int(py0) - 36),
+            min(1024, int(px1) + 36),
+            min(1024, int(ey) + 22),
+        ),
+    )
 
 
 def draw_wall_hologram_south(panel_ss):
-    """Rot South: mounted on a south wall facing north; the viewer sees the
-    mirrored back of a flatter, dimmer projection with strong backlight."""
+    """Rot South: mounted on the indoor (north) face of a south wall (z = -0.50).
+    The hologram rises upright inside the room; seen from behind, it shows a
+    translucent mirrored back-projection without encroaching on the wall roof."""
     image = new_canvas(HOLO_SIZE, HOLO_SCALE)
-    ex0, ex1, ey = WALL_BACK_EMIT
+    slot_z = wall_base_world("south", 128, 125)[1]  # ~ -0.3983
+    ex0, ey = wall_holo_xy("south", -0.242, slot_z)
+    ex1, _ = wall_holo_xy("south", 0.242, slot_z)
+
+    top_l = wall_holo_xy("south", -0.45, 0.56)
+    top_r = wall_holo_xy("south", 0.45, 0.56)
+    bot_r = wall_holo_xy("south", 0.47, -0.32)
+    bot_l = wall_holo_xy("south", -0.47, -0.32)
+    dst = [top_l, top_r, bot_r, bot_l]
+
     x0, y0, x1, y1 = WALL_PANEL
-    dst = [(306, 214), (718, 214), (730, 534), (294, 534)]
     back = perspective_warp(
         panel_ss.transpose(Image.Transpose.FLIP_LEFT_RIGHT),
         [(x0, y0), (x1, y0), (x1, y1), (x0, y1)],
         dst,
         HOLO_SCALE,
     )
-    back.putalpha(alpha_scaled(back.getchannel("A"), 0.64))
-    # Backlight: green bloom behind the sheet plus a sunset glow behind the title.
-    quad_mask = polygon_mask(image.size, dst, HOLO_SCALE).filter(
-        ImageFilter.GaussianBlur(16 * HOLO_SCALE)
-    )
+    back.putalpha(alpha_scaled(back.getchannel("A"), 0.62))
+
+    quad_mask = polygon_mask(image.size, dst, HOLO_SCALE)
+    halo = quad_mask.filter(ImageFilter.GaussianBlur(12 * HOLO_SCALE))
     image.alpha_composite(
-        colour_layer(image.size, (70, 255, 30), alpha_scaled(quad_mask, 0.42))
+        colour_layer(image.size, (70, 255, 30), alpha_scaled(halo, 0.36))
     )
     warm = Image.new("L", image.size, 0)
     ImageDraw.Draw(warm).ellipse(
-        tuple(round(v * HOLO_SCALE) for v in (370, 222, 654, 300)), fill=255
+        tuple(
+            round(v * HOLO_SCALE)
+            for v in (top_l[0] + 55, top_l[1] + 10, top_r[0] - 55, top_l[1] + 82)
+        ),
+        fill=255,
     )
-    warm = warm.filter(ImageFilter.GaussianBlur(14 * HOLO_SCALE))
+    warm = warm.filter(ImageFilter.GaussianBlur(12 * HOLO_SCALE))
     image.alpha_composite(
-        colour_layer(image.size, (255, 86, 40), alpha_scaled(warm, 0.50))
+        colour_layer(image.size, (255, 86, 40), alpha_scaled(warm, 0.44))
     )
     image.alpha_composite(back)
+
+    # Crisp rear scanline rim so the floating hologram sheet reads cleanly
+    p = Pen(image, HOLO_SCALE)
+    p.line(dst + dst[:1], (162, 255, 112, 185), 1.8)
+
     beam = new_canvas(HOLO_SIZE, HOLO_SCALE)
     projection_skirt(
         beam,
-        [(306, 528), (718, 528), (ex1, ey + 1), (ex0, ey + 1)],
+        [
+            (bot_l[0] + 10, bot_l[1] - 4),
+            (bot_r[0] - 10, bot_r[1] - 4),
+            (ex1, ey + 1),
+            (ex0, ey + 1),
+        ],
         ey,
         ex0,
         ex1,
-        feather=18,
+        feather=16,
     )
     image.alpha_composite(beam)
-    return clip_alpha(finish(image, HOLO_SIZE), (236, 150, 788, 600))
-
-
-def side_quads(mirror):
-    """Panel quad for the side views (TL, TR, BR, BL in screen space)."""
-    near_x, far_x = 466, 198
-    quad = {
-        "near_top": (near_x, 296),
-        "near_bottom": (near_x, 716),
-        "far_top": (far_x, 340),
-        "far_bottom": (far_x, 712),
-    }
-    if mirror:
-        quad = {k: (1024 - x, y) for k, (x, y) in quad.items()}
-        return [
-            quad["near_top"],
-            quad["far_top"],
-            quad["far_bottom"],
-            quad["near_bottom"],
-        ]
-    return [quad["far_top"], quad["near_top"], quad["near_bottom"], quad["far_bottom"]]
+    return clip_alpha(
+        finish(image, HOLO_SIZE),
+        (
+            max(0, int(bot_l[0]) - 34),
+            max(0, int(top_l[1]) - 34),
+            min(1024, int(bot_r[0]) + 34),
+            min(1024, int(ey) + 20),
+        ),
+    )
 
 
 def draw_wall_hologram_side(panel_ss, mirror):
-    """Rot East (mirror=False): wall to the east, sign swings out westward at
-    roughly 30 degrees; Rot West mirrors the geometry but keeps text readable."""
+    """Rot East (mirror=False) / Rot West (mirror=True):
+    Horizontal emitter mounted along the indoor side wall face (x = +-0.50).
+    Projects an upright holographic sign parallel to the side wall in crisp
+    2.5D oblique foreshortening, keeping the corridor unobstructed."""
+    rot = "west" if mirror else "east"
+    sgn = -1.0 if mirror else 1.0
     image = new_canvas(HOLO_SIZE, HOLO_SCALE)
+
+    # Emitter slot on the top deck of the side-wall horizontal emitter box:
+    # world x_slot = +-0.402, world z spans [-0.14, +0.32]
+    slot_wx = sgn * 0.402
+    slot_north = wall_holo_xy(rot, slot_wx, 0.32)
+    slot_south = wall_holo_xy(rot, slot_wx, -0.14)
+
+    # Upright parallelogram panel strictly parallel to the longitudinal emitter slot:
+    # Slot runs z in [-0.14, +0.32]; panel bottom hovers +0.07 above the entire slot
+    # from south end (-0.07) to north end (+0.39), rising uniformly +0.86 cells.
+    wx_north = sgn * 0.415
+    wx_south = sgn * 0.345
+    far_top = wall_holo_xy(rot, wx_north, 1.25)
+    far_bot = wall_holo_xy(rot, wx_north, 0.39)
+    near_top = wall_holo_xy(rot, wx_south, 0.79)
+    near_bot = wall_holo_xy(rot, wx_south, -0.07)
+
+    if not mirror:
+        # East wall: viewer looks from SW/above onto the west-facing front of the panel.
+        # Left of panel (north end when facing west) = far_top..far_bot; right = near_top..near_bot.
+        dst = [far_top, near_top, near_bot, far_bot]
+    else:
+        # West wall: viewer looks onto the east-facing front of the panel.
+        # Left of panel (south end when facing east) = near_top..near_bot; right = far_top..far_bot.
+        dst = [near_top, far_top, far_bot, near_bot]
+
     x0, y0, x1, y1 = WALL_PANEL
-    dst = side_quads(mirror)
-    side = perspective_warp(
+    warped = perspective_warp(
         panel_ss, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], dst, HOLO_SCALE
     )
-    side.putalpha(alpha_scaled(side.getchannel("A"), 0.92))
+    warped.putalpha(alpha_scaled(warped.getchannel("A"), 0.88))
 
-    def X(x):
-        return 1024 - x if mirror else x
-
-    ex = X(WALL_SIDE_EMIT_X)
-    ey0, ey1 = WALL_SIDE_EMIT_Y
-    # Light fan leaving the wall strip, fading away from the wall.
-    fan = [(ex, ey0 - 4), (ex, ey1 + 4), (X(300), 708), (X(300), 360)]
-    fan_mask = polygon_mask(image.size, fan, HOLO_SCALE)
-    xs = sorted((ex, X(300)))
-    ramp = ramp_alpha(
+    # Vertical projection fan rising from slot (slot_north..slot_south) to panel bottom (far_bot..near_bot)
+    fan_pts = [far_bot, near_bot, slot_south, slot_north]
+    fan_mask = polygon_mask(image.size, fan_pts, HOLO_SCALE)
+    ys_fan = [pt[1] for pt in fan_pts]
+    fan_ramp = ramp_alpha(
         image.size,
-        (xs[0] * HOLO_SCALE, 0, xs[1] * HOLO_SCALE, image.height),
-        *((0, 150) if not mirror else (150, 0)),
-        horizontal=True,
+        (0, round(min(ys_fan) * HOLO_SCALE), image.width, round(max(ys_fan) * HOLO_SCALE)),
+        55,
+        175,
+        horizontal=False,
     )
     image.alpha_composite(
-        colour_layer(image.size, (110, 255, 50), ImageChops.multiply(ramp, fan_mask))
+        colour_layer(image.size, (100, 255, 44), ImageChops.multiply(fan_ramp, fan_mask))
     )
+
     halo = polygon_mask(image.size, dst, HOLO_SCALE).filter(
-        ImageFilter.GaussianBlur(12 * HOLO_SCALE)
+        ImageFilter.GaussianBlur(9 * HOLO_SCALE)
     )
     image.alpha_composite(
-        colour_layer(image.size, (76, 255, 22), alpha_scaled(halo, 0.30))
+        colour_layer(image.size, (74, 255, 24), alpha_scaled(halo, 0.34))
     )
-    image.alpha_composite(side)
+    image.alpha_composite(warped)
+
+    # Crisp holographic edge blade & scan ticks (matching standing W/E aesthetic)
     p = Pen(image, HOLO_SCALE)
-    near = [q for q in dst if abs(q[0] - X(466)) < 1]
-    p.line(near, (226, 255, 186, 235), 2.4)
-    for i in range(9):
-        t = i / 8
-        y = ey0 + (ey1 - ey0) * t
-        ty = near[0][1] + (near[1][1] - near[0][1]) * (0.35 + 0.6 * t)
-        p.line([(ex, y), (X(466), ty)], (226, 255, 190, 70), 0.9)
-    glow = Image.new("L", image.size, 0)
-    ImageDraw.Draw(glow).rounded_rectangle(
-        tuple(round(v * HOLO_SCALE) for v in (ex - 8, ey0 - 6, ex + 8, ey1 + 6)),
-        radius=6 * HOLO_SCALE,
-        fill=255,
+    p.line([near_top, near_bot], (226, 255, 182, 242), 2.4)
+    p.line([far_top, far_bot], (130, 255, 76, 195), 1.5)
+    p.line([far_top, near_top], (196, 255, 138, 220), 1.8)
+    p.line([far_bot, near_bot], (164, 255, 108, 190), 1.4)
+
+    for i in range(7):
+        t = i / 6
+        sx = slot_north[0] + (slot_south[0] - slot_north[0]) * t
+        sy = slot_north[1] + (slot_south[1] - slot_north[1]) * t
+        bx = far_bot[0] + (near_bot[0] - far_bot[0]) * t
+        by = far_bot[1] + (near_bot[1] - far_bot[1]) * t
+        p.line([(sx, sy), (bx, by)], (220, 255, 178, 95), 0.9)
+
+    # Bright slot emission core seated right inside the horizontal top trough
+    p.line([slot_north, slot_south], (156, 255, 92, 220), 3.4)
+    p.line([slot_north, slot_south], (242, 255, 218, 255), 1.4)
+
+    all_x = [pt[0] for pt in dst + [slot_north, slot_south]]
+    all_y = [pt[1] for pt in dst + [slot_north, slot_south]]
+    return clip_alpha(
+        finish(image, HOLO_SIZE),
+        (
+            max(0, int(min(all_x)) - 28),
+            max(0, int(min(all_y)) - 28),
+            min(1024, int(max(all_x)) + 28),
+            min(1024, int(max(all_y)) + 24),
+        ),
     )
-    glow = glow.filter(ImageFilter.GaussianBlur(6 * HOLO_SCALE))
-    image.alpha_composite(
-        colour_layer(image.size, (96, 255, 40), alpha_scaled(glow, 0.85))
-    )
-    p.line([(ex, ey0), (ex, ey1)], (210, 255, 160, 240), 4.0)
-    p.line([(ex, ey0 + 6), (ex, ey1 - 6)], (250, 255, 235, 255), 1.6)
-    bounds = (150, 236, 530, 770)
-    if mirror:
-        bounds = (1024 - bounds[2], bounds[1], 1024 - bounds[0], bounds[3])
-    return clip_alpha(finish(image, HOLO_SIZE), bounds)
-
-
-# ------------------------------------------------------ wall: top-down maps
-# One physical screen, projected once onto the XZ plane. All four directional
-# PNGs bake the SAME rigid rotation; Graphic_Multi selects, it does not rotate
-# four independently supplied materials. Never typeset the east/west separately.
-def cardinal_images(north):
-    return {
-        "north": north,
-        "east": north.transpose(Image.Transpose.ROTATE_270),
-        "south": north.transpose(Image.Transpose.ROTATE_180),
-        "west": north.transpose(Image.Transpose.ROTATE_90),
-    }
-
-
-def draw_wall_map_north(panel_ss):
-    """Full menu foreshortened to 0.16 cells, plus a 0.06-cell emitter fan.
-
-    The supporting north wall is at z=1. The slot is at z=0.8414;
-    the screen runs z=0.78..0.62, toward the room (negative z).
-    Rotation about the canvas centre also rotates its XML offset about the
-    building centre: R(x,z)=(z,-x), i.e. clockwise in PNG coordinates.
-    """
-    image = new_canvas(HOLO_SIZE, HOLO_SCALE)
-    slot = wall_base_world("north", 128, 143)[1]
-    points = [(-0.258, slot), (0.258, slot), (0.50, 0.78), (-0.50, 0.78)]
-    polygon = [wall_holo_xy("north", x, z) for x, z in points]
-    mask = polygon_mask(image.size, polygon, HOLO_SCALE)
-    image.alpha_composite(colour_layer(image.size, (92, 255, 42), alpha_scaled(mask, 0.28)))
-    p = Pen(image, HOLO_SCALE)
-    for i in range(13):
-        t = i / 12
-        p.line([wall_holo_xy("north", -0.258 + 0.516*t, slot),
-                wall_holo_xy("north", -0.50 + t, 0.78)],
-               (200, 255, 150, 100 if i % 3 == 0 else 48), 0.65)
-    p.line(polygon[:2], (235, 255, 202, 240), 1.8)
-    # Preserve the actual frontal artwork, not a new upright top-view menu.
-    x0, y0 = wall_holo_xy("north", -0.50, 0.78)
-    x1, y1 = wall_holo_xy("north", 0.50, 0.62)
-    panel = panel_ss.crop(tuple(round(v * HOLO_SCALE) for v in WALL_PANEL))
-    panel = panel.resize((round((x1-x0)*HOLO_SCALE), round((y1-y0)*HOLO_SCALE)), RESAMPLE)
-    image.alpha_composite(panel, (round(x0*HOLO_SCALE), round(y0*HOLO_SCALE)))
-    # Soft local bloom, not a huge opaque green trapezoid hiding the metal base.
-    halo = image.getchannel("A").filter(ImageFilter.GaussianBlur(1.5 * HOLO_SCALE))
-    glow = colour_layer(image.size, (80, 255, 30), alpha_scaled(halo, 0.22))
-    glow.alpha_composite(image)
-    return finish(glow, HOLO_SIZE)
 
 
 # -------------------------------------------------------------- wall: bases
 def wall_plaque(p: Pen, box, vertical=False):
     x0, y0, x1, y1 = box
-    p.rounded(box, 3, (96, 96, 96, 255))
+    p.rounded(box, 3, (52, 56, 62, 255))
     p.rounded(
-        (x0 + 2, y0 + 2, x1 - 2, y1 - 2),
+        (x0 + 1.5, y0 + 1.5, x1 - 1.5, y1 - 1.5),
         2,
-        (24, 51, 35, 255),
+        (20, 48, 33, 255),
         outline=(211, 171, 72, 255),
         width=1.0,
     )
     if vertical:
-        p.rectangle((x0 + 4, y0 + 4, x0 + 6, y1 - 4), (209, 55, 42, 255))
+        p.rectangle((x0 + 3.5, y0 + 3.5, x0 + 5.5, y1 - 3.5), (209, 55, 42, 255))
         cx = (x0 + x1) / 2 + 1.5
-        step = (y1 - y0 - 12) / 4
+        step = (y1 - y0 - 10) / 4
         for i, letter in enumerate("ICCT"):
             p.text(
-                (cx, y0 + 8 + step * (i + 0.5)),
+                (cx, y0 + 7 + step * (i + 0.5)),
                 letter,
                 FONT_LATIN,
-                11,
+                10,
                 (255, 241, 192, 255),
             )
     else:
-        p.rectangle((x0 + 4, y0 + 4, x1 - 4, y0 + 6.5), (209, 55, 42, 255))
+        p.rectangle((x0 + 3.5, y0 + 3.5, x1 - 3.5, y0 + 6.0), (209, 55, 42, 255))
         cx = (x0 + x1) / 2
         p.text(
-            (cx, y0 + (y1 - y0) * 0.47), "ICCT", FONT_LATIN, 14, (255, 241, 192, 255)
+            (cx, y0 + (y1 - y0) * 0.48), "ICCT", FONT_LATIN, 13, (255, 241, 192, 255)
         )
         p.text(
-            (cx, y0 + (y1 - y0) * 0.80), "茶餐厅", FONT_YAHEI, 7, (147, 255, 132, 255)
+            (cx, y0 + (y1 - y0) * 0.81), "茶餐厅", FONT_YAHEI, 6.8, (147, 255, 132, 255)
         )
 
 
 def draw_wall_base_north():
-    """Rot North: emitter on the lower south face of a north wall (cf. vanilla
-    WallLamp_north). The slot on its top lip feeds the upward projection."""
+    """Rot North: horizontal emitter centered on 256x256 canvas, mounted on the
+    south facade of a north wall via drawOffsetNorth=(0,0,0.64) -> world z in [+0.51, +0.79].
+    Top optical slot sits at py=105 (world z = +0.7298)."""
     image = new_canvas(WALL_BASE_SIZE, BASE_SCALE)
     p = Pen(image, BASE_SCALE)
-    p.rounded((20, 148, 40, 198), 5, BLACK)
-    p.rounded((216, 148, 236, 198), 5, BLACK)
-    p.rounded((30, 124, 226, 220), 11, BLACK)
-    p.rectangle((24, 156, 34, 190), (120, 120, 120, 255))
-    p.rectangle((222, 156, 232, 190), (90, 90, 90, 255))
-    p.polygon([(46, 130), (210, 130), (220, 150), (36, 150)], (246, 246, 246, 255))
-    p.polygon([(52, 134), (204, 134), (213, 148), (43, 148)], (134, 134, 134, 255))
-    p.rectangle((58, 136, 198, 147), (40, 40, 40, 255))
-    p.rectangle((60, 137, 196, 140), (82, 82, 82, 255))
-    p.rectangle((62, 141, 194, 145), (70, 196, 76, 255))
-    p.line([(64, 143), (192, 143)], (205, 255, 165, 255), 0.9)
-    p.rectangle((36, 150, 220, 206), (191, 191, 191, 255))
-    p.line([(38, 152), (218, 152)], (228, 228, 228, 255), 1.0)
-    p.line([(38, 204), (218, 204)], (150, 150, 150, 255), 1.0)
-    p.line([(39, 154), (39, 202)], (205, 205, 205, 255), 1.0)
-    p.line([(217, 154), (217, 202)], (160, 160, 160, 255), 1.0)
-    p.polygon([(36, 206), (220, 206), (213, 215), (43, 215)], (96, 96, 96, 255))
-    p.line([(46, 213), (210, 213)], (60, 60, 60, 255), 1.2)
-    wall_plaque(p, (93, 157, 163, 200))
-    for x in (52, 204):
-        p.ellipse((x - 3, 175, x + 3, 181), (120, 120, 120, 255))
-        p.line([(x - 2, 178), (x + 2, 178)], (70, 70, 70, 255), 0.8)
-    p.ellipse((66, 188, 72, 194), (255, 82, 47, 255))
-    p.ellipse((184, 188, 190, 194), (106, 255, 48, 255))
-    p.rectangle((76, 190, 86, 192), (153, 153, 153, 255))
-    p.rectangle((170, 190, 180, 192), (153, 153, 153, 255))
+    # Single crisp outer black silhouette around centered bracket + emitter chassis
+    p.rounded((24, 114, 42, 152), 4, BLACK)
+    p.rounded((214, 114, 232, 152), 4, BLACK)
+    p.polygon(
+        [(40, 92), (216, 92), (224, 112), (224, 158), (216, 164), (40, 164), (32, 158), (32, 112)],
+        BLACK,
+    )
+    # Heavy gunmetal wall-mounting ears
+    p.rectangle((28, 118, 37, 148), (82, 86, 94, 255))
+    p.rectangle((219, 118, 228, 148), (68, 72, 79, 255))
+    p.ellipse((30.5, 131, 34.5, 135), (42, 45, 50, 255))
+    p.ellipse((221.5, 131, 225.5, 135), (42, 45, 50, 255))
+
+    # Rear wall-anchor flange plate
+    p.rectangle((42, 95, 214, 100), (62, 66, 73, 255))
+    # Upper angled titanium-ceramic emitter deck (py = 98..116)
+    p.polygon([(43, 98), (213, 98), (220, 116), (36, 116)], (230, 234, 239, 255))
+    # Recessed optical emitter trough centered at py = 105 (wx in [-0.242, +0.242] -> px 66..190)
+    p.polygon([(58, 100), (198, 100), (202, 111), (54, 111)], (92, 97, 105, 255))
+    p.rectangle((62, 101.5, 194, 109.5), (26, 29, 33, 255))
+    p.rectangle((66, 103.5, 190, 107.5), (62, 198, 72, 255))
+    p.line([(68, 105.2), (188, 105.2)], (212, 255, 174, 255), 1.1)
+
+    # Crisp dark assembly seam between upper deck and front facade (#181A1D)
+    p.line([(36, 116), (220, 116)], (24, 26, 29, 255), 1.6)
+
+    # Front brushed cold-steel facade (py = 117..153)
+    p.rectangle((36, 117, 220, 153), (182, 187, 194, 255))
+    p.rectangle((36, 117, 220, 121), (208, 213, 219, 255))
+    p.rectangle((36, 149, 220, 153), (146, 151, 158, 255))
+    # Vertical machined side chamfers
+    p.rectangle((36, 117, 42, 153), (198, 203, 210, 255))
+    p.rectangle((214, 117, 220, 153), (154, 159, 166, 255))
+
+    # Bottom bevel skirt (py = 153..160)
+    p.polygon([(36, 153), (220, 153), (214, 160), (42, 160)], (84, 89, 96, 255))
+    p.line([(36, 153), (220, 153)], (24, 26, 29, 255), 1.3)
+
+    # Central ICCT Cha Chaan Teng plaque + indicator LEDs + louver vents
+    wall_plaque(p, (94, 121, 162, 150))
+    for vx in (52, 60, 68, 188, 196, 204):
+        p.rectangle((vx, 124, vx + 4, 138), (112, 117, 124, 255))
+    p.ellipse((77, 141, 83, 147), (242, 74, 48, 255))
+    p.ellipse((173, 141, 179, 147), (96, 248, 52, 255))
     return finish(image, WALL_BASE_SIZE)
 
 
 def draw_wall_base_south():
-    """Rot South: bracket on the top edge of a south wall, seen from above;
-    its emitter slot runs along the north (room) side."""
+    """Rot South: horizontal emitter centered on 256x256 canvas, mounted flush
+    against the north (indoor) border of a south wall via drawOffsetSouth=(0,0,-0.41).
+    South backplate sits strictly at py=151 (world z = -0.500, zero roof overlap!),
+    protruding northward into the room to py=105 (world z = -0.320).
+    Top optical slot sits at py=125 (world z = -0.398)."""
     image = new_canvas(WALL_BASE_SIZE, BASE_SCALE)
     p = Pen(image, BASE_SCALE)
-    p.rounded((20, 6, 40, 40), 5, BLACK)
-    p.rounded((216, 6, 236, 40), 5, BLACK)
-    p.rounded((30, 0, 226, 50), 10, BLACK)
-    p.rectangle((24, 12, 34, 34), (110, 110, 110, 255))
-    p.rectangle((222, 12, 232, 34), (90, 90, 90, 255))
-    p.rounded((36, 4, 220, 44), 7, (214, 214, 214, 255))
-    p.rectangle((56, 7, 200, 19), (40, 40, 40, 255))
-    p.rectangle((58, 10, 198, 15), (70, 196, 76, 255))
-    p.line([(60, 12.5), (196, 12.5)], (205, 255, 165, 255), 0.9)
-    p.rectangle((40, 21, 216, 33), (246, 246, 246, 255))
-    p.line([(42, 22), (214, 22)], (255, 255, 255, 255), 1.0)
-    p.rectangle((40, 34, 216, 43), (134, 134, 134, 255))
-    p.line([(42, 42), (214, 42)], (82, 82, 82, 255), 1.0)
-    p.rounded(
-        (104, 23, 152, 32), 2, (24, 51, 35, 255), outline=(211, 171, 72, 255), width=0.8
+    # Outer black silhouette (strictly py in [104..151], centered around 128!)
+    p.rounded((24, 122, 42, 149), 4, BLACK)
+    p.rounded((214, 122, 232, 149), 4, BLACK)
+    p.polygon(
+        [(38, 104), (218, 104), (224, 111), (224, 151), (32, 151), (32, 111)],
+        BLACK,
     )
-    p.text((128, 27.5), "ICCT", FONT_LATIN, 7.5, (255, 241, 192, 255))
-    for x in (50, 206):
-        p.ellipse((x - 3, 24, x + 3, 30), (150, 150, 150, 255))
-    p.ellipse((70, 36, 75, 41), (106, 255, 48, 255))
-    p.ellipse((181, 36, 186, 41), (255, 82, 47, 255))
+    # Side wall-clamp ears
+    p.rectangle((28, 126, 36, 145), (82, 86, 94, 255))
+    p.rectangle((220, 126, 228, 145), (68, 72, 79, 255))
+
+    # North-facing slight top-front chamfer lip (py = 108..114, facing into room)
+    p.polygon([(41, 108), (215, 108), (220, 114), (36, 114)], (152, 158, 166, 255))
+    # Main top titanium-ceramic housing deck seen from 3/4 above (py = 114..141)
+    p.rectangle((36, 114, 220, 141), (224, 229, 235, 255))
+    p.rectangle((36, 114, 220, 117), (242, 245, 248, 255))
+
+    # Top optical emitter trough centered at py = 125 (px = 66..190)
+    p.rounded((56, 119, 200, 131), 3, (86, 91, 99, 255))
+    p.rectangle((62, 121, 194, 129), (25, 28, 32, 255))
+    p.rectangle((66, 123, 190, 127), (62, 198, 72, 255))
+    p.line([(68, 125), (188, 125)], (214, 255, 176, 255), 1.1)
+
+    # Flush south wall-anchor spine & heavy clamps along py = 141..147 (back edge at 151 = z -0.50)
+    p.line([(36, 141), (220, 141)], (24, 26, 29, 255), 1.5)
+    p.rectangle((36, 142, 220, 147), (72, 76, 84, 255))
+    for cx in (54, 102, 154, 202):
+        p.rectangle((cx - 5, 139, cx + 5, 147), (108, 113, 121, 255))
+    p.ellipse((46, 118, 51, 123), (96, 248, 52, 255))
+    p.ellipse((205, 118, 210, 123), (242, 74, 48, 255))
     return finish(image, WALL_BASE_SIZE)
 
 
 def draw_wall_base_side(mirror):
-    """Rot East (mirror=False): vertical emitter on the west face of an east
-    wall, slot facing the room on the left. Rot West mirrors the geometry."""
+    """Rot East (mirror=False) / Rot West (mirror=True):
+    The SAME horizontal emitter box mounted along the indoor face of an east/west wall
+    via drawOffsetEast=(0.41,0,0.08) / West=(-0.41,0,0.08).
+    For East: wall border is at px=151 (world x = +0.500, zero wall-core intrusion!),
+    protruding westward into the room to px=105 (world x = +0.320), centered around 128!
+    In 2.5D oblique view, we see the long top deck with its longitudinal optical slot
+    and the short south end-cap face at the bottom."""
     image = new_canvas(WALL_BASE_SIZE, BASE_SCALE)
     p = Pen(image, BASE_SCALE)
+
+    def X(x):
+        return 256 - x if mirror else x
 
     def B(x0, y0, x1, y1):
         if mirror:
             return (256 - x1, y0, 256 - x0, y1)
         return (x0, y0, x1, y1)
 
-    def X(x):
-        return 256 - x if mirror else x
+    def POLY(pts):
+        return [(X(x), y) for x, y in pts]
 
-    p.rounded(B(14, 8, 44, 26), 5, BLACK)
-    p.rounded(B(14, 174, 44, 192), 5, BLACK)
-    p.rounded(B(0, 18, 56, 182), 10, BLACK)
-    p.rectangle(B(20, 11, 38, 20), (120, 120, 120, 255))
-    p.rectangle(B(20, 180, 38, 189), (90, 90, 90, 255))
-    p.rounded(B(4, 22, 52, 178), 7, (191, 191, 191, 255))
-    p.polygon([(X(6), 36), (X(10), 24), (X(48), 24), (X(52), 36)], (246, 246, 246, 255))
-    p.rectangle(B(6, 38, 20, 164), (40, 40, 40, 255))
-    p.rectangle(B(7, 40, 10, 162), (82, 82, 82, 255))
-    p.rectangle(B(11, 42, 16, 160), (70, 196, 76, 255))
-    p.line([(X(13), 44), (X(13), 158)], (205, 255, 165, 255), 0.9)
-    p.line([(X(22), 38), (X(22), 162)], (228, 228, 228, 255), 1.0)
-    p.line([(X(49), 38), (X(49), 162)], (150, 150, 150, 255), 1.0)
+    # Single crisp outer black silhouette (px in [104..151], py in [42..214], centered at (128,128))
+    p.rounded(B(134, 38, 151, 54), 3, BLACK)
+    p.rounded(B(134, 202, 151, 218), 3, BLACK)
     p.polygon(
-        [(X(6), 164), (X(52), 164), (X(48), 177), (X(10), 177)], (120, 120, 120, 255)
+        POLY([(110, 44), (151, 44), (151, 212), (110, 212), (104, 205), (104, 51)]),
+        BLACK,
     )
-    p.line([(X(10), 175), (X(48), 175)], (70, 70, 70, 255), 1.0)
-    wall_plaque(p, B(25, 66, 46, 136), vertical=True)
-    for y in (48, 152):
-        p.ellipse(B(32, y - 3, 38, y + 3), (120, 120, 120, 255))
-    p.ellipse(B(32, 142, 37, 147), (106, 255, 48, 255))
-    p.ellipse(B(32, 54, 37, 59), (255, 82, 47, 255))
+    # Top and bottom wall-mounting lug brackets flush with wall edge X(151)
+    p.rectangle(B(138, 41, 148, 50), (78, 82, 90, 255))
+    p.rectangle(B(138, 206, 148, 215), (66, 70, 78, 255))
+
+    # Wall-side anchor flange rail along X(143..148)
+    p.rectangle(B(143, 48, 148, 208), (68, 72, 80, 255))
+    p.line(POLY([(142.5, 48), (142.5, 208)]), (24, 26, 29, 255), 1.4)
+
+    # Upper oblique top deck of the horizontal emitter (py = 48..188, px = 108..142)
+    p.rectangle(B(108, 48, 142, 188), (224, 229, 235, 255))
+    # Room-facing beveled lip (px = 108..113)
+    p.rectangle(B(108, 48, 113, 188), (186, 192, 200, 255))
+
+    # Longitudinal top optical emitter slot at px = 126..134 (center px=130 -> world x = +-0.402)
+    # py = 66..184 -> world z in [-0.14, +0.32]
+    p.rounded(B(122, 62, 138, 186), 3, (88, 93, 101, 255))
+    p.rectangle(B(124.5, 65, 135.5, 183), (25, 28, 32, 255))
+    p.rectangle(B(127, 67, 133, 181), (62, 198, 72, 255))
+    p.line(POLY([(130, 69), (130, 179)]), (214, 255, 176, 255), 1.1)
+
+    # Crisp seam between top deck and 2.5D south end-cap face at py = 188
+    p.line(POLY([(108, 188), (148, 188)]), (24, 26, 29, 255), 1.6)
+
+    # 2.5D visible south end-cap vertical face (py = 189..208) — keeps light on top, shadow below!
+    p.polygon(
+        POLY([(108, 189), (147, 189), (147, 208), (112, 208), (108, 203)]),
+        (136, 142, 150, 255),
+    )
+    p.rectangle(B(114, 193, 136, 203), (22, 50, 35, 255), outline=(211, 171, 72, 255), width=0.8)
+    p.ellipse(B(139, 196, 144, 201), (96, 248, 52, 255))
     return finish(image, WALL_BASE_SIZE)
 
 
@@ -2378,10 +2459,10 @@ def make_ui(hologram, base):
 
 
 def make_wall_ui(hologram, base):
-    half = 0.96
+    half = 0.86
     ox, oz = WALL_BASE_OFFSETS["north"]
-    hx, hz = WALL_UI_HOLO_OFFSET
-    z0 = 0.48
+    hx, hz = WALL_HOLO_OFFSETS["north"]
+    z0 = 0.42
     return world_composite(
         [
             (base, (ox, oz), (WALL_BASE_DRAW, WALL_BASE_DRAW)),
@@ -2466,19 +2547,27 @@ def floor_canvas(ppu, x_range, z_range):
 
 
 def draw_wall_cell(out, ppu, x_range, z_range, cell):
+    """Render an accurate 2.5D RimWorld wall cell:
+    - Exact 1.0 x 1.0 cell footprint [cx-0.5..cx+0.5, cz-0.5..cz+0.5]
+    - North 58% is the darker flat wall roof; south 42% is the brighter vertical south facade."""
     cx, cz = cell
     x0 = (cx - 0.5 - x_range[0]) * ppu
     y0 = (z_range[1] - (cz + 0.5)) * ppu
     d = ImageDraw.Draw(out)
+    roof_h = ppu * 0.58
+    # Wall top / roof (north 58%)
     d.rectangle(
-        (x0, y0, x0 + ppu, y0 + ppu),
-        fill=(118, 112, 104, 255),
-        outline=(30, 28, 26, 255),
-        width=3,
+        (x0, y0, x0 + ppu, y0 + roof_h),
+        fill=(104, 100, 94, 255),
     )
+    # South vertical facade (south 42%)
     d.rectangle(
-        (x0 + 6, y0 + 6, x0 + ppu - 6, y0 + ppu * 0.55), fill=(140, 134, 124, 255)
+        (x0, y0 + roof_h, x0 + ppu, y0 + ppu),
+        fill=(146, 140, 130, 255),
     )
+    # Eave crease & 1-cell black border
+    d.line([(x0 + 2, y0 + roof_h), (x0 + ppu - 2, y0 + roof_h)], (72, 68, 62, 255), 2)
+    d.rectangle((x0, y0, x0 + ppu, y0 + ppu), outline=(26, 24, 22, 255), width=3)
 
 
 def make_standing_verification(base, hologram):
@@ -2588,15 +2677,15 @@ def make_wall_preview(wall_images):
     label_font = get_font(str(FONT_LATIN), 18)
     d.text(
         (20, 18),
-        "ICCT  /  WALL HOLO SIGNBOARD  —  TOP-DOWN NARROW RIBBONS (base 1x1 + hologram 2.6 @ XML offsets)",
+        "ICCT  /  WALL HOLO SIGNBOARD  —  2.5D FLUSH WALL-MOUNTED PROJECTIONS (base 1x1 + hologram 2.6 @ XML offsets)",
         font=title_font,
         fill=(222, 255, 181, 255),
     )
     labels = {
-        "north": "ROT NORTH  · wall north · 1.00 x 0.22-cell ribbon / 0 deg",
-        "south": "ROT SOUTH  · wall south · 1.00 x 0.22-cell ribbon / 180 deg",
-        "east": "ROT EAST  · wall east · 1.00 x 0.22-cell ribbon / rigid rotation",
-        "west": "ROT WEST  · wall west · 1.00 x 0.22-cell ribbon / rigid rotation",
+        "north": "ROT NORTH  · south facade of north wall · upright front menu",
+        "south": "ROT SOUTH  · indoor north lip of south wall · translucent rear",
+        "east": "ROT EAST  · indoor west face of east wall · 2.5D side blade",
+        "west": "ROT WEST  · indoor east face of west wall · 2.5D side blade",
     }
     for i, (rot, view) in enumerate(views):
         x = 20 + i * (vw + 20)
@@ -2678,22 +2767,22 @@ def make_preview(images, wall_images):
         (
             "Standing: tomato & egg rice / curry katsu rice; beam skirt seated in the base trough",
             "Wall: Sorrowful Rice (char siu, sunny egg, choy sum) on a rooster bowl",
-            "Wall map ribbons follow vanilla Placeworker_AttachedToWall and top-down foreshortening",
-            "Full wall menu is preserved in UI; map projections stay narrow at the base emitter",
+            "Wall 4-way 2.5D alignment: North on wall facade, South/East/West flush to indoor +-0.50 wall borders",
+            "Centered 256x256 emitter bases keep MinifiedThing crate rendering strictly centered",
         )
     ):
         d.text((30, 1040 + i * 30), line, font=label_font, fill=(215, 242, 194, 255))
     out.convert("RGB").save(PREVIEW, optimize=True)
 
 
-def make_detail_previews(hologram, wall_front):
+def make_detail_previews(hologram, wall_panel):
     """Nearest-neighbour crops make food and typography inspection repeatable."""
     crops = {
         "tomato_zoom.png": (hologram, (330, 310, 505, 478), 4),
         "curry_zoom.png": (hologram, (330, 483, 505, 650), 4),
         "title_zoom.png": (hologram, (320, 155, 710, 315), 4),
-        "wall_bowl_zoom.png": (wall_front, (300, 248, 724, 476), 3),
-        "wall_menu_zoom.png": (wall_front, (282, 470, 742, 640), 3),
+        "wall_bowl_zoom.png": (wall_panel, (300, 248, 724, 476), 3),
+        "wall_menu_zoom.png": (wall_panel, (282, 470, 742, 640), 3),
     }
     for name, (image, box, k) in crops.items():
         crop = image.crop(box)
@@ -2720,16 +2809,14 @@ def anchor_report():
         "holo_emission_row": STAND_EMIT_Y,
         "holo_clip": list(STAND_CLIP),
     }
-    slot = wall_base_world("north", 128, 143)[1]
     wall = {
-        "rotation_contract": "baked clockwise quarter turns; no UV mirror; quaternion identity",
-        "north_slot_world": [0.0, round(slot, 4)],
-        "east_slot_world": [round(slot, 4), 0.0],
-        "south_slot_world": [0.0, -round(slot, 4)],
-        "west_slot_world": [-round(slot, 4), 0.0],
-        "panel_world_depth": 0.16,
-        "beam_world_depth": round(slot - 0.78, 4),
-        "panel_world_width": 1.0,
+        "rotation_contract": "four bespoke 2.5D wall-mounted views aligned to indoor +-0.50 wall borders; centered bases for MinifiedThing",
+        "north_slot_world": [0.0, round(wall_base_world("north", 128, 105)[1], 4)],
+        "south_slot_world": [0.0, round(wall_base_world("south", 128, 125)[1], 4)],
+        "east_slot_world": [round(wall_base_world("east", 130, 128)[0], 4), round(wall_base_world("east", 130, 128)[1], 4)],
+        "west_slot_world": [round(wall_base_world("west", 126, 128)[0], 4), round(wall_base_world("west", 126, 128)[1], 4)],
+        "base_offsets": {k: list(v) for k, v in WALL_BASE_OFFSETS.items()},
+        "holo_offsets": {k: list(v) for k, v in WALL_HOLO_OFFSETS.items()},
     }
     return {"standing": stand, "wall": wall}
 
@@ -2767,23 +2854,27 @@ def main():
     images["HoloSignboard_UI.png"] = make_ui(holo_south, base_south)
 
     panel_ss = draw_wall_panel_ss()
-    # Keep the full frontal panel exclusively for the build icon and zooms.
-    wall_ui_hologram = draw_wall_hologram_north(panel_ss)
+    wall_panel_1x = finish(panel_ss, HOLO_SIZE)
+    wall_holo_north = draw_wall_hologram_north(panel_ss)
+    wall_holo_south = draw_wall_hologram_south(panel_ss)
+    wall_holo_east = draw_wall_hologram_side(panel_ss, mirror=False)
+    wall_holo_west = draw_wall_hologram_side(panel_ss, mirror=True)
     wall_base_north = draw_wall_base_north()
-    map_holograms = cardinal_images(draw_wall_map_north(panel_ss))
-    map_bases = cardinal_images(wall_base_north)
+    wall_base_south = draw_wall_base_south()
+    wall_base_east = draw_wall_base_side(mirror=False)
+    wall_base_west = draw_wall_base_side(mirror=True)
     wall_images = {
         "WallHoloSignboardBase_north.png": wall_base_north,
-        "WallHoloSignboardBase_south.png": map_bases["south"],
-        "WallHoloSignboardBase_east.png": map_bases["east"],
-        "WallHoloSignboardBase_west.png": map_bases["west"],
-        "WallHoloSignboardHologram_north.png": map_holograms["north"],
-        "WallHoloSignboardHologram_south.png": map_holograms["south"],
-        "WallHoloSignboardHologram_east.png": map_holograms["east"],
-        "WallHoloSignboardHologram_west.png": map_holograms["west"],
+        "WallHoloSignboardBase_south.png": wall_base_south,
+        "WallHoloSignboardBase_east.png": wall_base_east,
+        "WallHoloSignboardBase_west.png": wall_base_west,
+        "WallHoloSignboardHologram_north.png": wall_holo_north,
+        "WallHoloSignboardHologram_south.png": wall_holo_south,
+        "WallHoloSignboardHologram_east.png": wall_holo_east,
+        "WallHoloSignboardHologram_west.png": wall_holo_west,
     }
     wall_images["WallHoloSignboard_UI.png"] = make_wall_ui(
-        wall_ui_hologram, wall_base_north
+        wall_holo_north, wall_base_north
     )
 
     report = {"anchors": anchor_report()}
@@ -2792,7 +2883,7 @@ def main():
     make_standing_verification(base_south, holo_south)
     make_wall_preview(wall_images)
     make_preview(images, wall_images)
-    make_detail_previews(holo_south, wall_ui_hologram)
+    make_detail_previews(holo_south, wall_panel_1x)
     REPORT.write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
