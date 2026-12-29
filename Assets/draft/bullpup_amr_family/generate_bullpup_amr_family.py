@@ -23,6 +23,7 @@ All PNGs enforce strict black-matted AA (`trans_rgb_nonzero == 0`, `semi_nonblac
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -59,6 +60,7 @@ RECOIL_TRAVEL_1024 = {
     "20mm": 120.0,   # 0.1171875
 }
 BREECH_EXTENSION_1024 = 28.0
+OPTIC_MODE = "all"  # "all" (default: full scope + piggyback FCS), "bullpup", or "none"
 
 
 def scale_rgb(rgb: tuple[int, int, int], f: float) -> tuple[int, int, int]:
@@ -277,6 +279,10 @@ def paint_milled_perforated_shroud(
     pal: dict,
     use_body_coat: bool = True,
 ) -> np.ndarray:
+    """DMS-style clean planar barrel shroud with half-pitch staggered honeycomb perforations
+    (like DMS_Autocannon / DMS_AntiWalkerRifle): crisp dark inner border ring + recessed dark barrel bore,
+    zero fussy framing lines or grid slots.
+    """
     col_mid = pal["upper_mid"] if use_body_coat else pal["gun_mid"]
     col_hi = pal["upper_hi"] if use_body_coat else pal["gun_hi"]
     col_lo = pal["body_dark"] if use_body_coat else pal["gun_dark"]
@@ -287,32 +293,49 @@ def paint_milled_perforated_shroud(
         sep_rgb=pal["sep"], sep_px=3.2,
     )
 
-    ch_x0 = x0 + 8.0
-    ch_x1 = x1 - 8.0
-    stroke_line(canvas, [(ch_x0, yc - r0 * 0.56), (ch_x1, yc - r1 * 0.56)], pal["seam"], 2.0, clip_mask=m_sh)
-    stroke_line(canvas, [(ch_x0, yc + r0 * 0.50), (ch_x1, yc + r1 * 0.50)], pal["seam"], 1.8, clip_mask=m_sh)
+    length = max(24.0, x1 - x0)
+    r_avg = 0.5 * (r0 + r1)
+    # Authentic DMS-spaced zig-zag staggered perforations (like DMS_Autocannon / DMS_LightMachineGun):
+    # bold readable circular ports with generous clean metal webbing between holes (zero dense corn-cob crowding!)
+    r_rim = min(8.6, max(5.8, r_avg * 0.39))
+    r_bore = max(3.6, r_rim - 2.2)
+    dy_top = -r_avg * 0.335
+    dy_bot = +r_avg * 0.335
 
-    span = (ch_x1 - 16.0) - (ch_x0 + 16.0)
-    for i in range(n_cols):
-        hx = (ch_x0 + 16.0) + (span * i / max(1, n_cols - 1)) if n_cols > 1 else (ch_x0 + ch_x1) * 0.5
-        if mode == "single_row":
-            p_pts = chamfer_rect_pts(hx - 7.2, yc - 5.4, hx + 7.2, yc + 4.8, 2.2)
-            hm = np.minimum(poly_mask(p_pts), m_sh)
-            fill_flat(canvas, hm, pal["cavity"])
-        elif mode == "double_round":
-            for sy in (-6.0, 5.6):
-                hm = np.minimum(circle_mask(hx, yc + sy, 4.7), m_sh)
-                fill_flat(canvas, hm, pal["cavity"])
-        elif mode == "stagger_round":
-            hm1 = np.minimum(circle_mask(hx - 2.5, yc - 6.6, 5.0), m_sh)
-            hm2 = np.minimum(circle_mask(hx + 3.5, yc + 6.2, 5.0), m_sh)
-            fill_flat(canvas, hm1, pal["cavity"])
-            fill_flat(canvas, hm2, pal["cavity"])
-        elif mode == "double_slot":
-            s1 = chamfer_rect_pts(hx - 7.8, yc - 12.0, hx + 7.8, yc - 2.4, 2.0)
-            s2 = chamfer_rect_pts(hx - 7.8, yc + 2.2, hx + 7.8, yc + 11.6, 2.0)
-            fill_flat(canvas, np.minimum(poly_mask(s1), m_sh), pal["cavity"])
-            fill_flat(canvas, np.minimum(poly_mask(s2), m_sh), pal["cavity"])
+    if length < 125.0:
+        # 12.7mm compact shroud (~94px): 3 top + 2 bottom = 5 crisp zig-zag staggered holes
+        n_top, n_bot = 3, 2
+    elif length < 188.0:
+        # 14.5mm mid-long shroud (~174px): 4 top + 3 bottom = 7 crisp zig-zag staggered holes
+        n_top, n_bot = 4, 3
+    else:
+        # 20mm heavy shroud (~198-210px): 4 top + 4 bottom = 8 bold DMS Autocannon-style staggered holes
+        n_top, n_bot = 4, 4
+
+    total_steps = (n_top - 1) if n_bot < n_top else (n_top - 0.5)
+    pad_end = max(16.0, r_rim + 11.0)
+    usable = max(16.0, length - 2.0 * pad_end)
+    pitch = usable / max(1.0, total_steps)
+    total_span = total_steps * pitch
+    start_x = 0.5 * (x0 + x1) - 0.5 * total_span
+
+    bore_col = scale_rgb(pal["gun_dark"], 0.68)
+    lip_col = pal["gun_dark"]
+
+    holes: list[tuple[float, float]] = []
+    for i in range(n_top):
+        holes.append((start_x + i * pitch, yc + dy_top))
+    for i in range(n_bot):
+        holes.append((start_x + (i + 0.5) * pitch, yc + dy_bot))
+
+    for hx, hy in holes:
+        m_rim = np.minimum(circle_mask(hx, hy, r_rim), m_sh)
+        fill_flat(canvas, m_rim, pal["sep"])
+        m_lip = np.minimum(circle_mask(hx, hy, r_bore), m_sh)
+        fill_flat(canvas, m_lip, lip_col)
+        m_deep = np.minimum(circle_mask(hx, hy - 0.9, r_bore - 0.55), m_lip)
+        fill_flat(canvas, m_deep, bore_col)
+
     return m_sh
 
 
@@ -1042,8 +1065,9 @@ def build_bullpup_amr(caliber: str, livery: str) -> dict[str, tuple[Image.Image,
             top_facet_pts=rect_pts(x_shroud_f, y_brl - 18.0, x_shroud_f + 12, y_brl - 7.5), top_rgb=pal["gun_hi"],
             bot_facet_pts=rect_pts(x_shroud_f, y_brl + 7.5, x_shroud_f + 12, y_brl + 18.0), bot_rgb=pal["gun_dark"],
         )
-        draw_picatinny_rail(canvas, sil, 326.0, 508.0, 456.0, 9.5, pal, teeth_up=True)
-        draw_scope_with_piggyback_fcs(canvas, sil, x_center=418.0, y_rail_top=446.5, scale=0.88, pal=pal)
+        if OPTIC_MODE in ("all", "bullpup"):
+            draw_picatinny_rail(canvas, sil, 326.0, 508.0, 456.0, 9.5, pal, teeth_up=True)
+            draw_scope_with_piggyback_fcs(canvas, sil, x_center=418.0, y_rail_top=446.5, scale=0.88, pal=pal)
 
     elif caliber == "145mm":
         x_butt = 90.0
@@ -1114,8 +1138,9 @@ def build_bullpup_amr(caliber: str, livery: str) -> dict[str, tuple[Image.Image,
             top_facet_pts=rect_pts(x_shroud_f, y_brl - 21.5, x_cap_f, y_brl - 9.0), top_rgb=pal["gun_hi"],
             bot_facet_pts=rect_pts(x_shroud_f, y_brl + 9.0, x_cap_f, y_brl + 21.5), bot_rgb=pal["gun_dark"],
         )
-        draw_picatinny_rail(canvas, sil, 310.0, 502.0, 456.0, 10.5, pal, teeth_up=True)
-        draw_scope_with_piggyback_fcs(canvas, sil, x_center=408.0, y_rail_top=445.5, scale=0.94, pal=pal)
+        if OPTIC_MODE in ("all", "bullpup"):
+            draw_picatinny_rail(canvas, sil, 310.0, 502.0, 456.0, 10.5, pal, teeth_up=True)
+            draw_scope_with_piggyback_fcs(canvas, sil, x_center=408.0, y_rail_top=445.5, scale=0.94, pal=pal)
 
     elif caliber == "20mm":
         x_butt = 42.0
@@ -1195,8 +1220,9 @@ def build_bullpup_amr(caliber: str, livery: str) -> dict[str, tuple[Image.Image,
             bot_facet_pts=rect_pts(x_shroud_f, 514.0, x_yoke_f, 525.5), bot_rgb=pal["gun_dark"],
         )
         stroke_line(canvas, [(x_shroud_f + 3, 502.0), (x_yoke_f - 3, 502.0)], pal["seam"], 2.2, clip_mask=m_yk)
-        draw_picatinny_rail(canvas, sil, 284.0, 498.0, 446.0, 11.0, pal, teeth_up=True)
-        draw_scope_with_piggyback_fcs(canvas, sil, x_center=396.0, y_rail_top=435.0, scale=1.00, pal=pal)
+        if OPTIC_MODE in ("all", "bullpup"):
+            draw_picatinny_rail(canvas, sil, 284.0, 498.0, 446.0, 11.0, pal, teeth_up=True)
+            draw_scope_with_piggyback_fcs(canvas, sil, x_center=396.0, y_rail_top=435.0, scale=1.00, pal=pal)
     else:
         raise ValueError(caliber)
 
@@ -1483,15 +1509,16 @@ def build_integrated_mech_amr(caliber: str, livery: str) -> dict[str, tuple[Imag
     rail_cx = rx0 + (x_box_f - rx0) * 0.52
     rail_x0 = rail_cx - rail_span * 0.5
     rail_x1 = rail_cx + rail_span * 0.5
-    draw_picatinny_rail(canvas, sil, rail_x0, rail_x1, box_y0 - 6.5, 9.5, pal, teeth_up=True)
-    draw_scope_with_piggyback_fcs(
-        canvas, sil,
-        x_center=rail_cx + 4.0,
-        y_rail_top=box_y0 - 16.0,
-        scale=opt_scale,
-        pal=pal,
-        low_profile=True,
-    )
+    if OPTIC_MODE == "all":
+        draw_picatinny_rail(canvas, sil, rail_x0, rail_x1, box_y0 - 6.5, 9.5, pal, teeth_up=True)
+        draw_scope_with_piggyback_fcs(
+            canvas, sil,
+            x_center=rail_cx + 4.0,
+            y_rail_top=box_y0 - 16.0,
+            scale=opt_scale,
+            pal=pal,
+            low_profile=True,
+        )
 
     # 1. Static Chassis layer
     chassis_1024, chassis_512 = apply_outlines_and_downsample(canvas, sil, out_px_list=(OUT_SIZE, PREVIEW_SIZE))
@@ -1601,6 +1628,12 @@ def build_recoil_3frame_qa_board(layers_512: dict[tuple[str, str, str, str], Ima
 
 
 def main():
+    global OPTIC_MODE
+    ap = argparse.ArgumentParser(description="Generate StarCCT MW anti-materiel weapon family sprites.")
+    ap.add_argument("--optic", choices=("all", "bullpup", "none"), default="all", help="Modular scope + piggyback FCS mode (default: all)")
+    args = ap.parse_args()
+    OPTIC_MODE = args.optic
+
     ARCHIVAL_DIR.mkdir(parents=True, exist_ok=True)
     RUNTIME_PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     FORMAL_TEX_DIR.mkdir(parents=True, exist_ok=True)

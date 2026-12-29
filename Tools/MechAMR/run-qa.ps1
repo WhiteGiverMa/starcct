@@ -50,12 +50,12 @@ foreach ($kv in $expectedBullets.GetEnumerator()) {
 }
 
 $expectedWeaponSpecs = @(
-    @{ def='AyameICCT_MWM_AMR'; mounted=$false; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.75; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
-    @{ def='AyameICCT_MWM_AMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.75; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
-    @{ def='AyameICCT_MWH_HeavyAMR'; mounted=$false; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=1.90; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
-    @{ def='AyameICCT_MWH_HeavyAMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=1.90; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
-    @{ def='AyameICCT_MWSAC_Autocannon'; mounted=$false; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.10; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 },
-    @{ def='AyameICCT_MWSAC_Autocannon_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.10; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 }
+    @{ def='AyameICCT_MWM_AMR'; mounted=$false; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
+    @{ def='AyameICCT_MWM_AMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
+    @{ def='AyameICCT_MWH_HeavyAMR'; mounted=$false; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
+    @{ def='AyameICCT_MWH_HeavyAMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
+    @{ def='AyameICCT_MWSAC_Autocannon'; mounted=$false; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 },
+    @{ def='AyameICCT_MWSAC_Autocannon_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 }
 )
 
 foreach ($spec in $expectedWeaponSpecs) {

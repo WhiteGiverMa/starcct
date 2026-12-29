@@ -69,7 +69,7 @@ The MW family kept the long-recoil barrel in the end: built for mechanoid soldie
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.1</recoilPower>
@@ -184,7 +184,7 @@ Originally conceived as a single-shot bolt-action anti-materiel sniper rifle fir
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.3</recoilPower>
@@ -304,7 +304,7 @@ Its 20mm rounds tear through mechanoid centipede plating like cloth, though main
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.6</recoilPower>
@@ -422,7 +422,7 @@ Retains the same 12.7x108mm ballistic performance, GM6 Lynx long-recoil barrel a
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.1</recoilPower>
@@ -533,7 +533,7 @@ Retains the same 14.5x114mm ballistic performance, long-recoil barrel assembly, 
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.3</recoilPower>
@@ -649,7 +649,7 @@ Retains the same 20x102mm ballistic performance, long-recoil barrel assembly, an
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recoilPower>1.6</recoilPower>

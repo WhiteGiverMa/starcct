@@ -91,7 +91,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -100,7 +100,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -109,7 +109,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -120,7 +120,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -129,7 +129,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -138,7 +138,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -149,7 +149,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -158,7 +158,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -167,7 +167,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -178,7 +178,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -187,7 +187,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -196,7 +196,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.75</drawSize>
+      <drawSize>1.90</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -207,7 +207,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -216,7 +216,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -225,7 +225,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.90</drawSize>
+      <drawSize>2.10</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -236,7 +236,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_BlackIron</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -245,7 +245,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_DesertTan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
@@ -254,7 +254,7 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_MilitaryOlive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.10</drawSize>
+      <drawSize>2.30</drawSize>
       <shaderType>Cutout</shaderType>
     </graphicData>
   </ThingStyleDef>
