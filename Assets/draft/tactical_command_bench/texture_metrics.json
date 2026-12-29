@@ -1,12 +1,12 @@
 {
-  "version": "v2-industrial-metal",
+  "version": "v3-dms-flat-two-zone-bench",
   "determinism_verified": true,
   "sha256": {
-    "TacticalCommandBench_north.png": "f43f6ac090212921fa13240ced19c2aed82c90c913b15a94bb0fd9d82b4bb898",
-    "TacticalCommandBench_south.png": "fc9c419a4c820b80eaa7c7010ed9f4c43b44945703352ed5802753cf1ed672fb",
-    "TacticalCommandBench_east.png": "70dd5fb81f853d8ec1dba5dce2f3ab270eb1ccfe4bc61341cb0972a958a6c4d7",
-    "TacticalCommandBench_west.png": "90d7ba5a355f155491f3568eab59aa0dbfe3d1779dfef26353ac5642c305ef9d",
-    "TacticalCommandBench_MenuIcon.png": "f67684d1f977eab6ddcaf322611a819613119528b3bdbdda8b8e213e2a90c681"
+    "TacticalCommandBench_north.png": "115366dee1cd5f85516bdc9bce49f34d8ac36482a54a9cf9285013fb71f49d1f",
+    "TacticalCommandBench_south.png": "6367fe2704b60bbc0595a43a6ca656ef13686437505006925a3498ddf26b5b5f",
+    "TacticalCommandBench_east.png": "7c9c1b2fe8cafc7936ee1efcb01f28c75c35cf056b1e6833858354eaad4da575",
+    "TacticalCommandBench_west.png": "2434e08412e5934819a9f3ae7ad0b41ef6d1d6a618fc52ff3d85cee6aa610821",
+    "TacticalCommandBench_MenuIcon.png": "dafd00e801156bd08d6655c66b223b854d47e6525a80ed8c0c425c5732ce53ea"
   },
   "metrics": {
     "TacticalCommandBench_north.png": {
@@ -15,18 +15,23 @@
         512
       ],
       "bbox": [
-        65,
-        95,
-        446,
-        379
+        84,
+        102,
+        427,
+        368
       ],
       "span": [
-        382,
-        285
+        344,
+        267
       ],
-      "coverage_pct": 39.76,
+      "coverage_pct": 31.78,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 91.12,
+      "top4_plate_share_pct": 53.68,
+      "achromatic_pct": 99.39,
+      "accent_chroma_gt12_pct": 0.603
     },
     "TacticalCommandBench_south.png": {
       "size": [
@@ -34,18 +39,23 @@
         512
       ],
       "bbox": [
-        65,
-        95,
-        446,
-        376
+        84,
+        102,
+        427,
+        368
       ],
       "span": [
-        382,
-        282
+        344,
+        267
       ],
-      "coverage_pct": 39.56,
+      "coverage_pct": 31.78,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 90.67,
+      "top4_plate_share_pct": 53.39,
+      "achromatic_pct": 99.25,
+      "accent_chroma_gt12_pct": 0.746
     },
     "TacticalCommandBench_east.png": {
       "size": [
@@ -53,18 +63,23 @@
         512
       ],
       "bbox": [
-        132,
-        26,
-        377,
-        446
+        142,
+        62,
+        369,
+        424
       ],
       "span": [
-        246,
-        421
+        228,
+        363
       ],
-      "coverage_pct": 38.73,
+      "coverage_pct": 31.13,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 91.73,
+      "top4_plate_share_pct": 53.39,
+      "achromatic_pct": 99.33,
+      "accent_chroma_gt12_pct": 0.672
     },
     "TacticalCommandBench_west.png": {
       "size": [
@@ -72,18 +87,23 @@
         512
       ],
       "bbox": [
-        134,
-        35,
-        379,
-        446
+        142,
+        83,
+        369,
+        424
       ],
       "span": [
-        246,
-        412
+        228,
+        342
       ],
-      "coverage_pct": 37.91,
+      "coverage_pct": 28.99,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 91.68,
+      "top4_plate_share_pct": 59.6,
+      "achromatic_pct": 99.31,
+      "accent_chroma_gt12_pct": 0.691
     },
     "TacticalCommandBench_MenuIcon.png": {
       "size": [
@@ -92,17 +112,22 @@
       ],
       "bbox": [
         14,
-        43,
+        39,
         241,
-        212
+        216
       ],
       "span": [
         228,
-        170
+        178
       ],
-      "coverage_pct": 56.74,
+      "coverage_pct": 56.47,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 86.76,
+      "top4_plate_share_pct": 52.38,
+      "achromatic_pct": 99.15,
+      "accent_chroma_gt12_pct": 0.828
     }
   }
 }

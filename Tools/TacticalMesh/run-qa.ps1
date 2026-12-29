@@ -268,7 +268,7 @@ Assert-Mesh ($charger.thingClass -ceq 'AyameICCT.Building_NewEnergyCharger' -and
     $charger.rotatable -eq 'false' -and $charger.minifiedDef -eq 'MinifiedThing' -and $charger.passability -eq 'PassThroughOnly' -and
     $charger.drawerType -eq 'MapMeshAndRealTime') 'Invalid charging post footprint or class'
 Assert-Mesh ($charger.graphicData.texPath -ceq $chargerPath -and $charger.graphicData.graphicClass -eq 'Graphic_Single' -and
-    $charger.graphicData.drawSize -eq '(1.45, 1.45)' -and $charger.uiIconPath -ceq ($chargerPath + '_MenuIcon')) 'Charging post graphics mismatch'
+    $charger.graphicData.drawSize -eq '(1.9, 1.9)' -and $charger.uiIconPath -ceq ($chargerPath + '_MenuIcon')) 'Charging post graphics mismatch'
 foreach ($comp in 'Power','Flickable','Breakdownable','Forbiddable') {
     Assert-Mesh ($charger.SelectSingleNode("comps/li[@Class='CompProperties_$comp']")) "Missing charger comp $comp"
 }

@@ -8,7 +8,7 @@
     <graphicData>
       <texPath>Things/Building/TacticalCommandBench/TacticalCommandBench</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(4, 4)</drawSize>
+      <drawSize>(4.4, 4.4)</drawSize>
       <drawRotated>false</drawRotated>
       <allowFlip>false</allowFlip>
     </graphicData>
@@ -170,7 +170,7 @@
     <graphicData>
       <texPath>Things/Building/NewEnergyCharger/NewEnergyCharger</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.45, 1.45)</drawSize>
+      <drawSize>(1.9, 1.9)</drawSize>
     </graphicData>
     <uiIconPath>Things/Building/NewEnergyCharger/NewEnergyCharger_MenuIcon</uiIconPath>
     <drawerType>MapMeshAndRealTime</drawerType>

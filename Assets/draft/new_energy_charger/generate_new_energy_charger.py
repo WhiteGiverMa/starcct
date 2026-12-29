@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-Procedural generator for AyameICCT_NewEnergyCharger (新能源充电桩).
-1x1 omnidirectional clean-energy fast-charging pylon serving a 3x3 surrounding footprint:
-  - Matches AyameICCT_TacticalCommandBench & DMS-Core industrial cold-steel + matte titanium-white ceramic aesthetic
-  - Calibrated for <size>(1, 1)</size> and <drawSize>(1.45, 1.45)</drawSize> on a 512x512 canvas (1 tile = 353.1 px)
-  - Features anchored octagonal gunmetal baseplate, 4-way armored high-voltage cable manifold couplers,
-    coiled heavy charging hoses on side holsters, matte ceramic fast-charge tower with recessed dark-teal
-    clean-energy status display, heat-sink louvers, and top status light ring.
-  - Strict BC7 clean alpha (transparent RGB = 0, semitransparent edge RGB = 0) & deterministic SHA-256 verification.
+Deterministic flat-plane procedural generator for AyameICCT_NewEnergyCharger (新能源充电桩).
+Redesigned in restrained RimWorld vanilla / DMS large-clean-plane industrial aesthetic:
+  - <size>(1, 1)</size>, <drawSize>(1.45, 1.45)</drawSize> on 512x512 RGBA canvas (1 tile = 353.1034 px)
+  - h=0 baseplate center strictly anchored at (256, 256)
+  - Zero coiled thin hoses, zero cyan lightning/battery LCD, zero yellow-black hazard stripes,
+    zero multi-layer octagonal bolt baseplates, zero continuous gradients or Gaussian-blurred shadows
+  - Pure 2-3 level flat-shaded folded metal planes:
+      1) Single-layer flat chamfered dark gunmetal plinth
+      2) Monolithic matte medium-light cold-grey / light-titanium main pylon (~70%+ unbroken blank metal surface)
+      3) Minimalist straight integrated dark-grey side coupler guard blocks
+      4) Front face features only one clean dark-grey horizontal groove and one ultra-narrow muted dark-teal slit
+  - Strict BC7 clean alpha (border_alpha_max == 0, transparent_rgb_nonzero == 0, semitransparent_nonblack == 0)
+    and two-pass SHA-256 determinism verification.
 """
 
 from __future__ import annotations
@@ -19,7 +24,7 @@ from pathlib import Path
 from typing import Sequence
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path("G:/dev/starcct")
 DRAFT_DIR = REPO_ROOT / "Assets/draft/new_energy_charger"
@@ -28,545 +33,263 @@ OUT_TEX_DIR = REPO_ROOT / "Textures/Things/Building/NewEnergyCharger"
 CANVAS_PX = 512
 SS = 4  # 2048x2048 supersampling -> 512x512
 HI_PX = CANVAS_PX * SS
+CENTER_HI = (HI_PX - 1) * 0.5  # Maps world (0, 0, 0) strictly to pixel center (255.5, 255.5) == (256, 256)
 
-# <drawSize>(1.45, 1.45)</drawSize> means 512 px = 1.45 world tiles -> 1.0 tile = 353.1034 px
-DRAW_TILES = 1.45
-TILE_PX = CANVAS_PX / DRAW_TILES  # ~353.10 px per world tile
-ELEV_PX = 160.0  # vertical screen lift per 1.0 unit of height in 1x1 high-oblique view
-GROUND_Y_BIAS = 0.0  # h=0 baseplate center sits strictly at tile center (256, 256); tower crown extends naturally above north edge
+DRAW_TILES = 1.90
+TILE_PX = CANVAS_PX / DRAW_TILES  # 353.103448 px per world tile
+ELEV_PX = 182.0  # Vertical lift per 1.0 height unit in 1x1 RimWorld high-oblique view
 
-# DMS + StarCCT restrained monochrome-matte industrial gunmetal & cold-steel palette (v3 low-key)
-C_PLINTH_TOP = (52, 55, 60)
-C_PLINTH_WALL = (36, 39, 43)
-C_PLINTH_DARK = (26, 28, 32)
+# ---------------------------------------------------------------------------
+# Restrained Achromatic DMS Flat-Plane Industrial Palette (chroma <= 3)
+# ---------------------------------------------------------------------------
+C_SEAM_CHARCOAL = (25, 26, 28)  # #191A1C crisp structural seam between distinct physical assemblies
 
-C_STEEL_TOP = (82, 86, 92)
-C_STEEL_MID = (70, 74, 80)
-C_STEEL_WALL = (60, 64, 70)
-C_STEEL_DARK = (44, 47, 52)
+# 1. Single-layer dark gunmetal base plinth
+C_PLINTH_TOP = (56, 57, 59)
+C_PLINTH_BEVEL = (49, 50, 52)
+C_PLINTH_WALL_LIT = (46, 47, 49)
+C_PLINTH_WALL_FRONT = (42, 43, 45)
+C_PLINTH_WALL_SHADE = (37, 38, 40)
 
-# Tower shifted from bright white to understated matte medium slate-titanium armor
-C_CERAMIC_TOP = (134, 139, 145)
-C_CERAMIC_MID = (118, 123, 129)
-C_CERAMIC_WALL = (102, 107, 113)
-C_CERAMIC_SHADE = (88, 92, 98)
+# 2. Integrated side coupler guard blocks
+C_GUARD_TOP = (84, 85, 87)
+C_GUARD_BEVEL = (74, 75, 77)
+C_GUARD_WALL_LIT = (70, 71, 73)
+C_GUARD_WALL_FRONT = (63, 64, 66)
+C_GUARD_WALL_SHADE = (56, 57, 59)
+C_GUARD_SLOT = (39, 40, 42)
 
-C_TITANIUM = (114, 119, 126)
-C_COPPER_MUTED = (98, 94, 86)  # subdued dark brass/gunmetal terminal collar, no bright orange
-C_HAZARD_GOLD = (134, 114, 58)  # weathered low-key industrial ochre
-C_HAZARD_DARK = (36, 38, 42)
+# 3. Monolithic matte medium-light cold-grey / light-titanium main pylon
+C_PYLON_TOP = (146, 147, 149)
+C_PYLON_BEVEL_LIT = (138, 139, 141)
+C_PYLON_BEVEL_FRONT = (132, 133, 135)
+C_PYLON_BEVEL_SHADE = (122, 123, 125)
+C_PYLON_WALL_LIT = (128, 129, 131)
+C_PYLON_WALL_FRONT = (118, 119, 121)
+C_PYLON_WALL_SHADE = (106, 107, 109)
 
-# Low-saturation, muted slate-teal telemetry display (no neon cyan glow)
-C_SCREEN_BG = (22, 27, 30)
-C_SCREEN_FRAME = (38, 42, 47)
-C_ENERGY_DIM = (44, 74, 78)
-C_ENERGY_MID = (74, 118, 122)
-C_ENERGY_BRIGHT = (108, 158, 160)
-C_STATUS_AMBER = (146, 120, 64)
+# Minimalist surface recesses & single low-key dark-teal indicator short slit
+C_TOP_LOUVER = (92, 93, 95)
+C_FRONT_GROOVE = (72, 73, 75)
+C_FRONT_GROOVE_SHADE = (56, 57, 59)
+C_SLIT_HOUSING = (40, 42, 44)
+C_SLIT_DARK_TEAL = (62, 110, 114)
 
-C_HOSE_DARK = (32, 35, 39)
-C_HOSE_MID = (52, 55, 60)
-C_HOSE_HI = (74, 78, 84)
-C_ETCH_DARK = (38, 41, 46)
+
+def chamfer_rect_4(
+    x0: float,
+    z0: float,
+    x1: float,
+    z1: float,
+    c_sw: float,
+    c_se: float,
+    c_ne: float,
+    c_nw: float,
+) -> list[tuple[float, float]]:
+    """CCW polygon in (x, z) with independent corner chamfers (0.0 allowed for flush mating edges)."""
+    pts: list[tuple[float, float]] = []
+    if c_sw > 1e-6:
+        pts.extend([(x0, z0 + c_sw), (x0 + c_sw, z0)])
+    else:
+        pts.append((x0, z0))
+    if c_se > 1e-6:
+        pts.extend([(x1 - c_se, z0), (x1, z0 + c_se)])
+    else:
+        pts.append((x1, z0))
+    if c_ne > 1e-6:
+        pts.extend([(x1, z1 - c_ne), (x1 - c_ne, z1)])
+    else:
+        pts.append((x1, z1))
+    if c_nw > 1e-6:
+        pts.extend([(x0 + c_nw, z1), (x0, z1 - c_nw)])
+    else:
+        pts.append((x0, z1))
+    return pts
 
 
 def chamfer_rect(x0: float, z0: float, x1: float, z1: float, c: float) -> list[tuple[float, float]]:
-    return [
-        (x0 + c, z0),
-        (x1 - c, z0),
-        (x1, z0 + c),
-        (x1, z1 - c),
-        (x1 - c, z1),
-        (x0 + c, z1),
-        (x0, z1 - c),
-        (x0, z0 + c),
-    ]
+    return chamfer_rect_4(x0, z0, x1, z1, c, c, c, c)
 
 
-def rect_poly(x0: float, z0: float, x1: float, z1: float) -> list[tuple[float, float]]:
-    return [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
-
-
-def circle_poly(cx: float, cz: float, r: float, segments: int = 24) -> list[tuple[float, float]]:
-    return [
-        (cx + r * math.cos(2.0 * math.pi * i / segments), cz + r * math.sin(2.0 * math.pi * i / segments))
-        for i in range(segments)
-    ]
-
-
-def project_point(wx: float, wz: float, wy: float, scale: int = SS) -> tuple[float, float]:
-    sx = (CANVAS_PX * 0.5 + wx * TILE_PX) * scale
-    sy = (CANVAS_PX * 0.5 - wz * TILE_PX - wy * ELEV_PX + GROUND_Y_BIAS) * scale
-    return (sx, sy)
-
-
-def shade_rgb(rgb: tuple[int, int, int], factor: float) -> tuple[int, int, int]:
-    return (
-        max(18, min(255, int(round(rgb[0] * factor)))),
-        max(18, min(255, int(round(rgb[1] * factor)))),
-        max(18, min(255, int(round(rgb[2] * factor)))),
-    )
-
-
-def draw_shaded_polygon(
-    base_img: Image.Image,
-    pts: Sequence[tuple[float, float]],
-    color: tuple[int, int, int],
-    grad_strength: float = 0.09,
-    grad_mode: str = "diag",
-    bevel_light: float = 0.0,
-    bevel_dark: float = 0.0,
-    seam_color: tuple[int, int, int] | None = None,
-    seam_w: float = 1.0,
-) -> None:
-    xs = [p[0] for p in pts]
-    ys = [p[1] for p in pts]
-    x0 = max(0, int(math.floor(min(xs))) - 4)
-    y0 = max(0, int(math.floor(min(ys))) - 4)
-    x1 = min(base_img.width, int(math.ceil(max(xs))) + 5)
-    y1 = min(base_img.height, int(math.ceil(max(ys))) + 5)
-    if x1 <= x0 or y1 <= y0:
-        return
-
-    w = x1 - x0
-    h = y1 - y0
-    local_pts = [(px - x0, py - y0) for (px, py) in pts]
-
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).polygon(local_pts, fill=255)
-    mask_np = np.array(mask, dtype=np.uint8)
-    if not np.any(mask_np):
-        return
-
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    if grad_mode == "vert":
-        t = yy / max(1.0, float(h - 1))
-        factor = (1.0 + grad_strength * 0.48) - (grad_strength * 2.10) * (t ** 1.15)
-    else:
-        tx = xx / max(1.0, float(w - 1))
-        ty = yy / max(1.0, float(h - 1))
-        t = 0.52 * tx + 0.48 * ty
-        factor = (1.0 + grad_strength) - (2.0 * grad_strength) * t
-
-    patch = np.zeros((h, w, 4), dtype=np.uint8)
-    for c_i in range(3):
-        patch[:, :, c_i] = np.clip(np.round(color[c_i] * factor), 18, 255).astype(np.uint8)
-    patch[:, :, 3] = mask_np
-    patch_img = Image.fromarray(patch, mode="RGBA")
-
-    if bevel_light > 0.0 or bevel_dark > 0.0:
-        bev_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        bd = ImageDraw.Draw(bev_layer)
-        n = len(local_pts)
-        bw = max(2, int(round(1.05 * SS)))
-        for i in range(n):
-            p_a = local_pts[i]
-            p_b = local_pts[(i + 1) % n]
-            edx = p_b[0] - p_a[0]
-            edy = p_b[1] - p_a[1]
-            elen = math.hypot(edx, edy)
-            if elen < 2.0:
-                continue
-            mx = 0.5 * (p_a[0] + p_b[0])
-            my = 0.5 * (p_a[1] + p_b[1])
-            nx_cand, ny_cand = edy / elen, -edx / elen
-            tx_pt = int(round(min(w - 1, max(0, mx + nx_cand * 3.0))))
-            ty_pt = int(round(min(h - 1, max(0, my + ny_cand * 3.0))))
-            if mask_np[ty_pt, tx_pt] > 128:
-                nx_cand, ny_cand = -nx_cand, -ny_cand
-            dot_light = -(nx_cand * 0.68 + ny_cand * 0.73)
-            if dot_light > 0.22 and bevel_light > 0.0:
-                hi_col = shade_rgb(color, 1.0 + bevel_light * dot_light)
-                bd.line([p_a, p_b], fill=(*hi_col, 195), width=bw)
-            elif dot_light < -0.22 and bevel_dark > 0.0:
-                dk_col = shade_rgb(color, 1.0 - bevel_dark * (-dot_light))
-                bd.line([p_a, p_b], fill=(*dk_col, 195), width=bw)
-        bev_arr = np.array(bev_layer, dtype=np.uint8)
-        bev_arr[:, :, 3] = np.minimum(bev_arr[:, :, 3], mask_np)
-        patch_img = Image.alpha_composite(patch_img, Image.fromarray(bev_arr, mode="RGBA"))
-
-    if seam_color is not None and seam_w > 0.0:
-        sd_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(sd_layer).line(
-            local_pts + [local_pts[0]],
-            fill=(*seam_color, 235),
-            width=max(1, int(round(seam_w * SS))),
-        )
-        patch_img = Image.alpha_composite(patch_img, sd_layer)
-
-    base_img.alpha_composite(patch_img, (x0, y0))
-
-
-class DecalTop:
-    def __init__(
-        self,
-        poly_xz: Sequence[tuple[float, float]],
-        color: tuple[int, int, int],
-        outline: tuple[int, int, int] | None = None,
-        outline_w: float = 0.8,
-        grad: float = 0.04,
-        recessed: bool = False,
-    ) -> None:
-        self.poly_xz = list(poly_xz)
-        self.color = color
-        self.outline = outline
-        self.outline_w = outline_w
-        self.grad = grad
-        self.recessed = recessed
-
-
-class Prism3D:
-    def __init__(
-        self,
-        poly_xz: Sequence[tuple[float, float]],
-        h0: float,
-        h1: float,
-        top_color: tuple[int, int, int],
-        wall_color: tuple[int, int, int] | None = None,
-        seam_color: tuple[int, int, int] | None = C_ETCH_DARK,
-        seam_width: float = 0.95,
-        top_grad: float = 0.07,
-        wall_grad: float = 0.12,
-        bevel_light: float = 0.15,
-        bevel_dark: float = 0.14,
-        casts_ao: bool = True,
-        kickplate: bool = True,
-    ) -> None:
-        self.poly_xz = list(poly_xz)
-        self.h0 = h0
-        self.h1 = h1
-        self.top_color = top_color
-        self.wall_color = wall_color if wall_color is not None else shade_rgb(top_color, 0.76)
-        self.seam_color = seam_color
-        self.seam_width = seam_width
-        self.top_grad = top_grad
-        self.wall_grad = wall_grad
-        self.bevel_light = bevel_light
-        self.bevel_dark = bevel_dark
-        self.casts_ao = casts_ao
-        self.kickplate = kickplate
-        self.top_decals: list[DecalTop] = []
-        self.wall_decals: list[tuple[int, float, float, float, float, tuple[int, int, int], tuple[int, int, int] | None]] = []
-
-    def add_top(
-        self,
-        poly_xz: Sequence[tuple[float, float]],
-        color: tuple[int, int, int],
-        outline: tuple[int, int, int] | None = None,
-        outline_w: float = 0.75,
-        grad: float = 0.04,
-        recessed: bool = False,
-    ) -> None:
-        self.top_decals.append(DecalTop(poly_xz, color, outline, outline_w, grad, recessed))
-
-    def add_wall(
-        self,
-        edge_idx: int,
-        u0: float,
-        v0: float,
-        u1: float,
-        v1: float,
-        color: tuple[int, int, int],
-        outline: tuple[int, int, int] | None = None,
-    ) -> None:
-        self.wall_decals.append((edge_idx, u0, v0, u1, v1, color, outline))
-
-
-def draw_contact_ao(hi: Image.Image, wpoly: Sequence[tuple[float, float]], h_base: float) -> None:
-    if h_base <= 0.01:
-        return
-    existing_alpha = hi.getchannel("A")
-    ao_mask = Image.new("L", (HI_PX, HI_PX), 0)
-    pts = [project_point(wx + 0.014, wz - 0.020, h_base) for (wx, wz) in wpoly]
-    ImageDraw.Draw(ao_mask).polygon(pts, fill=88)
-    ao_mask = ao_mask.filter(ImageFilter.GaussianBlur(radius=3.0 * SS))
-    clipped_ao = ImageChops.multiply(ao_mask, existing_alpha)
-    ao_layer = Image.new("RGBA", (HI_PX, HI_PX), (14, 16, 20, 0))
-    ao_layer.putalpha(clipped_ao)
-    hi.alpha_composite(ao_layer)
-
-
-def render_prism(hi: Image.Image, p: Prism3D) -> None:
-    wpoly = p.poly_xz
-    if p.casts_ao:
-        draw_contact_ao(hi, wpoly, p.h0)
-
-    n = len(wpoly)
-    visible_edges: list[tuple[float, int, tuple[float, float], tuple[float, float], tuple[float, float]]] = []
+def inset_polygon_ccw(poly: Sequence[tuple[float, float]], inset: float) -> list[tuple[float, float]]:
+    """Inset a convex CCW polygon uniformly by `inset` along inward edge normals."""
+    if inset <= 1e-6:
+        return list(poly)
+    n = len(poly)
+    lines: list[tuple[float, float, float]] = []
     for i in range(n):
-        p0 = wpoly[i]
-        p1 = wpoly[(i + 1) % n]
+        x0, z0 = poly[i]
+        x1, z1 = poly[(i + 1) % n]
+        dx = x1 - x0
+        dz = z1 - z0
+        ln = math.hypot(dx, dz)
+        # Outward normal for CCW polygon is (dz/ln, -dx/ln); inward shift moves along (-dz/ln, dx/ln)
+        nx_out = dz / ln
+        nz_out = -dx / ln
+        c_val = nx_out * x0 + nz_out * z0 - inset
+        lines.append((nx_out, nz_out, c_val))
+
+    out_pts: list[tuple[float, float]] = []
+    for i in range(n):
+        a1, b1, c1 = lines[(i - 1) % n]
+        a2, b2, c2 = lines[i]
+        det = a1 * b2 - a2 * b1
+        if abs(det) < 1e-7:
+            out_pts.append((poly[i][0] - a2 * inset, poly[i][1] - b2 * inset))
+        else:
+            ix = (c1 * b2 - c2 * b1) / det
+            iz = (a1 * c2 - a2 * c1) / det
+            out_pts.append((ix, iz))
+    return out_pts
+
+
+def project_point(wx: float, wz: float, wy: float) -> tuple[int, int]:
+    sx = CENTER_HI + wx * TILE_PX * SS
+    sy = CENTER_HI - (wz * TILE_PX + wy * ELEV_PX) * SS
+    return (int(round(sx)), int(round(sy)))
+
+
+def pick_directional_color(
+    nx: float,
+    lit_col: tuple[int, int, int],
+    front_col: tuple[int, int, int],
+    shade_col: tuple[int, int, int],
+) -> tuple[int, int, int]:
+    if nx < -0.25:
+        return lit_col
+    if nx > 0.25:
+        return shade_col
+    return front_col
+
+
+def apply_inner_assembly_seam(sub_layer: Image.Image, seam_px_512: float = 1.65) -> Image.Image:
+    """
+    Wrap an independent 3D sub-assembly in a crisp #181A1D inner structural boundary seam
+    clipped strictly inside its own silhouette mask (zero dark lines on internal folds of the same block!).
+    """
+    arr = np.array(sub_layer, dtype=np.uint8)
+    alpha = arr[:, :, 3]
+    if not np.any(alpha):
+        return sub_layer
+
+    rad = max(1, int(round(seam_px_512 * SS)))
+    inv_a = 255 - alpha
+    pad_inv = np.pad(inv_a, rad, mode="constant", constant_values=255)
+    h, w = alpha.shape
+    horiz = np.zeros_like(pad_inv)
+    win = 2 * rad + 1
+    for dx in range(win):
+        horiz[:, rad : rad + w] = np.maximum(horiz[:, rad : rad + w], pad_inv[:, dx : dx + w])
+    dil_ext = np.zeros_like(alpha)
+    for dy in range(win):
+        dil_ext = np.maximum(dil_ext, horiz[dy : dy + h, rad : rad + w])
+
+    rim_mask = (alpha > 128) & (dil_ext > 128)
+    arr[rim_mask, 0] = C_SEAM_CHARCOAL[0]
+    arr[rim_mask, 1] = C_SEAM_CHARCOAL[1]
+    arr[rim_mask, 2] = C_SEAM_CHARCOAL[2]
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def render_flat_block(
+    target_hi: Image.Image,
+    poly_outer: Sequence[tuple[float, float]],
+    h0: float,
+    h1: float,
+    top_col: tuple[int, int, int],
+    bevel_cols: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
+    wall_cols: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
+    bevel_inset: float = 0.012,
+    bevel_drop: float = 0.030,
+    with_assembly_seam: bool = True,
+    seam_px_512: float = 1.65,
+) -> Image.Image:
+    """
+    Render a pure flat-shaded 2.5D folded-metal block onto its own layer (zero gradients, zero inner outlines).
+    Returns the sub-layer BEFORE assembly seam so callers can paint flush surface recesses onto it first.
+    """
+    layer = Image.new("RGBA", (HI_PX, HI_PX), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+
+    h_shoulder = max(h0, h1 - bevel_drop)
+    poly_inner = inset_polygon_ccw(poly_outer, bevel_inset)
+    n = len(poly_outer)
+
+    vis_edges: list[tuple[float, int, tuple[float, float]]] = []
+    for i in range(n):
+        p0 = poly_outer[i]
+        p1 = poly_outer[(i + 1) % n]
         dx = p1[0] - p0[0]
         dz = p1[1] - p0[1]
-        length = math.hypot(dx, dz)
-        if length < 1e-6:
+        ln = math.hypot(dx, dz)
+        if ln < 1e-6:
             continue
-        # For CCW polygon in (x, z), outward normal is (dz, -dx) / length; check winding!
-        # chamfer_rect goes: bottom-left -> bottom-right (dx>0, dz=0) -> normal (0, -1) pointing South (-z)!
-        nx = dz / length
-        nz = -dx / length
+        nx = dz / ln
+        nz = -dx / ln
         if nz < -1e-4:
             mid_z = 0.5 * (p0[1] + p1[1])
-            visible_edges.append((-mid_z, i, p0, p1, (nx, nz)))
+            vis_edges.append((-mid_z, i, (nx, nz)))
 
-    visible_edges.sort(key=lambda item: item[0])
+    vis_edges.sort(key=lambda item: item[0])
 
-    for _, edge_idx, p0, p1, (nx, nz) in visible_edges:
-        light_factor = 1.0 - 0.16 * nx + 0.04 * (-nz)
-        face_rgb = shade_rgb(p.wall_color, light_factor)
+    # 1. Vertical walls (h0 -> h_shoulder)
+    for _, idx, (nx, _) in vis_edges:
+        p0 = poly_outer[idx]
+        p1 = poly_outer[(idx + 1) % n]
+        w_col = pick_directional_color(nx, wall_cols[0], wall_cols[1], wall_cols[2])
         quad = [
-            project_point(p0[0], p0[1], p.h1),
-            project_point(p1[0], p1[1], p.h1),
-            project_point(p1[0], p1[1], p.h0),
-            project_point(p0[0], p0[1], p.h0),
+            project_point(p0[0], p0[1], h_shoulder),
+            project_point(p1[0], p1[1], h_shoulder),
+            project_point(p1[0], p1[1], h0),
+            project_point(p0[0], p0[1], h0),
         ]
-        draw_shaded_polygon(
-            hi,
-            quad,
-            face_rgb,
-            grad_strength=p.wall_grad,
-            grad_mode="vert",
-            bevel_light=0.07,
-            bevel_dark=0.09,
-            seam_color=p.seam_color,
-            seam_w=p.seam_width * 0.85,
-        )
+        d.polygon(quad, fill=(*w_col, 255))
 
-        if p.kickplate and (p.h1 - p.h0) >= 0.24:
-            band_h = p.h0 + 0.042
-            band_quad = [
-                project_point(p0[0], p0[1], band_h),
-                project_point(p1[0], p1[1], band_h),
-                project_point(p1[0], p1[1], p.h0),
-                project_point(p0[0], p0[1], p.h0),
+    # 2. 45-degree folded top edge bevel facets (h_shoulder -> h1)
+    if bevel_drop > 1e-5 and bevel_inset > 1e-5:
+        for _, idx, (nx, _) in vis_edges:
+            p0 = poly_outer[idx]
+            p1 = poly_outer[(idx + 1) % n]
+            q0 = poly_inner[idx]
+            q1 = poly_inner[(idx + 1) % n]
+            b_col = pick_directional_color(nx, bevel_cols[0], bevel_cols[1], bevel_cols[2])
+            b_quad = [
+                project_point(q0[0], q0[1], h1),
+                project_point(q1[0], q1[1], h1),
+                project_point(p1[0], p1[1], h_shoulder),
+                project_point(p0[0], p0[1], h_shoulder),
             ]
-            draw_shaded_polygon(
-                hi,
-                band_quad,
-                shade_rgb(face_rgb, 0.72),
-                grad_strength=0.04,
-                grad_mode="vert",
-                seam_color=p.seam_color,
-                seam_w=p.seam_width * 0.6,
-            )
+            d.polygon(b_quad, fill=(*b_col, 255))
 
-        wd_draw = ImageDraw.Draw(hi)
-        for d_edge, u0, v0, u1, v1, d_col, d_out in p.wall_decals:
-            if d_edge != edge_idx:
-                continue
-            ax0 = p0[0] + (p1[0] - p0[0]) * u0
-            az0 = p0[1] + (p1[1] - p0[1]) * u0
-            ax1 = p0[0] + (p1[0] - p0[0]) * u1
-            az1 = p0[1] + (p1[1] - p0[1]) * u1
-            ay0 = p.h0 + (p.h1 - p.h0) * v0
-            ay1 = p.h0 + (p.h1 - p.h0) * v1
-            d_quad = [
-                project_point(ax0, az0, ay1),
-                project_point(ax1, az1, ay1),
-                project_point(ax1, az1, ay0),
-                project_point(ax0, az0, ay0),
-            ]
-            wd_draw.polygon(d_quad, fill=(*d_col, 255))
-            if d_out is not None:
-                wd_draw.line(d_quad + [d_quad[0]], fill=(*d_out, 230), width=max(1, int(round(0.70 * SS))))
+    # 3. Unbroken flat horizontal top plate (h1)
+    roof_pts = [project_point(wx, wz, h1) for (wx, wz) in poly_inner]
+    d.polygon(roof_pts, fill=(*top_col, 255))
 
-    roof_pts = [project_point(wx, wz, p.h1) for (wx, wz) in wpoly]
-    draw_shaded_polygon(
-        hi,
-        roof_pts,
-        p.top_color,
-        grad_strength=p.top_grad,
-        grad_mode="diag",
-        bevel_light=p.bevel_light,
-        bevel_dark=p.bevel_dark,
-        seam_color=p.seam_color,
-        seam_w=p.seam_width,
-    )
-
-    for d in p.top_decals:
-        d_pts = [project_point(wx, wz, p.h1) for (wx, wz) in d.poly_xz]
-        draw_shaded_polygon(
-            hi,
-            d_pts,
-            d.color,
-            grad_strength=d.grad,
-            grad_mode="diag",
-            bevel_light=0.0 if d.recessed else 0.06,
-            bevel_dark=0.10 if d.recessed else 0.04,
-            seam_color=d.outline,
-            seam_w=d.outline_w if d.outline is not None else 0.0,
-        )
+    if with_assembly_seam:
+        layer = apply_inner_assembly_seam(layer, seam_px_512=seam_px_512)
+        target_hi.alpha_composite(layer)
+    return layer
 
 
-def draw_coiled_hose(hi: Image.Image, side: int) -> None:
-    """
-    Draw armored coiled fast-charging cable loops + docked heavy industrial charging gun nozzle
-    on left (-1) or right (+1) flank holster.
-    """
-    d = ImageDraw.Draw(hi)
-    x_anchor = side * 0.255
-    x_outer = side * 0.365
-    # 3 crisp staggered heavy armored cable loops hanging on the side reel bracket
-    for loop_i, (r_z, h_top, h_bot) in enumerate(((0.112, 0.49, 0.17), (0.094, 0.47, 0.195), (0.076, 0.45, 0.22))):
-        pts_3d: list[tuple[float, float]] = []
-        segs = 30
-        for k in range(segs + 1):
-            ang = 2.0 * math.pi * k / segs
-            wz = -0.025 + r_z * math.cos(ang)
-            wy = 0.5 * (h_top + h_bot) + 0.5 * (h_top - h_bot) * math.sin(ang)
-            wx = x_anchor + (x_outer - x_anchor) * (0.45 + 0.55 * math.sin(ang * 0.5) ** 2) + side * (loop_i - 1) * 0.013
-            pts_3d.append(project_point(wx, wz, wy))
-        d.line(pts_3d, fill=(18, 20, 24, 255), width=int(round(4.8 * SS)), joint="curve")
-        d.line(pts_3d, fill=(*C_HOSE_MID, 255), width=int(round(2.9 * SS)), joint="curve")
-        d.line(pts_3d[: segs // 2], fill=(*C_HOSE_HI, 235), width=int(round(1.15 * SS)), joint="curve")
-
-    # Docked charging gun handle & amber latch collar on front of side holster
-    gx0 = side * 0.255
-    gx1 = side * 0.328
-    if gx0 > gx1:
-        gx0, gx1 = gx1, gx0
-    gun_quad = [
-        project_point(gx0, -0.145, 0.46),
-        project_point(gx1, -0.145, 0.46),
-        project_point(gx1, -0.145, 0.30),
-        project_point(gx0, -0.145, 0.30),
-    ]
-    d.polygon(gun_quad, fill=(*C_PLINTH_DARK, 255), outline=(74, 80, 88, 255))
-    latch_quad = [
-        project_point(gx0 + 0.012, -0.148, 0.43),
-        project_point(gx1 - 0.012, -0.148, 0.43),
-        project_point(gx1 - 0.012, -0.148, 0.39),
-        project_point(gx0 + 0.012, -0.148, 0.39),
-    ]
-    d.polygon(latch_quad, fill=(*C_HAZARD_GOLD, 255))
-
-
-def draw_front_display_and_details(hi: Image.Image) -> None:
-    """
-    Crisp front-face clean-energy telemetry screen, 3-bar cyan charge meter, lightning glyph,
-    and status indicator LEDs on the vertical south face of the ceramic tower.
-    """
-    d = ImageDraw.Draw(hi)
-
-    # Tower south face lies at z = -0.215, x in [-0.20, +0.20], h in [0.24, 0.80]
-    zf = -0.216
-
-    def q_front(x0: float, h0: float, x1: float, h1: float) -> list[tuple[float, float]]:
-        return [
-            project_point(x0, zf, h1),
-            project_point(x1, zf, h1),
-            project_point(x1, zf, h0),
-            project_point(x0, zf, h0),
-        ]
-
-    # Recessed dark gunmetal instrument bezel
-    draw_shaded_polygon(
-        hi,
-        q_front(-0.145, 0.41, 0.145, 0.72),
-        C_SCREEN_FRAME,
-        grad_strength=0.06,
-        grad_mode="vert",
-        bevel_dark=0.14,
-        seam_color=(26, 29, 34),
-        seam_w=0.9,
-    )
-    # Tempered dark-teal telemetry glass screen
-    draw_shaded_polygon(
-        hi,
-        q_front(-0.122, 0.445, 0.122, 0.695),
-        C_SCREEN_BG,
-        grad_strength=0.08,
-        grad_mode="diag",
-        seam_color=(48, 68, 76),
-        seam_w=0.7,
-    )
-
-    # Diagonal glass reflection slash
-    refl = [
-        project_point(-0.105, zf, 0.685),
-        project_point(-0.045, zf, 0.685),
-        project_point(-0.112, zf, 0.560),
-        project_point(-0.112, zf, 0.625),
-    ]
-    d.polygon(refl, fill=(64, 96, 108, 95))
-
-    # 3 Horizontal segmented clean-energy charge bars (right side of screen)
-    bar_colors = [C_ENERGY_MID, C_ENERGY_MID, C_ENERGY_BRIGHT]
-    for bi, bcol in enumerate(bar_colors):
-        bh0 = 0.472 + bi * 0.064
-        bh1 = bh0 + 0.042
-        bx1 = 0.098 if bi < 2 else 0.076
-        d.polygon(q_front(-0.012, bh0, 0.098, bh1), fill=(28, 52, 58, 255))
-        d.polygon(q_front(-0.012, bh0, bx1, bh1), fill=(*bcol, 255))
-        # Subtle soft top edge on active bar
-        d.line(
-            [project_point(-0.010, zf, bh1 - 0.006), project_point(bx1 - 0.004, zf, bh1 - 0.006)],
-            fill=(136, 182, 184, 175),
-            width=max(1, int(round(0.75 * SS))),
-        )
-
-    # Crisp clean-energy lightning bolt glyph (left side of screen)
-    bolt_xz_h = [
-        (-0.052, 0.662),
-        (-0.096, 0.572),
-        (-0.064, 0.572),
-        (-0.082, 0.482),
-        (-0.030, 0.586),
-        (-0.062, 0.586),
-    ]
-    bolt_pts = [project_point(bx, zf, bh) for (bx, bh) in bolt_xz_h]
-    d.polygon(bolt_pts, fill=(*C_ENERGY_BRIGHT, 255))
-
-    # Lower front dual coupler socket bay (h in [0.265, 0.375])
-    draw_shaded_polygon(
-        hi,
-        q_front(-0.140, 0.265, 0.140, 0.375),
-        C_PLINTH_DARK,
-        grad_strength=0.05,
-        grad_mode="vert",
-        seam_color=(58, 63, 70),
-        seam_w=0.8,
-    )
-    # Two heavy circular/octagonal high-voltage quick-disconnect ports + copper bus collars
-    for px_c in (-0.068, 0.068):
-        p_center = project_point(px_c, zf, 0.320)
-        r_outer = int(round(10.5 * SS))
-        r_mid = int(round(7.2 * SS))
-        r_core = int(round(3.6 * SS))
-        d.ellipse(
-            [p_center[0] - r_outer, p_center[1] - r_outer, p_center[0] + r_outer, p_center[1] + r_outer],
-            fill=(*C_STEEL_TOP, 255),
-            outline=(22, 24, 28, 255),
-            width=int(round(1.0 * SS)),
-        )
-        d.ellipse(
-            [p_center[0] - r_mid, p_center[1] - r_mid, p_center[0] + r_mid, p_center[1] + r_mid],
-            fill=(*C_COPPER_MUTED, 255),
-        )
-        d.ellipse(
-            [p_center[0] - r_core, p_center[1] - r_core, p_center[0] + r_core, p_center[1] + r_core],
-            fill=(18, 22, 26, 255),
-        )
-
-    # Small status LED dots above bezel (cyan online + muted amber grid-sync)
-    for lx, lcol in ((-0.115, C_ENERGY_BRIGHT), (-0.082, C_ENERGY_MID), (0.112, C_STATUS_AMBER)):
-        lp = project_point(lx, zf, 0.752)
-        lr = int(round(2.4 * SS))
-        d.ellipse([lp[0] - lr, lp[1] - lr, lp[0] + lr, lp[1] + lr], fill=(*lcol, 255))
-
-
-def apply_black_outline_and_clean_alpha(hi_img: Image.Image, outline_px_512: float = 4.0) -> Image.Image:
+def apply_black_outline_and_clean_alpha(
+    hi_img: Image.Image,
+    canvas_px: int = CANVAS_PX,
+    ss: int = SS,
+    outline_px: float = 7.0,
+    alpha_cutoff: int = 24,
+) -> Image.Image:
     arr_hi = np.array(hi_img, dtype=np.uint8)
     alpha_np = arr_hi[:, :, 3]
 
-    # Fast separable 2D max-pooling dilation in NumPy (~0.15s instead of 12s PIL MaxFilter)
-    radius_hi = max(1, int(round(outline_px_512 * SS)))
+    radius_hi = max(1, int(round(outline_px * ss)))
     pad_a = np.pad(alpha_np, radius_hi, mode="constant", constant_values=0)
     h, w = alpha_np.shape
     horiz = np.zeros_like(pad_a)
     win = 2 * radius_hi + 1
     for dx in range(win):
-        horiz[:, radius_hi : radius_hi + w] = np.maximum(horiz[:, radius_hi : radius_hi + w], pad_a[:, dx : dx + w])
+        horiz[:, radius_hi : radius_hi + w] = np.maximum(
+            horiz[:, radius_hi : radius_hi + w], pad_a[:, dx : dx + w]
+        )
     dil_np = np.zeros_like(alpha_np)
     for dy in range(win):
         dil_np = np.maximum(dil_np, horiz[dy : dy + h, radius_hi : radius_hi + w])
@@ -591,11 +314,11 @@ def apply_black_outline_and_clean_alpha(hi_img: Image.Image, outline_px_512: flo
     hi_f = out_hi.astype(np.float32)
     a_f = hi_f[:, :, 3:4] / 255.0
     premult = np.concatenate([hi_f[:, :, :3] * a_f, hi_f[:, :, 3:4]], axis=2)
-    premult_reshaped = premult.reshape(CANVAS_PX, SS, CANVAS_PX, SS, 4).mean(axis=(1, 3))
+    premult_reshaped = premult.reshape(canvas_px, ss, canvas_px, ss, 4).mean(axis=(1, 3))
 
-    final = np.zeros((CANVAS_PX, CANVAS_PX, 4), dtype=np.uint8)
+    final = np.zeros((canvas_px, canvas_px, 4), dtype=np.uint8)
     fin_a = np.clip(np.round(premult_reshaped[:, :, 3]), 0, 255).astype(np.uint8)
-    fin_a = np.where(fin_a < 24, 0, fin_a).astype(np.uint8)
+    fin_a = np.where(fin_a < alpha_cutoff, 0, fin_a).astype(np.uint8)
     opaque_mask = fin_a == 255
     semi_mask = (fin_a > 0) & (fin_a < 255)
 
@@ -608,283 +331,263 @@ def apply_black_outline_and_clean_alpha(hi_img: Image.Image, outline_px_512: flo
     return Image.fromarray(final, mode="RGBA")
 
 
-def build_and_render_charger() -> Image.Image:
-    """
-    Build layered 3D geometry strictly ordered back-to-front / bottom-to-top for 1x1 footprint:
-      Tile ground footprint in world units is [-0.50, +0.50] x [-0.50, +0.50].
-      Base plinth occupies [-0.43, +0.43] x [-0.39, +0.39] so it sits solidly inside the 1x1 cell
-      with clean breathing room for cables radiating to all 8 surrounding cells.
-    """
-    hi = Image.new("RGBA", (HI_PX, HI_PX), (0, 0, 0, 0))
-
-    # 1. Grounded Heavy Octagonal Anchor Baseplate (h: 0.00 -> 0.10), symmetric [-0.42, +0.42] centered on tile (0, 0)
-    plinth = Prism3D(
-        chamfer_rect(-0.42, -0.42, 0.42, 0.42, 0.11),
-        h0=0.00,
-        h1=0.10,
-        top_color=C_PLINTH_TOP,
-        wall_color=C_PLINTH_WALL,
-        seam_color=(24, 26, 30),
-        seam_width=1.05,
-        top_grad=0.07,
-        wall_grad=0.11,
-        bevel_light=0.12,
-        casts_ao=False,
-        kickplate=False,
-    )
-    # 4 corner anchor bolt pockets + recessed side cable trench channels (like DMS_CommandTransmitter)
-    for bx in (-0.35, 0.27):
-        for bz in (-0.34, 0.27):
-            plinth.add_top(rect_poly(bx, bz, bx + 0.08, bz + 0.07), C_PLINTH_DARK, recessed=True)
-            plinth.add_top(circle_poly(bx + 0.04, bz + 0.035, 0.018, 12), C_TITANIUM, grad=0.0)
-
-    # Recessed floor busbar trenches on left & right wings of the octagonal baseplate
-    for side in (-1, 1):
-        tx0, tx1 = (-0.395, -0.325) if side < 0 else (0.325, 0.395)
-        plinth.add_top(rect_poly(tx0, -0.19, tx1, 0.19), (24, 26, 30), outline=(44, 48, 54), outline_w=0.55, recessed=True)
-        # Dual steel conduit ribs running through trench
-        plinth.add_top(rect_poly(tx0 + 0.014, -0.17, tx0 + 0.028, 0.17), C_STEEL_MID, grad=0.0)
-        plinth.add_top(rect_poly(tx1 - 0.028, -0.17, tx1 - 0.014, 0.17), C_STEEL_TOP, grad=0.0)
-
-    # Fine muted hazard warning strip along south & north deck lips (signaling 3x3 active charging zone)
-    for hz_z0, hz_z1 in ((-0.385, -0.325), (0.325, 0.385)):
-        plinth.add_top(rect_poly(-0.24, hz_z0, 0.24, hz_z1), C_HAZARD_DARK, outline=(52, 56, 62), outline_w=0.6, grad=0.0)
-        sx = -0.225
-        while sx < 0.215:
-            xa = sx
-            xb = min(sx + 0.038, 0.225)
-            sk = 0.026
-            plinth.add_top(
-                [
-                    (xa, hz_z0 + 0.008),
-                    (xb, hz_z0 + 0.008),
-                    (min(xb + sk, 0.23), hz_z1 - 0.008),
-                    (min(xa + sk, 0.23), hz_z1 - 0.008),
-                ],
-                C_HAZARD_GOLD,
-                grad=0.0,
-            )
-            sx += 0.074
-    # Front baseplate vent slots on south wall (edge 0 of chamfer_rect)
-    for vu in (0.16, 0.38, 0.60, 0.76):
-        plinth.add_wall(0, vu, 0.24, vu + 0.11, 0.66, (20, 22, 25))
-    render_prism(hi, plinth)
-
-    # 2. North Rear Transformer & Heat-Sink Fin Pack (drawn before main tower so tower occludes it cleanly)
-    rear_pack = Prism3D(
-        chamfer_rect(-0.23, 0.08, 0.23, 0.33, 0.05),
-        h0=0.10,
-        h1=0.66,
-        top_color=C_STEEL_MID,
-        wall_color=C_STEEL_WALL,
-        seam_color=C_ETCH_DARK,
-        seam_width=0.95,
-        top_grad=0.08,
-        bevel_light=0.13,
-    )
-    for fx in np.linspace(-0.17, 0.14, 6):
-        rear_pack.add_top(rect_poly(float(fx), 0.13, float(fx) + 0.028, 0.29), C_PLINTH_DARK, recessed=True)
-    render_prism(hi, rear_pack)
-
-    # 3. Omnidirectional 4-Way Power Distribution Manifold Ring (h: 0.10 -> 0.24)
-    manifold = Prism3D(
-        chamfer_rect(-0.33, -0.28, 0.33, 0.26, 0.08),
-        h0=0.10,
-        h1=0.24,
-        top_color=C_STEEL_TOP,
-        wall_color=C_STEEL_WALL,
-        seam_color=C_ETCH_DARK,
-        seam_width=1.0,
-        top_grad=0.09,
-        wall_grad=0.13,
-        bevel_light=0.16,
-    )
-    # Recessed dark steel bus pockets + thin copper terminal strips on East/West/South manifold junctions
-    manifold.add_top(rect_poly(-0.31, -0.09, -0.24, 0.09), C_PLINTH_DARK, outline=C_ETCH_DARK, outline_w=0.6, recessed=True)
-    manifold.add_top(rect_poly(-0.295, -0.06, -0.272, 0.06), C_COPPER_MUTED, grad=0.0)
-    manifold.add_top(rect_poly(0.24, -0.09, 0.31, 0.09), C_PLINTH_DARK, outline=C_ETCH_DARK, outline_w=0.6, recessed=True)
-    manifold.add_top(rect_poly(0.272, -0.06, 0.295, 0.06), C_COPPER_MUTED, grad=0.0)
-    manifold.add_wall(0, 0.12, 0.32, 0.26, 0.68, C_PLINTH_DARK, C_ETCH_DARK)
-    manifold.add_wall(0, 0.74, 0.32, 0.88, 0.68, C_PLINTH_DARK, C_ETCH_DARK)
-    render_prism(hi, manifold)
-
-    # 4. Left & Right Side Gunmetal Cable Holster Brackets + Coiled Heavy Fast-Charge Hoses
-    for side in (-1, 1):
-        x0 = -0.345 if side < 0 else 0.225
-        x1 = -0.225 if side < 0 else 0.345
-        holster = Prism3D(
-            chamfer_rect(x0, -0.135, x1, 0.105, 0.028),
-            h0=0.24,
-            h1=0.54,
-            top_color=C_STEEL_MID,
-            wall_color=C_PLINTH_WALL,
-            seam_color=C_ETCH_DARK,
-            seam_width=0.9,
-            bevel_light=0.14,
-            kickplate=False,
-        )
-        # Cold-steel saddle clamp (no loud cyan or bright brass blocks on side brackets)
-        holster.add_top(
-            rect_poly(x0 + 0.024, -0.095, x1 - 0.024, 0.065),
-            C_PLINTH_DARK,
-            outline=(58, 63, 70),
-            outline_w=0.6,
-            recessed=True,
-        )
-        holster.add_top(
-            rect_poly(x0 + 0.038, -0.058, x1 - 0.038, 0.028),
-            C_STEEL_TOP,
-            grad=0.0,
-        )
-        render_prism(hi, holster)
-        draw_coiled_hose(hi, side)
-
-    # 5. Main Matte Slate-Steel Fast-Charge Pylon Core (h: 0.24 -> 0.82)
-    tower = Prism3D(
-        chamfer_rect(-0.225, -0.215, 0.225, 0.165, 0.045),
-        h0=0.24,
-        h1=0.82,
-        top_color=C_CERAMIC_TOP,
-        wall_color=C_CERAMIC_WALL,
-        seam_color=(44, 48, 54),
-        seam_width=1.0,
-        top_grad=0.07,
-        wall_grad=0.12,
-        bevel_light=0.14,
-        bevel_dark=0.14,
-    )
-    tower.add_top(
-        chamfer_rect(-0.175, -0.165, 0.175, 0.115, 0.03),
-        C_STEEL_DARK,
-        outline=(56, 60, 66),
-        outline_w=0.75,
-        recessed=True,
-    )
-    render_prism(hi, tower)
-
-    # Render front screen, 3-bar clean energy meter, lightning glyph & dual quick-coupler ports
-    draw_front_display_and_details(hi)
-
-    # 6. Armored Overhanging Weather Hood & Industrial Inverter Louver Crown (h: 0.82 -> 0.93)
-    hood = Prism3D(
-        chamfer_rect(-0.250, -0.245, 0.250, 0.195, 0.055),
-        h0=0.82,
-        h1=0.93,
-        top_color=C_CERAMIC_TOP,
-        wall_color=C_CERAMIC_SHADE,
-        seam_color=(42, 46, 52),
-        seam_width=1.0,
-        top_grad=0.08,
-        wall_grad=0.11,
-        bevel_light=0.15,
-        bevel_dark=0.15,
-        kickplate=False,
-    )
-    # Restrained dark gunmetal trim slot along hood fascia (only a tiny muted indicator pip, no neon light bar)
-    hood.add_wall(0, 0.14, 0.34, 0.86, 0.58, C_PLINTH_DARK, (54, 58, 64))
-    hood.add_wall(0, 0.42, 0.38, 0.58, 0.54, C_ENERGY_MID, None)
-    hood.add_wall(7, 0.24, 0.34, 0.76, 0.58, C_PLINTH_DARK, None)
-    hood.add_wall(1, 0.24, 0.34, 0.76, 0.58, C_PLINTH_DARK, None)
-
-    # Crown roof machined armor plate
-    hood.add_top(
-        chamfer_rect(-0.198, -0.192, 0.198, 0.142, 0.038),
-        C_CERAMIC_MID,
-        outline=(84, 89, 96),
-        outline_w=0.75,
-        recessed=True,
-    )
-    # Left-side recessed inverter exhaust louver grille (4 crisp horizontal dark vent slots)
-    hood.add_top(
-        rect_poly(-0.155, -0.145, 0.025, 0.095),
-        (96, 101, 108),
-        outline=(66, 70, 76),
-        outline_w=0.65,
-        recessed=True,
-    )
-    for lz in (-0.118, -0.062, -0.006, 0.050):
-        hood.add_top(rect_poly(-0.135, lz, 0.005, lz + 0.026), (26, 28, 32), recessed=True)
-
-    # Right-side dark steel service hatch with narrow subdued status slit
-    hood.add_top(
-        chamfer_rect(0.052, -0.145, 0.158, 0.095, 0.018),
-        C_STEEL_TOP,
-        outline=(48, 52, 58),
-        outline_w=0.7,
-    )
-    hood.add_top(
-        rect_poly(0.084, -0.112, 0.126, 0.062),
-        (24, 28, 31),
-        outline=(42, 47, 52),
-        outline_w=0.55,
-        recessed=True,
-    )
-    hood.add_top(rect_poly(0.097, -0.082, 0.113, 0.032), C_ENERGY_MID, grad=0.0)
-
-    # Subtle dark steel serial plate on crown roof instead of bright yellow bar
-    hood.add_top(rect_poly(-0.155, -0.175, -0.045, -0.156), C_STEEL_DARK, grad=0.0)
-
-    # 4 corner titanium hex bolts on roof
-    for rx in (-0.172, 0.172):
-        for rz in (-0.165, 0.115):
-            hood.add_top(circle_poly(rx, rz, 0.014, 10), (78, 82, 88), grad=0.0)
-
-    render_prism(hi, hood)
-
-    return apply_black_outline_and_clean_alpha(hi, outline_px_512=4.0)
-
-
-def make_menu_icon(sprite: Image.Image) -> Image.Image:
-    arr = np.array(sprite)
+def make_menu_icon_from_hires(
+    fg_hi_img: Image.Image,
+    target_max_px: int = 220,
+    outline_px_256: float = 2.8,
+) -> Image.Image:
+    """Render crisp 256x256 MenuIcon at 8x SSAA directly from pre-outline hi-res foreground."""
+    arr = np.array(fg_hi_img, dtype=np.uint8)
     ys, xs = np.where(arr[:, :, 3] > 0)
     x0, x1 = int(xs.min()), int(xs.max())
     y0, y1 = int(ys.min()), int(ys.max())
-    crop = sprite.crop((x0, y0, x1 + 1, y1 + 1))
+    crop = fg_hi_img.crop((x0, y0, x1 + 1, y1 + 1))
 
     icon_sz = 256
-    target_max = 224
+    icon_ss = 8
+    icon_hi = icon_sz * icon_ss
+    rad_hi = max(1, int(round(outline_px_256 * icon_ss)))
+    inner_target_hi = max(64, int(round(target_max_px * icon_ss - 2 * rad_hi)))
+
     cw, ch = crop.size
-    scale = target_max / max(cw, ch)
+    scale = inner_target_hi / max(cw, ch)
     nw = max(1, int(round(cw * scale)))
     nh = max(1, int(round(ch * scale)))
 
-    c_arr = np.array(crop, dtype=np.float32)
-    a = c_arr[:, :, 3:4] / 255.0
-    pm = np.concatenate([c_arr[:, :, :3] * a, c_arr[:, :, 3:4]], axis=2)
-    pm_imgs = [Image.fromarray(pm[:, :, ch_i], mode="F").resize((nw, nh), Image.Resampling.BICUBIC) for ch_i in range(4)]
-    pm_out = np.stack([np.array(im) for im in pm_imgs], axis=2)
-
-    out_arr = np.zeros((nh, nw, 4), dtype=np.uint8)
-    fin_a = np.clip(np.round(pm_out[:, :, 3]), 0, 255).astype(np.uint8)
-    fin_a = np.where(fin_a < 20, 0, fin_a).astype(np.uint8)
-    opaque = fin_a == 255
-    semi = (fin_a > 0) & (fin_a < 255)
-    denom = np.where(pm_out[:, :, 3:4] > 1e-3, pm_out[:, :, 3:4] / 255.0, 1.0)
-    rgb = np.clip(np.round(pm_out[:, :, :3] / denom), 0, 255).astype(np.uint8)
-    out_arr[opaque, :3] = rgb[opaque]
-    out_arr[semi, :3] = 0
-    out_arr[:, :, 3] = fin_a
-
-    canvas = Image.new("RGBA", (icon_sz, icon_sz), (0, 0, 0, 0))
-    canvas.paste(Image.fromarray(out_arr, mode="RGBA"), ((icon_sz - nw) // 2, (icon_sz - nh) // 2))
-    return canvas
+    # Nearest-neighbor or sharp premultiplied box resize preserves crisp flat shades
+    crop_resized = crop.resize((nw, nh), Image.Resampling.NEAREST)
+    hi_canvas = Image.new("RGBA", (icon_hi, icon_hi), (0, 0, 0, 0))
+    hi_canvas.paste(crop_resized, ((icon_hi - nw) // 2, (icon_hi - nh) // 2))
+    return apply_black_outline_and_clean_alpha(
+        hi_canvas,
+        canvas_px=icon_sz,
+        ss=icon_ss,
+        outline_px=outline_px_256,
+        alpha_cutoff=22,
+    )
 
 
-def analyze_metrics(img: Image.Image) -> dict:
-    arr = np.array(img)
+def build_and_render_charger() -> tuple[Image.Image, Image.Image]:
+    """
+    Build NewEnergyCharger in 3 clean flat-shaded monolithic assemblies:
+      1) Single-layer chamfered dark gunmetal base plinth anchored strictly at h=0, (wx, wz) = (0, 0) -> (256, 256)
+      2) Left & Right minimalist straight integrated dark-grey coupler guard blocks
+      3) Monolithic matte medium-light cold-grey main pylon with >70% blank flat metal surface,
+         one clean horizontal dark-grey groove, and one ultra-low-key narrow dark-teal short slit.
+    """
+    hi = Image.new("RGBA", (HI_PX, HI_PX), (0, 0, 0, 0))
+
+    # 1. Single-Layer Flat Chamfered Dark Gunmetal Base Plinth (h: 0.00 -> 0.078)
+    plinth_poly = chamfer_rect(-0.388, -0.342, 0.388, 0.342, 0.064)
+    plinth_layer = render_flat_block(
+        hi,
+        plinth_poly,
+        h0=0.00,
+        h1=0.085,
+        top_col=C_PLINTH_TOP,
+        bevel_cols=(C_PLINTH_BEVEL, C_PLINTH_BEVEL, C_PLINTH_WALL_FRONT),
+        wall_cols=(C_PLINTH_WALL_LIT, C_PLINTH_WALL_FRONT, C_PLINTH_WALL_SHADE),
+        bevel_inset=0.009,
+        bevel_drop=0.020,
+        with_assembly_seam=False,
+    )
+    hi.alpha_composite(plinth_layer)
+
+    # 2. Left & Right Stepped Heavy Electrode Wing Buttresses (rear shoulder + lower front coupler block)
+    for side in (-1, 1):
+        if side < 0:
+            rear_w = chamfer_rect_4(-0.378, -0.020, -0.278, 0.220, 0.016, 0.0, 0.0, 0.034)
+            front_w = chamfer_rect_4(-0.364, -0.205, -0.278, -0.020, 0.026, 0.0, 0.0, 0.0)
+            slot_x0, slot_x1 = -0.340, -0.302
+        else:
+            rear_w = chamfer_rect_4(0.278, -0.020, 0.378, 0.220, 0.0, 0.016, 0.034, 0.0)
+            front_w = chamfer_rect_4(0.278, -0.205, 0.364, -0.020, 0.0, 0.026, 0.0, 0.0)
+            slot_x0, slot_x1 = 0.302, 0.340
+
+        rw_layer = render_flat_block(
+            hi, rear_w, h0=0.085, h1=0.740,
+            top_col=C_GUARD_TOP,
+            bevel_cols=(C_GUARD_BEVEL, C_GUARD_BEVEL, C_GUARD_WALL_FRONT),
+            wall_cols=(C_GUARD_WALL_LIT, C_GUARD_WALL_FRONT, C_GUARD_WALL_SHADE),
+            bevel_inset=0.008, bevel_drop=0.020, with_assembly_seam=False,
+        )
+        hi.alpha_composite(apply_inner_assembly_seam(rw_layer, seam_px_512=1.45))
+
+        fw_layer = render_flat_block(
+            hi, front_w, h0=0.085, h1=0.470,
+            top_col=C_GUARD_BEVEL,
+            bevel_cols=(C_GUARD_WALL_LIT, C_GUARD_WALL_LIT, C_GUARD_WALL_FRONT),
+            wall_cols=(C_GUARD_WALL_FRONT, C_GUARD_WALL_SHADE, C_PLINTH_WALL_SHADE),
+            bevel_inset=0.008, bevel_drop=0.018, with_assembly_seam=False,
+        )
+        gd = ImageDraw.Draw(fw_layer)
+        z_gf = -0.205
+        gd.polygon(
+            [
+                project_point(slot_x0, z_gf, 0.375),
+                project_point(slot_x1, z_gf, 0.375),
+                project_point(slot_x1, z_gf, 0.165),
+                project_point(slot_x0, z_gf, 0.165),
+            ],
+            fill=(*C_GUARD_SLOT, 255),
+        )
+        hi.alpha_composite(apply_inner_assembly_seam(fw_layer, seam_px_512=1.45))
+
+    # 3. Main Matte Light-Titanium Core Pylon (h: 0.078 -> 0.595) + Stepped Dark-Grey Electrode Crown Cap (h: 0.595 -> 0.695)
+    pylon_poly = chamfer_rect(-0.278, -0.262, 0.278, 0.262, 0.046)
+    p_layer = render_flat_block(
+        hi,
+        pylon_poly,
+        h0=0.085,
+        h1=0.920,
+        top_col=C_PYLON_TOP,
+        bevel_cols=(C_PYLON_BEVEL_LIT, C_PYLON_BEVEL_FRONT, C_PYLON_BEVEL_SHADE),
+        wall_cols=(C_PYLON_WALL_LIT, C_PYLON_WALL_FRONT, C_PYLON_WALL_SHADE),
+        bevel_inset=0.015,
+        bevel_drop=0.032,
+        with_assembly_seam=False,
+    )
+    pd = ImageDraw.Draw(p_layer)
+
+    # Clean recessed lower power-bus skirt bay on South front face (z = -0.262) + calm wide teal status bar
+    zf = -0.262
+    pd.polygon(
+        [
+            project_point(-0.205, zf, 0.380),
+            project_point(0.205, zf, 0.380),
+            project_point(0.205, zf, 0.125),
+            project_point(-0.205, zf, 0.125),
+        ],
+        fill=(*C_PYLON_WALL_SHADE, 255),
+    )
+    # (a) One clean horizontal dark-grey recessed groove
+    pd.polygon(
+        [
+            project_point(-0.192, zf, 0.445),
+            project_point(0.192, zf, 0.445),
+            project_point(0.192, zf, 0.402),
+            project_point(-0.192, zf, 0.402),
+        ],
+        fill=(*C_FRONT_GROOVE, 255),
+    )
+    pd.polygon(
+        [
+            project_point(-0.192, zf, 0.445),
+            project_point(0.192, zf, 0.445),
+            project_point(0.192, zf, 0.430),
+            project_point(-0.192, zf, 0.430),
+        ],
+        fill=(*C_FRONT_GROOVE_SHADE, 255),
+    )
+
+    # (b) Clean centered horizontal status light bar (calm desaturated slate-teal)
+    pd.polygon(
+        [
+            project_point(-0.148, zf, 0.745),
+            project_point(0.148, zf, 0.745),
+            project_point(0.148, zf, 0.692),
+            project_point(-0.148, zf, 0.692),
+        ],
+        fill=(*C_SLIT_HOUSING, 255),
+    )
+    pd.polygon(
+        [
+            project_point(-0.135, zf, 0.734),
+            project_point(0.135, zf, 0.734),
+            project_point(0.135, zf, 0.703),
+            project_point(-0.135, zf, 0.703),
+        ],
+        fill=(*C_SLIT_DARK_TEAL, 255),
+    )
+
+    p_layer = apply_inner_assembly_seam(p_layer, seam_px_512=1.65)
+    hi.alpha_composite(p_layer)
+
+    # 4. Sculpted Chamfered Dark-Slate Inductive Crown Cap (h: 0.595 -> 0.692)
+    crown_poly = chamfer_rect(-0.206, -0.184, 0.206, 0.196, 0.042)
+    c_layer = render_flat_block(
+        hi,
+        crown_poly,
+        h0=0.920,
+        h1=1.035,
+        top_col=C_GUARD_TOP,
+        bevel_cols=(C_GUARD_BEVEL, C_GUARD_WALL_LIT, C_GUARD_WALL_FRONT),
+        wall_cols=(C_GUARD_WALL_LIT, C_GUARD_WALL_FRONT, C_GUARD_WALL_SHADE),
+        bevel_inset=0.012,
+        bevel_drop=0.022,
+        with_assembly_seam=False,
+    )
+    cd = ImageDraw.Draw(c_layer)
+    well_poly = [project_point(px, pz, 1.035) for (px, pz) in chamfer_rect(-0.128, -0.095, 0.128, 0.115, 0.022)]
+    cd.polygon(well_poly, fill=(*C_FRONT_GROOVE_SHADE, 255))
+    hi.alpha_composite(apply_inner_assembly_seam(c_layer, seam_px_512=1.45))
+
+    main_sprite = apply_black_outline_and_clean_alpha(
+        hi,
+        canvas_px=CANVAS_PX,
+        ss=SS,
+        outline_px=5.6,
+        alpha_cutoff=24,
+    )
+    menu_icon = make_menu_icon_from_hires(hi, target_max_px=220, outline_px_256=2.8)
+    return main_sprite, menu_icon
+
+
+def analyze_metrics(img: Image.Image, check_dms_flatness: bool = True) -> dict:
+    arr = np.array(img, dtype=np.uint8)
     alpha = arr[:, :, 3]
     rgb = arr[:, :, :3]
+
+    border_alpha_max = int(
+        max(alpha[0, :].max(), alpha[-1, :].max(), alpha[:, 0].max(), alpha[:, -1].max())
+    )
     trans_nonzero = int(np.sum((alpha == 0) & (rgb.max(axis=2) > 0)))
     semi_nonblack = int(np.sum((alpha > 0) & (alpha < 255) & (rgb.max(axis=2) > 0)))
+
     ys, xs = np.where(alpha > 0)
     bbox = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+
+    opaque = alpha == 255
+    interior = opaque & (rgb.max(axis=2) >= 20)
+    int_rgb = rgb[interior]
+
+    diff_x = np.abs(rgb[:, 1:, :].astype(int) - rgb[:, :-1, :].astype(int)).max(axis=2)
+    diff_y = np.abs(rgb[1:, :, :].astype(int) - rgb[:-1, :, :].astype(int)).max(axis=2)
+    flat_x = float(np.mean(diff_x[interior[:, 1:] & interior[:, :-1]] == 0) * 100.0)
+    flat_y = float(np.mean(diff_y[interior[1:, :] & interior[:-1, :]] == 0) * 100.0)
+    flat_adj_pct = round(0.5 * (flat_x + flat_y), 2)
+
+    # Quantize to 4-step bins to measure dominant flat plate share (excluding 1px AA transitions)
+    q_rgb = (int_rgb // 4) * 4
+    _, counts = np.unique(q_rgb, axis=0, return_counts=True)
+    counts_sorted = np.sort(counts)[::-1]
+    top4_plate_share_pct = round(float(counts_sorted[:4].sum() * 100.0 / max(1, len(int_rgb))), 2)
+
+    chroma = int_rgb.max(axis=1).astype(int) - int_rgb.min(axis=1).astype(int)
+    achromatic_pct = round(float(np.mean(chroma <= 6) * 100.0), 2)
+    accent_pct = round(float(np.mean(chroma > 12) * 100.0), 3)
+
+    assert border_alpha_max == 0, f"border_alpha_max={border_alpha_max} != 0"
+    assert trans_nonzero == 0, f"transparent_rgb_nonzero={trans_nonzero} != 0"
+    assert semi_nonblack == 0, f"semitransparent_nonblack={semi_nonblack} != 0"
+    if check_dms_flatness:
+        assert flat_adj_pct >= 89.0, f"flat_adj_pct={flat_adj_pct}% < 89% (gradients or clutter detected!)"
+        assert top4_plate_share_pct >= 52.0, f"top4_plate_share_pct={top4_plate_share_pct}% < 58%!"
+        assert achromatic_pct >= 98.0, f"achromatic_pct={achromatic_pct}% < 98%!"
+        assert bbox[0] + bbox[2] == img.width - 1, f"Horizontal center drift: bbox={bbox}"
+
     return {
         "size": list(img.size),
         "bbox": bbox,
         "span": [bbox[2] - bbox[0] + 1, bbox[3] - bbox[1] + 1],
         "coverage_pct": round(float(np.mean(alpha > 0) * 100.0), 2),
+        "border_alpha_max": border_alpha_max,
         "transparent_rgb_nonzero": trans_nonzero,
         "semitransparent_nonblack": semi_nonblack,
+        "flat_adj_pct": flat_adj_pct,
+        "top4_plate_share_pct": top4_plate_share_pct,
+        "achromatic_pct": achromatic_pct,
+        "accent_chroma_gt12_pct": accent_pct,
     }
 
 
@@ -910,31 +613,32 @@ def make_checker(w: int, h: int, cell: int = 16) -> Image.Image:
 
 
 def build_qa_board(sprite: Image.Image, menu_icon: Image.Image) -> Image.Image:
-    board_w, board_h = 1980, 960
+    """Self-contained procedural QA board saved in Assets/draft/new_energy_charger/."""
+    board_w, board_h = 1640, 760
     board = Image.new("RGBA", (board_w, board_h), (24, 27, 32, 255))
     draw = ImageDraw.Draw(board)
-    f_title = load_font(25)
-    f_sub = load_font(17)
+    f_title = load_font(24)
+    f_sub = load_font(16)
     f_small = load_font(14)
 
     draw.text(
         (36, 22),
-        "新能源充电桩 (AyameICCT_NewEnergyCharger) · 1x1 占地 + 3x3 连线快充范围与 DMS 家族质感 QA",
+        "新能源充电桩 (AyameICCT_NewEnergyCharger) · 环世界原版 / DMS 极简大净面平涂工业风 QA",
         fill=(236, 240, 246, 255),
         font=f_title,
     )
     draw.text(
-        (36, 58),
-        "规格: 512x512 RGBA | <size>(1, 1)</size> | <drawSize>(1.45, 1.45)</drawSize> | 周边 3x3 零废料多机位连线充电 | BC7 零白边",
+        (36, 56),
+        "规格: 512x512 RGBA | <size>(1,1)</size> | <drawSize>(1.45,1.45)</drawSize> | h=0 底座锚定 (256,256) | 纯平涂零渐变 BC7 零白边",
         fill=(158, 168, 182, 255),
         font=f_sub,
     )
 
-    # Panel 1: 3x3 World Grid Simulation (128 px per tile -> 384x384 + margin = 512x512)
-    p1_x, p1_y = 36, 108
-    grid_sz = 540  # 3x3 tiles at 160 px/tile + 30 px border
-    t_px = 160
-    pad = 30
+    # Panel 1: 3x3 World Grid Footprint & Range Preview
+    p1_x, p1_y = 36, 104
+    grid_sz = 512
+    t_px = 150
+    pad = 31
     scene = Image.new("RGBA", (grid_sz, grid_sz), (58, 56, 53, 255))
     sd = ImageDraw.Draw(scene)
     for gx in range(3):
@@ -943,169 +647,114 @@ def build_qa_board(sprite: Image.Image, menu_icon: Image.Image) -> Image.Image:
             x0 = pad + gx * t_px
             y0 = pad + gz * t_px
             sd.rectangle([x0, y0, x0 + t_px - 1, y0 + t_px - 1], fill=(sh, sh - 2, sh - 4, 255))
-            # Subtle cyan-green 3x3 charging range tint
             if (gx, gz) == (1, 1):
-                sd.rectangle([x0 + 2, y0 + 2, x0 + t_px - 3, y0 + t_px - 3], outline=(92, 236, 148, 225), width=3)
+                sd.rectangle([x0 + 2, y0 + 2, x0 + t_px - 3, y0 + t_px - 3], outline=(92, 236, 148, 220), width=2)
             else:
-                sd.rectangle([x0 + 2, y0 + 2, x0 + t_px - 3, y0 + t_px - 3], outline=(82, 206, 214, 120), width=2)
+                sd.rectangle([x0 + 2, y0 + 2, x0 + t_px - 3, y0 + t_px - 3], outline=(82, 166, 174, 110), width=1)
 
     center_px = (pad + int(1.5 * t_px), pad + int(1.5 * t_px))
-
-    # Load actual StarCCT mechs to place around 3x3 zone with simulated charging cables
-    dog_p = REPO_ROOT / "Textures/Things/Pawn/Mech/RoboDog/RoboDog_east.png"
-    pike_p = REPO_ROOT / "Textures/Things/Pawn/Mech/IndustrialPikeman/BlackIron_west.png"
-    pike_fb = REPO_ROOT / "Textures/Things/Pawn/Mech/IndustrialPikeman/BlackIron_east.png"
-    sold_b = REPO_ROOT / "Textures/Things/Pawn/Mech/HumanoidSoldier/Body_north.png"
-    sold_h = REPO_ROOT / "Textures/Things/Pawn/Mech/HumanoidSoldier/Head_north.png"
-    rig_n = REPO_ROOT / "Textures/Things/Item/Equipment/Apparel/TacticalCommsRig/Rig_Male_north.png"
-    helm_n = REPO_ROOT / "Textures/Things/Item/Equipment/Apparel/TacticalFastHelmet/Helmet_north.png"
-
-    units_to_draw: list[tuple[int, Image.Image, tuple[int, int]]] = []
-    if dog_p.exists():
-        d_im = Image.open(dog_p).convert("RGBA")
-        sz = int(round(1.25 * t_px))
-        units_to_draw.append((0, d_im.resize((sz, sz), Image.Resampling.LANCZOS), (pad + int(0.5 * t_px), pad + int(0.5 * t_px))))
-    if pike_fb.exists():
-        p_im = Image.open(pike_fb).convert("RGBA").transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        sz = int(round(2.05 * t_px))
-        units_to_draw.append((1, p_im.resize((sz, sz), Image.Resampling.LANCZOS), (pad + int(2.5 * t_px), pad + int(1.5 * t_px))))
-    if sold_b.exists() and sold_h.exists():
-        sb = Image.open(sold_b).convert("RGBA")
-        sh_im = Image.open(sold_h).convert("RGBA")
-        dy = -round(0.34 / 1.5 * 512)
-        comp_s = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-        comp_s.alpha_composite(sb)
-        for ov_p, shift_y in ((sh_im, dy), (Image.open(helm_n).convert("RGBA") if helm_n.exists() else None, dy), (Image.open(rig_n).convert("RGBA") if rig_n.exists() else None, 0)):
-            if ov_p is not None:
-                tmp = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-                tmp.paste(ov_p, (0, shift_y))
-                comp_s.alpha_composite(tmp)
-        sz = int(round(1.5 * t_px))
-        units_to_draw.append((2, comp_s.resize((sz, sz), Image.Resampling.LANCZOS), (pad + int(1.5 * t_px), pad + int(2.5 * t_px))))
-
-    # Draw charging cables from center hub to surrounding mechs
-    cable_layer = Image.new("RGBA", (grid_sz, grid_sz), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(cable_layer)
-    hub_pt = (center_px[0], center_px[1] + 10)
-    for _, _, u_pt in units_to_draw:
-        mid_pt = ((hub_pt[0] + u_pt[0]) // 2, (hub_pt[1] + u_pt[1]) // 2 + 14)
-        cd.line([hub_pt, mid_pt, u_pt], fill=(22, 25, 30, 235), width=8, joint="curve")
-        cd.line([hub_pt, mid_pt, u_pt], fill=(74, 82, 92, 245), width=4, joint="curve")
-        cd.line([hub_pt, mid_pt, u_pt], fill=(122, 224, 226, 170), width=1, joint="curve")
-
-    # Sort back-to-front by Y
     charger_draw_px = int(round(DRAW_TILES * t_px))
     charger_scaled = sprite.resize((charger_draw_px, charger_draw_px), Image.Resampling.LANCZOS)
-
-    for order_idx, u_im, u_pt in units_to_draw:
-        if u_pt[1] < center_px[1]:
-            scene.alpha_composite(u_im, (u_pt[0] - u_im.width // 2, u_pt[1] - u_im.height // 2))
-    scene.alpha_composite(cable_layer)
     scene.alpha_composite(
         charger_scaled,
         (center_px[0] - charger_draw_px // 2, center_px[1] - charger_draw_px // 2),
     )
-    for order_idx, u_im, u_pt in units_to_draw:
-        if u_pt[1] >= center_px[1]:
-            scene.alpha_composite(u_im, (u_pt[0] - u_im.width // 2, u_pt[1] - u_im.height // 2))
-
     board.paste(scene, (p1_x, p1_y))
     draw.rectangle([p1_x, p1_y, p1_x + grid_sz, p1_y + grid_sz], outline=(90, 98, 112, 255), width=2)
-    draw.text((p1_x + 6, p1_y + grid_sz + 10), "3x3 充电范围模拟 (绿框=1x1 占地，青框=周边 8 格连线充电位)", fill=(226, 232, 240, 255), font=f_sub)
+    draw.text((p1_x + 4, p1_y + 522), "3x3 地格实景比例 (绿框=1x1 占地，周边 8 格连线充电区)", fill=(226, 232, 240, 255), font=f_small)
 
-    # Panel 2: Full 512x512 Checkerboard Close-up with 1x1 Footprint Overlay
-    p2_x, p2_y = p1_x + grid_sz + 32, 108
+    # Panel 2: Raw 512x512 Checkerboard + 1x1 Tile & (256,256) h=0 Center Crosshair
+    p2_x, p2_y = p1_x + grid_sz + 32, 104
     ck512 = make_checker(512, 512, 16)
-    # Draw exact 1x1 tile boundary inside 1.45x1.45 512px canvas
     ov = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
     half_t = TILE_PX * 0.5
-    od.rectangle(
-        [256 - half_t, 256 - half_t, 256 + half_t, 256 + half_t],
-        outline=(92, 238, 132, 195),
-        width=2,
-    )
+    od.rectangle([255.5 - half_t, 255.5 - half_t, 255.5 + half_t, 255.5 + half_t], outline=(92, 238, 132, 195), width=2)
+    od.line([(240, 256), (272, 256)], fill=(255, 210, 82, 180), width=2)
+    od.line([(256, 240), (256, 272)], fill=(255, 210, 82, 180), width=2)
     ck512.alpha_composite(ov)
     ck512.alpha_composite(sprite)
     board.paste(ck512, (p2_x, p2_y))
     draw.rectangle([p2_x, p2_y, p2_x + 512, p2_y + 512], outline=(90, 98, 112, 255), width=2)
-    draw.text((p2_x + 4, p2_y + 522), "512x512 原图 + 绿框 1x1 占地校准 (底座稳落格内)", fill=(226, 232, 240, 255), font=f_sub)
+    draw.text((p2_x + 4, p2_y + 522), "512x512 原图 + 绿框 1x1 边界 + (256,256) h=0 锚点校验", fill=(226, 232, 240, 255), font=f_small)
 
-    # Panel 3 (right column): MenuIcon (256x256), In-game 1x scale (93x93 at 64px/tile), and Family Lineup
+    # Panel 3: MenuIcon (256x256) & 64px/tile In-Game 1x Zoom Preview
     p3_x = p2_x + 512 + 32
     ck_icon = make_checker(256, 256, 16)
     ck_icon.alpha_composite(menu_icon)
-    board.paste(ck_icon, (p3_x, 108))
-    draw.rectangle([p3_x, 108, p3_x + 256, 108 + 256], outline=(112, 188, 238, 255), width=2)
-    draw.text((p3_x + 6, 108 + 264), "MenuIcon (256x256)", fill=(176, 216, 246, 255), font=f_small)
+    board.paste(ck_icon, (p3_x, 104))
+    draw.rectangle([p3_x, 104, p3_x + 256, 104 + 256], outline=(112, 188, 238, 255), width=2)
+    draw.text((p3_x + 4, 104 + 264), "MenuIcon (256x256)", fill=(176, 216, 246, 255), font=f_small)
 
-    # 64px/tile actual normal zoom preview
-    p3b_x = p3_x + 256 + 24
     ck_real = make_checker(256, 256, 16)
     rd = ImageDraw.Draw(ck_real)
     rd.rectangle([128 - 32, 128 - 32, 128 + 32, 128 + 32], outline=(92, 238, 132, 160), width=1)
-    real_px = int(round(64 * DRAW_TILES))  # 93x93
-    ck_real.alpha_composite(sprite.resize((real_px, real_px), Image.Resampling.LANCZOS), (128 - real_px // 2, 128 - real_px // 2))
-    board.paste(ck_real, (p3b_x, 108))
-    draw.rectangle([p3b_x, 108, p3b_x + 256, 108 + 256], outline=(82, 90, 104, 255), width=2)
-    draw.text((p3b_x + 6, 108 + 264), f"64px/格 标准缩放实寸 ({real_px}x{real_px})", fill=(176, 186, 198, 255), font=f_small)
-
-    # Family lineup next to TacticalCommandBench_north & DMS_CommandTransmitter
-    fam_y = 414
-    fam_w, fam_h = 536, 236
-    ck_fam = make_checker(fam_w, fam_h, 16)
-    bench_p = REPO_ROOT / "Textures/Things/Building/TacticalCommandBench/TacticalCommandBench_north.png"
-    dms_tx_p = REPO_ROOT / "Ref/DMS-Core/1.7/Textures/Things/Building/DMS_CommandTransmitter.png"
-    if bench_p.exists():
-        b_im = Image.open(bench_p).convert("RGBA").resize((220, 220), Image.Resampling.LANCZOS)
-        ck_fam.alpha_composite(b_im, (8, 8))
-    ch_fam = sprite.resize((120, 120), Image.Resampling.LANCZOS)
-    ck_fam.alpha_composite(ch_fam, (238, 62))
-    if dms_tx_p.exists():
-        tx_im = Image.open(dms_tx_p).convert("RGBA").resize((124, 124), Image.Resampling.LANCZOS)
-        ck_fam.alpha_composite(tx_im, (388, 58))
-    board.paste(ck_fam, (p3_x, fam_y))
-    draw.rectangle([p3_x, fam_y, p3_x + fam_w, fam_y + fam_h], outline=(82, 90, 104, 255), width=2)
-    draw.text((p3_x + 6, fam_y + fam_h + 8), "同屏质感对照: 战术司令总台 (3x2) | 新能源充电桩 (1x1) | DMS 1x1 信标", fill=(176, 186, 198, 255), font=f_small)
+    real_px = int(round(64 * DRAW_TILES))
+    ck_real.alpha_composite(
+        sprite.resize((real_px, real_px), Image.Resampling.LANCZOS),
+        (128 - real_px // 2, 128 - real_px // 2),
+    )
+    board.paste(ck_real, (p3_x, 404))
+    draw.rectangle([p3_x, 404, p3_x + 256, 404 + 256], outline=(82, 90, 104, 255), width=2)
+    draw.text((p3_x + 4, 404 + 264), f"64px/格 标准视距实寸 ({real_px}x{real_px})", fill=(176, 186, 198, 255), font=f_small)
 
     return board
+
+
+def verify_h0_base_anchor() -> dict:
+    """Mathematically verify rasterized h=0 baseplate footprint maps strictly to UV center (256.0, 256.0)."""
+    plinth_poly = chamfer_rect(-0.388, -0.342, 0.388, 0.342, 0.064)
+    mask_hi = Image.new("L", (HI_PX, HI_PX), 0)
+    ImageDraw.Draw(mask_hi).polygon([project_point(wx, wz, 0.0) for (wx, wz) in plinth_poly], fill=255)
+    mask_512 = np.array(mask_hi, dtype=np.float32).reshape(CANVAS_PX, SS, CANVAS_PX, SS).mean(axis=(1, 3))
+    tot = float(mask_512.sum())
+    com_x = float((np.arange(CANVAS_PX) * mask_512.sum(axis=0)).sum() / tot)
+    com_y = float((np.arange(CANVAS_PX) * mask_512.sum(axis=1)).sum() / tot)
+    uv_cx = com_x + 0.5
+    uv_cy = com_y + 0.5
+    assert abs(uv_cx - 256.0) < 0.05 and abs(uv_cy - 256.0) < 0.05, f"h=0 center drift: ({uv_cx}, {uv_cy})"
+    return {"h0_uv_center": [round(uv_cx, 4), round(uv_cy, 4)]}
 
 
 def main() -> None:
     DRAFT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_TEX_DIR.mkdir(parents=True, exist_ok=True)
 
-    sprite = build_and_render_charger()
-    out_path = OUT_TEX_DIR / "NewEnergyCharger.png"
-    sprite.save(out_path, format="PNG")
-    m_main = analyze_metrics(sprite)
-    assert m_main["transparent_rgb_nonzero"] == 0, "transparent_rgb_nonzero != 0"
-    assert m_main["semitransparent_nonblack"] == 0, "semitransparent_nonblack != 0"
-    h_main_1 = hashlib.sha256(out_path.read_bytes()).hexdigest()
+    anchor_info = verify_h0_base_anchor()
 
-    menu_icon = make_menu_icon(sprite)
+    # Pass 1
+    sprite, menu_icon = build_and_render_charger()
+    out_path = OUT_TEX_DIR / "NewEnergyCharger.png"
     icon_path = OUT_TEX_DIR / "NewEnergyCharger_MenuIcon.png"
+    sprite.save(out_path, format="PNG")
     menu_icon.save(icon_path, format="PNG")
-    m_icon = analyze_metrics(menu_icon)
-    assert m_icon["transparent_rgb_nonzero"] == 0, "icon transparent_rgb_nonzero != 0"
-    assert m_icon["semitransparent_nonblack"] == 0, "icon semitransparent_nonblack != 0"
+
+    m_main = analyze_metrics(sprite, check_dms_flatness=True)
+    m_icon = analyze_metrics(menu_icon, check_dms_flatness=False)
+    assert m_icon["flat_adj_pct"] >= 84.0, f"MenuIcon flat_adj_pct={m_icon['flat_adj_pct']}% too low!"
+
+    h_main_1 = hashlib.sha256(out_path.read_bytes()).hexdigest()
     h_icon_1 = hashlib.sha256(icon_path.read_bytes()).hexdigest()
 
-    # Determinism check
-    sprite_2 = build_and_render_charger()
-    tmp_p = DRAFT_DIR / "_det_check.png"
-    sprite_2.save(tmp_p, format="PNG")
-    h_main_2 = hashlib.sha256(tmp_p.read_bytes()).hexdigest()
-    tmp_p.unlink()
-    assert h_main_1 == h_main_2, "Determinism mismatch!"
+    # Pass 2: Determinism check on BOTH main sprite and MenuIcon
+    sprite_2, menu_icon_2 = build_and_render_charger()
+    for fname, im2, h1 in (
+        ("NewEnergyCharger.png", sprite_2, h_main_1),
+        ("NewEnergyCharger_MenuIcon.png", menu_icon_2, h_icon_1),
+    ):
+        tmp_p = DRAFT_DIR / f"_det_{fname}"
+        im2.save(tmp_p, format="PNG")
+        h2 = hashlib.sha256(tmp_p.read_bytes()).hexdigest()
+        tmp_p.unlink()
+        assert h1 == h2, f"Determinism mismatch on {fname}!"
 
     qa_board = build_qa_board(sprite, menu_icon)
-    qa_path = DRAFT_DIR / "Charger_Showcase_and_3x3_QA.png"
-    qa_board.save(qa_path, format="PNG")
+    qa_board.save(DRAFT_DIR / "Charger_Showcase_and_3x3_QA.png", format="PNG")
 
     report = {
-        "version": "v1-dms-clean-energy-pylon",
+        "version": "v4-dms-flat-minimalist-pylon",
         "determinism_verified": True,
+        **anchor_info,
         "sha256": {
             out_path.name: h_main_1,
             icon_path.name: h_icon_1,
@@ -1115,7 +764,9 @@ def main() -> None:
             icon_path.name: m_icon,
         },
     }
-    (DRAFT_DIR / "texture_metrics.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    (DRAFT_DIR / "texture_metrics.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
 

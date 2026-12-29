@@ -1,9 +1,13 @@
 {
-  "version": "v1-dms-clean-energy-pylon",
+  "version": "v4-dms-flat-minimalist-pylon",
   "determinism_verified": true,
+  "h0_uv_center": [
+    256.0,
+    256.0
+  ],
   "sha256": {
-    "NewEnergyCharger.png": "24e8e2389c000c1cbbb997ee29018d4aa92427ee8cf19727332c9a195ff3c9a2",
-    "NewEnergyCharger_MenuIcon.png": "fed7227802032a6d378f693eabab05d0f6026feb167d1fbc2c8104756dfa5fa8"
+    "NewEnergyCharger.png": "c263308100761eebdb8b35cd267a8c5bb05a7421c8726d9e23c5688349fbb379",
+    "NewEnergyCharger_MenuIcon.png": "67638eb660bcc2a62bd0319771bb6a8ccf23d816adb33ba0bbb0a759ed12dd2a"
   },
   "metrics": {
     "NewEnergyCharger.png": {
@@ -12,18 +16,23 @@
         512
       ],
       "bbox": [
-        103,
-        29,
-        408,
-        408
+        145,
+        12,
+        366,
+        353
       ],
       "span": [
-        306,
-        380
+        222,
+        342
       ],
-      "coverage_pct": 40.28,
+      "coverage_pct": 26.83,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 89.64,
+      "top4_plate_share_pct": 55.79,
+      "achromatic_pct": 99.29,
+      "accent_chroma_gt12_pct": 0.707
     },
     "NewEnergyCharger_MenuIcon.png": {
       "size": [
@@ -31,18 +40,23 @@
         256
       ],
       "bbox": [
-        38,
-        16,
-        217,
-        239
+        57,
+        18,
+        198,
+        237
       ],
       "span": [
-        180,
-        224
+        142,
+        220
       ],
-      "coverage_pct": 56.03,
+      "coverage_pct": 44.55,
+      "border_alpha_max": 0,
       "transparent_rgb_nonzero": 0,
-      "semitransparent_nonblack": 0
+      "semitransparent_nonblack": 0,
+      "flat_adj_pct": 84.88,
+      "top4_plate_share_pct": 53.91,
+      "achromatic_pct": 99.09,
+      "accent_chroma_gt12_pct": 0.726
     }
   }
 }
