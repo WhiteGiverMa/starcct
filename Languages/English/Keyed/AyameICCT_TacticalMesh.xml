@@ -35,4 +35,19 @@
   <ICCT_CIWSAmmo>Ammunition switch</ICCT_CIWSAmmo>
   <ICCT_CIWSAmmoDesc>Switch between tungsten-core armor-piercing rounds and proximity rounds. The default armor-piercing rounds deal 32 damage with 60% armor penetration. Switching cancels the current warmup.</ICCT_CIWSAmmoDesc>
   <ICCT_CIWSProxDesc>Programmable rounds detonate as they pass an enemy, on impact or at the end of their flight. The blast covers a 3×3 area and deals 20 damage with 25% armor penetration.</ICCT_CIWSProxDesc>
+  <ICCT_MultiWeaponStat>Built-in secondary weapons</ICCT_MultiWeaponStat>
+  <ICCT_MultiWeaponStatDesc>This mech integrates independent built-in secondary weapons: {0}. Secondary weapons acquire targets and fire alongside the primary weapon without interrupting its stance.</ICCT_MultiWeaponStatDesc>
+  <ICCT_SecondaryAutoFire>{0}: auto-fire</ICCT_SecondaryAutoFire>
+  <ICCT_SecondaryAutoFireDesc>Toggle automatic target acquisition and firing for the built-in {0}.</ICCT_SecondaryAutoFireDesc>
+  <ICCT_SecondaryTarget>{0}: target</ICCT_SecondaryTarget>
+  <ICCT_SecondaryTargetDesc>Manually assign a priority target for the built-in {0} without interrupting the primary weapon.</ICCT_SecondaryTargetDesc>
+  <ICCT_SecondaryClearTarget>{0}: clear target</ICCT_SecondaryClearTarget>
+  <ICCT_SecondaryClearTargetDesc>Clear the manual target for the built-in {0} and resume automatic targeting.</ICCT_SecondaryClearTargetDesc>
+  <ICCT_VOG40Ammo>Ammunition switch</ICCT_VOG40Ammo>
+  <ICCT_VOG40AmmoDesc>Switch on the fly between 40 mm fragmentation grenades and EMP grenades. Default fragmentation grenades deal 36 damage over a 1.9-cell radius. Switching resets the current aim cycle.</ICCT_VOG40AmmoDesc>
+  <ICCT_VOG40EMPDesc>Electromagnetic pulse grenades discharge across a 2.4-cell radius, dealing 50 EMP damage to stun mechanoids and disrupt shields.</ICCT_VOG40EMPDesc>
+  <ICCT_CaptainWeaponRestricted>The Captain's right-arm mount accepts only light or compact personal firearms and cannot carry heavy weapons or long rifles.</ICCT_CaptainWeaponRestricted>
+  <ICCT_CaptainUsableWeapons>Right-arm usable weapons</ICCT_CaptainUsableWeapons>
+  <ICCT_CaptainUsableWeaponsValue>{0} light firearms</ICCT_CaptainUsableWeaponsValue>
+  <ICCT_CaptainUsableWeaponsDesc>The Captain's right-arm mount accepts personal pistols, SMGs, PDWs, and compact light firearms regardless of tech level, while excluding sniper rifles, heavy machine guns, launchers, and fixed turret weapons.</ICCT_CaptainUsableWeaponsDesc>
 </LanguageData>

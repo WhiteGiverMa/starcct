@@ -20,6 +20,14 @@
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.description>Build a Yangtze turtle using a standard subcore and connect it to the first tactical control group.</AyameICCT_Assemble_IndustrialPikeman_Subcore.description>
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.jobString>Assembling a Yangtze turtle.</AyameICCT_Assemble_IndustrialPikeman_Subcore.jobString>
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>
+  <AyameICCT_Assemble_Captain.label>make captain</AyameICCT_Assemble_Captain.label>
+  <AyameICCT_Assemble_Captain.description>Build a JBL-40D Captain and connect it to the first tactical control group.</AyameICCT_Assemble_Captain.description>
+  <AyameICCT_Assemble_Captain.jobString>Assembling a captain.</AyameICCT_Assemble_Captain.jobString>
+  <AyameICCT_Assemble_Captain.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Assemble_Captain.ingredients.1.filter.customSummary>
+  <AyameICCT_Assemble_Captain_Subcore.label>make captain with a standard subcore</AyameICCT_Assemble_Captain_Subcore.label>
+  <AyameICCT_Assemble_Captain_Subcore.description>Build a JBL-40D Captain using a standard subcore and connect it to the first tactical control group.</AyameICCT_Assemble_Captain_Subcore.description>
+  <AyameICCT_Assemble_Captain_Subcore.jobString>Assembling a captain.</AyameICCT_Assemble_Captain_Subcore.jobString>
+  <AyameICCT_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>aerospace-grade steel</AyameICCT_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>
   <AyameICCT_Refurbish_ReprogrammedMech.label>refurbish friendly mechanoid</AyameICCT_Refurbish_ReprogrammedMech.label>
   <AyameICCT_Refurbish_ReprogrammedMech.description>Repair a dead colony mechanoid and reconnect it to the tactical mesh. Enemy remains must first be rewritten with a refactor key.</AyameICCT_Refurbish_ReprogrammedMech.description>
   <AyameICCT_Refurbish_ReprogrammedMech.jobString>Refurbishing a mechanoid.</AyameICCT_Refurbish_ReprogrammedMech.jobString>

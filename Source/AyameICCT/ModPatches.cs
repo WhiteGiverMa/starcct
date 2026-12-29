@@ -53,6 +53,8 @@ namespace AyameICCT
                 harmony.CreateClassProcessor(typeof(MeshCaravans)).Patch();
                 harmony.CreateClassProcessor(typeof(SoldierPatches)).Patch();
                 SoldierPatches.InstallOptional(harmony);
+                harmony.CreateClassProcessor(typeof(CaptainPatches)).Patch();
+                CaptainPatches.InstallOptional(harmony);
             }
             installed = true;
         }
@@ -91,6 +93,7 @@ namespace AyameICCT
             if (ModsConfig.BiotechActive)
             {
                 NewEnergyCharging.ResetCache();
+                CaptainWeaponFilter.ResetCache();
             }
         }
 

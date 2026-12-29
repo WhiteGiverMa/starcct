@@ -35,4 +35,19 @@
   <ICCT_CIWSAmmo>弹药切换</ICCT_CIWSAmmo>
   <ICCT_CIWSAmmoDesc>可在钨芯穿甲弹和近炸弹之间切换。默认使用钨芯穿甲弹，伤害 32，护甲穿透 60%。切换时会取消当前瞄准。</ICCT_CIWSAmmoDesc>
   <ICCT_CIWSProxDesc>可编程近炸弹与敌人擦肩而过时立即引爆，未触发时在撞击或抵达终点时爆炸。爆炸覆盖 3×3 格，伤害 20，护甲穿透 25%。</ICCT_CIWSProxDesc>
+  <ICCT_MultiWeaponStat>内置副武器</ICCT_MultiWeaponStat>
+  <ICCT_MultiWeaponStatDesc>该机体集成有可独立运行的内置副武器：{0}。副武器可在主武器作战时同步索敌开火，互不抢占射击动作。</ICCT_MultiWeaponStatDesc>
+  <ICCT_SecondaryAutoFire>{0}：自动开火</ICCT_SecondaryAutoFire>
+  <ICCT_SecondaryAutoFireDesc>控制内置副武器「{0}」是否自动搜索并攻击射程内的敌对目标。</ICCT_SecondaryAutoFireDesc>
+  <ICCT_SecondaryTarget>{0}：指定目标</ICCT_SecondaryTarget>
+  <ICCT_SecondaryTargetDesc>为内置副武器「{0}」手动指定优先攻击目标，不影响主武器当前动作。</ICCT_SecondaryTargetDesc>
+  <ICCT_SecondaryClearTarget>{0}：取消指定</ICCT_SecondaryClearTarget>
+  <ICCT_SecondaryClearTargetDesc>清除内置副武器「{0}」的手动锁定目标，恢复自动索敌。</ICCT_SecondaryClearTargetDesc>
+  <ICCT_VOG40Ammo>弹药切换</ICCT_VOG40Ammo>
+  <ICCT_VOG40AmmoDesc>可在 40mm 破片榴弹与 EMP 榴弹之间实时切换。默认装填破片榴弹，爆炸半径 1.9 格，伤害 36。切换时会重置当前瞄准。</ICCT_VOG40AmmoDesc>
+  <ICCT_VOG40EMPDesc>电磁脉冲榴弹在 2.4 格半径内释放强电磁冲击，造成 50 点 EMP 伤害并瘫痪机械体与护盾。</ICCT_VOG40EMPDesc>
+  <ICCT_CaptainWeaponRestricted>船长右拳接口仅支持装备轻型或紧凑型单兵枪械，无法挂载重武器或长步枪。</ICCT_CaptainWeaponRestricted>
+  <ICCT_CaptainUsableWeapons>右拳可用武器</ICCT_CaptainUsableWeapons>
+  <ICCT_CaptainUsableWeaponsValue>{0} 种轻武器</ICCT_CaptainUsableWeaponsValue>
+  <ICCT_CaptainUsableWeaponsDesc>船长的右拳通用武器架可安装各类单兵手枪、冲锋枪、PDW 及紧凑型轻武器，不受科技等级限制，但无法挂载狙击步枪、重机枪、发射器或车载固定武器。</ICCT_CaptainUsableWeaponsDesc>
 </LanguageData>

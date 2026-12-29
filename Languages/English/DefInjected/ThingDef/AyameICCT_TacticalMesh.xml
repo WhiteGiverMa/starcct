@@ -7,7 +7,7 @@
   <AyameICCT_WallTacticalBandNode.label>wall-mounted tactical band node</AyameICCT_WallTacticalBandNode.label>
   <AyameICCT_WallTacticalBandNode.description>A compact wall-mounted radio relay node for the tactical mesh. While online, it adds 2 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</AyameICCT_WallTacticalBandNode.description>
   <AyameICCT_NewEnergyCharger.label>new energy charging post</AyameICCT_NewEnergyCharger.label>
-  <AyameICCT_NewEnergyCharger.description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</AyameICCT_NewEnergyCharger.description>
+  <AyameICCT_NewEnergyCharger.description>A charging post for modular robodogs, cosmoneers, captains and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</AyameICCT_NewEnergyCharger.description>
   <AyameICCT_Apparel_TacticalFastHelmet.label>tactical high-cut helmet</AyameICCT_Apparel_TacticalFastHelmet.label>
   <AyameICCT_Apparel_TacticalFastHelmet.description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</AyameICCT_Apparel_TacticalFastHelmet.description>
   <AyameICCT_Apparel_TacticalCommsRig.label>tactical comms rig</AyameICCT_Apparel_TacticalCommsRig.label>
@@ -25,4 +25,14 @@
   <AyameICCT_Gun_UltralightCIWS.description>A heavy machine gun chambered for the 14.5 mm KPV cartridge.\nProgrammable 14.5 mm ammunition debuted at the 2026 Zhuhai Airshow as one of China's answers to the growing drone threat. It takes an exceptionally advanced microelectronics industry to manufacture these rounds. They are expensive, but they can sweep low-flying drones from the sky.\nThis single-barrel variant fits medium mechs. It is just as formidable against ground targets. Drones pose little threat on the rimworlds, yet the Interstellar Organic Company's Red Flag Guard fields large numbers of these guns to discourage anyone tempted to escalate the arms race between armor and ammunition.</AyameICCT_Gun_UltralightCIWS.description>
   <AyameICCT_CIWS145_AP.label>tungsten-core armor-piercing round</AyameICCT_CIWS145_AP.label>
   <AyameICCT_CIWS145_Prox.label>proximity round</AyameICCT_CIWS145_Prox.label>
+  <AyameICCT_Mech_Captain.label>captain</AyameICCT_Mech_Captain.label>
+  <AyameICCT_Mech_Captain.description>The JBL-40D "Captain", also known as the "Boxer", is a common tracked unmanned mech whose bulky dual-weapon silhouette matches the classic image of a combat walker. Its left arm integrates a fixed 40 mm low-velocity grenade launcher, while its right arm mounts compact light firearms. Primarily deployed for urban clearing, it also fires fragmentation rounds in open terrain to assist against drones.</AyameICCT_Mech_Captain.description>
+  <AyameICCT_Mech_Captain.tools.0.label>armored fist</AyameICCT_Mech_Captain.tools.0.label>
+  <AyameICCT_CoaxialLMG_Bullet.label>coaxial LMG bullet</AyameICCT_CoaxialLMG_Bullet.label>
+  <AyameICCT_Gun_CoaxialLMG.label>coaxial light machine gun</AyameICCT_Gun_CoaxialLMG.label>
+  <AyameICCT_Gun_CoaxialLMG.description>A light machine gun built for suppressive fire and coordinated support.</AyameICCT_Gun_CoaxialLMG.description>
+  <AyameICCT_VOG40_Frag.label>40 mm frag grenade</AyameICCT_VOG40_Frag.label>
+  <AyameICCT_VOG40_EMP.label>40 mm EMP grenade</AyameICCT_VOG40_EMP.label>
+  <AyameICCT_Gun_VOG40.label>VOG grenade launcher</AyameICCT_Gun_VOG40.label>
+  <AyameICCT_Gun_VOG40.description>An arm-integrated 40 mm low-velocity grenade launcher compatible with multiple medium-caliber munitions. It switches on the fly between fragmentation and EMP grenades for urban clearing and anti-mechanoid support.</AyameICCT_Gun_VOG40.description>
 </LanguageData>

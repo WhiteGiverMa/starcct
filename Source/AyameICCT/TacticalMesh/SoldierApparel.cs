@@ -291,10 +291,12 @@ public sealed class CompPikemanLivery : ThingComp
 {
     internal static readonly string[] Paints = { "BlackIron", "GreenCamo", "DesertCamo", "RedWhiteMecha" };
     private string paint = "BlackIron";
+    internal string PaintName => paint;
     internal string Path => "Things/Pawn/Mech/IndustrialPikeman/" + paint;
     internal string MovingPath => Path + "_Moving";
 
     private Graphic turret;
+    private Graphic coax;
 
     public override void PostExposeData() => Scribe_Values.Look(ref paint, "paint", "BlackIron");
 
@@ -316,6 +318,17 @@ public sealed class CompPikemanLivery : ThingComp
         return turret;
     }
 
+    internal Graphic CoaxialGraphic(ThingWithComps gun)
+    {
+        if (coax != null) return coax;
+        string path = "Things/Item/Equipment/WeaponRanged/CoaxialMG_" + paint;
+        Vector2 size = gun?.def.graphicData?.drawSize ?? new Vector2(1.15f, 1.15f);
+        coax = ContentFinder<Texture2D>.Get(path, false) != null
+            ? GraphicDatabase.Get<Graphic_Single>(path, ShaderDatabase.Cutout, size, Color.white)
+            : gun?.Graphic;
+        return coax;
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if (parent.Faction != Faction.OfPlayer) yield break;
@@ -330,6 +343,7 @@ public sealed class CompPikemanLivery : ThingComp
                 {
                     paint = choice;
                     turret = null;
+                    coax = null;
                     pawn.Drawer.renderer.SetAllGraphicsDirty();
                 }));
             Find.WindowStack.Add(new FloatMenu(menu));
@@ -380,20 +394,50 @@ public sealed class PikemanHullWorker : PawnRenderNodeWorker_AnimalBody
         if (gun?.def.defName != CIWSMount.Weapon) return;
 
         Vector3 socket = Socket(parms.facing);
-        Vector3 center = matrix.Position() + socket + Vector3.up * 0.03f;
+        Vector3 turretBase = matrix.Position() + socket;
         float angle = pawn.Rotation.AsAngle;
         if (pawn.stances?.curStance is Stance_Busy busy && busy.focusTarg.IsValid)
         {
             Vector3 target = busy.focusTarg.HasThing ? busy.focusTarg.Thing.DrawPos : busy.focusTarg.Cell.ToVector3Shifted();
             angle = (target - (pawn.DrawPos + socket)).AngleFlat();
         }
+
+        CompPikemanLivery livery = pawn.GetComp<CompPikemanLivery>();
+        DrawCoaxial(pawn, parms, livery, turretBase, angle);
+
+        Vector3 center = turretBase + Vector3.up * 0.03f;
         EquipmentUtility.Recoil(gun.def, EquipmentUtility.GetRecoilVerb(pawn.equipment.PrimaryEq.AllVerbs),
             out Vector3 recoil, out _, angle);
-        var graphic = pawn.GetComp<CompPikemanLivery>().TurretGraphic(gun);
+        var graphic = livery.TurretGraphic(gun);
         var size = gun.def.graphicData.drawSize;
         // The turret points east in the texture, with the pivot at its exact center.
         var transform = Matrix4x4.TRS(center + recoil, Quaternion.AngleAxis(angle - 90f, Vector3.up),
             new Vector3(size.x, 1f, size.y));
         GenDraw.DrawMeshNowOrLater(MeshPool.plane10, transform, graphic.MatSingleFor(gun), parms.DrawNow);
+    }
+
+    private static void DrawCoaxial(Pawn pawn, PawnDrawParms parms, CompPikemanLivery livery, Vector3 turretBase, float turretAngle)
+    {
+        SecondaryWeaponSlotState slot = pawn.GetComp<CompMultiWeapon>()?.GetSlot("coaxial");
+        ThingWithComps coaxGun = slot?.weapon;
+        Graphic graphic = livery?.CoaxialGraphic(coaxGun);
+        if (graphic == null) return;
+
+        float coaxAngle = turretAngle;
+        if (!parms.Portrait && slot != null && (slot.isBursting || slot.warmupTicksLeft > 0) && slot.hasAimAngle)
+            coaxAngle = slot.currentAngle;
+
+        Quaternion rot = Quaternion.AngleAxis(coaxAngle - 90f, Vector3.up);
+        // Local offset under the CIWS roof turret: +X forward, +Z left (matching V2 sprite layout).
+        Vector3 localOffset = rot * new Vector3(0.2482f, 0f, 0.1922f);
+        Vector3 recoil = Vector3.zero;
+        if (coaxGun != null && slot?.ActiveVerb is Verb_LaunchProjectile coaxVerb)
+            EquipmentUtility.Recoil(coaxGun.def, coaxVerb, out recoil, out _, coaxAngle);
+
+        Vector2 size = coaxGun?.def.graphicData?.drawSize ?? new Vector2(1.15f, 1.15f);
+        Vector3 pos = turretBase + localOffset + Vector3.up * 0.02f + recoil;
+        var transform = Matrix4x4.TRS(pos, rot, new Vector3(size.x, 1f, size.y));
+        Material mat = coaxGun != null ? graphic.MatSingleFor(coaxGun) : graphic.MatSingle;
+        GenDraw.DrawMeshNowOrLater(MeshPool.plane10, transform, mat, parms.DrawNow);
     }
 }

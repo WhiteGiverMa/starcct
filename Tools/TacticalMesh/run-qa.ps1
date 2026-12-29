@@ -98,6 +98,12 @@ $hooks = @{
     'AyameICCT.SoldierApparel' = 'IsSoldier','IsControlledSoldier','CanControlApparelVerb'
     'AyameICCT.SoldierReload' = 'get_MechanoidCanDo','AppliesInt'
     'AyameICCT.SoldierPatches' = 'InstallOptional','StatDisabled','HideCharacterTab','AllowSoldierApparelVerb','AbilityOffline','GearTabControl','BlockDropCIWS'
+    'AyameICCT.CompMultiWeapon' = 'CompTick','PostExposeData','CompGetGizmosExtra','GetSlot'
+    'AyameICCT.CompVOG40Ammo' = 'PostExposeData','GetSlotGizmos'
+    'AyameICCT.CaptainEquip' = 'get_MechanoidCanDo','AppliesInt'
+    'AyameICCT.CaptainPatches' = 'InstallOptional','CanEquip','CanAdd','GearTabControl'
+    'AyameICCT.CaptainHullWorker' = 'PostDraw','LeftSocket','RightSocket'
+    'AyameICCT.CaptainWeaponFilter' = 'CanEquip','ResetCache'
     WorkModeDrawer_Escort = 'GetTargetForLine'
     TransferableUIUtility = 'DrawOverseerIcon'
     Dialog_FormCaravan = 'ShouldShowWarningForMechWithoutMechanitor','Notify_TransferablesChanged'
@@ -132,7 +138,7 @@ $references = @{
     'race[not(*)]'='ThingDef'; 'body'='BodyDef'; 'renderTree'='PawnRenderTreeDef'
     'thinkTreeMain'='ThinkTreeDef'; 'mechWeightClass'='MechWeightClassDef'
     'lifeStageAges/li/def'='LifeStageDef'; 'mechEnabledWorkTypes/li'='WorkTypeDef'
-    'modExtensions/li/kind'='PawnKindDef'; 'minifiedDef'='ThingDef'; 'defaultProjectile|proximityProjectile'='ThingDef'; 'damageDef'='DamageDef'
+    'modExtensions/li/kind'='PawnKindDef'; 'minifiedDef'='ThingDef'; 'defaultProjectile|proximityProjectile|empProjectile|weaponDef'='ThingDef'; 'damageDef|secondaryDamageDef'='DamageDef'
     'researchPrerequisites/li'='ResearchProjectDef'; 'designationCategory'='DesignationCategoryDef'
     'thingCategories/li|categories/li'='ThingCategoryDef'; 'recipeUsers/li|thingDefs/li'='ThingDef'
     'workSkill'='SkillDef'; 'workSpeedStat'='StatDef'; 'capacities/li'='ToolCapacityDef'
@@ -140,7 +146,7 @@ $references = @{
     'bodyPartGroups/li'='BodyPartGroupDef'; 'layers/li'='ApparelLayerDef'
     'tagDef'='PawnRenderNodeTagDef'; 'soundCast|soundCastTail'='SoundDef'
 }
-Assert-Mesh ($tactical.Count -eq 28) "Unexpected tactical def count $($tactical.Count)"
+Assert-Mesh ($tactical.Count -eq 38) "Unexpected tactical def count $($tactical.Count)"
 foreach ($n in $tactical) {
     Assert-Mesh ($n.MayRequire -eq 'Ludeon.RimWorld.Biotech') "Missing Biotech gate on $($n.defName)"
     Assert-MeshFields $n (Resolve-MeshType $n.LocalName)
@@ -218,6 +224,8 @@ $plans = @{
     HumanoidSoldier_Subcore = '75,25,225,6,0,1'
     IndustrialPikeman = '90,220,250,20,1,0'
     IndustrialPikeman_Subcore = '90,160,250,14,0,1'
+    Captain = '85,200,240,18,1,0'
+    Captain_Subcore = '85,140,240,12,0,1'
 }
 $materials = 'Plasteel','Steel','AyameICCT_PlasticGranule','ComponentIndustrial','ComponentSpacer','SubcoreRegular'
 foreach ($key in $plans.Keys) {
@@ -262,6 +270,36 @@ foreach ($point in @([Verse.Rot4]::South,256,184),@([Verse.Rot4]::North,256,182)
 }
 'Assembly plans, mech work types and CIWS OK'
 
+$captain = $local['ThingDef/AyameICCT_Mech_Captain']
+Assert-Mesh ([double]$captain.statBases.BandwidthCost -eq 3 -and [double]$captain.statBases.ArmorRating_Sharp -eq 1.20 -and
+    [double]$captain.statBases.ArmorRating_Blunt -eq 0.90 -and [double]$captain.race.baseBodySize -eq 1.35 -and
+    $captain.race.renderTree -ceq 'AyameICCT_CaptainTree' -and
+    $captain.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="vog40" and weaponDef="AyameICCT_Gun_VOG40"]')) 'Invalid Captain mech def'
+$captainTree = $local['PawnRenderTreeDef/AyameICCT_CaptainTree']
+Assert-Mesh ($captainTree.SelectSingleNode('.//li[nodeClass="AyameICCT.CaptainHull" and workerClass="AyameICCT.CaptainHullWorker"]') -and
+    !$captainTree.SelectSingleNode('.//workerClass[text()="PawnRenderNodeWorker_Carried"]')) 'Invalid Captain renderer'
+$vog = $local['ThingDef/AyameICCT_Gun_VOG40']
+$vogVerb = $vog.verbs.li
+Assert-Mesh ($vog.destroyOnDrop -eq 'true' -and $vog.tradeability -eq 'None' -and $vog.useHitPoints -eq 'false' -and
+    !$vog.weaponTags -and $vogVerb.verbClass -ceq 'AyameICCT.Verb_ShootVOG40' -and [double]$vogVerb.range -eq 19 -and
+    $vogVerb.defaultProjectile -ceq 'AyameICCT_VOG40_Frag' -and
+    $vog.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_VOG40Ammo" and empProjectile="AyameICCT_VOG40_EMP"]')) 'Invalid VOG40 launcher def'
+$coax = $local['ThingDef/AyameICCT_Gun_CoaxialLMG']
+$coaxVerb = $coax.verbs.li
+$coaxBullet = $local['ThingDef/AyameICCT_CoaxialLMG_Bullet']
+Assert-Mesh ($coax.destroyOnDrop -eq 'true' -and $coax.tradeability -eq 'None' -and $coax.useHitPoints -eq 'false' -and
+    !$coax.weaponTags -and [double]$coaxVerb.range -eq 30 -and [int]$coaxVerb.burstShotCount -eq 8 -and
+    [double]$coaxVerb.warmupTime -eq 0.2 -and [double]$coax.statBases.RangedWeapon_Cooldown -eq 3 -and
+    [double]$coax.statBases.AccuracyTouch -eq 0.42 -and [double]$coax.statBases.AccuracyShort -eq 0.49 -and
+    [double]$coax.statBases.AccuracyMedium -eq 0.42 -and [double]$coax.statBases.AccuracyLong -eq 0.41 -and
+    $coax.SelectSingleNode('modExtensions/li[@Class="AyameICCT.ExactFireRateExtension" and targetRPM=720 and absorbResidualIntoCooldown="false"]') -and
+    $coax.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_SecondaryDamageInfo" and secondaryDamageAmount=2 and doublesStoppingPower="true"]') -and
+    $coaxBullet.thingClass -ceq 'AyameICCT.Projectile_SecondaryDamageBullet' -and
+    [int]$coaxBullet.projectile.damageAmountBase -eq 10 -and [double]$coaxBullet.projectile.stoppingPower -eq 0.5 -and
+    $coaxBullet.SelectSingleNode('modExtensions/li[@Class="AyameICCT.SecondaryDamageExtension" and secondaryDamageAmount=2 and secondaryStoppingPowerMultiplier=2]')) 'Invalid Coaxial LMG def'
+Assert-Mesh ($local['ThingDef/AyameICCT_Mech_IndustrialPikeman'].SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="coaxial" and weaponDef="AyameICCT_Gun_CoaxialLMG"]')) 'Missing Pikeman coaxial slot'
+'Multi-weapon, Captain JBL-40D, VOG40 and Coaxial LMG OK'
+
 $chargerPath = 'Things/Building/NewEnergyCharger/NewEnergyCharger'
 $charger = $local['ThingDef/AyameICCT_NewEnergyCharger']
 Assert-Mesh ($charger.thingClass -ceq 'AyameICCT.Building_NewEnergyCharger' -and $charger.size -eq '(1,1)' -and
@@ -280,7 +318,7 @@ Assert-Mesh ($patch.SelectSingleNode('//li[@Class="PatchOperationAdd" and contai
 $part = [Activator]::CreateInstance((Resolve-MeshType AyameICCT.StatPart_NewEnergyWaste))
 $factory = (Resolve-MeshType StatRequest).GetMethod('For', [type[]]@((Resolve-MeshType BuildableDef),
         (Resolve-MeshType ThingDef), (Resolve-MeshType QualityCategory)))
-foreach ($race in 'AyameICCT_Mech_RoboDog','AyameICCT_Mech_HumanoidSoldier','AyameICCT_Mech_IndustrialPikeman','Mech_Lifter','Mech_Pikeman') {
+foreach ($race in 'AyameICCT_Mech_RoboDog','AyameICCT_Mech_HumanoidSoldier','AyameICCT_Mech_IndustrialPikeman','AyameICCT_Mech_Captain','Mech_Lifter','Mech_Pikeman') {
     Assert-MeshRef ThingDef $race
     $def = [Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject((Resolve-MeshType ThingDef))
     (Resolve-MeshType Def).GetField('defName',$flags).SetValue($def, $race)
@@ -290,7 +328,7 @@ foreach ($race in 'AyameICCT_Mech_RoboDog','AyameICCT_Mech_HumanoidSoldier','Aya
     $expected = if ($race.StartsWith('AyameICCT_')) { 0 } else { 5 }
     Assert-Mesh ($value -eq $expected) "Unexpected waste factor for $race"
 }
-'Charging post and waste factors OK (3 tactical and 2 vanilla mechs)'
+'Charging post and waste factors OK (4 tactical and 2 vanilla mechs)'
 
 $bandNodePath = 'Things/Building/TacticalBandNode/TacticalBandNode'
 $bandNode = $local['ThingDef/AyameICCT_TacticalBandNode']
@@ -326,13 +364,18 @@ $pending += @($chargerPath, ($chargerPath + '_MenuIcon'))
 $pending += @($bandNodePath, ($bandNodePath + '_MenuIcon'))
 $pending += @('south','north','east','west','MenuIcon') | ForEach-Object { $wallBandNodePath + '_' + $_ }
 $turrets = 'BlackIron','GreenCamo','DesertCamo','RedWhiteMecha' | ForEach-Object { "Things/Item/Equipment/WeaponRanged/UltralightCIWS145_$_" }
+$coaxSprites = 'BlackIron','GreenCamo','DesertCamo','RedWhiteMecha' | ForEach-Object { "Things/Item/Equipment/WeaponRanged/CoaxialMG_$_" }
+$vogSprites = 'BlackIron','GreenCamo','RedWhiteMecha' | ForEach-Object { "Things/Item/Equipment/WeaponRanged/CaptainVOG40_$_" }
 $pending += $turrets
-$pending += 'UI/Icons/CIWS145_Ammo_AP','UI/Icons/CIWS145_Ammo_Prox'
+$pending += $coaxSprites
+$pending += $vogSprites
+$pending += 'UI/Icons/CIWS145_Ammo_AP','UI/Icons/CIWS145_Ammo_Prox','UI/Icons/VOG40_Ammo_Frag','UI/Icons/VOG40_Ammo_EMP'
 foreach ($path in $pending) { [void]$paths.Add($path) }
 foreach ($n in $tactical) {
     foreach ($p in $n.SelectNodes('.//texPath|.//wornGraphicPath|.//iconPath|.//uiIconPath')) {
-        # Both rounds reuse the core bullet graphic, supplied by the game asset pack.
-        if ($n.defName -in 'AyameICCT_CIWS145_AP','AyameICCT_CIWS145_Prox' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Big') { continue }
+        # Projectiles reuse the core bullet graphics supplied by the game asset pack.
+        if ($n.defName -in 'AyameICCT_CIWS145_AP','AyameICCT_CIWS145_Prox','AyameICCT_VOG40_Frag','AyameICCT_VOG40_EMP' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Big') { continue }
+        if ($n.defName -ceq 'AyameICCT_CoaxialLMG_Bullet' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Small') { continue }
         if ($p.LocalName -eq 'wornGraphicPath' -or $p.ParentNode.graphicClass -eq 'Graphic_Multi' -or $p.ParentNode.workerClass -eq 'PawnRenderNodeWorker_Body') {
             Add-MeshDirections $p.InnerText
         } else { [void]$paths.Add($p.InnerText) }
@@ -341,6 +384,9 @@ foreach ($n in $tactical) {
 foreach ($paint in 'BlackIron','GreenCamo','RedWhiteMecha','DesertCamo') {
     Add-MeshDirections "Things/Pawn/Mech/IndustrialPikeman/$paint"
     Add-MeshDirections "Things/Pawn/Mech/IndustrialPikeman/${paint}_Moving"
+}
+foreach ($paint in 'BlackIron','GreenCamo','RedWhiteMecha') {
+    Add-MeshDirections "Things/Pawn/Mech/Captain/$paint"
 }
 foreach ($shape in 'Male','Female','Thin','Fat','Hulk') { Add-MeshDirections "Things/Item/Equipment/Apparel/TacticalCommsRig/Rig_$shape" }
 Add-MeshDirections 'Things/Pawn/Mech/HumanoidSoldier/Head'
@@ -372,7 +418,7 @@ foreach ($path in $paths) {
     $height = [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($bytes,20))
     Assert-Mesh ($width -gt 0 -and $height -gt 0 -and $bytes[26] -eq 0 -and $bytes[27] -eq 0 -and $bytes[28] -le 1) "Invalid IHDR $file"
     Assert-Mesh ($bytes[24] -in $validDepths[[int]$bytes[25]] -and (Test-MeshPngHeaderCrc $bytes)) "Bad IHDR format or checksum $file"
-    if ($path -cin $turrets) { Assert-Mesh ($width -eq 512 -and $height -eq 512) "Expected 512x512 turret $file" }
+    if ($path -cin $turrets -or $path -cin $coaxSprites -or $path -cin $vogSprites) { Assert-Mesh ($width -eq 512 -and $height -eq 512) "Expected 512x512 weapon sprite $file" }
 }
 "Textures OK ($($paths.Count - $missing) PNGs, $missing pending)"
 
@@ -411,7 +457,9 @@ foreach ($key in $plans.Keys) {
     Assert-Mesh ($lang.ChineseSimplified[$summary] -ceq '航天级钢材' -and $lang.English[$summary] -ceq 'aerospace-grade steel') "Missing $summary"
 }
 foreach ($k in 'MeshName','MeshStatus','BandNodeStatus','BandNodeBuffer','BandNodeCharging','BandNodeReady','BandNodeBatteryMode','BandNodeOffline','OverCapacity','Transfer','NoMechanitor','Anchor','Escort','Paint','BlackIron','GreenCamo','DesertCamo','RedWhiteMecha','RefitFailed','TransferDesc','AnchorDesc','EscortDesc','PaintDesc',
-        'CIWSAmmo','CIWSAmmoDesc','CIWSProxDesc','CIWSMounted','CargoModule','ChargingCount','ChargerOffline','ChargeHere','UndraftCharge','FullyCharged','NoChargingSlot','NewEnergyWaste') {
+        'CIWSAmmo','CIWSAmmoDesc','CIWSProxDesc','CIWSMounted','CargoModule','ChargingCount','ChargerOffline','ChargeHere','UndraftCharge','FullyCharged','NoChargingSlot','NewEnergyWaste',
+        'MultiWeaponStat','MultiWeaponStatDesc','SecondaryAutoFire','SecondaryAutoFireDesc','SecondaryTarget','SecondaryTargetDesc','SecondaryClearTarget','SecondaryClearTargetDesc',
+        'VOG40Ammo','VOG40AmmoDesc','VOG40EMPDesc','CaptainWeaponRestricted','CaptainUsableWeapons','CaptainUsableWeaponsValue','CaptainUsableWeaponsDesc') {
     Assert-Mesh $lang.English["Keyed/ICCT_$k"] "Missing ICCT_$k"
 }
 foreach ($locale in $lang.Keys) {

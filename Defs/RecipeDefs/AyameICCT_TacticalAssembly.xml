@@ -144,6 +144,64 @@
   </RecipeDef>
 
   <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_Captain</defName>
+    <label>make captain</label>
+    <description>Build a JBL-40D Captain and connect it to the first tactical control group.</description>
+    <jobString>Assembling a captain.</jobString>
+    <workAmount>13500</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/Captain/BlackIron_south</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_Captain</kind>
+      </li>
+    </modExtensions>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>200</count></li>
+      <li><filter><customSummary>aerospace-grade steel</customSummary><thingDefs><li>Plasteel</li><li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li></thingDefs></filter><count>85</count></li>
+      <li><filter><thingDefs><li>AyameICCT_PlasticGranule</li></thingDefs></filter><count>240</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>18</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>Plasteel</li><li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li><li>AyameICCT_PlasticGranule</li><li>ComponentIndustrial</li><li>ComponentSpacer</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_Assemble_Captain_Subcore</defName>
+    <label>make captain with a standard subcore</label>
+    <description>Build a JBL-40D Captain using a standard subcore and connect it to the first tactical control group.</description>
+    <jobString>Assembling a captain.</jobString>
+    <workAmount>13500</workAmount>
+    <workSkill>Crafting</workSkill>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <recipeUsers><li>AyameICCT_TacticalCommandBench</li></recipeUsers>
+    <uiIconPath>Things/Pawn/Mech/Captain/BlackIron_south</uiIconPath>
+    <workerClass>AyameICCT.AssemblyWorker</workerClass>
+    <modExtensions>
+      <li Class="AyameICCT.AssemblyPlan">
+        <kind>AyameICCT_Mech_Captain</kind>
+      </li>
+    </modExtensions>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>140</count></li>
+      <li><filter><customSummary>aerospace-grade steel</customSummary><thingDefs><li>Plasteel</li><li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li></thingDefs></filter><count>85</count></li>
+      <li><filter><thingDefs><li>AyameICCT_PlasticGranule</li></thingDefs></filter><count>240</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>12</count></li>
+      <li><filter><thingDefs><li>SubcoreRegular</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>Plasteel</li><li MayRequire="Aoba.DeadManSwitch.Core">Tungsteel</li><li>AyameICCT_PlasticGranule</li><li>ComponentIndustrial</li><li>SubcoreRegular</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>AyameICCT_Refurbish_ReprogrammedMech</defName>
     <label>refurbish friendly mechanoid</label>
     <description>Repair a dead colony mechanoid and reconnect it to the tactical mesh. Enemy remains must first be rewritten with a refactor key.</description>

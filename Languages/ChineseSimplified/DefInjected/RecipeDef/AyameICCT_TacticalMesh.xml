@@ -20,6 +20,14 @@
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.description>使用次生核心（标准）装配一台扬子龟，接入战术网第一控制组。</AyameICCT_Assemble_IndustrialPikeman_Subcore.description>
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.jobString>正在制作扬子龟。</AyameICCT_Assemble_IndustrialPikeman_Subcore.jobString>
   <AyameICCT_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>
+  <AyameICCT_Assemble_Captain.label>制作船长</AyameICCT_Assemble_Captain.label>
+  <AyameICCT_Assemble_Captain.description>装配一台 JBL-40D「船长」，接入战术网第一控制组。</AyameICCT_Assemble_Captain.description>
+  <AyameICCT_Assemble_Captain.jobString>正在制作船长。</AyameICCT_Assemble_Captain.jobString>
+  <AyameICCT_Assemble_Captain.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Assemble_Captain.ingredients.1.filter.customSummary>
+  <AyameICCT_Assemble_Captain_Subcore.label>使用次生核心制作船长</AyameICCT_Assemble_Captain_Subcore.label>
+  <AyameICCT_Assemble_Captain_Subcore.description>使用次生核心（标准）装配一台 JBL-40D「船长」，接入战术网第一控制组。</AyameICCT_Assemble_Captain_Subcore.description>
+  <AyameICCT_Assemble_Captain_Subcore.jobString>正在制作船长。</AyameICCT_Assemble_Captain_Subcore.jobString>
+  <AyameICCT_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>航天级钢材</AyameICCT_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>
   <AyameICCT_Refurbish_ReprogrammedMech.label>翻修己方机械体</AyameICCT_Refurbish_ReprogrammedMech.label>
   <AyameICCT_Refurbish_ReprogrammedMech.description>修复己方机械体的残骸并接入战术网。敌方残骸须先用重构密钥改写归属。</AyameICCT_Refurbish_ReprogrammedMech.description>
   <AyameICCT_Refurbish_ReprogrammedMech.jobString>正在翻修机械体。</AyameICCT_Refurbish_ReprogrammedMech.jobString>

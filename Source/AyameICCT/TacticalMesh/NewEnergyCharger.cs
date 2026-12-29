@@ -15,6 +15,7 @@ internal static class NewEnergyCharging
     private static ThingDef dogDef;
     private static ThingDef soldierDef;
     private static ThingDef pikemanDef;
+    private static ThingDef captainDef;
     private static ThingDef chargerDef;
     private static JobDef chargeJobDef;
 
@@ -26,6 +27,7 @@ internal static class NewEnergyCharging
         dogDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_RoboDog");
         soldierDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_HumanoidSoldier");
         pikemanDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_IndustrialPikeman");
+        captainDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_Captain");
         chargerDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharger");
         chargeJobDef = DefDatabase<JobDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharge");
     }
@@ -35,8 +37,10 @@ internal static class NewEnergyCharging
         if (race == null) return false;
         if (dogDef == null) ResetCache();
         if (dogDef != null)
-            return ReferenceEquals(race, dogDef) || ReferenceEquals(race, soldierDef) || ReferenceEquals(race, pikemanDef);
-        return race.defName is "AyameICCT_Mech_RoboDog" or "AyameICCT_Mech_HumanoidSoldier" or "AyameICCT_Mech_IndustrialPikeman";
+            return ReferenceEquals(race, dogDef) || ReferenceEquals(race, soldierDef)
+                || ReferenceEquals(race, pikemanDef) || ReferenceEquals(race, captainDef);
+        return race.defName is "AyameICCT_Mech_RoboDog" or "AyameICCT_Mech_HumanoidSoldier"
+            or "AyameICCT_Mech_IndustrialPikeman" or "AyameICCT_Mech_Captain";
     }
 
     // Vanilla currentCharger can only reference a single-occupant Building_MechCharger.

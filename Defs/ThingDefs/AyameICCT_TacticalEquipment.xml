@@ -165,7 +165,7 @@
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BuildingBase">
     <defName>AyameICCT_NewEnergyCharger</defName>
     <label>new energy charging post</label>
-    <description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</description>
+    <description>A charging post for modular robodogs, cosmoneers, captains and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</description>
     <thingClass>AyameICCT.Building_NewEnergyCharger</thingClass>
     <graphicData>
       <texPath>Things/Building/NewEnergyCharger/NewEnergyCharger</texPath>
@@ -345,6 +345,165 @@
         <soundCast>Shot_Autocannon</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseBullet">
+    <defName>AyameICCT_CoaxialLMG_Bullet</defName>
+    <label>coaxial LMG bullet</label>
+    <thingClass>AyameICCT.Projectile_SecondaryDamageBullet</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.22</armorPenetrationBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>78</speed>
+    </projectile>
+    <modExtensions>
+      <li Class="AyameICCT.SecondaryDamageExtension">
+        <secondaryDamageAmount>2</secondaryDamageAmount>
+        <secondaryStoppingPowerMultiplier>2</secondaryStoppingPowerMultiplier>
+        <secondaryDamageDef>AyameICCT_CavityDamage</secondaryDamageDef>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseGun">
+    <defName>AyameICCT_Gun_CoaxialLMG</defName>
+    <label>coaxial light machine gun</label>
+    <description>A light machine gun built for suppressive fire and coordinated support.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/CoaxialMG_BlackIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.15</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <destroyOnDrop>true</destroyOnDrop>
+    <useHitPoints>false</useHitPoints>
+    <relicChance>0</relicChance>
+    <recoilPower>0.5</recoilPower>
+    <recoilRelaxation>10</recoilRelaxation>
+    <statBases>
+      <MarketValue>650</MarketValue>
+      <Mass>18</Mass>
+      <AccuracyTouch>0.42</AccuracyTouch>
+      <AccuracyShort>0.49</AccuracyShort>
+      <AccuracyMedium>0.42</AccuracyMedium>
+      <AccuracyLong>0.41</AccuracyLong>
+      <RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+    </statBases>
+    <modExtensions>
+      <li Class="AyameICCT.ExactFireRateExtension">
+        <targetRPM>720</targetRPM>
+        <absorbResidualIntoCooldown>false</absorbResidualIntoCooldown>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="AyameICCT.CompProperties_SecondaryDamageInfo">
+        <secondaryDamageAmount>2</secondaryDamageAmount>
+        <doublesStoppingPower>true</doublesStoppingPower>
+        <boostedStoppingPower>1.0</boostedStoppingPower>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>AyameICCT_CoaxialLMG_Bullet</defaultProjectile>
+        <warmupTime>0.2</warmupTime>
+        <range>30</range>
+        <burstShotCount>8</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseBullet">
+    <defName>AyameICCT_VOG40_Frag</defName>
+    <label>40 mm frag grenade</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>36</damageAmountBase>
+      <armorPenetrationBase>0.25</armorPenetrationBase>
+      <explosionRadius>1.9</explosionRadius>
+      <speed>32</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseBullet">
+    <defName>AyameICCT_VOG40_EMP</defName>
+    <label>40 mm EMP grenade</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>EMP</damageDef>
+      <damageAmountBase>50</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>32</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BaseGun">
+    <defName>AyameICCT_Gun_VOG40</defName>
+    <label>VOG grenade launcher</label>
+    <description>An arm-integrated 40 mm low-velocity grenade launcher compatible with multiple medium-caliber munitions. It switches on the fly between fragmentation and EMP grenades for urban clearing and anti-mechanoid support.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/CaptainVOG40_BlackIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <destroyOnDrop>true</destroyOnDrop>
+    <useHitPoints>false</useHitPoints>
+    <relicChance>0</relicChance>
+    <recoilPower>0.9</recoilPower>
+    <recoilRelaxation>8</recoilRelaxation>
+    <statBases>
+      <MarketValue>850</MarketValue>
+      <Mass>28</Mass>
+      <RangedWeapon_Cooldown>3.2</RangedWeapon_Cooldown>
+    </statBases>
+    <comps>
+      <li Class="AyameICCT.CompProperties_VOG40Ammo">
+        <empProjectile>AyameICCT_VOG40_EMP</empProjectile>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>AyameICCT.Verb_ShootVOG40</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>AyameICCT_VOG40_Frag</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>19</range>
+        <minRange>2.9</minRange>
+        <forcedMissRadius>1.2</forcedMissRadius>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
       </li>
     </verbs>
   </ThingDef>

@@ -50,4 +50,19 @@
       </children>
     </root>
   </PawnRenderTreeDef>
+
+  <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>AyameICCT_CaptainTree</defName>
+    <label>captain hull</label>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <tagDef>Body</tagDef>
+          <nodeClass>AyameICCT.CaptainHull</nodeClass>
+          <workerClass>AyameICCT.CaptainHullWorker</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
 </Defs>
