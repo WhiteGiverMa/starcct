@@ -2,6 +2,10 @@
 <LanguageData>
   <AyameICCT_TacticalCommandBench.label>tactical assembly and command bench</AyameICCT_TacticalCommandBench.label>
   <AyameICCT_TacticalCommandBench.description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh and repairs linked mechs within six cells.</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_TacticalBandNode.label>tactical band node</AyameICCT_TacticalBandNode.label>
+  <AyameICCT_TacticalBandNode.description>A standalone hardened radio relay node for the tactical mesh. While online, it adds 3 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</AyameICCT_TacticalBandNode.description>
+  <AyameICCT_WallTacticalBandNode.label>wall-mounted tactical band node</AyameICCT_WallTacticalBandNode.label>
+  <AyameICCT_WallTacticalBandNode.description>A compact wall-mounted radio relay node for the tactical mesh. While online, it adds 2 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</AyameICCT_WallTacticalBandNode.description>
   <AyameICCT_NewEnergyCharger.label>new energy charging post</AyameICCT_NewEnergyCharger.label>
   <AyameICCT_NewEnergyCharger.description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</AyameICCT_NewEnergyCharger.description>
   <AyameICCT_Apparel_TacticalFastHelmet.label>tactical high-cut helmet</AyameICCT_Apparel_TacticalFastHelmet.label>

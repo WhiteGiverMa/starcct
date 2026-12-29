@@ -2,6 +2,10 @@
 <LanguageData>
   <AyameICCT_TacticalCommandBench.label>战术装配与司令总台</AyameICCT_TacticalCommandBench.label>
   <AyameICCT_TacticalCommandBench.description>兼作无线电中继的精密加工台，可装配和翻修机械体。通电后为战术网提供 12 点带宽和两个控制组，并维修 6 格内的联网机械体。</AyameICCT_TacticalCommandBench.description>
+  <AyameICCT_TacticalBandNode.label>战术频带基站</AyameICCT_TacticalBandNode.label>
+  <AyameICCT_TacticalBandNode.description>面向战术指挥网的独立抗干扰频带基站。在线时仅为战术网提供 3 点带宽，即使未建造司令总台也能直接提供完整的控制组与战术指令入口。内置抗耀斑电池，满电可独立维持 1 个游戏日，在电网断电或太阳耀斑期间保持链路稳定。</AyameICCT_TacticalBandNode.description>
+  <AyameICCT_WallTacticalBandNode.label>壁挂战术频带节点</AyameICCT_WallTacticalBandNode.label>
+  <AyameICCT_WallTacticalBandNode.description>可附墙安装的紧凑型战术网频带节点。在线时仅为战术网提供 2 点带宽，即使未建造司令总台也能直接提供完整的控制组与战术指令入口。内置抗耀斑电池，满电可独立维持 1 个游戏日，在电网断电或太阳耀斑期间保持链路稳定。</AyameICCT_WallTacticalBandNode.description>
   <AyameICCT_NewEnergyCharger.label>新能源充电桩</AyameICCT_NewEnergyCharger.label>
   <AyameICCT_NewEnergyCharger.description>供模块化机器犬、宇宙员和扬子龟使用的充电桩。机体可在相邻的空地接线充电，每格一台，最多同时充八台。充电时不产生有毒废料包。</AyameICCT_NewEnergyCharger.description>
   <AyameICCT_Apparel_TacticalFastHelmet.label>战术高切头盔</AyameICCT_Apparel_TacticalFastHelmet.label>

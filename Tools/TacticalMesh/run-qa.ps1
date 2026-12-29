@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 [CmdletBinding()]
 param([string]$GameRoot = 'A:\SteamLibrary\steamapps\common\RimWorld')
 $ErrorActionPreference = 'Stop'
@@ -84,6 +84,7 @@ $hooks = @{
     JobDriver_Equip = 'TryMakePreToilReservations'
     'AyameICCT.PikemanHullWorker' = 'GetGraphic','PostDraw','Socket'
     'AyameICCT.WorldComponent_TacticalMesh' = 'ExposeData'
+    'AyameICCT.CompTacticalBandNode' = 'CompTick','PostExposeData','PostDraw','CompInspectStringExtra','CompGetGizmosExtra'
     'AyameICCT.Projectile_CIWSProximity' = 'TickInterval','get_UpdateRateTicks'
     'AyameICCT.CompUltralightCIWS' = 'PostExposeData','AmmoCommand'
     Pawn_DraftController = 'set_Drafted'
@@ -139,7 +140,7 @@ $references = @{
     'bodyPartGroups/li'='BodyPartGroupDef'; 'layers/li'='ApparelLayerDef'
     'tagDef'='PawnRenderNodeTagDef'; 'soundCast|soundCastTail'='SoundDef'
 }
-Assert-Mesh ($tactical.Count -eq 26) "Unexpected tactical def count $($tactical.Count)"
+Assert-Mesh ($tactical.Count -eq 28) "Unexpected tactical def count $($tactical.Count)"
 foreach ($n in $tactical) {
     Assert-Mesh ($n.MayRequire -eq 'Ludeon.RimWorld.Biotech') "Missing Biotech gate on $($n.defName)"
     Assert-MeshFields $n (Resolve-MeshType $n.LocalName)
@@ -291,11 +292,39 @@ foreach ($race in 'AyameICCT_Mech_RoboDog','AyameICCT_Mech_HumanoidSoldier','Aya
 }
 'Charging post and waste factors OK (3 tactical and 2 vanilla mechs)'
 
+$bandNodePath = 'Things/Building/TacticalBandNode/TacticalBandNode'
+$bandNode = $local['ThingDef/AyameICCT_TacticalBandNode']
+Assert-Mesh ($bandNode.size -eq '(1,1)' -and $bandNode.rotatable -eq 'false' -and $bandNode.minifiedDef -eq 'MinifiedThing' -and
+    $bandNode.designationCategory -eq 'Production' -and $bandNode.drawerType -eq 'MapMeshAndRealTime' -and $bandNode.tickerType -eq 'Normal') 'Invalid tactical band node footprint or ticker'
+Assert-Mesh ($bandNode.costList.Steel -eq '90' -and $bandNode.costList.ComponentIndustrial -eq '3' -and $bandNode.costList.AyameICCT_PlasticGranule -eq '60') 'Invalid tactical band node cost'
+Assert-Mesh (($bandNode.researchPrerequisites.li -join ',') -eq 'MicroelectronicsBasics') 'Invalid tactical band node research'
+Assert-Mesh ($bandNode.graphicData.texPath -ceq $bandNodePath -and $bandNode.graphicData.graphicClass -eq 'Graphic_Single' -and
+    $bandNode.graphicData.drawSize -eq '(1.85, 1.85)' -and $bandNode.uiIconPath -ceq ($bandNodePath + '_MenuIcon')) 'Tactical band node graphics mismatch'
+Assert-Mesh ($bandNode.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_TacticalBandNode" and bandwidth=3 and maxBufferTicks=60000 and drawBufferBar="true"]')) 'Invalid tactical band node comp'
+
+$wallBandNodePath = 'Things/Building/WallTacticalBandNode/WallTacticalBandNode'
+$wallBandNode = $local['ThingDef/AyameICCT_WallTacticalBandNode']
+Assert-Mesh ($wallBandNode.rotatable -eq 'true' -and $wallBandNode.minifiedDef -eq 'MinifiedThing' -and $wallBandNode.overrideMinifiedRot -eq 'North' -and
+    $wallBandNode.designationCategory -eq 'Production' -and $wallBandNode.altitudeLayer -eq 'BuildingOnTop' -and $wallBandNode.passability -eq 'Standable' -and
+    $wallBandNode.pathCost -eq '0' -and $wallBandNode.tickerType -eq 'Normal' -and $wallBandNode.building.isEdifice -eq 'false' -and
+    $wallBandNode.building.isAttachment -eq 'true' -and $wallBandNode.placeWorkers.li -ceq 'Placeworker_AttachedToWall') 'Invalid wall tactical band node placement or attachment'
+Assert-Mesh ($wallBandNode.costList.Steel -eq '60' -and $wallBandNode.costList.ComponentIndustrial -eq '2' -and $wallBandNode.costList.AyameICCT_PlasticGranule -eq '40') 'Invalid wall tactical band node cost'
+Assert-Mesh (($wallBandNode.researchPrerequisites.li -join ',') -eq 'MicroelectronicsBasics') 'Invalid wall tactical band node research'
+Assert-Mesh ($wallBandNode.graphicData.texPath -ceq $wallBandNodePath -and $wallBandNode.graphicData.graphicClass -eq 'Graphic_Multi' -and
+    $wallBandNode.graphicData.drawSize -eq '(1.2, 1.2)' -and $wallBandNode.graphicData.drawRotated -eq 'false' -and $wallBandNode.graphicData.allowFlip -eq 'false' -and
+    $wallBandNode.graphicData.drawOffsetNorth -eq '(0, 0, 0.68)' -and $wallBandNode.graphicData.drawOffsetSouth -eq '(0, 0, -0.44)' -and
+    $wallBandNode.graphicData.drawOffsetEast -eq '(0.44, 0, 0.10)' -and $wallBandNode.graphicData.drawOffsetWest -eq '(-0.44, 0, 0.10)' -and
+    $wallBandNode.graphicData.damageData.enabled -eq 'false' -and $wallBandNode.uiIconPath -ceq ($wallBandNodePath + '_MenuIcon')) 'Wall tactical band node graphics mismatch'
+Assert-Mesh ($wallBandNode.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_TacticalBandNode" and bandwidth=2 and maxBufferTicks=60000 and drawBufferBar="false"]')) 'Invalid wall tactical band node comp'
+'Tactical band nodes OK (1x1 standing + wall-mounted with anti-flare battery)'
+
 $paths = [Collections.Generic.HashSet[string]]::new()
 function Add-MeshDirections($path) { foreach ($dir in 'south','north','east') { [void]$paths.Add($path + '_' + $dir) } }
 $bench = 'Things/Building/TacticalCommandBench/TacticalCommandBench'
 $pending = @('south','north','east','west','MenuIcon') | ForEach-Object { $bench + '_' + $_ }
 $pending += @($chargerPath, ($chargerPath + '_MenuIcon'))
+$pending += @($bandNodePath, ($bandNodePath + '_MenuIcon'))
+$pending += @('south','north','east','west','MenuIcon') | ForEach-Object { $wallBandNodePath + '_' + $_ }
 $turrets = 'BlackIron','GreenCamo','DesertCamo','RedWhiteMecha' | ForEach-Object { "Things/Item/Equipment/WeaponRanged/UltralightCIWS145_$_" }
 $pending += $turrets
 $pending += 'UI/Icons/CIWS145_Ammo_AP','UI/Icons/CIWS145_Ammo_Prox'
@@ -381,7 +410,7 @@ foreach ($key in $plans.Keys) {
     $summary = "RecipeDef/$($recipe.defName).ingredients.$index.filter.customSummary"
     Assert-Mesh ($lang.ChineseSimplified[$summary] -ceq '航天级钢材' -and $lang.English[$summary] -ceq 'aerospace-grade steel') "Missing $summary"
 }
-foreach ($k in 'MeshName','MeshStatus','OverCapacity','Transfer','NoMechanitor','Anchor','Escort','Paint','BlackIron','GreenCamo','DesertCamo','RedWhiteMecha','RefitFailed','TransferDesc','AnchorDesc','EscortDesc','PaintDesc',
+foreach ($k in 'MeshName','MeshStatus','BandNodeStatus','BandNodeBuffer','BandNodeCharging','BandNodeReady','BandNodeBatteryMode','BandNodeOffline','OverCapacity','Transfer','NoMechanitor','Anchor','Escort','Paint','BlackIron','GreenCamo','DesertCamo','RedWhiteMecha','RefitFailed','TransferDesc','AnchorDesc','EscortDesc','PaintDesc',
         'CIWSAmmo','CIWSAmmoDesc','CIWSProxDesc','CIWSMounted','CargoModule','ChargingCount','ChargerOffline','ChargeHere','UndraftCharge','FullyCharged','NoChargingSlot','NewEnergyWaste') {
     Assert-Mesh $lang.English["Keyed/ICCT_$k"] "Missing ICCT_$k"
 }

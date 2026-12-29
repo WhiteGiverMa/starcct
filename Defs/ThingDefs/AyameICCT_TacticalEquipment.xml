@@ -46,6 +46,123 @@
   </ThingDef>
 
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BuildingBase">
+    <defName>AyameICCT_TacticalBandNode</defName>
+    <label>tactical band node</label>
+    <description>A standalone hardened radio relay node for the tactical mesh. While online, it adds 3 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</description>
+    <graphicData>
+      <texPath>Things/Building/TacticalBandNode/TacticalBandNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.85, 1.85)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/TacticalBandNode/TacticalBandNode_MenuIcon</uiIconPath>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories Inherit="False"><li>BuildingsProduction</li></thingCategories>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <WorkToBuild>2400</WorkToBuild>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Mass>20</Mass>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <AyameICCT_PlasticGranule>60</AyameICCT_PlasticGranule>
+    </costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="AyameICCT.CompProperties_TacticalBandNode">
+        <bandwidth>3</bandwidth>
+        <maxBufferTicks>60000</maxBufferTicks>
+        <chargeRatePerTick>2</chargeRatePerTick>
+        <drainRatePerTick>1</drainRatePerTick>
+        <idlePowerConsumption>120</idlePowerConsumption>
+        <chargePowerConsumption>200</chargePowerConsumption>
+        <drawBufferBar>true</drawBufferBar>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BuildingBase">
+    <defName>AyameICCT_WallTacticalBandNode</defName>
+    <label>wall-mounted tactical band node</label>
+    <description>A compact wall-mounted radio relay node for the tactical mesh. While online, it adds 2 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</description>
+    <graphicData>
+      <texPath>Things/Building/WallTacticalBandNode/WallTacticalBandNode</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.2, 1.2)</drawSize>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+      <drawOffsetNorth>(0, 0, 0.68)</drawOffsetNorth>
+      <drawOffsetSouth>(0, 0, -0.44)</drawOffsetSouth>
+      <drawOffsetEast>(0.44, 0, 0.10)</drawOffsetEast>
+      <drawOffsetWest>(-0.44, 0, 0.10)</drawOffsetWest>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/WallTacticalBandNode/WallTacticalBandNode_MenuIcon</uiIconPath>
+    <tickerType>Normal</tickerType>
+    <rotatable>true</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <thingCategories Inherit="False"><li>BuildingsProduction</li></thingCategories>
+    <designationCategory>Production</designationCategory>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <terrainAffordanceNeeded IsNull="True"/>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
+    <placeWorkers><li>Placeworker_AttachedToWall</li></placeWorkers>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Mass>8</Mass>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <AyameICCT_PlasticGranule>40</AyameICCT_PlasticGranule>
+    </costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>80</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="AyameICCT.CompProperties_TacticalBandNode">
+        <bandwidth>2</bandwidth>
+        <maxBufferTicks>60000</maxBufferTicks>
+        <chargeRatePerTick>2</chargeRatePerTick>
+        <drainRatePerTick>1</drainRatePerTick>
+        <idlePowerConsumption>80</idlePowerConsumption>
+        <chargePowerConsumption>140</chargePowerConsumption>
+        <drawBufferBar>false</drawBufferBar>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="BuildingBase">
     <defName>AyameICCT_NewEnergyCharger</defName>
     <label>new energy charging post</label>
     <description>A charging post for modular robodogs, cosmoneers and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</description>

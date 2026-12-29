@@ -60,14 +60,16 @@ public sealed class GameComponent_TacticalMesh : GameComponent
     private readonly List<ThingComp> deferredLegacyComps = new();
     private List<TacticalOrder> orders = new();
     private readonly List<Thing> stations = new();
+    private readonly List<CompTacticalBandNode> bandNodes = new();
     private readonly HashSet<Pawn> overflow = new();
     private readonly Dictionary<(MechanitorControlGroup, Map), IntVec3> rallyCells = new();
+    private int bandNodeBandwidth;
     private int rigs;
     private bool dirty;
     internal Pawn RawController => dummyPawn;
     internal void AdoptController(Pawn pawn) => dummyPawn = pawn;
     internal void Invalidate() => dirty = true;
-    internal int Bandwidth => stations.Count * 12 + rigs * 4;
+    internal int Bandwidth => stations.Count * 12 + bandNodeBandwidth + rigs * 4;
     internal int Groups => Math.Clamp(stations.Count * 2, 2, 10);
     internal static bool IsController(Pawn pawn) => pawn != null && Mesh?.dummyPawn == pawn;
     internal static bool IsOffline(Pawn pawn) => Mesh?.overflow.Contains(pawn) == true && IsController(pawn.GetOverseer());
@@ -176,6 +178,10 @@ public sealed class GameComponent_TacticalMesh : GameComponent
         Pawn owner = group.Tracker.Pawn;
         var key = (group, mech.Map);
         if (nearest != null) return rallyCells[key] = nearest.InteractionCell;
+        CompTacticalBandNode nearestNode = bandNodes
+            .Where(n => n.Active && n.parent.Spawned && n.parent.Map == mech.Map)
+            .MinBy(n => n.parent.Position.DistanceToSquared(mech.Position));
+        if (nearestNode != null) return rallyCells[key] = nearestNode.parent.Position;
         if (owner.Spawned && owner.Map == mech.Map) return rallyCells[key] = owner.Position;
         // A group with no station or local overseer must not move its own leash forward each decision.
         if (!rallyCells.TryGetValue(key, out var cell)) rallyCells[key] = cell = mech.Position;
@@ -216,22 +222,47 @@ public sealed class GameComponent_TacticalMesh : GameComponent
     {
         dirty = false;
         stations.Clear();
+        bandNodes.Clear();
+        bandNodeBandwidth = 0;
         ThingDef bench = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_TacticalCommandBench");
-        if (bench == null) return;
-        bool hasBench = false;
+        ThingDef floorNode = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_TacticalBandNode");
+        ThingDef wallNode = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_WallTacticalBandNode");
+        bool hasNode = false;
         foreach (Map map in Find.Maps)
-            foreach (Thing t in map.listerThings.ThingsOfDef(bench))
+        {
+            if (bench != null)
             {
-                if (t.Faction != Faction.OfPlayer) continue;
-                hasBench = true;
-                if (t.TryGetComp<CompPowerTrader>().PowerOn) stations.Add(t);
+                foreach (Thing t in map.listerThings.ThingsOfDef(bench))
+                {
+                    if (t.Faction != Faction.OfPlayer) continue;
+                    hasNode = true;
+                    if (t.TryGetComp<CompPowerTrader>()?.PowerOn == true) stations.Add(t);
+                }
             }
+            CollectBandNodes(map, floorNode, ref hasNode);
+            CollectBandNodes(map, wallNode, ref hasNode);
+        }
         rigs = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
             .Count(p => (p.Spawned || p.IsCaravanMember()) && Relay(p));
-        if (dummyPawn == null && !hasBench && rigs == 0) return;
+        if (dummyPawn == null && !hasNode && rigs == 0) return;
         Pawn_MechanitorTracker tracker = Controller.mechanitor;
         SyncGroups(tracker);
         UpdateControl(tracker);
+    }
+
+    private void CollectBandNodes(Map map, ThingDef def, ref bool hasNode)
+    {
+        if (def == null) return;
+        foreach (Thing t in map.listerThings.ThingsOfDef(def))
+        {
+            if (t.Faction != Faction.OfPlayer) continue;
+            hasNode = true;
+            if (t.TryGetComp<CompTacticalBandNode>() is { Active: true } node)
+            {
+                bandNodes.Add(node);
+                bandNodeBandwidth += node.Bandwidth;
+            }
+        }
     }
 
     // A populated group retains its index across a power cut. Trim only empty trailing groups once playing.
@@ -279,10 +310,18 @@ public sealed class GameComponent_TacticalMesh : GameComponent
         (!to.Dead && MechanitorUtility.IsMechanitor(to) && to.mechanitor.UsedBandwidth +
             mech.GetStatValue(StatDefOf.BandwidthCost) <= to.mechanitor.TotalBandwidth);
 
-    internal string Summary => "ICCT_MeshStatus".Translate(dummyPawn?.mechanitor?.UsedBandwidthFromSubjects ?? 0,
-        Bandwidth, stations.Count + rigs, Groups);
+    internal string Summary
+    {
+        get
+        {
+            if (dirty && Scribe.mode == LoadSaveMode.Inactive) Refresh();
+            return "ICCT_MeshStatus".Translate(dummyPawn?.mechanitor?.UsedBandwidthFromSubjects ?? 0,
+                Bandwidth, stations.Count + bandNodes.Count + rigs, Groups);
+        }
+    }
     internal IEnumerable<Gizmo> Controls()
     {
+        if (dirty && Scribe.mode == LoadSaveMode.Inactive) Refresh();
         if (dummyPawn == null) yield break;
         foreach (var group in dummyPawn.mechanitor.controlGroups)
             if (group.Index <= Groups || group.AssignedMechs.Count > 0)

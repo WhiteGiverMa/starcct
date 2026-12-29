@@ -1,0 +1,263 @@
+{
+  "deterministic_two_pass_verified": true,
+  "floor_draw_size": [
+    1.85,
+    1.85
+  ],
+  "wall_draw_size": [
+    1.2,
+    1.2
+  ],
+  "wall_draw_offsets": {
+    "north": [
+      0.0,
+      0.68
+    ],
+    "south": [
+      0.0,
+      -0.44
+    ],
+    "east": [
+      0.44,
+      0.1
+    ],
+    "west": [
+      -0.44,
+      0.1
+    ]
+  },
+  "sprites": {
+    "TacticalBandNode.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bbox_px": [
+        150,
+        23,
+        361,
+        355
+      ],
+      "span_px": [
+        212,
+        333
+      ],
+      "coverage_pct": 22.08,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "world_bounds_uv_edge": {
+        "x": [
+          -0.383,
+          0.383
+        ],
+        "z": [
+          -0.3613,
+          0.8419
+        ]
+      },
+      "sha256": "34da3fcf5a23fd140869c4c010e0af39c2f2f62a9ac9e109b81ae6eab13d3866"
+    },
+    "TacticalBandNode_MenuIcon.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        57,
+        17,
+        198,
+        238
+      ],
+      "span_px": [
+        142,
+        222
+      ],
+      "coverage_pct": 39.49,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "sha256": "900b908d9b8dc53e52133d2ff3823293a0a6e2c07fbf13f84a6fd99f7583c899"
+    },
+    "WallTacticalBandNode_MenuIcon.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        17,
+        43,
+        238,
+        212
+      ],
+      "span_px": [
+        222,
+        170
+      ],
+      "coverage_pct": 48.14,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "sha256": "ebe09353794ac1a6d37d89c6a0893ec41fb0e4794ee6e61c61c9415883ff10dd"
+    },
+    "WallTacticalBandNode_north.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        68,
+        73,
+        187,
+        166
+      ],
+      "span_px": [
+        120,
+        94
+      ],
+      "coverage_pct": 14.51,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "world_bounds_uv_edge": {
+        "x": [
+          -0.2812,
+          0.2812
+        ],
+        "z": [
+          0.4972,
+          0.9378
+        ]
+      },
+      "sha256": "424aa9b93a2024dbf92516d9b0a574aea925b5691a52e486215722c7354302c2"
+    },
+    "WallTacticalBandNode_south.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        64,
+        108,
+        191,
+        140
+      ],
+      "span_px": [
+        128,
+        33
+      ],
+      "coverage_pct": 6.16,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "world_bounds_uv_edge": {
+        "x": [
+          -0.3,
+          0.3
+        ],
+        "z": [
+          -0.5009,
+          -0.3463
+        ]
+      },
+      "sha256": "ec0a66ba7e24d19a22f759041986eb6a6c47bf5150061f7ea7bf624c896a727e"
+    },
+    "WallTacticalBandNode_east.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        107,
+        73,
+        140,
+        178
+      ],
+      "span_px": [
+        34,
+        106
+      ],
+      "coverage_pct": 4.91,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "world_bounds_uv_edge": {
+        "x": [
+          0.3416,
+          0.5009
+        ],
+        "z": [
+          -0.1391,
+          0.3578
+        ]
+      },
+      "sha256": "52bbe713e5863377c59ad46c2c53dced040450523e3082b86f8177a17b420cec"
+    },
+    "WallTacticalBandNode_west.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bbox_px": [
+        115,
+        73,
+        148,
+        178
+      ],
+      "span_px": [
+        34,
+        106
+      ],
+      "coverage_pct": 4.91,
+      "border_alpha_max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_rgb_nonzero": 0,
+      "semitransparent_nonblack": 0,
+      "world_bounds_uv_edge": {
+        "x": [
+          -0.5009,
+          -0.3416
+        ],
+        "z": [
+          -0.1391,
+          0.3578
+        ]
+      },
+      "sha256": "03d82074817ceb3260dde81c13d72cd7f2fac63ee7ab020d08f0995c578edc40"
+    }
+  }
+}

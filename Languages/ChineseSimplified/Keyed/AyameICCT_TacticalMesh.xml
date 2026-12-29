@@ -2,6 +2,12 @@
 <LanguageData>
   <ICCT_MeshName>战术指挥网</ICCT_MeshName>
   <ICCT_MeshStatus>战术网带宽 {0} / {1} · 在线节点 {2} · 控制组 {3}</ICCT_MeshStatus>
+  <ICCT_BandNodeStatus>战术频带节点：+{0} 带宽（{1}）</ICCT_BandNodeStatus>
+  <ICCT_BandNodeBuffer>抗耀斑电池：{0}% · 剩余 {1} 小时（{2} 秒）</ICCT_BandNodeBuffer>
+  <ICCT_BandNodeCharging>充电中</ICCT_BandNodeCharging>
+  <ICCT_BandNodeReady>已就绪</ICCT_BandNodeReady>
+  <ICCT_BandNodeBatteryMode>抗耀斑电池供电中</ICCT_BandNodeBatteryMode>
+  <ICCT_BandNodeOffline>已离线</ICCT_BandNodeOffline>
   <ICCT_OverCapacity>战术网带宽不足，无法征召。机体仍会执行自主任务。</ICCT_OverCapacity>
   <ICCT_Transfer>移交控制权</ICCT_Transfer>
   <ICCT_TransferDesc>将机械体接入战术网，或将联网机体交给带宽充足的机械师。</ICCT_TransferDesc>

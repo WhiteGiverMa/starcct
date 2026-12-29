@@ -2,6 +2,12 @@
 <LanguageData>
   <ICCT_MeshName>Tactical mesh</ICCT_MeshName>
   <ICCT_MeshStatus>Mesh bandwidth {0} / {1} · Active nodes {2} · Control groups {3}</ICCT_MeshStatus>
+  <ICCT_BandNodeStatus>Tactical band node: +{0} bandwidth ({1})</ICCT_BandNodeStatus>
+  <ICCT_BandNodeBuffer>Anti-flare battery: {0}% · {1} h ({2} s) left</ICCT_BandNodeBuffer>
+  <ICCT_BandNodeCharging>Charging</ICCT_BandNodeCharging>
+  <ICCT_BandNodeReady>Ready</ICCT_BandNodeReady>
+  <ICCT_BandNodeBatteryMode>Anti-flare battery active</ICCT_BandNodeBatteryMode>
+  <ICCT_BandNodeOffline>Offline</ICCT_BandNodeOffline>
   <ICCT_OverCapacity>Insufficient mesh bandwidth. Autonomous orders remain active, but drafting is unavailable.</ICCT_OverCapacity>
   <ICCT_Transfer>Transfer overseer</ICCT_Transfer>
   <ICCT_TransferDesc>Connect this mech to the tactical mesh, or transfer a linked mech to a mechanitor with enough bandwidth.</ICCT_TransferDesc>

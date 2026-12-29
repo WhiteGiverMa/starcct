@@ -28,6 +28,8 @@
       <AyameICCT_HoloSignboard>N/A</AyameICCT_HoloSignboard> <!-- 全息茶餐厅加盟招牌 -->
       <AyameICCT_WallHoloSignboard>N/A</AyameICCT_WallHoloSignboard> <!-- 壁挂全息茶餐厅加盟招牌 -->
       <AyameICCT_TacticalCommandBench>A</AyameICCT_TacticalCommandBench> <!-- 战术装配与司令总台 -->
+      <AyameICCT_TacticalBandNode>A</AyameICCT_TacticalBandNode> <!-- 战术频带基站 -->
+      <AyameICCT_WallTacticalBandNode>A</AyameICCT_WallTacticalBandNode> <!-- 壁挂战术频带节点 -->
       <AyameICCT_NewEnergyCharger>S</AyameICCT_NewEnergyCharger> <!-- 新能源充电桩 -->
       <!-- 物品 -->
       <AyameICCT_ZhuChangfen>A</AyameICCT_ZhuChangfen> <!-- 猪肠粉 -->
