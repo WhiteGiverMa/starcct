@@ -657,19 +657,22 @@ def composite_wall_holo_map(facing: str = "north", ppu: int = 220) -> Image.Imag
     d.rounded_rectangle((wx0, wy0, wx1, wy1), radius=4, fill=(58, 67, 80, 245), outline=(22, 26, 32, 255), width=3)
     d.rounded_rectangle((wx0 + 4, wy0 + 4, wx1 - 4, wy1 - 4), radius=2, outline=(88, 100, 118, 180), width=1)
 
-    # Base (1.0 x 1.0 cell) at offset 0.9 * (wx, wz)
+    base_offsets = {"north": (0.0, 0.66), "south": (0.0, -0.40), "east": (0.40, 0.08), "west": (-0.40, 0.08)}
+    holo_offsets = {"north": (0.0, 1.17), "south": (0.0, 0.08), "east": (0.39, 0.56), "west": (-0.39, 0.56)}
+    box, boz = base_offsets[facing]
+    hox, hoz = holo_offsets[facing]
+
     base = load_rgba(f"Things/Building/WallHoloSignboard/WallHoloSignboardBase_{facing}.png")
     base_s = base.resize((ppu, ppu), Image.Resampling.LANCZOS)
-    bx = cx + int(round(wx * 0.90 * ppu)) - ppu // 2
-    by = cy - int(round(wz * 0.90 * ppu)) - ppu // 2
+    bx = cx + int(round(box * ppu)) - ppu // 2
+    by = cy - int(round(boz * ppu)) - ppu // 2
     out.alpha_composite(base_s, (bx, by))
 
-    # Hologram (2.6 x 2.6 cells) at offset 0.72 * (wx, wz)
     holo = load_rgba(f"Things/Building/WallHoloSignboard/WallHoloSignboardHologram_{facing}.png")
     hsz = int(round(2.6 * ppu))
     holo_s = holo.resize((hsz, hsz), Image.Resampling.LANCZOS)
-    hx = cx + int(round(wx * 0.72 * ppu)) - hsz // 2
-    hy = cy - int(round(wz * 0.72 * ppu)) - hsz // 2
+    hx = cx + int(round(hox * ppu)) - hsz // 2
+    hy = cy - int(round(hoz * ppu)) - hsz // 2
     out.alpha_composite(holo_s, (hx, hy))
 
     return crop_alpha(out, pad=6)

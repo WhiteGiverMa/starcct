@@ -123,8 +123,8 @@
       "en_label": "MWH heavy anti-materiel rifle",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_145mm_BlackIron",
       "draw_size": [
-        1.9,
-        1.9
+        2.1,
+        2.1
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -135,8 +135,8 @@
       "en_label": "mounted MWH heavy anti-materiel rifle",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_145mm_BlackIron",
       "draw_size": [
-        1.9,
-        1.9
+        2.1,
+        2.1
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -147,8 +147,8 @@
       "en_label": "MWM anti-materiel rifle",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_127mm_BlackIron",
       "draw_size": [
-        1.75,
-        1.75
+        1.9,
+        1.9
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -159,8 +159,8 @@
       "en_label": "mounted MWM anti-materiel rifle",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_127mm_BlackIron",
       "draw_size": [
-        1.75,
-        1.75
+        1.9,
+        1.9
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -171,8 +171,8 @@
       "en_label": "MWSAC semi-auto autocannon",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Bullpup_20mm_BlackIron",
       "draw_size": [
-        2.1,
-        2.1
+        2.3,
+        2.3
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -183,8 +183,8 @@
       "en_label": "mounted MWSAC semi-auto autocannon",
       "tex_path": "Things/Item/Equipment/WeaponRanged/MechAMR/MechAMR_Integrated_20mm_BlackIron",
       "draw_size": [
-        2.1,
-        2.1
+        2.3,
+        2.3
       ],
       "landed_png_count": 1,
       "style_variant_count": 3
@@ -231,8 +231,8 @@
       "en_label": "new energy charging post",
       "tex_path": "Things/Building/NewEnergyCharger/NewEnergyCharger",
       "draw_size": [
-        1.45,
-        1.45
+        1.9,
+        1.9
       ],
       "landed_png_count": 2,
       "style_variant_count": 0
@@ -285,14 +285,26 @@
       "landed_png_count": 1,
       "style_variant_count": 0
     },
+    "AyameICCT_TacticalBandNode": {
+      "category": "building",
+      "zh_label": "战术频带基站",
+      "en_label": "tactical band node",
+      "tex_path": "Things/Building/TacticalBandNode/TacticalBandNode",
+      "draw_size": [
+        1.85,
+        1.85
+      ],
+      "landed_png_count": 2,
+      "style_variant_count": 0
+    },
     "AyameICCT_TacticalCommandBench": {
       "category": "building",
       "zh_label": "战术装配与司令总台",
       "en_label": "tactical assembly and command bench",
       "tex_path": "Things/Building/TacticalCommandBench/TacticalCommandBench",
       "draw_size": [
-        4.0,
-        4.0
+        4.4,
+        4.4
       ],
       "landed_png_count": 5,
       "style_variant_count": 0
@@ -321,6 +333,18 @@
       "landed_png_count": 4,
       "style_variant_count": 0
     },
+    "AyameICCT_WallTacticalBandNode": {
+      "category": "building",
+      "zh_label": "壁挂战术频带节点",
+      "en_label": "wall-mounted tactical band node",
+      "tex_path": "Things/Building/WallTacticalBandNode/WallTacticalBandNode",
+      "draw_size": [
+        1.2,
+        1.2
+      ],
+      "landed_png_count": 5,
+      "style_variant_count": 0
+    },
     "AyameICCT_ZhuChangfen": {
       "category": "meal",
       "zh_label": "猪肠粉",
@@ -334,11 +358,11 @@
       "style_variant_count": 0
     }
   },
-  "total_textures_png_on_disk": 199,
+  "total_textures_png_on_disk": 206,
   "generated_boards": [
     {
       "file": "00_StarCCT_Master_Preview.png",
-      "bytes": 860932,
+      "bytes": 851928,
       "audit": {
         "board": "00_StarCCT_Master_Preview.png",
         "size": [
@@ -354,7 +378,7 @@
     },
     {
       "file": "01_Arsenal_Weapons.png",
-      "bytes": 920321,
+      "bytes": 918485,
       "audit": {
         "board": "01_Arsenal_Weapons.png",
         "size": [
@@ -386,7 +410,7 @@
     },
     {
       "file": "03_Buildings_Food_and_Items.png",
-      "bytes": 1381729,
+      "bytes": 1274612,
       "audit": {
         "board": "03_Buildings_Food_and_Items.png",
         "size": [
@@ -402,7 +426,7 @@
     },
     {
       "file": "04_MechWarfare_AMR_Arsenal.png",
-      "bytes": 422665,
+      "bytes": 423660,
       "audit": {
         "board": "04_MechWarfare_AMR_Arsenal.png",
         "size": [
