@@ -2111,7 +2111,7 @@ def render_board_02_mechs(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]
 # BOARD 03: Industrial Buildings, Holographic Signboards, Food & Items
 # ---------------------------------------------------------------------------
 def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]]:
-    total_h = 1980
+    total_h = 2400
     auditor = LayoutAuditor("03_Buildings_Food_and_Items.png", BOARD_W, total_h)
     canvas = make_board_canvas(BOARD_W, total_h)
 
@@ -2120,9 +2120,9 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         auditor,
         "CODEX BOARD 03 // BUILDINGS, HOLO-SIGNS, CANTONESE FOOD & RESOURCES",
         "星际茶餐厅 · 工业建筑、全息招牌与茶餐厅特色物资图鉴",
-        "Tactical Assembly Bench, New Energy Charger, Holographic Franchise Signboards, Rice Noodle Rolls, Food-Grade Plastics & Refactor Key",
+        "Tactical Assembly Bench, Anti-Flare Band Nodes, New Energy Charger, Holographic Franchise Signboards, Rice Noodle Rolls & Food-Grade Plastics",
         badges=[
-            ("4 座工业与全息加盟建筑", PAL["accent_jade"]),
+            ("6 座战术网工业与全息加盟建筑", PAL["accent_jade"]),
             ("2 款广式肠粉 (7 档堆叠贴图)", PAL["accent_amber"]),
             ("16 张双风格企业标准塑料 + 重构密钥", PAL["accent_cyan"]),
         ],
@@ -2132,12 +2132,14 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
     y = draw_section_banner(
         canvas, auditor, y,
         "战术指挥网工业设施",
-        "TACTICAL ASSEMBLY & COMMAND BENCH + ZERO-WASTE NEW ENERGY CHARGING POST",
+        "TACTICAL COMMAND BENCH + ANTI-FLARE TACTICAL BAND NODES (1×1 & WALL) + NEW ENERGY CHARGING POST",
         accent=PAL["accent_cyan"],
     )
 
     bench = catalog.things["AyameICCT_TacticalCommandBench"]
     chg = catalog.things["AyameICCT_NewEnergyCharger"]
+    bnode = catalog.things["AyameICCT_TacticalBandNode"]
+    wbnode = catalog.things["AyameICCT_WallTacticalBandNode"]
     w_bench = 1280
     w_chg = CONTENT_W - w_bench - GAP
     b_h = 310
@@ -2147,7 +2149,7 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         auditor,
         (MARGIN, y, MARGIN + w_bench, y + b_h),
         bench.zh_label,
-        f"{bench.en_label} · 3×2 Cells · drawSize (4, 4)",
+        f"{bench.en_label} · 3×2 Cells · drawSize (4.4, 4.4)",
         pills=[
             ("+12 带宽 / +2 控制组", PAL["accent_cyan"]),
             ("6 格内联网修机", PAL["accent_jade"]),
@@ -2175,7 +2177,7 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         auditor,
         (MARGIN + w_bench + GAP, y, BOARD_W - MARGIN, y + b_h),
         chg.zh_label,
-        f"{chg.en_label} · 1×1 Cell · drawSize 1.45",
+        f"{chg.en_label} · 1×1 Cell · drawSize 1.9",
         pills=[("8 机同时快充 · 零废料", PAL["accent_jade"])],
         accent=PAL["accent_jade"],
     )
@@ -2189,6 +2191,57 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
     place_stage_item(
         canvas, auditor, (bx0 + cw_main + 10, by0, bx1, by1),
         load_rgba("Things/Building/NewEnergyCharger/NewEnergyCharger_MenuIcon.png"),
+        caption_zh="建造菜单图标", caption_en="MenuIcon (256×256)",
+        style="armory", pad_px=12,
+    )
+    y += b_h + GAP
+
+    # Row 1B: Wall-Mounted Tactical Band Node (4 views + icon, left) & Standing Tactical Band Node (right)
+    bx0, by0, bx1, by1 = draw_card_shell(
+        canvas,
+        auditor,
+        (MARGIN, y, MARGIN + w_bench, y + b_h),
+        wbnode.zh_label,
+        f"{wbnode.en_label} · Wall Attachment · drawSize (1.2, 1.2)",
+        pills=[
+            ("+2 战术网带宽", PAL["accent_cyan"]),
+            ("1 天抗耀斑蓄电池", PAL["accent_amber"]),
+            ("无总台独立控网", PAL["accent_jade"]),
+        ],
+        accent=PAL["accent_cyan"],
+    )
+    wb_views = [
+        ("Things/Building/WallTacticalBandNode/WallTacticalBandNode_north.png", "挂北墙 (North)", "256×256"),
+        ("Things/Building/WallTacticalBandNode/WallTacticalBandNode_south.png", "挂南墙 (South)", "256×256"),
+        ("Things/Building/WallTacticalBandNode/WallTacticalBandNode_east.png", "挂东墙 (East)", "256×256"),
+        ("Things/Building/WallTacticalBandNode/WallTacticalBandNode_west.png", "挂西墙 (West)", "256×256"),
+        ("Things/Building/WallTacticalBandNode/WallTacticalBandNode_MenuIcon.png", "建造菜单图标", "MenuIcon 256px"),
+    ]
+    for bi, (bp, bzh, ben) in enumerate(wb_views):
+        cx0 = bx0 + bi * (bw5 + 10)
+        place_stage_item(
+            canvas, auditor, (cx0, by0, cx0 + bw5, by1),
+            load_rgba(bp), caption_zh=bzh, caption_en=ben, style="armory", pad_px=10,
+        )
+
+    bx0, by0, bx1, by1 = draw_card_shell(
+        canvas,
+        auditor,
+        (MARGIN + w_bench + GAP, y, BOARD_W - MARGIN, y + b_h),
+        bnode.zh_label,
+        f"{bnode.en_label} · 1×1 Cell · drawSize 1.85",
+        pills=[("+3 带宽 · 抗耀斑电池", PAL["accent_amber"])],
+        accent=PAL["accent_amber"],
+    )
+    place_stage_item(
+        canvas, auditor, (bx0, by0, bx0 + cw_main, by1),
+        load_rgba("Things/Building/TacticalBandNode/TacticalBandNode.png"),
+        caption_zh="频带基站主贴图 (512×512)", caption_en="TacticalBandNode.png",
+        style="armory", pad_px=12,
+    )
+    place_stage_item(
+        canvas, auditor, (bx0 + cw_main + 10, by0, bx1, by1),
+        load_rgba("Things/Building/TacticalBandNode/TacticalBandNode_MenuIcon.png"),
         caption_zh="建造菜单图标", caption_en="MenuIcon (256×256)",
         style="armory", pad_px=12,
     )
