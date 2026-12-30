@@ -22,7 +22,6 @@ namespace AyameICCT
             return equipment != null
                 && (equipment.GetComp<CompRedGun>() != null
                     || equipment.GetComp<CompCSLR4>() != null
-                    || equipment.GetComp<CompLingxingBR>() != null
                     || equipment.GetComp<CompInformationFireControl>() != null);
         }
 

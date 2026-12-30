@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_PikemanTree.label>扬子龟车体</UD_PikemanTree.label>
+  <UD_SoldierTree.label>宇宙员骨架</UD_SoldierTree.label>
+  <UD_CaptainTree.label>船长车体</UD_CaptainTree.label>
+</LanguageData>

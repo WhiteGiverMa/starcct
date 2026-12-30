@@ -8,17 +8,17 @@ namespace AyameICCT
     {
         private static readonly string[] RecipeNames =
         {
-            "AyameICCT_Make_Changfen",
-            "AyameICCT_Make_Changfen_Bulk",
-            "AyameICCT_Make_ZhuChangfen",
-            "AyameICCT_Make_ZhuChangfen_Bulk"
+            "UD_Make_Changfen",
+            "UD_Make_Changfen_Bulk",
+            "UD_Make_ZhuChangfen",
+            "UD_Make_ZhuChangfen_Bulk"
         };
 
         private static readonly string[] OptionalIngredientNames = { "RawToxipotato", "DMSE_Carbohydrate" };
 
         public static bool IsChangfen(ThingDef def)
         {
-            return def != null && (def.defName == "AyameICCT_Changfen" || def.defName == "AyameICCT_ZhuChangfen");
+            return def != null && (def.defName == "UD_Changfen" || def.defName == "UD_ZhuChangfen");
         }
 
         public static void Apply()

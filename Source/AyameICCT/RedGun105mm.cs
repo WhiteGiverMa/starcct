@@ -41,25 +41,25 @@ namespace AyameICCT
                 yield break;
             }
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_HeavyEquipment".Translate(),
-                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 4210);
+                "UD_RedCannon_HeavyEquipment".Translate(),
+                "UD_RedCannon_EquipmentDesc".Translate(), 4210);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_AmmoSwitch".Translate(),
-                "AyameICCT_RedCannon_AmmoSwitchDesc".Translate("AyameICCT_RedCannon_HEATAmmo".Translate()), 4195);
+                "UD_RedCannon_AmmoSwitch".Translate(),
+                "UD_RedCannon_AmmoSwitchDesc".Translate("UD_RedCannon_HEATAmmo".Translate()), 4195);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+                "UD_InformationFireControl".Translate(),
+                "UD_RedCannon_NetworkDesc".Translate(), 4170);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_HighPressure".Translate(),
-                "AyameICCT_RedCannon_HighPressureDesc".Translate(0f.ToStringPercent()), 4165);
+                "UD_RedCannon_HighPressure".Translate(),
+                "UD_RedCannon_HighPressureDesc".Translate(0f.ToStringPercent()), 4165);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_CosmeticSwitch".Translate(),
-                "AyameICCT_RedCannon_CosmeticSwitchDesc".Translate(
-                    "AyameICCT_RedCannon_BlackIron".Translate(),
-                    "AyameICCT_RedCannon_RedStarEmblem".Translate()), 4140);
+                "UD_RedCannon_CosmeticSwitch".Translate(),
+                "UD_RedCannon_CosmeticSwitchDesc".Translate(
+                    "UD_RedCannon_BlackIron".Translate(),
+                    "UD_RedCannon_RedStarEmblem".Translate()), 4140);
             yield return new StatDrawEntry(StatCategoryDefOf.Weapon,
-                "AyameICCT_RedCannon_SupportedBodySize".Translate(), "2.75",
-                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 1183);
+                "UD_RedCannon_SupportedBodySize".Translate(), "2.75",
+                "UD_RedCannon_EquipmentDesc".Translate(), 1183);
         }
     }
 
@@ -68,8 +68,8 @@ namespace AyameICCT
         public const float HighPressureThreshold = 0.80f;
         public const float MinimumMisfireChance = 0.02f;
         public const float MaximumMisfireChance = 0.50f;
-        public const string HEATProjectileDefName = "AyameICCT_RedCannon_HEAT";
-        public const string HEProjectileDefName = "AyameICCT_RedCannon_HE";
+        public const string HEATProjectileDefName = "UD_RedCannon_HEAT";
+        public const string HEProjectileDefName = "UD_RedCannon_HE";
 
         private RedGunAmmo ammo;
         private RedGunPaint paint;
@@ -113,24 +113,24 @@ namespace AyameICCT
         }
 
         public string AmmoLabel => (ammo == RedGunAmmo.HE
-            ? "AyameICCT_RedCannon_HEAmmo"
-            : "AyameICCT_RedCannon_HEATAmmo").Translate();
+            ? "UD_RedCannon_HEAmmo"
+            : "UD_RedCannon_HEATAmmo").Translate();
 
         public string NextAmmoLabel => (ammo == RedGunAmmo.HE
-            ? "AyameICCT_RedCannon_HEATAmmo"
-            : "AyameICCT_RedCannon_HEAmmo").Translate();
+            ? "UD_RedCannon_HEATAmmo"
+            : "UD_RedCannon_HEAmmo").Translate();
 
         public string PaintLabel => (paint == RedGunPaint.GreenCamo
-            ? "AyameICCT_RedCannon_GreenCamo"
+            ? "UD_RedCannon_GreenCamo"
             : paint == RedGunPaint.ParadeCamo
-                ? "AyameICCT_RedCannon_ParadeCamo"
-                : "AyameICCT_RedCannon_BlackIron").Translate();
+                ? "UD_RedCannon_ParadeCamo"
+                : "UD_RedCannon_BlackIron").Translate();
 
         public string NextPaintLabel => (paint == RedGunPaint.BlackIron
-            ? "AyameICCT_RedCannon_GreenCamo"
+            ? "UD_RedCannon_GreenCamo"
             : paint == RedGunPaint.GreenCamo
-                ? "AyameICCT_RedCannon_ParadeCamo"
-                : "AyameICCT_RedCannon_BlackIron").Translate();
+                ? "UD_RedCannon_ParadeCamo"
+                : "UD_RedCannon_BlackIron").Translate();
 
         private static bool HasPlayerIdeo => ModsConfig.IdeologyActive
             && Faction.OfPlayer?.ideos?.PrimaryIdeo != null;
@@ -142,10 +142,10 @@ namespace AyameICCT
         private static string GetEmblemLabel(RedGunEmblemMode mode)
         {
             return (mode == RedGunEmblemMode.RedStar
-                ? "AyameICCT_RedCannon_RedStarEmblem"
+                ? "UD_RedCannon_RedStarEmblem"
                 : mode == RedGunEmblemMode.PlayerIdeo
-                    ? "AyameICCT_RedCannon_CultureEmblem"
-                    : "AyameICCT_RedCannon_NoEmblem").Translate();
+                    ? "UD_RedCannon_CultureEmblem"
+                    : "UD_RedCannon_NoEmblem").Translate();
         }
 
         private RedGunEmblemMode GetNextEmblemMode(bool hasPlayerIdeo)
@@ -203,9 +203,9 @@ namespace AyameICCT
 
         public override void PostExposeData()
         {
-            Scribe_Values.Look(ref ammo, "AyameICCT_redGunAmmo", RedGunAmmo.HEAT);
-            Scribe_Values.Look(ref paint, "AyameICCT_redGunPaint", RedGunPaint.BlackIron);
-            Scribe_Values.Look(ref emblem, "AyameICCT_redGunEmblem", RedGunEmblemMode.None);
+            Scribe_Values.Look(ref ammo, "UD_redGunAmmo", RedGunAmmo.HEAT);
+            Scribe_Values.Look(ref paint, "UD_redGunPaint", RedGunPaint.BlackIron);
+            Scribe_Values.Look(ref emblem, "UD_redGunEmblem", RedGunEmblemMode.None);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 ApplyPaint();
@@ -248,10 +248,10 @@ namespace AyameICCT
                 return;
             }
             string styleName = paint == RedGunPaint.GreenCamo
-                ? "AyameICCT_RedCannon_GreenCamo"
+                ? "UD_RedCannon_GreenCamo"
                 : paint == RedGunPaint.ParadeCamo
-                    ? "AyameICCT_RedCannon_ParadeCamo"
-                    : "AyameICCT_RedCannon_BlackIron";
+                    ? "UD_RedCannon_ParadeCamo"
+                    : "UD_RedCannon_BlackIron";
             ThingStyleDef style = DefDatabase<ThingStyleDef>.GetNamedSilentFail(styleName);
             if (style != null)
             {
@@ -283,7 +283,7 @@ namespace AyameICCT
             gizmos.Add(new Command_Action
             {
                 defaultLabel = AmmoLabel,
-                defaultDesc = "AyameICCT_RedCannon_AmmoGizmoDesc".Translate(AmmoLabel, NextAmmoLabel),
+                defaultDesc = "UD_RedCannon_AmmoGizmoDesc".Translate(AmmoLabel, NextAmmoLabel),
                 icon = ContentFinder<Texture2D>.Get(AmmoIconPath, false) ?? BaseContent.BadTex,
                 groupKey = RedGunIntegration.AmmoGizmoGroupBase + (int)ammo,
                 action = () => ToggleAmmo(pawn)
@@ -292,8 +292,8 @@ namespace AyameICCT
             {
                 gizmos.Add(new Command_Action
                 {
-                    defaultLabel = "AyameICCT_RedCannon_DropForDiabolus".Translate(),
-                    defaultDesc = "AyameICCT_RedCannon_DropForDiabolusDesc".Translate(),
+                    defaultLabel = "UD_RedCannon_DropForDiabolus".Translate(),
+                    defaultDesc = "UD_RedCannon_DropForDiabolusDesc".Translate(),
                     icon = TexButton.Drop,
                     groupKey = RedGunIntegration.DiabolusDropGizmoGroup,
                     action = () => pawn.jobs.TryTakeOrderedJob(
@@ -338,7 +338,7 @@ namespace AyameICCT
             gizmos.Add(new Command_Action
             {
                 defaultLabel = PaintLabel,
-                defaultDesc = "AyameICCT_RedCannon_PaintGizmoDesc".Translate(PaintLabel, NextPaintLabel),
+                defaultDesc = "UD_RedCannon_PaintGizmoDesc".Translate(PaintLabel, NextPaintLabel),
                 icon = ContentFinder<Texture2D>.Get(PaintIconPath, false) ?? BaseContent.BadTex,
                 groupKey = 814360 + (int)paint,
                 action = () => CyclePaint(null)
@@ -348,7 +348,7 @@ namespace AyameICCT
             gizmos.Add(new Command_Action
             {
                 defaultLabel = EmblemLabel,
-                defaultDesc = "AyameICCT_RedCannon_EmblemGizmoDesc".Translate(EmblemLabel, nextEmblemLabel),
+                defaultDesc = "UD_RedCannon_EmblemGizmoDesc".Translate(EmblemLabel, nextEmblemLabel),
                 icon = useCultureIcon
                     ? ideo.Icon
                     : ContentFinder<Texture2D>.Get(EmblemIconPath, false) ?? BaseContent.BadTex,
@@ -403,7 +403,7 @@ namespace AyameICCT
             }
             if (pawn.Faction == Faction.OfPlayer)
             {
-                Messages.Message("AyameICCT_RedCannon_Misfire".Translate(parent.LabelShort,
+                Messages.Message("UD_RedCannon_Misfire".Translate(parent.LabelShort,
                     pawn.LabelShort, chance.ToStringPercent()), pawn,
                     MessageTypeDefOf.ThreatBig, historical: false);
             }
@@ -412,10 +412,10 @@ namespace AyameICCT
 
         public override string CompInspectStringExtra()
         {
-            string text = "AyameICCT_RedCannon_Inspect".Translate(AmmoLabel, PaintLabel, EmblemLabel);
+            string text = "UD_RedCannon_Inspect".Translate(AmmoLabel, PaintLabel, EmblemLabel);
             if (MisfireChance > 0f)
             {
-                text += "\n" + "AyameICCT_RedCannon_MisfireRisk".Translate(MisfireChance.ToStringPercent());
+                text += "\n" + "UD_RedCannon_MisfireRisk".Translate(MisfireChance.ToStringPercent());
             }
             return text;
         }
@@ -423,23 +423,23 @@ namespace AyameICCT
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_HeavyEquipment".Translate(),
-                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 4210);
+                "UD_RedCannon_HeavyEquipment".Translate(),
+                "UD_RedCannon_EquipmentDesc".Translate(), 4210);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_AmmoSwitch".Translate(),
-                "AyameICCT_RedCannon_AmmoSwitchDesc".Translate(AmmoLabel), 4195);
+                "UD_RedCannon_AmmoSwitch".Translate(),
+                "UD_RedCannon_AmmoSwitchDesc".Translate(AmmoLabel), 4195);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+                "UD_InformationFireControl".Translate(),
+                "UD_RedCannon_NetworkDesc".Translate(), 4170);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_HighPressure".Translate(),
-                "AyameICCT_RedCannon_HighPressureDesc".Translate(MisfireChance.ToStringPercent()), 4165);
+                "UD_RedCannon_HighPressure".Translate(),
+                "UD_RedCannon_HighPressureDesc".Translate(MisfireChance.ToStringPercent()), 4165);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_RedCannon_CosmeticSwitch".Translate(),
-                "AyameICCT_RedCannon_CosmeticSwitchDesc".Translate(PaintLabel, EmblemLabel), 4140);
+                "UD_RedCannon_CosmeticSwitch".Translate(),
+                "UD_RedCannon_CosmeticSwitchDesc".Translate(PaintLabel, EmblemLabel), 4140);
             yield return new StatDrawEntry(StatCategoryDefOf.Weapon,
-                "AyameICCT_RedCannon_SupportedBodySize".Translate(), "2.75",
-                "AyameICCT_RedCannon_EquipmentDesc".Translate(), 1183);
+                "UD_RedCannon_SupportedBodySize".Translate(), "2.75",
+                "UD_RedCannon_EquipmentDesc".Translate(), 1183);
         }
     }
 
@@ -538,7 +538,7 @@ namespace AyameICCT
                 ignored.Add(ignoredTarget);
             }
             List<IntVec3> coneCells = BuildConeCells(map, center, flatDirection);
-            DamageDef coneDamage = DefDatabase<DamageDef>.GetNamedSilentFail("AyameICCT_RedCannonCone")
+            DamageDef coneDamage = DefDatabase<DamageDef>.GetNamedSilentFail("UD_RedCannonCone")
                 ?? DamageDefOf.Bullet;
             GenExplosion.DoExplosion(
                 center, map, ConeRadius, coneDamage, launcher,
@@ -737,7 +737,7 @@ namespace AyameICCT
             ThingDef projectile = def;
             if (!blockedByShield && map != null)
             {
-                DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("AyameICCT_RedCannonHE")
+                DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("UD_RedCannonHE")
                     ?? DamageDefOf.Bomb;
                 GenExplosion.DoExplosion(
                     impactPosition, map, ExplosionRadius, damage, launcher,
@@ -776,7 +776,7 @@ namespace AyameICCT
         {
             reason = null;
             if (pawn == null || pawn.Dead || weaponDef == null
-                || weaponDef.defName != "AyameICCT_RedCannon105mm")
+                || weaponDef.defName != "UD_RedCannon105mm")
             {
                 return true;
             }
@@ -804,7 +804,7 @@ namespace AyameICCT
                 return true;
             }
 
-            reason = "AyameICCT_RedCannon_EquipFailure".Translate(
+            reason = "UD_RedCannon_EquipFailure".Translate(
                 manipulation.ToStringPercent(), moving.ToStringPercent(),
                 capacity.ToString("0.#"), mass.ToString("0.#"), pawn.BodySize.ToString("0.##"));
             return false;
@@ -875,7 +875,7 @@ namespace AyameICCT
         [HarmonyPriority(Priority.Last)]
         private static void AfterCanEquip(Thing __0, Pawn __1, ref string __2, ref bool __result)
         {
-            if (__0?.def?.defName != "AyameICCT_RedCannon105mm" || __1 == null)
+            if (__0?.def?.defName != "UD_RedCannon105mm" || __1 == null)
             {
                 return;
             }
@@ -888,7 +888,7 @@ namespace AyameICCT
 
         private static bool BeforeAddEquipment(ThingWithComps newEq, Pawn_EquipmentTracker __instance)
         {
-            if (newEq?.def?.defName != "AyameICCT_RedCannon105mm" || __instance.pawn == null
+            if (newEq?.def?.defName != "UD_RedCannon105mm" || __instance.pawn == null
                 || RedGunEquipmentRules.CanEquip(__instance.pawn, newEq))
             {
                 return true;
@@ -908,7 +908,7 @@ namespace AyameICCT
         private static bool BeforeEquipReservations(JobDriver_Equip __instance, ref bool __result)
         {
             Thing target = __instance.job.targetA.Thing;
-            if (target?.def?.defName == "AyameICCT_RedCannon105mm"
+            if (target?.def?.defName == "UD_RedCannon105mm"
                 && !RedGunEquipmentRules.CanEquip(__instance.pawn, target as ThingWithComps))
             {
                 __result = false;
@@ -919,7 +919,7 @@ namespace AyameICCT
 
         private static void AfterWeaponCommonality(Pawn pawn, ThingStuffPair pair, ref float __result)
         {
-            if (pair.thing?.defName != "AyameICCT_RedCannon105mm")
+            if (pair.thing?.defName != "UD_RedCannon105mm")
             {
                 return;
             }
@@ -931,7 +931,7 @@ namespace AyameICCT
 
         private static bool BeforeFffIsMechUseable(Thing mech, ThingDef weaponDef, ref bool __result)
         {
-            if (weaponDef?.defName != "AyameICCT_RedCannon105mm")
+            if (weaponDef?.defName != "UD_RedCannon105mm")
             {
                 return true;
             }
@@ -942,7 +942,7 @@ namespace AyameICCT
         private static bool BeforeFffProviderOptions(ref IEnumerable<FloatMenuOption> __result,
             Thing clickedThing, FloatMenuContext context)
         {
-            if (clickedThing?.def?.defName != "AyameICCT_RedCannon105mm"
+            if (clickedThing?.def?.defName != "UD_RedCannon105mm"
                 || context?.FirstSelectedPawn == null)
             {
                 return true;
@@ -970,14 +970,14 @@ namespace AyameICCT
             }
             if (DiabolusRedGunIntegration.IsPlayerDiabolus(pawn))
             {
-                if (clickedThing.def?.defName != "AyameICCT_RedCannon105mm")
+                if (clickedThing.def?.defName != "UD_RedCannon105mm")
                 {
                     __result = null;
                     return false;
                 }
                 return true;
             }
-            if (clickedThing.def?.defName == "AyameICCT_RedCannon105mm"
+            if (clickedThing.def?.defName == "UD_RedCannon105mm"
                 && IsFffWeaponUsable(pawn))
             {
                 __result = null;

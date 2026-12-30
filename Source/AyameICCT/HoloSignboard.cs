@@ -20,8 +20,8 @@ namespace AyameICCT
             }
             Command_Action contact = new Command_Action
             {
-                defaultLabel = "AyameICCT_ContactRestaurant".Translate(),
-                defaultDesc = "AyameICCT_HoloSignboardContactDesc".Translate(),
+                defaultLabel = "UD_ContactRestaurant".Translate(),
+                defaultDesc = "UD_HoloSignboardContactDesc".Translate(),
                 icon = ContentFinder<Texture2D>.Get(def.uiIconPath, false)
                     ?? BaseContent.BadTex,
                 action = () =>
@@ -65,7 +65,7 @@ namespace AyameICCT
             if (terminal == null || !terminal.Spawned || terminal.Map == null
                 || terminal.Faction != Faction.OfPlayer)
             {
-                return "AyameICCT_ShopUnavailable".Translate();
+                return "UD_ShopUnavailable".Translate();
             }
             if (terminal.Map.gameConditionManager.ElectricityDisabled(terminal.Map))
             {
@@ -135,7 +135,7 @@ namespace AyameICCT
     public sealed class ThoughtWorker_SawStrangeSignboard : ThoughtWorker
     {
         private const float ObservationRadius = 10f;
-        private static readonly string[] SignDefNames = { "AyameICCT_HoloSignboard", "AyameICCT_WallHoloSignboard" };
+        private static readonly string[] SignDefNames = { "UD_HoloSignboard", "UD_WallHoloSignboard" };
 
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {

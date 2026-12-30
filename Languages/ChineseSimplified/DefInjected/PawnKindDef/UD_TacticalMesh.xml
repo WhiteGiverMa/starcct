@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_Mech_IndustrialPikeman.label>扬子龟</UD_Mech_IndustrialPikeman.label>
+  <UD_Mech_RoboDog.label>模块化机器犬</UD_Mech_RoboDog.label>
+  <UD_Mech_HumanoidSoldier.label>宇宙员</UD_Mech_HumanoidSoldier.label>
+  <UD_Mech_Captain.label>船长</UD_Mech_Captain.label>
+</LanguageData>

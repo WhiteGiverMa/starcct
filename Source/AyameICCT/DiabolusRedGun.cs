@@ -14,7 +14,7 @@ namespace AyameICCT
     {
         private const string DiabolusRaceDefName = "Mech_Diabolus";
         private const string HellsphereCannonDefName = "Gun_HellsphereCannon";
-        private const string RedGunDefName = "AyameICCT_RedCannon105mm";
+        private const string RedGunDefName = "UD_RedCannon105mm";
 
         [ThreadStatic]
         private static bool suppressRegrowth;

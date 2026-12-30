@@ -19,17 +19,17 @@ internal static class NewEnergyCharging
     private static ThingDef chargerDef;
     private static JobDef chargeJobDef;
 
-    internal static ThingDef ChargerDef => chargerDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharger");
-    internal static JobDef ChargeJobDef => chargeJobDef ??= DefDatabase<JobDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharge");
+    internal static ThingDef ChargerDef => chargerDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("UD_NewEnergyCharger");
+    internal static JobDef ChargeJobDef => chargeJobDef ??= DefDatabase<JobDef>.GetNamedSilentFail("UD_NewEnergyCharge");
 
     internal static void ResetCache()
     {
-        dogDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_RoboDog");
-        soldierDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_HumanoidSoldier");
-        pikemanDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_IndustrialPikeman");
-        captainDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_Mech_Captain");
-        chargerDef = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharger");
-        chargeJobDef = DefDatabase<JobDef>.GetNamedSilentFail("AyameICCT_NewEnergyCharge");
+        dogDef = DefDatabase<ThingDef>.GetNamedSilentFail("UD_Mech_RoboDog");
+        soldierDef = DefDatabase<ThingDef>.GetNamedSilentFail("UD_Mech_HumanoidSoldier");
+        pikemanDef = DefDatabase<ThingDef>.GetNamedSilentFail("UD_Mech_IndustrialPikeman");
+        captainDef = DefDatabase<ThingDef>.GetNamedSilentFail("UD_Mech_Captain");
+        chargerDef = DefDatabase<ThingDef>.GetNamedSilentFail("UD_NewEnergyCharger");
+        chargeJobDef = DefDatabase<JobDef>.GetNamedSilentFail("UD_NewEnergyCharge");
     }
 
     internal static bool Compatible(Def race)
@@ -39,8 +39,8 @@ internal static class NewEnergyCharging
         if (dogDef != null)
             return ReferenceEquals(race, dogDef) || ReferenceEquals(race, soldierDef)
                 || ReferenceEquals(race, pikemanDef) || ReferenceEquals(race, captainDef);
-        return race.defName is "AyameICCT_Mech_RoboDog" or "AyameICCT_Mech_HumanoidSoldier"
-            or "AyameICCT_Mech_IndustrialPikeman" or "AyameICCT_Mech_Captain";
+        return race.defName is "UD_Mech_RoboDog" or "UD_Mech_HumanoidSoldier"
+            or "UD_Mech_IndustrialPikeman" or "UD_Mech_Captain";
     }
 
     // Vanilla currentCharger can only reference a single-occupant Building_MechCharger.

@@ -35,17 +35,17 @@ namespace AyameICCT
                 yield break;
             }
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_CSLR4_FireModeSwitch".Translate(),
-                "AyameICCT_CSLR4_FireModeSwitchDesc".Translate("AyameICCT_CSLR4_ScoutShot".Translate()), 4190);
+                "UD_CSLR4_FireModeSwitch".Translate(),
+                "UD_CSLR4_FireModeSwitchDesc".Translate("UD_CSLR4_ScoutShot".Translate()), 4190);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
-                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+                "UD_CSLR4_PrecisionOverflow".Translate(),
+                "UD_PrecisionOverflowDesc".Translate(), 4180);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+                "UD_InformationFireControl".Translate(),
+                "UD_RedCannon_NetworkDesc".Translate(), 4170);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_PrecisionMachinery".Translate(),
-                "AyameICCT_PrecisionMachineryDesc".Translate(), 4160);
+                "UD_PrecisionMachinery".Translate(),
+                "UD_PrecisionMachineryDesc".Translate(), 4160);
         }
     }
 
@@ -65,8 +65,8 @@ namespace AyameICCT
         public CSLR4FireMode Mode => mode;
 
         public string ModeLabel => (mode == CSLR4FireMode.Precision
-            ? "AyameICCT_CSLR4_PrecisionShot"
-            : "AyameICCT_CSLR4_ScoutShot").Translate();
+            ? "UD_CSLR4_PrecisionShot"
+            : "UD_CSLR4_ScoutShot").Translate();
 
         public string ModeIconPath => mode == CSLR4FireMode.Precision
             ? "UI/Icons/CSLR4_Mode_Precision"
@@ -93,7 +93,7 @@ namespace AyameICCT
 
         public override void PostExposeData()
         {
-            Scribe_Values.Look(ref mode, "AyameICCT_cslr4Mode", CSLR4FireMode.Scout);
+            Scribe_Values.Look(ref mode, "UD_cslr4Mode", CSLR4FireMode.Scout);
         }
 
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
@@ -148,8 +148,8 @@ namespace AyameICCT
             {
                 defaultLabel = ModeLabel,
                 defaultDesc = (mode == CSLR4FireMode.Precision
-                    ? "AyameICCT_CSLR4_PrecisionGizmoDesc"
-                    : "AyameICCT_CSLR4_ScoutGizmoDesc").Translate(),
+                    ? "UD_CSLR4_PrecisionGizmoDesc"
+                    : "UD_CSLR4_ScoutGizmoDesc").Translate(),
                 icon = ContentFinder<Texture2D>.Get(ModeIconPath, false) ?? BaseContent.BadTex,
                 groupKey = 814207 + (int)mode,
                 action = () => ToggleMode(pawn)
@@ -178,7 +178,7 @@ namespace AyameICCT
             {
                 yield break;
             }
-            string label = "AyameICCT_CSLR4_Maintain".Translate(parent.LabelCap);
+            string label = "UD_CSLR4_Maintain".Translate(parent.LabelCap);
             string failure = MaintenanceFailure(selPawn);
             if (failure != null)
             {
@@ -206,7 +206,7 @@ namespace AyameICCT
         {
             if (parent == null || !parent.Spawned || parent.HitPoints >= parent.MaxHitPoints)
             {
-                return "AyameICCT_CSLR4_MaintenanceNotNeeded".Translate();
+                return "UD_CSLR4_MaintenanceNotNeeded".Translate();
             }
             if (parent.IsForbidden(selPawn))
             {
@@ -273,19 +273,19 @@ namespace AyameICCT
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_CSLR4_FireModeSwitch".Translate(),
-                "AyameICCT_CSLR4_FireModeSwitchDesc".Translate(ModeLabel), 4190);
+                "UD_CSLR4_FireModeSwitch".Translate(),
+                "UD_CSLR4_FireModeSwitchDesc".Translate(ModeLabel), 4190);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
-                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+                "UD_CSLR4_PrecisionOverflow".Translate(),
+                "UD_PrecisionOverflowDesc".Translate(), 4180);
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
-            string precisionDesc = "AyameICCT_PrecisionMachineryDesc".Translate()
+                "UD_InformationFireControl".Translate(),
+                "UD_RedCannon_NetworkDesc".Translate(), 4170);
+            string precisionDesc = "UD_PrecisionMachineryDesc".Translate()
                 + "\n\n"
-                + "AyameICCT_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
+                + "UD_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_PrecisionMachinery".Translate(), precisionDesc, 4160);
+                "UD_PrecisionMachinery".Translate(), precisionDesc, 4160);
         }
     }
 
@@ -330,7 +330,7 @@ namespace AyameICCT
                     float offset = comp.AccuracyOffset(parentStat);
                     if (offset != 0f)
                     {
-                        modeLine = "AyameICCT_CSLR4_ModeAccuracyOffset".Translate(
+                        modeLine = "UD_CSLR4_ModeAccuracyOffset".Translate(
                             comp.ModeLabel, offset.ToString("+0.##%;-0.##%;0.##%"));
                     }
                     string durabilityLine = null;
@@ -339,7 +339,7 @@ namespace AyameICCT
                         float hpRatio = parentStat == null || comp.parent.MaxHitPoints <= 0
                             ? 1f
                             : comp.parent.HitPoints / (float)comp.parent.MaxHitPoints;
-                        durabilityLine = "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
+                        durabilityLine = "UD_CSLR4_DurabilityAccuracyFactor".Translate(
                             comp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
                     }
                     if (modeLine != null && durabilityLine != null)
@@ -350,12 +350,12 @@ namespace AyameICCT
                 }
                 if (parentStat == StatDefOf.RangedWeapon_RangeMultiplier && comp.RangeMultiplier != 1f)
                 {
-                    return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                    return "UD_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
                         comp.RangeMultiplier.ToStringPercent());
                 }
                 if (parentStat == StatDefOf.RangedWeapon_WarmupMultiplier && comp.WarmupMultiplier != 1f)
                 {
-                    return "AyameICCT_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
+                    return "UD_CSLR4_ModeStatFactor".Translate(comp.ModeLabel,
                         comp.WarmupMultiplier.ToStringPercent());
                 }
                 return null;
@@ -366,7 +366,7 @@ namespace AyameICCT
                 float hpRatio = precisionComp.parent.MaxHitPoints <= 0
                     ? 1f
                     : precisionComp.parent.HitPoints / (float)precisionComp.parent.MaxHitPoints;
-                return "AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate(
+                return "UD_CSLR4_DurabilityAccuracyFactor".Translate(
                     precisionComp.DurabilityFactor.ToStringPercent(), hpRatio.ToStringPercent());
             }
             return null;
@@ -391,7 +391,7 @@ namespace AyameICCT
 
     internal static class CSLR4Integration
     {
-        internal const string MaintenanceJobDefName = "AyameICCT_MaintainCSLR4";
+        internal const string MaintenanceJobDefName = "UD_MaintainCSLR4";
 
         private static readonly AccessTools.StructFieldRef<ShotReport, float> OffsetFromDarknessField =
             AccessTools.StructFieldRefAccess<ShotReport, float>("offsetFromDarkness");
@@ -476,10 +476,6 @@ namespace AyameICCT
             {
                 yield return gizmo;
             }
-            foreach (Gizmo gizmo in LingxingBRIntegration.AppendGizmos(__instance))
-            {
-                yield return gizmo;
-            }
             foreach (Gizmo gizmo in WeaponVariantIntegration.AppendGizmos(__instance))
             {
                 yield return gizmo;
@@ -560,13 +556,13 @@ namespace AyameICCT
             string bonusLines = string.Empty;
             if (readout.PrecisionBonus > 0f)
             {
-                bonusLines += "   " + "AyameICCT_CSLR4_PrecisionOverflow".Translate()
+                bonusLines += "   " + "UD_CSLR4_PrecisionOverflow".Translate()
                     + ": " + readout.PrecisionBonus.ToString("+0.0%;-0.0%;0.0%")
                     + Environment.NewLine;
             }
             if (readout.NetworkBonus > 0f)
             {
-                bonusLines += "   " + "AyameICCT_InformationFireControl".Translate()
+                bonusLines += "   " + "UD_InformationFireControl".Translate()
                     + ": " + readout.NetworkBonus.ToString("+0.0%;-0.0%;0.0%")
                     + " (" + readout.ProviderCount + ")" + Environment.NewLine;
             }

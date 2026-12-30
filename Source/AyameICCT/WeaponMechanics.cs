@@ -65,7 +65,7 @@ namespace AyameICCT
                         hitPart = null;
                     }
                     DamageDef secondaryDef = ext.secondaryDamageDef
-                        ?? DefDatabase<DamageDef>.GetNamedSilentFail("AyameICCT_CavityDamage")
+                        ?? DefDatabase<DamageDef>.GetNamedSilentFail("UD_CavityDamage")
                         ?? DamageDefOf.Bullet;
                     DamageInfo secondaryDinfo = new DamageInfo(
                         secondaryDef, ext.secondaryDamageAmount, ext.secondaryArmorPenetration,
@@ -167,7 +167,7 @@ namespace AyameICCT
     {
         public static StatCategoryDef Category =>
             DefDatabase<StatCategoryDef>.GetNamedSilentFail("FFF_Mechanics")
-            ?? DefDatabase<StatCategoryDef>.GetNamedSilentFail("AyameICCT_SpecialMechanics")
+            ?? DefDatabase<StatCategoryDef>.GetNamedSilentFail("UD_SpecialMechanics")
             ?? StatCategoryDefOf.Weapon_Ranged;
 
         public static StatDrawEntry CreateEntry(string label, string reportText, int priority)
@@ -194,23 +194,23 @@ namespace AyameICCT
                 yield return entry;
             }
             string shortDesc = doublesStoppingPower
-                ? "AyameICCT_SecondaryDamageShortDescDoubled".Translate(
+                ? "UD_SecondaryDamageShortDescDoubled".Translate(
                     secondaryDamageAmount, boostedStoppingPower.ToString("0.##"))
-                : "AyameICCT_SecondaryDamageShortDesc".Translate(secondaryDamageAmount);
+                : "UD_SecondaryDamageShortDesc".Translate(secondaryDamageAmount);
             string fullDesc = doublesStoppingPower
-                ? "AyameICCT_SecondaryDamageDescDoubled".Translate(
+                ? "UD_SecondaryDamageDescDoubled".Translate(
                     secondaryDamageAmount, boostedStoppingPower.ToString("0.##"))
-                : "AyameICCT_SecondaryDamageDesc".Translate(secondaryDamageAmount);
+                : "UD_SecondaryDamageDesc".Translate(secondaryDamageAmount);
 
             // Place directly beneath Damage (5500) and above BuildingDamageFactor (5410) / StoppingPower (5402).
             yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,
-                "AyameICCT_SecondaryDamage".Translate(),
+                "UD_SecondaryDamage".Translate(),
                 secondaryDamageAmount.ToString(),
                 shortDesc, 5495);
 
             // Also list in the standalone Special Mechanics category (blank right value, full rules in detail pane).
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_SecondaryDamage".Translate(), fullDesc, 4200);
+                "UD_SecondaryDamage".Translate(), fullDesc, 4200);
         }
     }
 
@@ -233,8 +233,8 @@ namespace AyameICCT
                 yield return entry;
             }
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_CSLR4_PrecisionOverflow".Translate(),
-                "AyameICCT_PrecisionOverflowDesc".Translate(), 4180);
+                "UD_CSLR4_PrecisionOverflow".Translate(),
+                "UD_PrecisionOverflowDesc".Translate(), 4180);
         }
     }
 
@@ -262,8 +262,8 @@ namespace AyameICCT
                 yield return entry;
             }
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_InformationFireControl".Translate(),
-                "AyameICCT_RedCannon_NetworkDesc".Translate(), 4170);
+                "UD_InformationFireControl".Translate(),
+                "UD_RedCannon_NetworkDesc".Translate(), 4170);
         }
     }
 
@@ -289,8 +289,8 @@ namespace AyameICCT
                 yield break;
             }
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_PrecisionMachinery".Translate(),
-                "AyameICCT_PrecisionMachineryDesc".Translate(), 4160);
+                "UD_PrecisionMachinery".Translate(),
+                "UD_PrecisionMachineryDesc".Translate(), 4160);
         }
     }
 
@@ -333,7 +333,7 @@ namespace AyameICCT
             {
                 yield break;
             }
-            string label = "AyameICCT_CSLR4_Maintain".Translate(parent.LabelCap);
+            string label = "UD_CSLR4_Maintain".Translate(parent.LabelCap);
             string failure = MaintenanceFailure(selPawn);
             if (failure != null)
             {
@@ -361,7 +361,7 @@ namespace AyameICCT
         {
             if (parent == null || !parent.Spawned || parent.HitPoints >= parent.MaxHitPoints)
             {
-                return "AyameICCT_CSLR4_MaintenanceNotNeeded".Translate();
+                return "UD_CSLR4_MaintenanceNotNeeded".Translate();
             }
             if (parent.IsForbidden(selPawn))
             {
@@ -388,11 +388,11 @@ namespace AyameICCT
 
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
-            string desc = "AyameICCT_PrecisionMachineryDesc".Translate()
+            string desc = "UD_PrecisionMachineryDesc".Translate()
                 + "\n\n"
-                + "AyameICCT_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
+                + "UD_PrecisionMachineryCurrentFactor".Translate(DurabilityFactor.ToStringPercent());
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_PrecisionMachinery".Translate(), desc, 4160);
+                "UD_PrecisionMachinery".Translate(), desc, 4160);
         }
     }
 
@@ -431,20 +431,20 @@ namespace AyameICCT
             if (hasPaints && hasOptics)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_BothMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_BothMechanicDesc".Translate(paintLabel, opticLabel), 4140);
+                    "UD_WeaponVariant_BothMechanic".Translate(),
+                    "UD_WeaponVariant_BothMechanicDesc".Translate(paintLabel, opticLabel), 4140);
             }
             else if (hasPaints)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_PaintMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_PaintMechanicDesc".Translate(paintLabel), 4140);
+                    "UD_WeaponVariant_PaintMechanic".Translate(),
+                    "UD_WeaponVariant_PaintMechanicDesc".Translate(paintLabel), 4140);
             }
             else if (hasOptics)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_OpticMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_OpticMechanicDesc".Translate(opticLabel), 4140);
+                    "UD_WeaponVariant_OpticMechanic".Translate(),
+                    "UD_WeaponVariant_OpticMechanicDesc".Translate(opticLabel), 4140);
             }
         }
     }
@@ -504,8 +504,8 @@ namespace AyameICCT
 
         public override void PostExposeData()
         {
-            Scribe_Values.Look(ref paintIndex, "AyameICCT_variantPaint", 0);
-            Scribe_Values.Look(ref opticIndex, "AyameICCT_variantOptic", 0);
+            Scribe_Values.Look(ref paintIndex, "UD_variantPaint", 0);
+            Scribe_Values.Look(ref opticIndex, "UD_variantOptic", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (Props.paints != null && Props.paints.Count > 0)
@@ -591,7 +591,7 @@ namespace AyameICCT
                 gizmos.Add(new Command_Action
                 {
                     defaultLabel = PaintLabel,
-                    defaultDesc = "AyameICCT_WeaponVariant_PaintDesc".Translate(PaintLabel, NextPaintLabel),
+                    defaultDesc = "UD_WeaponVariant_PaintDesc".Translate(PaintLabel, NextPaintLabel),
                     icon = icon,
                     groupKey = Props.gizmoGroupKeyBase + paintIndex,
                     action = CyclePaint
@@ -602,7 +602,7 @@ namespace AyameICCT
                 gizmos.Add(new Command_Action
                 {
                     defaultLabel = OpticLabel,
-                    defaultDesc = "AyameICCT_WeaponVariant_OpticDesc".Translate(OpticLabel, NextOpticLabel),
+                    defaultDesc = "UD_WeaponVariant_OpticDesc".Translate(OpticLabel, NextOpticLabel),
                     icon = icon,
                     groupKey = Props.gizmoGroupKeyBase + 20 + opticIndex,
                     action = CycleOptic
@@ -629,15 +629,15 @@ namespace AyameICCT
         {
             if (HasPaints && HasOptics)
             {
-                return "AyameICCT_WeaponVariant_InspectBoth".Translate(PaintLabel, OpticLabel);
+                return "UD_WeaponVariant_InspectBoth".Translate(PaintLabel, OpticLabel);
             }
             if (HasPaints)
             {
-                return "AyameICCT_WeaponVariant_InspectPaint".Translate(PaintLabel);
+                return "UD_WeaponVariant_InspectPaint".Translate(PaintLabel);
             }
             if (HasOptics)
             {
-                return "AyameICCT_WeaponVariant_InspectOptic".Translate(OpticLabel);
+                return "UD_WeaponVariant_InspectOptic".Translate(OpticLabel);
             }
             return null;
         }
@@ -647,20 +647,20 @@ namespace AyameICCT
             if (HasPaints && HasOptics)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_BothMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_BothMechanicDesc".Translate(PaintLabel, OpticLabel), 4140);
+                    "UD_WeaponVariant_BothMechanic".Translate(),
+                    "UD_WeaponVariant_BothMechanicDesc".Translate(PaintLabel, OpticLabel), 4140);
             }
             else if (HasPaints)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_PaintMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_PaintMechanicDesc".Translate(PaintLabel), 4140);
+                    "UD_WeaponVariant_PaintMechanic".Translate(),
+                    "UD_WeaponVariant_PaintMechanicDesc".Translate(PaintLabel), 4140);
             }
             else if (HasOptics)
             {
                 yield return SpecialMechanicsStats.CreateEntry(
-                    "AyameICCT_WeaponVariant_OpticMechanic".Translate(),
-                    "AyameICCT_WeaponVariant_OpticMechanicDesc".Translate(OpticLabel), 4140);
+                    "UD_WeaponVariant_OpticMechanic".Translate(),
+                    "UD_WeaponVariant_OpticMechanicDesc".Translate(OpticLabel), 4140);
             }
         }
     }

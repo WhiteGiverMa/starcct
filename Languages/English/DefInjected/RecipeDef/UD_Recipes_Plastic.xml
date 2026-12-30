@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_PlasticGranule.label>make polypropylene granules</UD_Make_PlasticGranule.label>
+  <UD_Make_PlasticGranule.description>Produce a small batch of food-grade type 5 polypropylene granules.</UD_Make_PlasticGranule.description>
+  <UD_Make_PlasticGranule.jobString>Making polypropylene granules.</UD_Make_PlasticGranule.jobString>
+  <UD_Make_PlasticGranule_Bulk.label>make polypropylene granules in bulk</UD_Make_PlasticGranule_Bulk.label>
+  <UD_Make_PlasticGranule_Bulk.description>Produce a large batch of type 5 polypropylene granules.</UD_Make_PlasticGranule_Bulk.description>
+  <UD_Make_PlasticGranule_Bulk.jobString>Making polypropylene granules in bulk.</UD_Make_PlasticGranule_Bulk.jobString>
+  <UD_Make_PlasticSheet.label>make polypropylene sheets</UD_Make_PlasticSheet.label>
+  <UD_Make_PlasticSheet.description>Produce a small batch of food-grade type 5 polypropylene sheets.</UD_Make_PlasticSheet.description>
+  <UD_Make_PlasticSheet.jobString>Making polypropylene sheets.</UD_Make_PlasticSheet.jobString>
+  <UD_Make_PlasticSheet_Bulk.label>make polypropylene sheets in bulk</UD_Make_PlasticSheet_Bulk.label>
+  <UD_Make_PlasticSheet_Bulk.description>Produce a large batch of type 5 polypropylene sheets.</UD_Make_PlasticSheet_Bulk.description>
+  <UD_Make_PlasticSheet_Bulk.jobString>Making polypropylene sheets in bulk.</UD_Make_PlasticSheet_Bulk.jobString>
+  <UD_Convert_SheetToGranule.label>convert plastic sheets to granules</UD_Convert_SheetToGranule.label>
+  <UD_Convert_SheetToGranule.description>Convert a small batch of plastic sheets into granules.</UD_Convert_SheetToGranule.description>
+  <UD_Convert_SheetToGranule.jobString>Converting plastic sheets to granules.</UD_Convert_SheetToGranule.jobString>
+  <UD_Convert_GranuleToSheet.label>press plastic granules into sheets</UD_Convert_GranuleToSheet.label>
+  <UD_Convert_GranuleToSheet.description>Press a small batch of plastic granules into sheets.</UD_Convert_GranuleToSheet.description>
+  <UD_Convert_GranuleToSheet.jobString>Pressing plastic granules into sheets.</UD_Convert_GranuleToSheet.jobString>
+  <UD_Convert_SheetToGranule_Bulk.label>convert plastic sheets to granules in bulk</UD_Convert_SheetToGranule_Bulk.label>
+  <UD_Convert_SheetToGranule_Bulk.description>Convert a large batch of plastic sheets into granules.</UD_Convert_SheetToGranule_Bulk.description>
+  <UD_Convert_SheetToGranule_Bulk.jobString>Converting plastic sheets to granules in bulk.</UD_Convert_SheetToGranule_Bulk.jobString>
+  <UD_Convert_GranuleToSheet_Bulk.label>press plastic granules into sheets in bulk</UD_Convert_GranuleToSheet_Bulk.label>
+  <UD_Convert_GranuleToSheet_Bulk.description>Press a large batch of plastic granules into sheets.</UD_Convert_GranuleToSheet_Bulk.description>
+  <UD_Convert_GranuleToSheet_Bulk.jobString>Pressing plastic granules into sheets in bulk.</UD_Convert_GranuleToSheet_Bulk.jobString>
+  <UD_Pack_Meal_5.label>package prepared food x5</UD_Pack_Meal_5.label>
+  <UD_Pack_Meal_5.description>Make food-grade plastic wrap and containers to seal prepared foods into packaged survival meals.</UD_Pack_Meal_5.description>
+  <UD_Pack_Meal_5.jobString>Packaging prepared food x5.</UD_Pack_Meal_5.jobString>
+  <UD_Pack_Meal_5.ingredients.1.filter.customSummary>prepared food</UD_Pack_Meal_5.ingredients.1.filter.customSummary>
+  <UD_Pack_Meal_9.label>package prepared food x9</UD_Pack_Meal_9.label>
+  <UD_Pack_Meal_9.description>Package prepared foods in bulk.</UD_Pack_Meal_9.description>
+  <UD_Pack_Meal_9.jobString>Packaging prepared food x9.</UD_Pack_Meal_9.jobString>
+  <UD_Pack_Meal_9.ingredients.1.filter.customSummary>prepared food</UD_Pack_Meal_9.ingredients.1.filter.customSummary>
+  <UD_Pack_Meal_13.label>package prepared food x13</UD_Pack_Meal_13.label>
+  <UD_Pack_Meal_13.description>Package prepared foods in bulk, losing a little food while saving some packaging material.</UD_Pack_Meal_13.description>
+  <UD_Pack_Meal_13.jobString>Packaging prepared food x13.</UD_Pack_Meal_13.jobString>
+  <UD_Pack_Meal_13.ingredients.1.filter.customSummary>prepared food</UD_Pack_Meal_13.ingredients.1.filter.customSummary>
+  <UD_Make_ComponentIndustrial_Plastic.label>make component using engineering plastic</UD_Make_ComponentIndustrial_Plastic.label>
+  <UD_Make_ComponentIndustrial_Plastic.description>Injection-mold a component using engineering plastic.</UD_Make_ComponentIndustrial_Plastic.description>
+  <UD_Make_ComponentIndustrial_Plastic.jobString>Making a component using engineering plastic.</UD_Make_ComponentIndustrial_Plastic.jobString>
+  <UD_Make_ComponentIndustrial_Plastic_Bulk.label>make components using engineering plastic x4</UD_Make_ComponentIndustrial_Plastic_Bulk.label>
+  <UD_Make_ComponentIndustrial_Plastic_Bulk.description>Injection-mold four components using engineering plastic.</UD_Make_ComponentIndustrial_Plastic_Bulk.description>
+  <UD_Make_ComponentIndustrial_Plastic_Bulk.jobString>Making components using engineering plastic x4.</UD_Make_ComponentIndustrial_Plastic_Bulk.jobString>
+  <UD_Make_ComponentSpacer_Plastic.label>make advanced component using engineering plastic</UD_Make_ComponentSpacer_Plastic.label>
+  <UD_Make_ComponentSpacer_Plastic.description>Make an advanced component using specialty engineering plastic and more precise manufacturing techniques.</UD_Make_ComponentSpacer_Plastic.description>
+  <UD_Make_ComponentSpacer_Plastic.jobString>Making an advanced component using engineering plastic.</UD_Make_ComponentSpacer_Plastic.jobString>
+</LanguageData>

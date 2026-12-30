@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_Plasteel.label>synthesize plasteel x25</UD_Make_Plasteel.label>
+  <UD_Make_Plasteel.description>Smelt 60 steel and 60 chemfuel into 25 plasteel.</UD_Make_Plasteel.description>
+  <UD_Make_Plasteel.jobString>Synthesizing plasteel.</UD_Make_Plasteel.jobString>
+  <UD_Make_Plasteel_Bulk.label>synthesize plasteel x100</UD_Make_Plasteel_Bulk.label>
+  <UD_Make_Plasteel_Bulk.description>Smelt 240 steel and 240 chemfuel into 100 plasteel.</UD_Make_Plasteel_Bulk.description>
+  <UD_Make_Plasteel_Bulk.jobString>Synthesizing plasteel in bulk.</UD_Make_Plasteel_Bulk.jobString>
+  <UD_Process_Wastepack_Plasteel.label MayRequire="Ludeon.RimWorld.Biotech">co-smelt wastepacks into plasteel</UD_Process_Wastepack_Plasteel.label>
+  <UD_Process_Wastepack_Plasteel.description MayRequire="Ludeon.RimWorld.Biotech">Smelt 15 toxic wastepacks, 70 steel, 70 plastic granules, and 60 chemfuel into 25 plasteel, 5 intact wastepacks, and 2 steel slag chunks. Five additional wastepacks dissolve on completion, polluting 30 nearby tiles and risking wastepack infestations or faction retaliation.</UD_Process_Wastepack_Plasteel.description>
+  <UD_Process_Wastepack_Plasteel.jobString MayRequire="Ludeon.RimWorld.Biotech">Co-smelting toxic wastepacks.</UD_Process_Wastepack_Plasteel.jobString>
+</LanguageData>

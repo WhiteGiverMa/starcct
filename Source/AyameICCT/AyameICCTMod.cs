@@ -32,7 +32,7 @@ namespace AyameICCT
 
     public class AyameICCTMod : Mod
     {
-        public const string PackageId = "ayame.interstellarchachaanteng";
+        public const string PackageId = "whitegiver.ud";
         public static PackagingSettings Settings { get; private set; }
 
         public AyameICCTMod(ModContentPack content) : base(content)
@@ -43,7 +43,7 @@ namespace AyameICCT
 
         public override string SettingsCategory()
         {
-            return "AyameICCT_ModName".Translate();
+            return "UD_ModName".Translate();
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -53,30 +53,30 @@ namespace AyameICCT
             bool repackaging = Settings.AllowRepackaging;
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
-            listing.CheckboxLabeled("AyameICCT_IncludeNutrientPaste".Translate(), ref Settings.IncludeNutrientPaste,
-                "AyameICCT_IncludeNutrientPasteTip".Translate());
-            listing.CheckboxLabeled("AyameICCT_IncludeKibble".Translate(), ref Settings.IncludeKibble,
-                "AyameICCT_IncludeKibbleTip".Translate());
-            listing.CheckboxLabeled("AyameICCT_AllowRepackaging".Translate(), ref Settings.AllowRepackaging,
-                "AyameICCT_AllowRepackagingTip".Translate());
+            listing.CheckboxLabeled("UD_IncludeNutrientPaste".Translate(), ref Settings.IncludeNutrientPaste,
+                "UD_IncludeNutrientPasteTip".Translate());
+            listing.CheckboxLabeled("UD_IncludeKibble".Translate(), ref Settings.IncludeKibble,
+                "UD_IncludeKibbleTip".Translate());
+            listing.CheckboxLabeled("UD_AllowRepackaging".Translate(), ref Settings.AllowRepackaging,
+                "UD_AllowRepackagingTip".Translate());
             listing.Gap();
-            listing.CheckboxLabeled("AyameICCT_PreparedIngredientsAny".Translate(), ref Settings.PreparedIngredientsAny,
-                "AyameICCT_PreparedIngredientsAnyTip".Translate());
-            listing.CheckboxLabeled("AyameICCT_InheritIngredientMood".Translate(), ref Settings.InheritIngredientMood,
-                "AyameICCT_InheritIngredientMoodTip".Translate());
+            listing.CheckboxLabeled("UD_PreparedIngredientsAny".Translate(), ref Settings.PreparedIngredientsAny,
+                "UD_PreparedIngredientsAnyTip".Translate());
+            listing.CheckboxLabeled("UD_InheritIngredientMood".Translate(), ref Settings.InheritIngredientMood,
+                "UD_InheritIngredientMoodTip".Translate());
             listing.Gap();
-            if (listing.ButtonText("AyameICCT_ResetDefaults".Translate()))
+            if (listing.ButtonText("UD_ResetDefaults".Translate()))
             {
                 Settings.ResetDefaults();
             }
-            if (listing.ButtonText("AyameICCT_Codex_OpenFromSettings".Translate()))
+            if (listing.ButtonText("UD_Codex_OpenFromSettings".Translate()))
             {
                 Find.WindowStack.Add(new Dialog_Codex());
             }
             listing.Gap();
-            listing.Label("AyameICCT_FoodRules".Translate());
+            listing.Label("UD_FoodRules".Translate());
             listing.Gap();
-            listing.Label("AyameICCT_FilterChanges".Translate());
+            listing.Label("UD_FilterChanges".Translate());
             listing.End();
 
             if (paste != Settings.IncludeNutrientPaste || kibble != Settings.IncludeKibble

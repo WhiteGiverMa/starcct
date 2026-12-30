@@ -419,7 +419,7 @@ namespace AyameICCT
             int remaining = CountEligibleUnits(map);
             if (remaining <= 0)
             {
-                NotifyMessage("AyameICCT_RecycleSettledNone".Translate(), MessageTypeDefOf.NeutralEvent);
+                NotifyMessage("UD_RecycleSettledNone".Translate(), MessageTypeDefOf.NeutralEvent);
                 return;
             }
 
@@ -427,14 +427,14 @@ namespace AyameICCT
             if (isGravshipLaunch)
             {
                 comp.AddPendingGravshipKeys(remaining);
-                NotifyMessage("AyameICCT_RecycleSettledPendingGravship".Translate(remaining), MessageTypeDefOf.PositiveEvent);
+                NotifyMessage("UD_RecycleSettledPendingGravship".Translate(remaining), MessageTypeDefOf.PositiveEvent);
                 return;
             }
 
             if (TryDeliverToHome(map, remaining)) return;
 
             comp.AddPendingGeneralKeys(remaining);
-            NotifyMessage("AyameICCT_RecycleSettledPendingGeneral".Translate(remaining), MessageTypeDefOf.PositiveEvent);
+            NotifyMessage("UD_RecycleSettledPendingGeneral".Translate(remaining), MessageTypeDefOf.PositiveEvent);
         }
 
         internal static void OnGravshipLanded(Map map)
@@ -560,8 +560,8 @@ namespace AyameICCT
 
         private static void NotifyDelivery(Map map, IntVec3 spot, int count)
         {
-            TaggedString label = "AyameICCT_RecycleDeliveredLetterLabel".Translate();
-            TaggedString text = "AyameICCT_RecycleDeliveredLetterText".Translate(count);
+            TaggedString label = "UD_RecycleDeliveredLetterLabel".Translate();
+            TaggedString text = "UD_RecycleDeliveredLetterText".Translate(count);
             LookTargets target = new LookTargets(spot, map);
             if (Find.LetterStack != null)
             {

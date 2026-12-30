@@ -14,13 +14,13 @@ namespace AyameICCT
             if (corpse == null || corpse.Destroyed || mech == null || !mech.Dead
                 || !mech.RaceProps.IsMechanoid || mech.Faction == Faction.OfPlayer)
             {
-                return "AyameICCT_KeyInvalidTarget".Translate();
+                return "UD_KeyInvalidTarget".Translate();
             }
             float bandwidth = mech.GetStatValue(StatDefOf.BandwidthCost);
             double rounded = Math.Ceiling((double)bandwidth);
             if (!float.IsFinite(bandwidth) || bandwidth < 0f || rounded > int.MaxValue)
             {
-                return "AyameICCT_KeyInvalidBandwidth".Translate(bandwidth.ToString());
+                return "UD_KeyInvalidBandwidth".Translate(bandwidth.ToString());
             }
             cost = (int)rounded;
             return true;
@@ -56,7 +56,7 @@ namespace AyameICCT
     {
         protected override string FloatMenuOptionLabel(Pawn pawn)
         {
-            return "AyameICCT_KeyUse".Translate(parent.Label);
+            return "UD_KeyUse".Translate(parent.Label);
         }
 
         public override void TryStartUseJob(Pawn pawn, LocalTargetInfo extraTarget, bool forced = false)
@@ -81,7 +81,7 @@ namespace AyameICCT
             if (!pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc))
             {
                 SendCannotUseMessage(pawn, JobFailReason.Reason.NullOrEmpty()
-                    ? "AyameICCT_KeyStartFailed".Translate().Resolve() : JobFailReason.Reason);
+                    ? "UD_KeyStartFailed".Translate().Resolve() : JobFailReason.Reason);
             }
         }
     }

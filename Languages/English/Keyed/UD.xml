@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_ModName>Unmanned Dominance: Next-Gen Export Armory</UD_ModName>
+  <UD_ModDescription>Features 21st-century and next-gen export light and heavy weaponry, Unmanned Dominance combat units (Modular Robodog, Cosmoneer, Yangtze Turtle, and Captain), and a tactical band mesh network. Also includes Interstellar Cha Chaan Teng standard food-grade polypropylene plastics, survival meal packaging, plasteel synthesis, and refactor key wholesale and reclamation services. With Biotech, assemble tactical unmanned squads, reclaim mechanoid corpses with refactor keys, and co-smelt toxic wastepacks into plasteel.</UD_ModDescription>
+  <UD_IncludeNutrientPaste>Packable foods include nutrient paste</UD_IncludeNutrientPaste>
+  <UD_IncludeNutrientPasteTip>Allow nutrient paste meals as ingredients in the three food-packaging recipes.</UD_IncludeNutrientPasteTip>
+  <UD_IncludeKibble>Packable foods include kibble</UD_IncludeKibble>
+  <UD_IncludeKibbleTip>Allow kibble as an ingredient in the three food-packaging recipes.</UD_IncludeKibbleTip>
+  <UD_AllowRepackaging>Allow repackaging packaged survival meals</UD_AllowRepackaging>
+  <UD_AllowRepackagingTip>...Are you really sure you want to enable this? lol</UD_AllowRepackagingTip>
+  <UD_PreparedIngredientsAny>Experimental: packaged meals with prepared ingredients count as any food kind</UD_PreparedIngredientsAny>
+  <UD_PreparedIngredientsAnyTip>When enabled, packaged survival meals made from generic meals or C-rations count as acceptable for everyone instead of vegetarian. Explicitly vegetarian or meat meals keep their original food kind.</UD_PreparedIngredientsAnyTip>
+  <UD_InheritIngredientMood>Experimental: packaged meals inherit ingredient mood</UD_InheritIngredientMood>
+  <UD_InheritIngredientMoodTip>When enabled, eating a packaged survival meal also applies the food mood thoughts of its direct meal ingredients (still respecting Ascetic, ideology, and vanilla thought replacement), without carrying over other ingestion effects.</UD_InheritIngredientMoodTip>
+  <UD_ResetDefaults>Restore defaults</UD_ResetDefaults>
+  <UD_FoodRules>Automatically supports prepared foods from all loaded mods (including meals, pemmican, baby food, and nutritious drinks), excluding raw food and corpses; packaged survival meals cannot be repackaged by default. The Dead Man's Switch C-rations count as 2.0 nutrition each in packaging recipes.</UD_FoodRules>
+  <UD_FilterChanges>Settings update the packaging recipes immediately. Existing bills retain their ingredient choices; enable newly available foods in the bill's ingredient filter, or create a new bill.</UD_FilterChanges>
+  <UD_KeyUse>Refactor a mechanoid with {0}...</UD_KeyUse>
+  <UD_KeyInvalidTarget>Only non-player mechanoid corpses can be reprogrammed.</UD_KeyInvalidTarget>
+  <UD_KeyInvalidBandwidth>Bandwidth cost {0} cannot be converted to a valid key count. Reprogramming is unavailable.</UD_KeyInvalidBandwidth>
+  <UD_KeyStartFailed>Cannot start reprogramming. Check that the corpse and keys are available.</UD_KeyStartFailed>
+  <UD_KeyMissing>Reprogramming requires {0} keys. Not enough keys are available or unreserved.</UD_KeyMissing>
+  <UD_KeyCapacity>The user cannot carry the keys. Reprogramming was stopped without consuming any keys.</UD_KeyCapacity>
+  <UD_KeyNoStagingSpace>No safe place for the keys was found near the corpse. Reprogramming was stopped without consuming any keys.</UD_KeyNoStagingSpace>
+  <UD_KeyTargetUnavailable>The corpse has been picked up, moved away, forbidden or reserved. Reprogramming is unavailable.</UD_KeyTargetUnavailable>
+  <UD_KeyInterrupted>Reprogramming conditions changed. The operation was stopped without consuming any keys.</UD_KeyInterrupted>
+  <UD_KeyCompleted>Consumed {0} refactor keys and changed {1} to your faction. The mechanoid is still dead.</UD_KeyCompleted>
+  <UD_ContactRestaurant>Contact Interstellar Cha Chaan Teng</UD_ContactRestaurant>
+  <UD_ShopTitle>Interstellar Cha Chaan Teng</UD_ShopTitle>
+  <UD_ShopPlastic>Wholesale plastics</UD_ShopPlastic>
+  <UD_ShopKeys>Buy refactor keys</UD_ShopKeys>
+  <UD_ShopQuantity>Select purchase quantity</UD_ShopQuantity>
+  <UD_ShopUnitPrice>Market value: {0} silver each</UD_ShopUnitPrice>
+  <UD_ShopTotal>Total: {0} silver</UD_ShopTotal>
+  <UD_ShopSilver>Silver available in the Home area: {0}</UD_ShopSilver>
+  <UD_ShopDelivery>Your order will arrive by drop pod at the orbital trade drop spot. Only silver placed in this map's Home area is used.</UD_ShopDelivery>
+  <UD_ShopBuy>Buy</UD_ShopBuy>
+  <UD_ShopClose>Close</UD_ShopClose>
+  <UD_ShopInvalidQuantity>Select a valid purchase quantity.</UD_ShopInvalidQuantity>
+  <UD_ShopNotEnoughSilver>Not enough silver in the Home area. This order requires {0} silver.</UD_ShopNotEnoughSilver>
+  <UD_ShopUnavailable>The console or caller is no longer available. Contact Interstellar Cha Chaan Teng again.</UD_ShopUnavailable>
+  <UD_ShopMissingKey>Refactor keys are unavailable. Biotech must be enabled.</UD_ShopMissingKey>
+  <UD_ShopInvalidPrice>The current market values cannot be used to price this order.</UD_ShopInvalidPrice>
+  <UD_ShopNoDropSpot>No safe drop spot is available. No silver was consumed.</UD_ShopNoDropSpot>
+  <UD_ShopPurchased>Paid {0} silver. Your order has been dispatched by drop pod.</UD_ShopPurchased>
+  <UD_RecycleButton>Recycle ancient life-support tech</UD_RecycleButton>
+  <UD_RecycleButtonRegistered>Recycle ancient life-support tech (Registered)</UD_RecycleButtonRegistered>
+  <UD_RecycleTitle>Recycle ancient life-support tech</UD_RecycleTitle>
+  <UD_RecycleBody>Once confirmed, this map's coordinates will be shared with the Interstellar Organic Corporation Academy of Sciences. When you leave this map, Interstellar Cha Chaan Teng will reward you with 1 refactor key for each remaining life support unit upon entering a new map.</UD_RecycleBody>
+  <UD_RecycleConfirm>Confirm</UD_RecycleConfirm>
+  <UD_RecycleDefer>Defer</UD_RecycleDefer>
+  <UD_RecycleRegisteredHint>This map's coordinates are already registered. Refactor keys will be settled based on remaining life support units when you leave.</UD_RecycleRegisteredHint>
+  <UD_RecycleRegisteredMsg>Map coordinates registered with the Interstellar Organic Corporation Academy of Sciences. Refactor keys will be awarded based on remaining ancient life support units when you leave.</UD_RecycleRegisteredMsg>
+  <UD_RecycleAlreadyRegistered>This map is already registered for recycling and cannot be registered again.</UD_RecycleAlreadyRegistered>
+  <UD_RecycleNoEligibleUnits>No eligible off-ship life support units remain on this map.</UD_RecycleNoEligibleUnits>
+  <UD_RecycleSettledNone>No intact eligible life support units remained when leaving the area. No refactor keys were awarded.</UD_RecycleSettledNone>
+  <UD_RecycleSettledPendingGravship>The Interstellar Organic Corporation Academy of Sciences verified {0} remaining life support unit(s). {0} refactor key(s) will be air-dropped once your gravship lands on a new map.</UD_RecycleSettledPendingGravship>
+  <UD_RecycleSettledPendingGeneral>The Interstellar Organic Corporation Academy of Sciences verified {0} remaining life support unit(s). No safe colony drop spot is currently available; {0} refactor key(s) have been held on account and will be delivered when you enter a valid map.</UD_RecycleSettledPendingGeneral>
+  <UD_RecycleDeliveredLetterLabel>Restaurant reward: refactor keys delivered</UD_RecycleDeliveredLetterLabel>
+  <UD_RecycleDeliveredLetterText>The Interstellar Organic Corporation Academy of Sciences has completed location recovery of the ancient life support units.\n\nInterstellar Cha Chaan Teng has air-dropped {0} refactor key(s) onto this map in return.</UD_RecycleDeliveredLetterText>
+  <UD_CSLR4_ScoutShot>Scout shot</UD_CSLR4_ScoutShot>
+  <UD_CSLR4_PrecisionShot>Precision shot</UD_CSLR4_PrecisionShot>
+  <UD_CSLR4_ScoutGizmoDesc>Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Click for Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Switching cancels this weapon's current warmup.</UD_CSLR4_ScoutGizmoDesc>
+  <UD_CSLR4_PrecisionGizmoDesc>Precision shot: accuracy 80% / 91% / 92% / 93%, 3.75 s aiming, range 52. Click for Scout shot: accuracy 80% / 85% / 90% / 80%, 0.7 s aiming, range 37. Switching cancels this weapon's current warmup.</UD_CSLR4_PrecisionGizmoDesc>
+  <UD_CSLR4_PrecisionOverflow>Precision overflow</UD_CSLR4_PrecisionOverflow>
+  <UD_CSLR4_FireModeSwitch>Fire mode switch</UD_CSLR4_FireModeSwitch>
+  <UD_CSLR4_FireModeSwitchDesc>Switch in real time between Scout shot (0.7 s aiming, range 37, suited for quick target acquisition) and Precision shot (3.75 s aiming, range 52, boosted short/medium/long accuracy). Switching cancels current warmup.\n\nCurrent mode: {0}</UD_CSLR4_FireModeSwitchDesc>
+  <UD_CSLR4_ModeAccuracyOffset>{0} accuracy adjustment: {1}</UD_CSLR4_ModeAccuracyOffset>
+  <UD_CSLR4_DurabilityAccuracyFactor>Precision machinery: accuracy x{0} (durability {1})</UD_CSLR4_DurabilityAccuracyFactor>
+  <UD_CSLR4_ModeStatFactor>{0}: x{1}</UD_CSLR4_ModeStatFactor>
+  <UD_CSLR4_Maintain>Maintain {0}</UD_CSLR4_Maintain>
+  <UD_CSLR4_MaintenanceNotNeeded>maintenance not needed</UD_CSLR4_MaintenanceNotNeeded>
+  <UD_SecondaryDamage>Secondary damage</UD_SecondaryDamage>
+  <UD_SecondaryDamageValue>+{0} cavity damage</UD_SecondaryDamageValue>
+  <UD_SecondaryDamageValueDoubled>+{0} cavity damage (stopping power doubled to {1})</UD_SecondaryDamageValueDoubled>
+  <UD_SecondaryDamageShortDesc>Penetrating hits against biological targets inflict an extra {0} cavity damage.</UD_SecondaryDamageShortDesc>
+  <UD_SecondaryDamageShortDescDoubled>Penetrating hits against biological targets inflict an extra {0} cavity damage and double this hit's stopping power to {1}.</UD_SecondaryDamageShortDescDoubled>
+  <UD_SecondaryDamageDesc>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage.</UD_SecondaryDamageDesc>
+  <UD_SecondaryDamageDescDoubled>Deals bonus damage under specific conditions: penetrating hits against biological targets inflict an extra {0} cavity damage and double this hit's stopping power to {1}.</UD_SecondaryDamageDescDoubled>
+  <UD_PrecisionOverflowDesc>Weapon accuracy above 100% converts at 25% into final hit chance, up to +5%.</UD_PrecisionOverflowDesc>
+  <UD_PrecisionMachinery>Precision machinery</UD_PrecisionMachinery>
+  <UD_PrecisionMachineryDesc>Durability below 80% linearly reduces weapon accuracy (down to 50% at 0% durability); select a colonist and right-click the damaged weapon for free manual maintenance.</UD_PrecisionMachineryDesc>
+  <UD_PrecisionMachineryCurrentFactor>Current accuracy multiplier: {0}</UD_PrecisionMachineryCurrentFactor>
+  <UD_WeaponVariant_PaintStat>Finish</UD_WeaponVariant_PaintStat>
+  <UD_WeaponVariant_PaintStatDesc>Switch weapon finishes anytime in-game.</UD_WeaponVariant_PaintStatDesc>
+  <UD_WeaponVariant_OpticStat>Optic</UD_WeaponVariant_OpticStat>
+  <UD_WeaponVariant_OpticStatDesc>Switch optic appearance anytime in-game.</UD_WeaponVariant_OpticStatDesc>
+  <UD_WeaponVariant_PaintMechanic>Finish switch</UD_WeaponVariant_PaintMechanic>
+  <UD_WeaponVariant_PaintMechanicDesc>Switch weapon finishes anytime in-game.\n\nCurrent finish: {0}</UD_WeaponVariant_PaintMechanicDesc>
+  <UD_WeaponVariant_OpticMechanic>Optic switch</UD_WeaponVariant_OpticMechanic>
+  <UD_WeaponVariant_OpticMechanicDesc>Switch optic appearance anytime in-game.\n\nCurrent optic: {0}</UD_WeaponVariant_OpticMechanicDesc>
+  <UD_WeaponVariant_BothMechanic>Finish &amp; optic switch</UD_WeaponVariant_BothMechanic>
+  <UD_WeaponVariant_BothMechanicDesc>Switch weapon finishes and optic appearance anytime in-game.\n\nCurrent finish: {0}\nCurrent optic: {1}</UD_WeaponVariant_BothMechanicDesc>
+  <UD_WeaponVariant_PaintDesc>Current finish: {0}. Click to switch to: {1}.</UD_WeaponVariant_PaintDesc>
+  <UD_WeaponVariant_OpticDesc>Current optic: {0}. Click to switch to: {1}.</UD_WeaponVariant_OpticDesc>
+  <UD_WeaponVariant_InspectPaint>Finish: {0}</UD_WeaponVariant_InspectPaint>
+  <UD_WeaponVariant_InspectOptic>Optic: {0}</UD_WeaponVariant_InspectOptic>
+  <UD_WeaponVariant_InspectBoth>Finish: {0} / Optic: {1}</UD_WeaponVariant_InspectBoth>
+  <UD_BolivarSMG_Paint_WalnutBlued>Walnut &amp; Blued</UD_BolivarSMG_Paint_WalnutBlued>
+  <UD_BolivarSMG_Paint_OliveBlackIron>Olive &amp; Black Iron</UD_BolivarSMG_Paint_OliveBlackIron>
+  <UD_BolivarSMG_Paint_RimIndustrial>Rim Industrial</UD_BolivarSMG_Paint_RimIndustrial>
+  <UD_CSLR49_Paint_TacticalBlack>Tactical Black</UD_CSLR49_Paint_TacticalBlack>
+  <UD_CSLR49_Paint_OliveTactical>Olive Tactical</UD_CSLR49_Paint_OliveTactical>
+  <UD_CSLR49_Paint_DesertTan>Desert Tan</UD_CSLR49_Paint_DesertTan>
+  <UD_CSLR49_Optic_LongScope>Long Scope</UD_CSLR49_Optic_LongScope>
+  <UD_CSLR49_Optic_ShortScope>Short Scope</UD_CSLR49_Optic_ShortScope>
+  <UD_EquipReq_Label>Equipment requirement</UD_EquipReq_Label>
+  <UD_EquipReq_Desc>Equip when body size >= {0}, or Moving >= {1}, or Manipulation >= {2}.</UD_EquipReq_Desc>
+  <UD_EquipReq_Failure>requires body size >= {0} (current {3}), Moving >= {1} (current {4}), or Manipulation >= {2} (current {5})</UD_EquipReq_Failure>
+  <UD_MechAMR_Paint_BlackIron>Black Iron</UD_MechAMR_Paint_BlackIron>
+  <UD_MechAMR_Paint_DesertTan>Desert Tan</UD_MechAMR_Paint_DesertTan>
+  <UD_MechAMR_Paint_MilitaryOlive>Military Olive</UD_MechAMR_Paint_MilitaryOlive>
+</LanguageData>

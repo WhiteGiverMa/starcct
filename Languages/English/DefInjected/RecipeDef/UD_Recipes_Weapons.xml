@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_LingxingBR.label>make Lingxing battle rifle</UD_Make_LingxingBR.label>
+  <UD_Make_LingxingBR.description>Fabricate a Lingxing battle rifle from aerospace-grade steel, steel, components, food-grade plastic granules, and chemfuel.</UD_Make_LingxingBR.description>
+  <UD_Make_LingxingBR.jobString>Making Lingxing battle rifle.</UD_Make_LingxingBR.jobString>
+  <UD_Make_LingxingBR.ingredients.0.filter.customSummary>aerospace-grade steel</UD_Make_LingxingBR.ingredients.0.filter.customSummary>
+
+  <UD_Make_BolivarSMG.label>make Bolivar Guard SMG</UD_Make_BolivarSMG.label>
+  <UD_Make_BolivarSMG.description>Fabricate a Bolivar Guard submachine gun from steel, wood or polymer, components, and chemfuel.</UD_Make_BolivarSMG.description>
+  <UD_Make_BolivarSMG.jobString>Making Bolivar Guard SMG.</UD_Make_BolivarSMG.jobString>
+  <UD_Make_BolivarSMG.ingredients.1.filter.customSummary>wood or polymer</UD_Make_BolivarSMG.ingredients.1.filter.customSummary>
+
+  <UD_Make_CSLR49.label>make CS/LR49 suppressed sniper rifle</UD_Make_CSLR49.label>
+  <UD_Make_CSLR49.description>Fabricate a CS/LR49 integrally suppressed sniper rifle from steel, aerospace-grade steel, food-grade plastic granules, components, an advanced component, and chemfuel.</UD_Make_CSLR49.description>
+  <UD_Make_CSLR49.jobString>Making CS/LR49 suppressed sniper rifle.</UD_Make_CSLR49.jobString>
+  <UD_Make_CSLR49.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Make_CSLR49.ingredients.1.filter.customSummary>
+
+  <UD_Make_VectorPDW.label>make Vector PDW</UD_Make_VectorPDW.label>
+  <UD_Make_VectorPDW.description>Fabricate a Vector personal defense weapon from steel, aerospace-grade steel, food-grade plastic granules, components, and chemfuel.</UD_Make_VectorPDW.description>
+  <UD_Make_VectorPDW.jobString>Making Vector PDW.</UD_Make_VectorPDW.jobString>
+  <UD_Make_VectorPDW.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Make_VectorPDW.ingredients.1.filter.customSummary>
+
+  <UD_Make_MWM_AMR.label>make MWM anti-materiel rifle</UD_Make_MWM_AMR.label>
+  <UD_Make_MWM_AMR.description>Fabricate an MWM semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</UD_Make_MWM_AMR.description>
+  <UD_Make_MWM_AMR.jobString>Making MWM anti-materiel rifle.</UD_Make_MWM_AMR.jobString>
+  <UD_Make_MWM_AMR.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Make_MWM_AMR.ingredients.1.filter.customSummary>
+
+  <UD_Make_MWH_HeavyAMR.label>make MWH heavy anti-materiel rifle</UD_Make_MWH_HeavyAMR.label>
+  <UD_Make_MWH_HeavyAMR.description>Fabricate an MWH heavy semi-automatic anti-materiel rifle from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</UD_Make_MWH_HeavyAMR.description>
+  <UD_Make_MWH_HeavyAMR.jobString>Making MWH heavy anti-materiel rifle.</UD_Make_MWH_HeavyAMR.jobString>
+  <UD_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Make_MWH_HeavyAMR.ingredients.1.filter.customSummary>
+
+  <UD_Make_MWSAC_Autocannon.label>make MWSAC semi-auto autocannon</UD_Make_MWSAC_Autocannon.label>
+  <UD_Make_MWSAC_Autocannon.description>Fabricate an MWSAC 20mm semi-automatic autocannon from steel, aerospace-grade steel, food-grade plastic granules, components, and advanced components.</UD_Make_MWSAC_Autocannon.description>
+  <UD_Make_MWSAC_Autocannon.jobString>Making MWSAC semi-auto autocannon.</UD_Make_MWSAC_Autocannon.jobString>
+  <UD_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Make_MWSAC_Autocannon.ingredients.1.filter.customSummary>
+</LanguageData>

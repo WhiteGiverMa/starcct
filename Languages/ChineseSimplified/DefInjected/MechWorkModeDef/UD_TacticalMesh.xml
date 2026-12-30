@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_Overwatch.label>阵地驻防</UD_Overwatch.label>
+  <UD_Overwatch.description>在锚点周围 18 格内警戒。能命中时就地开火，敌人逼近时后撤。</UD_Overwatch.description>
+  <UD_Assault.label>猎杀清剿</UD_Assault.label>
+  <UD_Assault.description>在全地图搜寻并清剿威胁。远程机体分段推进，一有射击机会便停步开火。</UD_Assault.description>
+</LanguageData>

@@ -9,7 +9,7 @@ namespace AyameICCT
 {
     internal static class CommsConsoleShop
     {
-        internal const string ContactJobDefName = "AyameICCT_ContactRestaurant";
+        internal const string ContactJobDefName = "UD_ContactRestaurant";
 
         internal static IEnumerable<FloatMenuOption> AppendContactOption(IEnumerable<FloatMenuOption> original,
             Building console, Pawn pawn)
@@ -42,9 +42,9 @@ namespace AyameICCT
             string failure = FailureReason(console, pawn);
             if (failure != null)
             {
-                return new FloatMenuOption("AyameICCT_ContactRestaurant".Translate(), null);
+                return new FloatMenuOption("UD_ContactRestaurant".Translate(), null);
             }
-            return new FloatMenuOption("AyameICCT_ContactRestaurant".Translate(), () => OrderContact(console, pawn));
+            return new FloatMenuOption("UD_ContactRestaurant".Translate(), () => OrderContact(console, pawn));
         }
 
         private static string FailureReason(Building console, Pawn pawn)
@@ -55,7 +55,7 @@ namespace AyameICCT
             }
             if (console.Faction != Faction.OfPlayer || console.IsForbidden(pawn))
             {
-                return "AyameICCT_ShopUnavailable".Translate();
+                return "UD_ShopUnavailable".Translate();
             }
             if (!pawn.CanReach(console, RestaurantTerminal.ApproachMode(console), Danger.Some))
             {
@@ -78,7 +78,7 @@ namespace AyameICCT
             if (!RestaurantTerminal.CanUseNow(console)
                 || (console.def.hasInteractionCell && !console.InteractionCell.InBounds(console.Map)))
             {
-                return "AyameICCT_ShopUnavailable".Translate();
+                return "UD_ShopUnavailable".Translate();
             }
             return null;
         }
@@ -88,7 +88,7 @@ namespace AyameICCT
             JobDef jobDef = DefDatabase<JobDef>.GetNamed(ContactJobDefName, false);
             if (jobDef == null)
             {
-                Messages.Message("AyameICCT_ShopUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, historical: false);
+                Messages.Message("UD_ShopUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }
             Job job = JobMaker.MakeJob(jobDef, console);
@@ -100,19 +100,19 @@ namespace AyameICCT
             switch (failure)
             {
                 case ShopPurchaseFailure.InvalidQuantity:
-                    return "AyameICCT_ShopInvalidQuantity".Translate();
+                    return "UD_ShopInvalidQuantity".Translate();
                 case ShopPurchaseFailure.InvalidPrice:
-                    return "AyameICCT_ShopInvalidPrice".Translate();
+                    return "UD_ShopInvalidPrice".Translate();
                 case ShopPurchaseFailure.InsufficientSilver:
-                    return "AyameICCT_ShopNotEnoughSilver".Translate(required);
+                    return "UD_ShopNotEnoughSilver".Translate(required);
                 case ShopPurchaseFailure.NoDropSpot:
-                    return "AyameICCT_ShopNoDropSpot".Translate();
+                    return "UD_ShopNoDropSpot".Translate();
                 case ShopPurchaseFailure.MissingKey:
-                    return "AyameICCT_ShopMissingKey".Translate();
+                    return "UD_ShopMissingKey".Translate();
                 case ShopPurchaseFailure.Unavailable:
-                    return "AyameICCT_ShopUnavailable".Translate();
+                    return "UD_ShopUnavailable".Translate();
                 default:
-                    return "AyameICCT_ShopInvalidQuantity".Translate();
+                    return "UD_ShopInvalidQuantity".Translate();
             }
         }
 
@@ -184,31 +184,31 @@ namespace AyameICCT
             private void DrawMain(Rect inRect)
             {
                 Text.Font = GameFont.Medium;
-                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "AyameICCT_ShopTitle".Translate());
+                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "UD_ShopTitle".Translate());
                 Text.Font = GameFont.Small;
 
                 float y = 44f;
-                Widgets.Label(new Rect(0f, y, inRect.width, 58f), "AyameICCT_ShopDelivery".Translate());
+                Widgets.Label(new Rect(0f, y, inRect.width, 58f), "UD_ShopDelivery".Translate());
                 y += 66f;
                 Widgets.Label(new Rect(0f, y, inRect.width, 24f),
-                    "AyameICCT_ShopSilver".Translate(ShopPurchase.CountHomeSilver(console.Map)));
+                    "UD_ShopSilver".Translate(ShopPurchase.CountHomeSilver(console.Map)));
 
                 y += 36f;
                 float width = (inRect.width - 12f) / 2f;
-                if (Widgets.ButtonText(new Rect(0f, y, width, 40f), "AyameICCT_ShopPlastic".Translate()))
+                if (Widgets.ButtonText(new Rect(0f, y, width, 40f), "UD_ShopPlastic".Translate()))
                 {
                     view = ShopView.Plastics;
                 }
                 bool keysAvailable = ShopPurchase.KeyOfferAvailable;
                 if (Widgets.ButtonText(new Rect(width + 12f, y, width, 40f),
-                        "AyameICCT_ShopKeys".Translate(), active: keysAvailable) && keysAvailable)
+                        "UD_ShopKeys".Translate(), active: keysAvailable) && keysAvailable)
                 {
                     view = ShopView.Keys;
                 }
                 if (!keysAvailable)
                 {
                     Widgets.Label(new Rect(width + 12f, y + 44f, width, 24f),
-                        "AyameICCT_ShopMissingKey".Translate());
+                        "UD_ShopMissingKey".Translate());
                 }
 
                 if (ShowsRecycleEntry)
@@ -216,8 +216,8 @@ namespace AyameICCT
                     float recycleY = y + 52f;
                     bool isRegistered = LifeSupportRecycling.IsMapRegistered(console.Map);
                     string buttonLabel = isRegistered
-                        ? "AyameICCT_RecycleButtonRegistered".Translate()
-                        : "AyameICCT_RecycleButton".Translate();
+                        ? "UD_RecycleButtonRegistered".Translate()
+                        : "UD_RecycleButton".Translate();
                     if (Widgets.ButtonText(new Rect(0f, recycleY, inRect.width, 40f), buttonLabel, active: !isRegistered)
                         && !isRegistered)
                     {
@@ -226,9 +226,16 @@ namespace AyameICCT
                     if (isRegistered)
                     {
                         Widgets.Label(new Rect(0f, recycleY + 44f, inRect.width, 44f),
-                            "AyameICCT_RecycleRegisteredHint".Translate());
+                            "UD_RecycleRegisteredHint".Translate());
                     }
                 }
+
+                Rect codexRect = new Rect(0f, inRect.height - 40f, 220f, 36f);
+                if (Widgets.ButtonText(codexRect, "UD_Codex_OpenFromShop".Translate()))
+                {
+                    Find.WindowStack.Add(new Dialog_Codex());
+                }
+                TooltipHandler.TipRegion(codexRect, "UD_Codex_OpenFromShopTip".Translate());
 
                 DrawCloseButton(inRect);
             }
@@ -236,20 +243,20 @@ namespace AyameICCT
             private void DrawLifeSupportRecycle(Rect inRect)
             {
                 Text.Font = GameFont.Medium;
-                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "AyameICCT_RecycleTitle".Translate());
+                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "UD_RecycleTitle".Translate());
                 Text.Font = GameFont.Small;
 
-                Widgets.Label(new Rect(0f, 48f, inRect.width, 160f), "AyameICCT_RecycleBody".Translate());
+                Widgets.Label(new Rect(0f, 48f, inRect.width, 160f), "UD_RecycleBody".Translate());
 
                 bool isRegistered = LifeSupportRecycling.IsMapRegistered(console.Map);
                 float buttonY = inRect.height - 40f;
                 if (Widgets.ButtonText(new Rect(inRect.width - 300f, buttonY, 140f, 36f),
-                        "AyameICCT_RecycleConfirm".Translate(), active: !isRegistered) && !isRegistered)
+                        "UD_RecycleConfirm".Translate(), active: !isRegistered) && !isRegistered)
                 {
                     ConfirmRecycle();
                 }
                 if (Widgets.ButtonText(new Rect(inRect.width - 148f, buttonY, 140f, 36f),
-                        "AyameICCT_RecycleDefer".Translate()))
+                        "UD_RecycleDefer".Translate()))
                 {
                     DeferRecycle();
                 }
@@ -259,23 +266,23 @@ namespace AyameICCT
             {
                 if (!ShopPurchase.IsContextValid(console, actor))
                 {
-                    Messages.Message("AyameICCT_ShopUnavailable".Translate(), new LookTargets((Thing)actor ?? console),
+                    Messages.Message("UD_ShopUnavailable".Translate(), new LookTargets((Thing)actor ?? console),
                         MessageTypeDefOf.RejectInput, historical: false);
                     Close();
                     return;
                 }
                 if (LifeSupportRecycling.TryRegisterMap(console.Map, out RecycleRegisterFailure failure))
                 {
-                    Messages.Message("AyameICCT_RecycleRegisteredMsg".Translate(), new LookTargets((Thing)actor ?? console),
+                    Messages.Message("UD_RecycleRegisteredMsg".Translate(), new LookTargets((Thing)actor ?? console),
                         MessageTypeDefOf.PositiveEvent, historical: false);
                     view = ShopView.Main;
                     return;
                 }
                 string messageKey = failure == RecycleRegisterFailure.AlreadyRegistered
-                    ? "AyameICCT_RecycleAlreadyRegistered"
+                    ? "UD_RecycleAlreadyRegistered"
                     : failure == RecycleRegisterFailure.NoEligibleUnits
-                        ? "AyameICCT_RecycleNoEligibleUnits"
-                        : "AyameICCT_ShopUnavailable";
+                        ? "UD_RecycleNoEligibleUnits"
+                        : "UD_ShopUnavailable";
                 Messages.Message(messageKey.Translate(), new LookTargets((Thing)actor ?? console),
                     MessageTypeDefOf.RejectInput, historical: false);
                 view = ShopView.Main;
@@ -313,9 +320,9 @@ namespace AyameICCT
                 y += 58f;
 
                 Widgets.Label(new Rect(0f, y, inRect.width, 24f),
-                    "AyameICCT_ShopUnitPrice".Translate(FormatPrice(quote.GranuleUnitPrice)));
+                    "UD_ShopUnitPrice".Translate(FormatPrice(quote.GranuleUnitPrice)));
                 Widgets.Label(new Rect(0f, y + 24f, inRect.width, 24f),
-                    "AyameICCT_ShopUnitPrice".Translate(FormatPrice(quote.SheetUnitPrice)));
+                    "UD_ShopUnitPrice".Translate(FormatPrice(quote.SheetUnitPrice)));
                 y += 56f;
 
                 DrawTotals(inRect, y, quote.Total, failure);
@@ -339,7 +346,7 @@ namespace AyameICCT
                 y += 58f;
 
                 Widgets.Label(new Rect(0f, y, inRect.width, 24f),
-                    "AyameICCT_ShopUnitPrice".Translate(FormatPrice(quote.KeyUnitPrice)));
+                    "UD_ShopUnitPrice".Translate(FormatPrice(quote.KeyUnitPrice)));
                 y += 32f;
 
                 DrawTotals(inRect, y, quote.Total, failure);
@@ -349,7 +356,7 @@ namespace AyameICCT
             private void DrawQuantityTitle(Rect inRect)
             {
                 Text.Font = GameFont.Medium;
-                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "AyameICCT_ShopQuantity".Translate());
+                Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "UD_ShopQuantity".Translate());
                 Text.Font = GameFont.Small;
                 if (Widgets.ButtonText(new Rect(0f, inRect.height - 40f, 120f, 36f), "Back".Translate()))
                 {
@@ -359,13 +366,13 @@ namespace AyameICCT
 
             private void DrawTotals(Rect inRect, float y, int total, ShopPurchaseFailure failure)
             {
-                Widgets.Label(new Rect(0f, y, inRect.width, 24f), "AyameICCT_ShopTotal".Translate(total));
+                Widgets.Label(new Rect(0f, y, inRect.width, 24f), "UD_ShopTotal".Translate(total));
                 Widgets.Label(new Rect(0f, y + 24f, inRect.width, 24f),
-                    "AyameICCT_ShopSilver".Translate(ShopPurchase.CountHomeSilver(console.Map)));
+                    "UD_ShopSilver".Translate(ShopPurchase.CountHomeSilver(console.Map)));
                 if (failure == ShopPurchaseFailure.InvalidPrice)
                 {
                     Widgets.Label(new Rect(0f, y + 48f, inRect.width, 24f),
-                        "AyameICCT_ShopInvalidPrice".Translate());
+                        "UD_ShopInvalidPrice".Translate());
                 }
             }
 
@@ -374,12 +381,12 @@ namespace AyameICCT
                 bool canBuy = CanPurchase(failure, total);
                 float y = inRect.height - 40f;
                 if (Widgets.ButtonText(new Rect(inRect.width - 300f, y, 140f, 36f),
-                        "AyameICCT_ShopBuy".Translate(), active: canBuy) && canBuy)
+                        "UD_ShopBuy".Translate(), active: canBuy) && canBuy)
                 {
                     buy();
                 }
                 if (Widgets.ButtonText(new Rect(inRect.width - 148f, y, 140f, 36f),
-                        "AyameICCT_ShopClose".Translate()))
+                        "UD_ShopClose".Translate()))
                 {
                     Close();
                 }
@@ -388,7 +395,7 @@ namespace AyameICCT
             private void DrawCloseButton(Rect inRect)
             {
                 if (Widgets.ButtonText(new Rect(inRect.width - 148f, inRect.height - 40f, 140f, 36f),
-                        "AyameICCT_ShopClose".Translate()))
+                        "UD_ShopClose".Translate()))
                 {
                     Close();
                 }
@@ -446,7 +453,7 @@ namespace AyameICCT
                     out ShopPurchaseFailure failure, out int charged);
                 if (success)
                 {
-                    Messages.Message("AyameICCT_ShopPurchased".Translate(charged), new LookTargets((Thing)actor ?? console),
+                    Messages.Message("UD_ShopPurchased".Translate(charged), new LookTargets((Thing)actor ?? console),
                         MessageTypeDefOf.PositiveEvent, historical: false);
                     Close();
                     return;

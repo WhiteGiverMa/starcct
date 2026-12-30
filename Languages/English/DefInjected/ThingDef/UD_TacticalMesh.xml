@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_TacticalCommandBench.label>tactical assembly and command bench</UD_TacticalCommandBench.label>
+  <UD_TacticalCommandBench.description>A machining bench with a hardened radio relay. It builds and restores mechanoids. While powered, it adds 12 bandwidth and two control groups to the tactical mesh and repairs linked mechs within six cells.</UD_TacticalCommandBench.description>
+  <UD_TacticalBandNode.label>tactical band node</UD_TacticalBandNode.label>
+  <UD_TacticalBandNode.description>A standalone hardened radio relay node for the tactical mesh. While online, it adds 3 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</UD_TacticalBandNode.description>
+  <UD_WallTacticalBandNode.label>wall-mounted tactical band node</UD_WallTacticalBandNode.label>
+  <UD_WallTacticalBandNode.description>A compact wall-mounted radio relay node for the tactical mesh. While online, it adds 2 bandwidth exclusively to the tactical mesh and provides full mesh command controls even without a command bench. Its built-in anti-flare battery stores up to one day of backup charge to keep the link online through power outages and solar flares.</UD_WallTacticalBandNode.description>
+  <UD_NewEnergyCharger.label>new energy charging post</UD_NewEnergyCharger.label>
+  <UD_NewEnergyCharger.description>A charging post for modular robodogs, cosmoneers, captains and Yangtze turtles. Up to eight mechs can plug in at once, one on each adjacent cell. Charging produces no toxic wastepacks.</UD_NewEnergyCharger.description>
+  <UD_Apparel_TacticalFastHelmet.label>tactical high-cut helmet</UD_Apparel_TacticalFastHelmet.label>
+  <UD_Apparel_TacticalFastHelmet.description>A light composite helmet with a sight repeater above the brow. The high-cut shell leaves room for a headset.</UD_Apparel_TacticalFastHelmet.description>
+  <UD_Apparel_TacticalCommsRig.label>tactical comms rig</UD_Apparel_TacticalCommsRig.label>
+  <UD_Apparel_TacticalCommsRig.description>A plate carrier with a shortwave relay. It adds four bandwidth to the wearer's mechlink or, without one, to the tactical mesh.</UD_Apparel_TacticalCommsRig.description>
+  <UD_Mech_IndustrialPikeman.label>Yangtze turtle</UD_Mech_IndustrialPikeman.label>
+  <UD_Mech_IndustrialPikeman.description>A low-profile ultralight tank. The Yangtze turtle resembles a pikeman but carries heavier armor. Four reinforced tracked feet let it cross the rugged terrain of the rimworlds. A fully traversable roof turret gives it a range of tactical options.</UD_Mech_IndustrialPikeman.description>
+  <UD_Mech_IndustrialPikeman.tools.0.label>hull</UD_Mech_IndustrialPikeman.tools.0.label>
+  <UD_Mech_RoboDog.label>modular robodog</UD_Mech_RoboDog.label>
+  <UD_Mech_RoboDog.description>A modular, electric-powered robotic dog designed for combat support and hazardous unmanned missions. Its modular frame accommodates a wide range of tactical equipment.</UD_Mech_RoboDog.description>
+  <UD_Mech_RoboDog.tools.0.label>steel jaws</UD_Mech_RoboDog.tools.0.label>
+  <UD_Mech_HumanoidSoldier.label>cosmoneer</UD_Mech_HumanoidSoldier.label>
+  <UD_Mech_HumanoidSoldier.description>A basic humanoid combat mech. Building one requires an advanced microelectronics industry, but the design lends itself to mass production without sacrificing quality. It can use any weapon a human can carry.\nThe People's Liberation Army began fielding these robots at the dawn of embodied AI. By the mid-21st century, humanoid robots had matured into effective weapons of war.\nIn the era of interstellar colonization, most armies began integrating robots and humans into the same units. By then the robots had proved themselves in combat, and their political and economic value was becoming clear.\nIn the short term, smaller troop rosters cut military spending. A flatter command structure also reduced administrative costs and strengthened the Communist Party's leadership over the armed forces.\nThe model was originally called the Astronaut, but one streamer kept calling it the Cosmoneer. He had the cheek to explain that astronauts came back to Earth, while cosmoneers stayed out there. People made fun of him for so long that the name stuck.</UD_Mech_HumanoidSoldier.description>
+  <UD_Mech_HumanoidSoldier.tools.0.label>fist</UD_Mech_HumanoidSoldier.tools.0.label>
+  <UD_Gun_UltralightCIWS.label>ultralight close-in weapon system</UD_Gun_UltralightCIWS.label>
+  <UD_Gun_UltralightCIWS.description>A heavy machine gun chambered for the 14.5 mm KPV cartridge.\nProgrammable 14.5 mm ammunition debuted at the 2026 Zhuhai Airshow as one of China's answers to the growing drone threat. It takes an exceptionally advanced microelectronics industry to manufacture these rounds. They are expensive, but they can sweep low-flying drones from the sky.\nThis single-barrel variant fits medium mechs. It is just as formidable against ground targets. Drones pose little threat on the rimworlds, yet the Interstellar Organic Company's Red Flag Guard fields large numbers of these guns to discourage anyone tempted to escalate the arms race between armor and ammunition.</UD_Gun_UltralightCIWS.description>
+  <UD_CIWS145_AP.label>tungsten-core armor-piercing round</UD_CIWS145_AP.label>
+  <UD_CIWS145_Prox.label>proximity round</UD_CIWS145_Prox.label>
+  <UD_Mech_Captain.label>captain</UD_Mech_Captain.label>
+  <UD_Mech_Captain.description>The JBL-40D "Captain", also known as the "Boxer", is a common tracked unmanned mech whose bulky dual-weapon silhouette matches the classic image of a combat walker. Its left arm integrates a fixed 40 mm low-velocity grenade launcher, while its right arm mounts compact light firearms. Primarily deployed for urban clearing, it also fires fragmentation rounds in open terrain to assist against drones.</UD_Mech_Captain.description>
+  <UD_Mech_Captain.tools.0.label>armored fist</UD_Mech_Captain.tools.0.label>
+  <UD_CoaxialLMG_Bullet.label>coaxial LMG bullet</UD_CoaxialLMG_Bullet.label>
+  <UD_Gun_CoaxialLMG.label>coaxial light machine gun</UD_Gun_CoaxialLMG.label>
+  <UD_Gun_CoaxialLMG.description>A light machine gun built for suppressive fire and coordinated support.</UD_Gun_CoaxialLMG.description>
+  <UD_VOG40_Frag.label>40 mm frag grenade</UD_VOG40_Frag.label>
+  <UD_VOG40_EMP.label>40 mm EMP grenade</UD_VOG40_EMP.label>
+  <UD_Gun_VOG40.label>VOG grenade launcher</UD_Gun_VOG40.label>
+  <UD_Gun_VOG40.description>An arm-integrated 40 mm low-velocity grenade launcher compatible with multiple medium-caliber munitions. It switches on the fly between fragmentation and EMP grenades for urban clearing and anti-mechanoid support.</UD_Gun_VOG40.description>
+</LanguageData>

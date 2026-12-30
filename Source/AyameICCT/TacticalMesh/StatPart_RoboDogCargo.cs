@@ -7,7 +7,7 @@ namespace AyameICCT;
 // rating, independent of the small chassis, but damage to manipulation still matters.
 public sealed class StatPart_RoboDogCargo : StatPart
 {
-    private static float Factor(StatRequest req) => req.Def is ThingDef { defName: "AyameICCT_Mech_RoboDog" } dog
+    private static float Factor(StatRequest req) => req.Def is ThingDef { defName: "UD_Mech_RoboDog" } dog
         ? 1f / dog.race.baseBodySize : 1f;
 
     public override void TransformValue(StatRequest req, ref float val) => val *= Factor(req);

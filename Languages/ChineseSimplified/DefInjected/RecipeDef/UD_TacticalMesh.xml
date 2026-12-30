@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_Assemble_RoboDog.label>制作模块化机器犬</UD_Assemble_RoboDog.label>
+  <UD_Assemble_RoboDog.description>装配一台模块化机器犬，接入战术网第一控制组。</UD_Assemble_RoboDog.description>
+  <UD_Assemble_RoboDog.jobString>正在制作模块化机器犬。</UD_Assemble_RoboDog.jobString>
+  <UD_Assemble_RoboDog.ingredients.0.filter.customSummary>航天级钢材</UD_Assemble_RoboDog.ingredients.0.filter.customSummary>
+  <UD_Assemble_HumanoidSoldier_Bare.label>制作宇宙员</UD_Assemble_HumanoidSoldier_Bare.label>
+  <UD_Assemble_HumanoidSoldier_Bare.description>装配一台宇宙员，接入战术网第一控制组。</UD_Assemble_HumanoidSoldier_Bare.description>
+  <UD_Assemble_HumanoidSoldier_Bare.jobString>正在制作宇宙员。</UD_Assemble_HumanoidSoldier_Bare.jobString>
+  <UD_Assemble_HumanoidSoldier_Bare.ingredients.0.filter.customSummary>航天级钢材</UD_Assemble_HumanoidSoldier_Bare.ingredients.0.filter.customSummary>
+  <UD_Assemble_HumanoidSoldier_Subcore.label>使用次生核心制作宇宙员</UD_Assemble_HumanoidSoldier_Subcore.label>
+  <UD_Assemble_HumanoidSoldier_Subcore.description>使用次生核心（标准）装配一台宇宙员，接入战术网第一控制组。</UD_Assemble_HumanoidSoldier_Subcore.description>
+  <UD_Assemble_HumanoidSoldier_Subcore.jobString>正在制作宇宙员。</UD_Assemble_HumanoidSoldier_Subcore.jobString>
+  <UD_Assemble_HumanoidSoldier_Subcore.ingredients.0.filter.customSummary>航天级钢材</UD_Assemble_HumanoidSoldier_Subcore.ingredients.0.filter.customSummary>
+  <UD_Assemble_IndustrialPikeman.label>制作扬子龟</UD_Assemble_IndustrialPikeman.label>
+  <UD_Assemble_IndustrialPikeman.description>装配一台扬子龟，接入战术网第一控制组。</UD_Assemble_IndustrialPikeman.description>
+  <UD_Assemble_IndustrialPikeman.jobString>正在制作扬子龟。</UD_Assemble_IndustrialPikeman.jobString>
+  <UD_Assemble_IndustrialPikeman.ingredients.1.filter.customSummary>航天级钢材</UD_Assemble_IndustrialPikeman.ingredients.1.filter.customSummary>
+  <UD_Assemble_IndustrialPikeman_Subcore.label>使用次生核心制作扬子龟</UD_Assemble_IndustrialPikeman_Subcore.label>
+  <UD_Assemble_IndustrialPikeman_Subcore.description>使用次生核心（标准）装配一台扬子龟，接入战术网第一控制组。</UD_Assemble_IndustrialPikeman_Subcore.description>
+  <UD_Assemble_IndustrialPikeman_Subcore.jobString>正在制作扬子龟。</UD_Assemble_IndustrialPikeman_Subcore.jobString>
+  <UD_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>航天级钢材</UD_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>
+  <UD_Assemble_Captain.label>制作船长</UD_Assemble_Captain.label>
+  <UD_Assemble_Captain.description>装配一台 JBL-40D「船长」，接入战术网第一控制组。</UD_Assemble_Captain.description>
+  <UD_Assemble_Captain.jobString>正在制作船长。</UD_Assemble_Captain.jobString>
+  <UD_Assemble_Captain.ingredients.1.filter.customSummary>航天级钢材</UD_Assemble_Captain.ingredients.1.filter.customSummary>
+  <UD_Assemble_Captain_Subcore.label>使用次生核心制作船长</UD_Assemble_Captain_Subcore.label>
+  <UD_Assemble_Captain_Subcore.description>使用次生核心（标准）装配一台 JBL-40D「船长」，接入战术网第一控制组。</UD_Assemble_Captain_Subcore.description>
+  <UD_Assemble_Captain_Subcore.jobString>正在制作船长。</UD_Assemble_Captain_Subcore.jobString>
+  <UD_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>航天级钢材</UD_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>
+  <UD_Refurbish_ReprogrammedMech.label>翻修己方机械体</UD_Refurbish_ReprogrammedMech.label>
+  <UD_Refurbish_ReprogrammedMech.description>修复己方机械体的残骸并接入战术网。敌方残骸须先用重构密钥改写归属。</UD_Refurbish_ReprogrammedMech.description>
+  <UD_Refurbish_ReprogrammedMech.jobString>正在翻修机械体。</UD_Refurbish_ReprogrammedMech.jobString>
+  <UD_Make_TacticalFastHelmet.label>制作战术高切头盔</UD_Make_TacticalFastHelmet.label>
+  <UD_Make_TacticalFastHelmet.description>为复合材料头盔安装辅助瞄具。</UD_Make_TacticalFastHelmet.description>
+  <UD_Make_TacticalFastHelmet.jobString>正在制作战术头盔。</UD_Make_TacticalFastHelmet.jobString>
+  <UD_Make_TacticalCommsRig.label>制作战术通信背心</UD_Make_TacticalCommsRig.label>
+  <UD_Make_TacticalCommsRig.description>将装甲插板和无线电中继器装入背心。</UD_Make_TacticalCommsRig.description>
+  <UD_Make_TacticalCommsRig.jobString>正在制作通信背心。</UD_Make_TacticalCommsRig.jobString>
+</LanguageData>

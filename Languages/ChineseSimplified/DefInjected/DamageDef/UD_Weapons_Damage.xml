@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_CavityDamage.label>空腔创伤</UD_CavityDamage.label>
+  <UD_CavityDamage.deathMessage>{0}中弹身亡。</UD_CavityDamage.deathMessage>
+  <UD_RedCannonCone.label>红炮破甲后效</UD_RedCannonCone.label>
+  <UD_RedCannonHE.label>红炮高爆弹</UD_RedCannonHE.label>
+</LanguageData>

@@ -43,9 +43,9 @@ namespace AyameICCT
 
     internal static class ShopPurchase
     {
-        internal const string GranuleDefName = "AyameICCT_PlasticGranule";
-        internal const string SheetDefName = "AyameICCT_PlasticSheet";
-        internal const string KeyDefName = "AyameICCT_ReprogrammingKey";
+        internal const string GranuleDefName = "UD_PlasticGranule";
+        internal const string SheetDefName = "UD_PlasticSheet";
+        internal const string KeyDefName = "UD_ReprogrammingKey";
         internal const int PlasticMin = 0;
         internal const int PlasticMax = 20000;
         internal const int PlasticStep = 500;

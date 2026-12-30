@@ -17,7 +17,7 @@ namespace AyameICCT
                 || !RestaurantTerminal.CanUseNow(console)
                 || !pawn.CanReach(console, RestaurantTerminal.ApproachMode(console), Danger.Some))
             {
-                JobFailReason.Is("AyameICCT_ShopUnavailable".Translate());
+                JobFailReason.Is("UD_ShopUnavailable".Translate());
                 return false;
             }
             return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
@@ -44,7 +44,7 @@ namespace AyameICCT
                 || !actor.health.capacities.CapableOf(PawnCapacityDefOf.Talking)
                 || !RestaurantTerminal.IsAtTerminal(console, actor))
             {
-                Messages.Message("AyameICCT_ShopUnavailable".Translate(), actor,
+                Messages.Message("UD_ShopUnavailable".Translate(), actor,
                     MessageTypeDefOf.RejectInput, historical: false);
                 EndJobWith(JobCondition.Incompletable);
                 return;

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AyameICCT.CodexRatingConfigDef>
+    <defName>UD_CodexRatings</defName>
+    <ratings>
+      <!-- 武器 -->
+      <UD_RedCannon105mm>S</UD_RedCannon105mm> <!-- 105毫米「红炮」 -->
+      <UD_CSLR49_SniperRifle>B</UD_CSLR49_SniperRifle> <!-- CS/LR49微声狙击枪 -->
+      <UD_CSLR4_SniperRifle>B</UD_CSLR4_SniperRifle> <!-- CS/LR4狙击步枪 -->
+      <UD_MWH_HeavyAMR>S</UD_MWH_HeavyAMR> <!-- MWH重型反器材步枪 -->
+      <UD_MWM_AMR>S</UD_MWM_AMR> <!-- MWM反器材步枪 -->
+      <UD_MWSAC_Autocannon>S</UD_MWSAC_Autocannon> <!-- MWSAC半自动机炮 -->
+      <UD_LingxingBR>A</UD_LingxingBR> <!-- 凌星战斗步枪 -->
+      <UD_MWH_HeavyAMR_Mounted>S</UD_MWH_HeavyAMR_Mounted> <!-- 机载MWH重型反器材步枪 -->
+      <UD_MWM_AMR_Mounted>S</UD_MWM_AMR_Mounted> <!-- 机载MWM反器材步枪 -->
+      <UD_MWSAC_Autocannon_Mounted>S</UD_MWSAC_Autocannon_Mounted> <!-- 机载MWSAC半自动机炮 -->
+      <UD_BolivarSMG>S</UD_BolivarSMG> <!-- 玻利瓦尔卫队冲锋枪 -->
+      <UD_VectorPDW>S</UD_VectorPDW> <!-- 短剑PDW -->
+      <UD_Gun_UltralightCIWS>S+</UD_Gun_UltralightCIWS> <!-- 超轻型近防系统 -->
+      <!-- 装备 -->
+      <UD_Apparel_TacticalCommsRig>A</UD_Apparel_TacticalCommsRig> <!-- 战术通信背心 -->
+      <UD_Apparel_TacticalFastHelmet>A</UD_Apparel_TacticalFastHelmet> <!-- 战术高切头盔 -->
+      <!-- 机械体 -->
+      <UD_Mech_HumanoidSoldier>A</UD_Mech_HumanoidSoldier> <!-- 宇宙员 -->
+      <UD_Mech_IndustrialPikeman>S</UD_Mech_IndustrialPikeman> <!-- 扬子龟 -->
+      <UD_Mech_RoboDog>B</UD_Mech_RoboDog> <!-- 模块化机器犬 -->
+      <!-- 建筑 -->
+      <UD_HoloSignboard>N/A</UD_HoloSignboard> <!-- 全息茶餐厅加盟招牌 -->
+      <UD_WallHoloSignboard>N/A</UD_WallHoloSignboard> <!-- 壁挂全息茶餐厅加盟招牌 -->
+      <UD_TacticalCommandBench>A</UD_TacticalCommandBench> <!-- 战术装配与司令总台 -->
+      <UD_TacticalBandNode>A</UD_TacticalBandNode> <!-- 战术频带基站 -->
+      <UD_WallTacticalBandNode>A</UD_WallTacticalBandNode> <!-- 壁挂战术频带节点 -->
+      <UD_NewEnergyCharger>S</UD_NewEnergyCharger> <!-- 新能源充电桩 -->
+      <!-- 物品 -->
+      <UD_ZhuChangfen>A</UD_ZhuChangfen> <!-- 猪肠粉 -->
+      <UD_Changfen>A</UD_Changfen> <!-- 肠粉条 -->
+      <UD_ReprogrammingKey>S</UD_ReprogrammingKey> <!-- 重构密钥 -->
+      <UD_PlasticSheet>A</UD_PlasticSheet> <!-- 食品级塑料片 -->
+      <UD_PlasticGranule>A</UD_PlasticGranule> <!-- 食品级塑料颗粒 -->
+    </ratings>
+  </AyameICCT.CodexRatingConfigDef>
+</Defs>

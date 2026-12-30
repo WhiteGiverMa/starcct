@@ -35,7 +35,7 @@ public sealed class CompUltralightCIWS : ThingComp
         return new Command_Action
         {
             defaultLabel = Projectile.LabelCap,
-            defaultDesc = "AyameICCT_RedCannon_AmmoGizmoDesc".Translate(Projectile.label, next.label),
+            defaultDesc = "UD_RedCannon_AmmoGizmoDesc".Translate(Projectile.label, next.label),
             icon = ContentFinder<Texture2D>.Get(proximity ? "UI/Icons/CIWS145_Ammo_Prox" : "UI/Icons/CIWS145_Ammo_AP"),
             groupKey = proximity ? 814352 : 814351,
             action = () =>
@@ -85,10 +85,10 @@ public sealed class Projectile_CIWSProximity : Projectile_Explosive
 [HarmonyPatch]
 internal static class CIWSMount
 {
-    internal const string Weapon = "AyameICCT_Gun_UltralightCIWS";
+    internal const string Weapon = "UD_Gun_UltralightCIWS";
 
     private static bool Incompatible(Thing item, Pawn pawn) => item?.def.defName == Weapon
-        ? pawn?.def.defName != "AyameICCT_Mech_IndustrialPikeman"
+        ? pawn?.def.defName != "UD_Mech_IndustrialPikeman"
         : item?.def.equipmentType == EquipmentType.Primary && pawn?.equipment?.Primary?.def.defName == Weapon;
 
     [HarmonyPostfix, HarmonyPatch(typeof(EquipmentUtility), nameof(EquipmentUtility.CanEquip),

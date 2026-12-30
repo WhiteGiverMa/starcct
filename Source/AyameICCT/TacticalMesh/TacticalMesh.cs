@@ -73,7 +73,7 @@ public sealed class GameComponent_TacticalMesh : GameComponent
     internal int Groups => Math.Clamp(stations.Count * 2, 2, 10);
     internal static bool IsController(Pawn pawn) => pawn != null && Mesh?.dummyPawn == pawn;
     internal static bool IsOffline(Pawn pawn) => Mesh?.overflow.Contains(pawn) == true && IsController(pawn.GetOverseer());
-    internal static bool HasRig(Pawn pawn) => pawn?.apparel?.WornApparel.Any(a => a.def.defName == "AyameICCT_Apparel_TacticalCommsRig") == true;
+    internal static bool HasRig(Pawn pawn) => pawn?.apparel?.WornApparel.Any(a => a.def.defName == "UD_Apparel_TacticalCommsRig") == true;
     internal static bool Relay(Pawn pawn) => pawn.Faction == Faction.OfPlayer && !pawn.Dead &&
         HasRig(pawn) && !MechanitorUtility.IsMechanitor(pawn) && !IsController(pawn);
 
@@ -224,9 +224,9 @@ public sealed class GameComponent_TacticalMesh : GameComponent
         stations.Clear();
         bandNodes.Clear();
         bandNodeBandwidth = 0;
-        ThingDef bench = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_TacticalCommandBench");
-        ThingDef floorNode = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_TacticalBandNode");
-        ThingDef wallNode = DefDatabase<ThingDef>.GetNamedSilentFail("AyameICCT_WallTacticalBandNode");
+        ThingDef bench = DefDatabase<ThingDef>.GetNamedSilentFail("UD_TacticalCommandBench");
+        ThingDef floorNode = DefDatabase<ThingDef>.GetNamedSilentFail("UD_TacticalBandNode");
+        ThingDef wallNode = DefDatabase<ThingDef>.GetNamedSilentFail("UD_WallTacticalBandNode");
         bool hasNode = false;
         foreach (Map map in Find.Maps)
         {

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_Assemble_RoboDog.label>make modular robodog</UD_Assemble_RoboDog.label>
+  <UD_Assemble_RoboDog.description>Build a modular robodog and connect it to the first tactical control group.</UD_Assemble_RoboDog.description>
+  <UD_Assemble_RoboDog.jobString>Assembling a modular robodog.</UD_Assemble_RoboDog.jobString>
+  <UD_Assemble_RoboDog.ingredients.0.filter.customSummary>aerospace-grade steel</UD_Assemble_RoboDog.ingredients.0.filter.customSummary>
+  <UD_Assemble_HumanoidSoldier_Bare.label>make cosmoneer</UD_Assemble_HumanoidSoldier_Bare.label>
+  <UD_Assemble_HumanoidSoldier_Bare.description>Build a cosmoneer and connect it to the first tactical control group.</UD_Assemble_HumanoidSoldier_Bare.description>
+  <UD_Assemble_HumanoidSoldier_Bare.jobString>Assembling a cosmoneer.</UD_Assemble_HumanoidSoldier_Bare.jobString>
+  <UD_Assemble_HumanoidSoldier_Bare.ingredients.0.filter.customSummary>aerospace-grade steel</UD_Assemble_HumanoidSoldier_Bare.ingredients.0.filter.customSummary>
+  <UD_Assemble_HumanoidSoldier_Subcore.label>make cosmoneer with a standard subcore</UD_Assemble_HumanoidSoldier_Subcore.label>
+  <UD_Assemble_HumanoidSoldier_Subcore.description>Build a cosmoneer using a standard subcore and connect it to the first tactical control group.</UD_Assemble_HumanoidSoldier_Subcore.description>
+  <UD_Assemble_HumanoidSoldier_Subcore.jobString>Assembling a cosmoneer.</UD_Assemble_HumanoidSoldier_Subcore.jobString>
+  <UD_Assemble_HumanoidSoldier_Subcore.ingredients.0.filter.customSummary>aerospace-grade steel</UD_Assemble_HumanoidSoldier_Subcore.ingredients.0.filter.customSummary>
+  <UD_Assemble_IndustrialPikeman.label>make Yangtze turtle</UD_Assemble_IndustrialPikeman.label>
+  <UD_Assemble_IndustrialPikeman.description>Build a Yangtze turtle and connect it to the first tactical control group.</UD_Assemble_IndustrialPikeman.description>
+  <UD_Assemble_IndustrialPikeman.jobString>Assembling a Yangtze turtle.</UD_Assemble_IndustrialPikeman.jobString>
+  <UD_Assemble_IndustrialPikeman.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Assemble_IndustrialPikeman.ingredients.1.filter.customSummary>
+  <UD_Assemble_IndustrialPikeman_Subcore.label>make Yangtze turtle with a standard subcore</UD_Assemble_IndustrialPikeman_Subcore.label>
+  <UD_Assemble_IndustrialPikeman_Subcore.description>Build a Yangtze turtle using a standard subcore and connect it to the first tactical control group.</UD_Assemble_IndustrialPikeman_Subcore.description>
+  <UD_Assemble_IndustrialPikeman_Subcore.jobString>Assembling a Yangtze turtle.</UD_Assemble_IndustrialPikeman_Subcore.jobString>
+  <UD_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Assemble_IndustrialPikeman_Subcore.ingredients.1.filter.customSummary>
+  <UD_Assemble_Captain.label>make captain</UD_Assemble_Captain.label>
+  <UD_Assemble_Captain.description>Build a JBL-40D Captain and connect it to the first tactical control group.</UD_Assemble_Captain.description>
+  <UD_Assemble_Captain.jobString>Assembling a captain.</UD_Assemble_Captain.jobString>
+  <UD_Assemble_Captain.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Assemble_Captain.ingredients.1.filter.customSummary>
+  <UD_Assemble_Captain_Subcore.label>make captain with a standard subcore</UD_Assemble_Captain_Subcore.label>
+  <UD_Assemble_Captain_Subcore.description>Build a JBL-40D Captain using a standard subcore and connect it to the first tactical control group.</UD_Assemble_Captain_Subcore.description>
+  <UD_Assemble_Captain_Subcore.jobString>Assembling a captain.</UD_Assemble_Captain_Subcore.jobString>
+  <UD_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>aerospace-grade steel</UD_Assemble_Captain_Subcore.ingredients.1.filter.customSummary>
+  <UD_Refurbish_ReprogrammedMech.label>refurbish friendly mechanoid</UD_Refurbish_ReprogrammedMech.label>
+  <UD_Refurbish_ReprogrammedMech.description>Repair a dead colony mechanoid and reconnect it to the tactical mesh. Enemy remains must first be rewritten with a refactor key.</UD_Refurbish_ReprogrammedMech.description>
+  <UD_Refurbish_ReprogrammedMech.jobString>Refurbishing a mechanoid.</UD_Refurbish_ReprogrammedMech.jobString>
+  <UD_Make_TacticalFastHelmet.label>make tactical high-cut helmet</UD_Make_TacticalFastHelmet.label>
+  <UD_Make_TacticalFastHelmet.description>Fit a sight repeater to a composite helmet.</UD_Make_TacticalFastHelmet.description>
+  <UD_Make_TacticalFastHelmet.jobString>Making a tactical helmet.</UD_Make_TacticalFastHelmet.jobString>
+  <UD_Make_TacticalCommsRig.label>make tactical comms rig</UD_Make_TacticalCommsRig.label>
+  <UD_Make_TacticalCommsRig.description>Fit armor plates and a radio relay to a carrier.</UD_Make_TacticalCommsRig.description>
+  <UD_Make_TacticalCommsRig.jobString>Making a comms rig.</UD_Make_TacticalCommsRig.jobString>
+</LanguageData>

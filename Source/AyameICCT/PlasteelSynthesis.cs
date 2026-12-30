@@ -8,12 +8,12 @@ namespace AyameICCT
 {
     internal static class PlasteelSynthesis
     {
-        internal const string WasteRecipe = "AyameICCT_Process_Wastepack_Plasteel";
+        internal const string WasteRecipe = "UD_Process_Wastepack_Plasteel";
 
         internal static bool IsSynthesis(RecipeDef recipe)
         {
-            return recipe?.defName == "AyameICCT_Make_Plasteel"
-                || recipe?.defName == "AyameICCT_Make_Plasteel_Bulk"
+            return recipe?.defName == "UD_Make_Plasteel"
+                || recipe?.defName == "UD_Make_Plasteel_Bulk"
                 || recipe?.defName == WasteRecipe;
         }
 

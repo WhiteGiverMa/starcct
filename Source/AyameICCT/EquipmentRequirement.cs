@@ -37,17 +37,17 @@ namespace AyameICCT
 
         internal IEnumerable<StatDrawEntry> BuildStatEntries()
         {
-            string desc = "AyameICCT_EquipReq_Desc".Translate(
+            string desc = "UD_EquipReq_Desc".Translate(
                 minBodySize.ToString("0.##"),
                 minMoving.ToStringPercent(),
                 minManipulation.ToStringPercent());
             yield return SpecialMechanicsStats.CreateEntry(
-                "AyameICCT_EquipReq_Label".Translate(), desc, 4210);
+                "UD_EquipReq_Label".Translate(), desc, 4210);
             if (minBodySize > 0f)
             {
                 yield return new StatDrawEntry(
                     StatCategoryDefOf.Weapon,
-                    "AyameICCT_RedCannon_SupportedBodySize".Translate(),
+                    "UD_RedCannon_SupportedBodySize".Translate(),
                     minBodySize.ToString("0.##"),
                     desc,
                     1183);
@@ -120,7 +120,7 @@ namespace AyameICCT
                 return true;
             }
 
-            reason = "AyameICCT_EquipReq_Failure".Translate(
+            reason = "UD_EquipReq_Failure".Translate(
                 req.minBodySize.ToString("0.##"),
                 req.minMoving.ToStringPercent(),
                 req.minManipulation.ToStringPercent(),

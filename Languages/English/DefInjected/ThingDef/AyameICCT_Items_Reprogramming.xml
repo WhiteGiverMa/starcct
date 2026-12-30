@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AyameICCT_ReprogrammingKey.label>refactor key</AyameICCT_ReprogrammingKey.label>
-  <AyameICCT_ReprogrammingKey.description>A disposable authorization key that rewrites a dead mechanoid's faction to your colony so your mechanitor can later resurrect it (does not resurrect or repair the mech). Requires one key per bandwidth cost (rounded up) and takes about 10 seconds once the keys are delivered.</AyameICCT_ReprogrammingKey.description>
-</LanguageData>

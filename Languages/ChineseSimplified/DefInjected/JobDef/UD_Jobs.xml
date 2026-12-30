@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_ReprogramMech.reportString MayRequire="Ludeon.RimWorld.Biotech">正在重组TargetA。</UD_ReprogramMech.reportString>
+  <UD_MaintainCSLR4.reportString>正在维护TargetA。</UD_MaintainCSLR4.reportString>
+  <UD_NewEnergyCharge.reportString MayRequire="Ludeon.RimWorld.Biotech">正在使用 TargetA 充电。</UD_NewEnergyCharge.reportString>
+</LanguageData>

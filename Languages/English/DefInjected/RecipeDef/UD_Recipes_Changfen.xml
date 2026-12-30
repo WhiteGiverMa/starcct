@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_Changfen.label>make plain rice noodle rolls</UD_Make_Changfen.label>
+  <UD_Make_Changfen.description>Steam one serving of plain rice noodle rolls from starch-rich ingredients.</UD_Make_Changfen.description>
+  <UD_Make_Changfen.jobString>Making plain rice noodle rolls.</UD_Make_Changfen.jobString>
+  <UD_Make_Changfen.ingredients.0.filter.customSummary>starch ingredients</UD_Make_Changfen.ingredients.0.filter.customSummary>
+  <UD_Make_Changfen_Bulk.label>make plain rice noodle rolls x10</UD_Make_Changfen_Bulk.label>
+  <UD_Make_Changfen_Bulk.description>Steam ten servings of plain rice noodle rolls from starch-rich ingredients.</UD_Make_Changfen_Bulk.description>
+  <UD_Make_Changfen_Bulk.jobString>Making plain rice noodle rolls x10.</UD_Make_Changfen_Bulk.jobString>
+  <UD_Make_Changfen_Bulk.ingredients.0.filter.customSummary>starch ingredients</UD_Make_Changfen_Bulk.ingredients.0.filter.customSummary>
+  <UD_Make_ZhuChangfen.label>make chee cheong fun x10</UD_Make_ZhuChangfen.label>
+  <UD_Make_ZhuChangfen.description>Steam ten chee cheong fun rolls from starch-rich ingredients.</UD_Make_ZhuChangfen.description>
+  <UD_Make_ZhuChangfen.jobString>Making chee cheong fun x10.</UD_Make_ZhuChangfen.jobString>
+  <UD_Make_ZhuChangfen.ingredients.0.filter.customSummary>starch ingredients</UD_Make_ZhuChangfen.ingredients.0.filter.customSummary>
+  <UD_Make_ZhuChangfen_Bulk.label>make chee cheong fun x100</UD_Make_ZhuChangfen_Bulk.label>
+  <UD_Make_ZhuChangfen_Bulk.description>Steam one hundred chee cheong fun rolls from starch-rich ingredients.</UD_Make_ZhuChangfen_Bulk.description>
+  <UD_Make_ZhuChangfen_Bulk.jobString>Making chee cheong fun x100.</UD_Make_ZhuChangfen_Bulk.jobString>
+  <UD_Make_ZhuChangfen_Bulk.ingredients.0.filter.customSummary>starch ingredients</UD_Make_ZhuChangfen_Bulk.ingredients.0.filter.customSummary>
+</LanguageData>

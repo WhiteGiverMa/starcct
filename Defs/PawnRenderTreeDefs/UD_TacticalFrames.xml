@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>UD_PikemanTree</defName>
+    <label>Yangtze turtle hull</label>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <tagDef>Body</tagDef>
+          <nodeClass>AyameICCT.PikemanHull</nodeClass>
+          <workerClass>AyameICCT.PikemanHullWorker</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>UD_SoldierTree</defName>
+    <label>cosmoneer frame</label>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <tagDef>Body</tagDef>
+          <texPath>Things/Pawn/Mech/HumanoidSoldier/Body</texPath>
+          <workerClass>PawnRenderNodeWorker_Body</workerClass>
+          <children>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <tagDef>ApparelBody</tagDef>
+              <baseLayer>20</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li>
+          <tagDef>Head</tagDef>
+          <nodeClass>AyameICCT.SoldierHead</nodeClass>
+          <workerClass>PawnRenderNodeWorker_Head</workerClass>
+          <baseLayer>50</baseLayer>
+          <children>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <tagDef>ApparelHead</tagDef>
+              <baseLayer>70</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li Class="PawnRenderNodeProperties_Carried">
+          <workerClass>PawnRenderNodeWorker_Carried</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <PawnRenderTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>UD_CaptainTree</defName>
+    <label>captain hull</label>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <tagDef>Body</tagDef>
+          <nodeClass>AyameICCT.CaptainHull</nodeClass>
+          <workerClass>AyameICCT.CaptainHullWorker</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+</Defs>

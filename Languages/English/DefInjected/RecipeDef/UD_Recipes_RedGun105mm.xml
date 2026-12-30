@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_RedCannon105mm.label>make 105mm "Red Cannon"</UD_Make_RedCannon105mm.label>
+  <UD_Make_RedCannon105mm.description>Fabricate a 105mm smoothbore cannon from aerospace-grade steel and advanced components.</UD_Make_RedCannon105mm.description>
+  <UD_Make_RedCannon105mm.jobString>Making 105mm Red Cannon.</UD_Make_RedCannon105mm.jobString>
+  <UD_Make_RedCannon105mm.ingredients.0.filter.customSummary>aerospace-grade steel</UD_Make_RedCannon105mm.ingredients.0.filter.customSummary>
+</LanguageData>

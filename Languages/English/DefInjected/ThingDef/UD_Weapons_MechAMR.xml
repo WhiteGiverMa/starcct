@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Bullet_127x108mm.label>12.7x108mm anti-materiel round</UD_Bullet_127x108mm.label>
+  <UD_Bullet_145x114mm.label>14.5x114mm heavy anti-materiel round</UD_Bullet_145x114mm.label>
+  <UD_Bullet_20x102mm.label>20x102mm autocannon round</UD_Bullet_20x102mm.label>
+
+  <UD_MWM_AMR.label>MWM anti-materiel rifle</UD_MWM_AMR.label>
+  <UD_MWM_AMR.description><![CDATA[IO/LA-SA12 Mechanized Warfare Medium semi-automatic anti-materiel rifle—nearly the heaviest weapon an unaugmented human soldier can shoulder without an exoskeleton. Fires standard 12.7x108mm heavy machine-gun cartridges.
+
+Evolved from the bullpup layout of the GM6 Lynx, its barrel recoils straight back into the shroud upon firing to tame recoil—an ingenious mechanism that nonetheless kept ordnance engineers locked in endless trade-offs between recoil mitigation and accuracy.
+
+The MW family kept the long-recoil barrel in the end: built for mechanoid soldiers fighting on the front line and countering infiltration rather than shoot-and-scoot sniping.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this rifle shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWM_AMR.description>
+
+  <UD_MWH_HeavyAMR.label>MWH heavy anti-materiel rifle</UD_MWH_HeavyAMR.label>
+  <UD_MWH_HeavyAMR.description><![CDATA[IO/LA-SA14 Mechanized Warfare Heavy semi-automatic anti-materiel rifle. Built for mechanoid infantry; human operators require a powered exoskeleton to wield it.
+
+Originally conceived as a single-shot bolt-action anti-materiel sniper rifle firing 14.5x114mm cartridges, it was later converted into a semi-automatic battle rifle.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this rifle shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#E6B85C>Equipment Requirement</color>: Equip if body size >= <color=#E6E64D>1.1</color>, or Moving >= <color=#7BE88C>110%</color>, or Manipulation >= <color=#7BE88C>110%</color>.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWH_HeavyAMR.description>
+
+  <UD_MWSAC_Autocannon.label>MWSAC semi-auto autocannon</UD_MWSAC_Autocannon.label>
+  <UD_MWSAC_Autocannon.description><![CDATA[IO/SAC-20 Mechanized Warfare Semi-Auto Autocannon. Chambered in 20x102mm cannon shells, it essentially shrinks a combat-vehicle autocannon into a man-portable frame.
+
+Its 20mm rounds tear through mechanoid centipede plating like cloth, though main-battle-tank armor remains beyond its reach. Unfortunately, whenever you find yourself needing one, your enemies tend to bring exactly that.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this weapon shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#E6B85C>Equipment Requirement</color>: Equip if body size >= <color=#E6E64D>1.4</color>, or Moving >= <color=#7BE88C>125%</color>, or Manipulation >= <color=#7BE88C>125%</color>.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWSAC_Autocannon.description>
+
+  <UD_MWM_AMR_Mounted.label>mounted MWM anti-materiel rifle</UD_MWM_AMR_Mounted.label>
+  <UD_MWM_AMR_Mounted.description><![CDATA[Grip-less solenoid-fired chassis variant of the IO/LA-SA12 Mechanized Warfare Medium anti-materiel rifle, stripped of its shoulder stock and pistol grip for direct trunnion integration onto mechanoid weapon hardpoints.
+
+Retains the same 12.7x108mm ballistic performance, GM6 Lynx long-recoil barrel assembly, and networked fire control as the handheld pattern.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this rifle shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWM_AMR_Mounted.description>
+
+  <UD_MWH_HeavyAMR_Mounted.label>mounted MWH heavy anti-materiel rifle</UD_MWH_HeavyAMR_Mounted.label>
+  <UD_MWH_HeavyAMR_Mounted.description><![CDATA[Grip-less solenoid-fired chassis variant of the IO/LA-SA14 Mechanized Warfare Heavy anti-materiel rifle, configured with a heavy box receiver and bottom trunnion cradle for direct mounting on mechanoid platforms.
+
+Retains the same 14.5x114mm ballistic performance, long-recoil barrel assembly, and networked fire control as the handheld pattern.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this rifle shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#E6B85C>Equipment Requirement</color>: Equip if body size >= <color=#E6E64D>1.1</color>, or Moving >= <color=#7BE88C>110%</color>, or Manipulation >= <color=#7BE88C>110%</color>.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWH_HeavyAMR_Mounted.description>
+
+  <UD_MWSAC_Autocannon_Mounted.label>mounted MWSAC semi-auto autocannon</UD_MWSAC_Autocannon_Mounted.label>
+  <UD_MWSAC_Autocannon_Mounted.description><![CDATA[Grip-less solenoid-fired chassis variant of the IO/SAC-20 Mechanized Warfare Semi-Auto Autocannon, pairing a heavy double-bore trunnion receiver with a bottom pintle cradle for direct mechanoid integration.
+
+Retains the same 20x102mm ballistic performance, long-recoil barrel assembly, and networked fire control as the handheld pattern.
+
+<color=#E6E64D>Special Mechanics</color>
+- <color=#87F6F6>Precision Overflow</color>: Weapon accuracy above 100% converts at 25% into final hit chance, up to <color=#E6E64D>+5%</color>.
+- <color=#87F6F6>Information Fire Control</color>: While aiming at an enemy, this weapon shares targeting data with friendly network-weapon holders. One provider grants up to +5% hit chance, two up to +8%, and three or more up to +10%, scaled from 0% at the native 89% baseline provider accuracy up to +5% at 100%.
+- <color=#E6B85C>Equipment Requirement</color>: Equip if body size >= <color=#E6E64D>1.4</color>, or Moving >= <color=#7BE88C>125%</color>, or Manipulation >= <color=#7BE88C>125%</color>.
+- <color=#7BE88C>Finish Switch</color>: Cycle 3 finishes (Black Iron, Desert Tan, Military Olive) via weapon gizmo.]]></UD_MWSAC_Autocannon_Mounted.description>
+</LanguageData>

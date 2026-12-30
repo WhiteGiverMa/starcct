@@ -56,7 +56,7 @@ namespace AyameICCT
 
         private static void RemovePackaging(Thing thing)
         {
-            thing.TryGetComp<CompIngredients>()?.ingredients.RemoveAll(def => def.defName == "AyameICCT_PlasticSheet");
+            thing.TryGetComp<CompIngredients>()?.ingredients.RemoveAll(def => def.defName == "UD_PlasticSheet");
         }
     }
 }

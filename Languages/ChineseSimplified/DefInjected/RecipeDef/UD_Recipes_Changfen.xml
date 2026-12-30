@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Make_Changfen.label>制作斋肠粉</UD_Make_Changfen.label>
+  <UD_Make_Changfen.description>使用富含淀粉的原料蒸制一份斋肠粉。</UD_Make_Changfen.description>
+  <UD_Make_Changfen.jobString>正在制作斋肠粉。</UD_Make_Changfen.jobString>
+  <UD_Make_Changfen.ingredients.0.filter.customSummary>淀粉原料</UD_Make_Changfen.ingredients.0.filter.customSummary>
+  <UD_Make_Changfen_Bulk.label>批量制作斋肠粉</UD_Make_Changfen_Bulk.label>
+  <UD_Make_Changfen_Bulk.description>使用富含淀粉的原料蒸制十份斋肠粉。</UD_Make_Changfen_Bulk.description>
+  <UD_Make_Changfen_Bulk.jobString>正在批量制作斋肠粉。</UD_Make_Changfen_Bulk.jobString>
+  <UD_Make_Changfen_Bulk.ingredients.0.filter.customSummary>淀粉原料</UD_Make_Changfen_Bulk.ingredients.0.filter.customSummary>
+  <UD_Make_ZhuChangfen.label>制作猪肠粉</UD_Make_ZhuChangfen.label>
+  <UD_Make_ZhuChangfen.description>使用富含淀粉的原料蒸制十卷猪肠粉。</UD_Make_ZhuChangfen.description>
+  <UD_Make_ZhuChangfen.jobString>正在制作猪肠粉。</UD_Make_ZhuChangfen.jobString>
+  <UD_Make_ZhuChangfen.ingredients.0.filter.customSummary>淀粉原料</UD_Make_ZhuChangfen.ingredients.0.filter.customSummary>
+  <UD_Make_ZhuChangfen_Bulk.label>批量制作猪肠粉</UD_Make_ZhuChangfen_Bulk.label>
+  <UD_Make_ZhuChangfen_Bulk.description>使用富含淀粉的原料蒸制一百卷猪肠粉。</UD_Make_ZhuChangfen_Bulk.description>
+  <UD_Make_ZhuChangfen_Bulk.jobString>正在批量制作猪肠粉。</UD_Make_ZhuChangfen_Bulk.jobString>
+  <UD_Make_ZhuChangfen_Bulk.ingredients.0.filter.customSummary>淀粉原料</UD_Make_ZhuChangfen_Bulk.ingredients.0.filter.customSummary>
+</LanguageData>

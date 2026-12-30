@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <ModMetaData>
-  <name>Interstellar Cha Chaan Teng</name>
-  <author>Ayame</author>
-  <packageId>Ayame.InterstellarChaChaanTeng</packageId>
+  <name>Unmanned Dominance: Next-Gen Export Armory</name>
+  <author>WhiteGiver</author>
+  <packageId>whitegiver.ud</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -11,6 +11,7 @@
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
     </li>
   </modDependencies>
   <loadAfter>
@@ -22,5 +23,5 @@
     <li>Aoba.DeadManSwitch.Core</li>
     <li>IssacZhuang.MuzzleFlash</li>
   </loadAfter>
-  <description>Produce food-grade polypropylene granules and sheets to Interstellar Cha Chaan Teng standards, and package prepared food into packaged survival meals. Includes plastic conversion, engineering-plastic components, plasteel synthesis, and a wholesale service for plastics and keys. With Biotech, reclaim mechanoid corpses using refactor keys and co-smelt toxic wastepacks into plasteel, releasing some waste nearby.</description>
+  <description>Features 21st-century and next-gen export light and heavy weaponry, Unmanned Dominance combat units (Modular Robodog, Cosmoneer, Yangtze Turtle, and Captain), and a tactical band mesh network. Also includes Interstellar Cha Chaan Teng standard food-grade polypropylene plastics, survival meal packaging, plasteel synthesis, and refactor key wholesale and reclamation services. With Biotech, assemble tactical unmanned squads, reclaim mechanoid corpses with refactor keys, and co-smelt toxic wastepacks into plasteel.</description>
 </ModMetaData>

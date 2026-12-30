@@ -128,17 +128,17 @@ namespace AyameICCT
             switch (category)
             {
                 case CodexCategory.Weapon:
-                    return "AyameICCT_Codex_CatWeapon".Translate();
+                    return "UD_Codex_CatWeapon".Translate();
                 case CodexCategory.Apparel:
-                    return "AyameICCT_Codex_CatApparel".Translate();
+                    return "UD_Codex_CatApparel".Translate();
                 case CodexCategory.Mechanoid:
-                    return "AyameICCT_Codex_CatMechanoid".Translate();
+                    return "UD_Codex_CatMechanoid".Translate();
                 case CodexCategory.Building:
-                    return "AyameICCT_Codex_CatBuilding".Translate();
+                    return "UD_Codex_CatBuilding".Translate();
                 case CodexCategory.Item:
-                    return "AyameICCT_Codex_CatItem".Translate();
+                    return "UD_Codex_CatItem".Translate();
                 default:
-                    return "AyameICCT_Codex_CatAll".Translate();
+                    return "UD_Codex_CatAll".Translate();
             }
         }
 

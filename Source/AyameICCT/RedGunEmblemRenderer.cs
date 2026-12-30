@@ -155,7 +155,7 @@ namespace AyameICCT
             }
 
             texture = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, mipChain: false);
-            texture.name = "AyameICCT_RedCannon_" + paint + "_" + ideo.iconDef.defName;
+            texture.name = "UD_RedCannon_" + paint + "_" + ideo.iconDef.defName;
             texture.filterMode = FilterMode.Bilinear;
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.SetPixels32(pixels);

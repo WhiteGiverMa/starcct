@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>UD_PlasticGranule</defName>
+    <label>food-grade plastic granules</label>
+    <description>Type 5 polypropylene granules, manufactured to Interstellar Cha Chaan Teng's Food Safety Enterprise Standard for Food-Contact Plastic Materials and Articles. The restaurant chain recently published this standard to regulate its colonists' food businesses on the rim. Some local industrial factions also use it as a guideline. Resourceful colonists can produce these granules themselves once they master basic organic synthesis. The granules come in small sealed bags made from the same plastic.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Resource/PlasticGranule</texPath>
+      <graphicClass>AyameICCT.Graphic_StackCountRandom</graphicClass>
+      <drawSize>0.90</drawSize>
+    </graphicData>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.1</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.7</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>UD_PlasticSheet</defName>
+    <label>food-grade plastic sheet</label>
+    <description>A sheet of polypropylene plastic. It looks a lot like cling film, even though that is a different kind of plastic. On the rim, there is only so much room for such distinctions. Manufactured to Interstellar Cha Chaan Teng's QB 4806.7-5498 standard, which every plastic meal container purchased from the chain is supposed to meet... hopefully.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Resource/PlasticSheet</texPath>
+      <graphicClass>AyameICCT.Graphic_StackCountRandom</graphicClass>
+      <drawSize>0.90</drawSize>
+    </graphicData>
+    <stackLimit>320</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.16</MarketValue>
+      <Mass>0.16</Mass>
+      <Flammability>0.7</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+</Defs>

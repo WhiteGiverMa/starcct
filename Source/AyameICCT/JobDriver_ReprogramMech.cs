@@ -41,9 +41,9 @@ namespace AyameICCT
             if (!report) return report;
             if (!TargetAvailable(pawn, corpse) || !pawn.CanReserve(corpse)
                 || !pawn.CanReach(corpse, PathEndMode.Touch, Danger.Deadly))
-                return "AyameICCT_KeyTargetUnavailable".Translate();
+                return "UD_KeyTargetUnavailable".Translate();
 
-            ThingDef key = DefDatabase<ThingDef>.GetNamed("AyameICCT_ReprogrammingKey");
+            ThingDef key = DefDatabase<ThingDef>.GetNamed("UD_ReprogrammingKey");
             int remaining = cost - ReprogrammingKeyUtility.CountInventory(pawn, key, cost);
             var sources = queued?.targetQueueB ?? new List<LocalTargetInfo>();
             var counts = queued?.countQueue ?? new List<int>();
@@ -66,16 +66,16 @@ namespace AyameICCT
             }
             else if (queued?.targetQueueB != null)
             {
-                if (sources.Count != counts.Count) return "AyameICCT_KeyMissing".Translate(cost);
+                if (sources.Count != counts.Count) return "UD_KeyMissing".Translate(cost);
                 for (int i = 0; i < sources.Count; i++)
                 {
                     Thing source = sources[i].Thing;
                     if (!Available(source) || counts[i] <= 0 || counts[i] > source.stackCount)
-                        return "AyameICCT_KeyMissing".Translate(cost);
+                        return "UD_KeyMissing".Translate(cost);
                     remaining -= counts[i];
                 }
             }
-            if (remaining > 0) return "AyameICCT_KeyMissing".Translate(cost);
+            if (remaining > 0) return "UD_KeyMissing".Translate(cost);
 
             double addedMass = 0;
             for (int i = 0; i < sources.Count; i++)
@@ -90,7 +90,7 @@ namespace AyameICCT
             }
             bool batch = !HasCapacity(pawn, addedMass, sources.Count);
             if (batch && sources.Count > 0 && pawn.carryTracker.MaxStackSpaceEver(key) < 1)
-                return "AyameICCT_KeyCapacity".Translate();
+                return "UD_KeyCapacity".Translate();
             payment = new Payment(cost, key, sources, counts, batch);
             return true;
         }
@@ -183,7 +183,7 @@ namespace AyameICCT
                 || !pawn.Map.reservationManager.ReservedBy(source, pawn, job)
                 || !pawn.CanReachImmediate(source.SpawnedParentOrMe, PathEndMode.ClosestTouch))
             {
-                Stop("AyameICCT_KeyInterrupted");
+                Stop("UD_KeyInterrupted");
                 return;
             }
             if (!batchMode)
@@ -234,13 +234,13 @@ namespace AyameICCT
                 || !pawn.Map.reservationManager.ReservedBy(source, pawn, job)
                 || !pawn.CanReachImmediate(source.SpawnedParentOrMe, PathEndMode.ClosestTouch))
             {
-                Stop("AyameICCT_KeyInterrupted");
+                Stop("UD_KeyInterrupted");
                 return;
             }
             int space = pawn.carryTracker.AvailableStackSpace(keyDef);
             if (space <= 0)
             {
-                Stop("AyameICCT_KeyCapacity");
+                Stop("UD_KeyCapacity");
                 return;
             }
             int take = Math.Min(job.count, Math.Min(space, source.stackCount));
@@ -248,7 +248,7 @@ namespace AyameICCT
             int taken = pawn.carryTracker.TryStartCarry(source, take, reserve: false);
             if (taken <= 0)
             {
-                Stop("AyameICCT_KeyCapacity");
+                Stop("UD_KeyCapacity");
                 return;
             }
             if (taken < sourceCount)
@@ -274,7 +274,7 @@ namespace AyameICCT
             if (!batchMode || carried == null || carried.def != keyDef || carried.stackCount <= 0
                 || !TargetAvailable() || corpse == null)
             {
-                Stop("AyameICCT_KeyInterrupted");
+                Stop("UD_KeyInterrupted");
                 return;
             }
             Map map = corpse.Map;
@@ -318,7 +318,7 @@ namespace AyameICCT
                     // Direct placement into an empty cell returns the carried thing itself.
                     if (!ReferenceEquals(resulting, carried))
                     {
-                        Stop("AyameICCT_KeyInterrupted");
+                        Stop("UD_KeyInterrupted");
                         return;
                     }
                     placed = resulting;
@@ -327,19 +327,19 @@ namespace AyameICCT
                 if (placed == null || placed.def != keyDef || added <= 0 || added > placed.stackCount
                     || !ReferenceEquals(placed, carried) || placed.stackCount != expected)
                 {
-                    Stop("AyameICCT_KeyInterrupted");
+                    Stop("UD_KeyInterrupted");
                     return;
                 }
                 if (!pawn.CanReserve(placed))
                 {
-                    Stop("AyameICCT_KeyInterrupted");
+                    Stop("UD_KeyInterrupted");
                     return;
                 }
                 pawn.Reserve(placed, job);
                 HaulAIUtility.UpdateJobWithPlacedThings(job, placed, added);
                 return;
             }
-            Stop("AyameICCT_KeyNoStagingSpace");
+            Stop("UD_KeyNoStagingSpace");
         }
 
         private bool CellHoldsKeys(IntVec3 cell, Map map)
@@ -438,7 +438,7 @@ namespace AyameICCT
                 || !StagedKeysValid(requireReserved: true)
                 || CountAvailableKeys(requiredCost) < requiredCost)
             {
-                Stop("AyameICCT_KeyInterrupted");
+                Stop("UD_KeyInterrupted");
             }
         }
 
@@ -452,7 +452,7 @@ namespace AyameICCT
                 || !StagedKeysValid(requireReserved: true)
                 || CountAvailableKeys(requiredCost) < requiredCost)
             {
-                Stop("AyameICCT_KeyInterrupted");
+                Stop("UD_KeyInterrupted");
                 return;
             }
             Corpse.InnerPawn.SetFactionDirect(Faction.OfPlayer);
@@ -494,7 +494,7 @@ namespace AyameICCT
             }
             // Payment is exact and all-or-nothing; the job no longer owns any staged leftover.
             job.placedThings = null;
-            Messages.Message("AyameICCT_KeyCompleted".Translate(requiredCost, Corpse.InnerPawn.LabelShort),
+            Messages.Message("UD_KeyCompleted".Translate(requiredCost, Corpse.InnerPawn.LabelShort),
                 Corpse, MessageTypeDefOf.PositiveEvent, historical: false);
         }
 

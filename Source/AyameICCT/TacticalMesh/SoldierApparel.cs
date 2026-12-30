@@ -14,7 +14,7 @@ namespace AyameICCT;
 public sealed class SoldierApparel : DynamicPawnRenderNodeSetup_Apparel
 {
     public override bool HumanlikeOnly => false;
-    internal static bool IsSoldier(Pawn p) => p?.def.defName == "AyameICCT_Mech_HumanoidSoldier";
+    internal static bool IsSoldier(Pawn p) => p?.def.defName == "UD_Mech_HumanoidSoldier";
 
     internal static bool IsControlledSoldier(Pawn p) =>
         IsSoldier(p) && p.IsColonyMechPlayerControlled && !p.InMentalState && !GameComponent_TacticalMesh.IsOffline(p);

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_Codex_Title>Unmanned Dominance Codex</UD_Codex_Title>
+  <UD_Codex_OpenFromSettings>Open Unmanned Dominance Codex</UD_Codex_OpenFromSettings>
+  <UD_Codex_OpenFromShop>Unmanned Dominance Codex</UD_Codex_OpenFromShop>
+  <UD_Codex_OpenFromShopTip>Browse all items, equipment, weapons, buildings, and mechanoids added by Unmanned Dominance: Next-Gen Export Armory.</UD_Codex_OpenFromShopTip>
+  <UD_Codex_CountTotal>{0} entries cataloged</UD_Codex_CountTotal>
+  <UD_Codex_CountFiltered>Showing {0} of {1} entries</UD_Codex_CountFiltered>
+  <UD_Codex_Empty>No matching codex entries.</UD_Codex_Empty>
+  <UD_Codex_CatAll>All</UD_Codex_CatAll>
+  <UD_Codex_CatWeapon>Weapons</UD_Codex_CatWeapon>
+  <UD_Codex_CatApparel>Apparel</UD_Codex_CatApparel>
+  <UD_Codex_CatMechanoid>Mechanoids</UD_Codex_CatMechanoid>
+  <UD_Codex_CatBuilding>Buildings</UD_Codex_CatBuilding>
+  <UD_Codex_CatItem>Items</UD_Codex_CatItem>
+  <UD_Codex_DescSection>Description</UD_Codex_DescSection>
+  <UD_Codex_NoDescription>No description available.</UD_Codex_NoDescription>
+  <UD_Codex_OpenInfoCard>Open info card: {0}</UD_Codex_OpenInfoCard>
+  <UD_Codex_OpenInfoCardTip>Open the standard RimWorld info card to view full stats and details.</UD_Codex_OpenInfoCardTip>
+  <UD_Codex_TierRuling>As ruled by the Interstellar Organic Corporation Council for Archotech Intelligence, this item's overpowered tier is: {0}</UD_Codex_TierRuling>
+  <UD_Codex_TierGuideTip>View overpowered tier rating guide</UD_Codex_TierGuideTip>
+  <UD_Codex_TierGuideTitle>Overpowered Tier Rating Guide</UD_Codex_TierGuideTitle>
+  <UD_Codex_TierGuideIntro>Tiers S, A, B, C, and D rank from wildly overpowered down to underpowered.</UD_Codex_TierGuideIntro>
+  <UD_Codex_TierDesc_SPlus>Special tier — way beyond even ordinary S-tier overpowered outliers.</UD_Codex_TierDesc_SPlus>
+  <UD_Codex_TierDesc_S>Cracked — far stronger than vanilla RimWorld, even outclassing other mods.</UD_Codex_TierDesc_S>
+  <UD_Codex_TierDesc_A>Top-tier — clearly stronger than the vanilla balance curve and holds its own against other mods.</UD_Codex_TierDesc_A>
+  <UD_Codex_TierDesc_B>Above average — slightly exceeds the vanilla balance curve.</UD_Codex_TierDesc_B>
+  <UD_Codex_TierDesc_C>Baseline — roughly on par with vanilla RimWorld.</UD_Codex_TierDesc_C>
+  <UD_Codex_TierDesc_D>Below the vanilla balance curve.</UD_Codex_TierDesc_D>
+  <UD_Codex_TierDesc_NA>Not applicable — excluded from balance/power-creep rating.</UD_Codex_TierDesc_NA>
+</LanguageData>

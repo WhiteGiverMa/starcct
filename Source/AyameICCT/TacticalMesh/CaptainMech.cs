@@ -41,7 +41,7 @@ public sealed class CompVOG40Ammo : ThingComp, IMultiWeaponSlotGizmoProvider
         yield return new Command_Action
         {
             defaultLabel = current.LabelCap,
-            defaultDesc = "AyameICCT_RedCannon_AmmoGizmoDesc".Translate(current.label, next.label),
+            defaultDesc = "UD_RedCannon_AmmoGizmoDesc".Translate(current.label, next.label),
             icon = ContentFinder<Texture2D>.Get(useEmp ? "UI/Icons/VOG40_Ammo_EMP" : "UI/Icons/VOG40_Ammo_Frag"),
             groupKey = useEmp ? 814362 : 814361,
             action = () =>
@@ -60,7 +60,7 @@ public sealed class Verb_ShootVOG40 : Verb_Shoot
 
 internal static class CaptainMech
 {
-    internal const string DefName = "AyameICCT_Mech_Captain";
+    internal const string DefName = "UD_Mech_Captain";
     internal const string VogSlotId = "vog40";
 
     internal static bool IsCaptain(Pawn p) => p?.def.defName == DefName;
@@ -75,8 +75,8 @@ internal static class CaptainWeaponFilter
 
     private static readonly HashSet<string> DefaultBypassWeapons = new(StringComparer.Ordinal)
     {
-        "AyameICCT_VectorPDW",
-        "AyameICCT_BolivarSMG",
+        "UD_VectorPDW",
+        "UD_BolivarSMG",
         "Gun_MachinePistol",
         "Gun_HeavySMG",
         "Gun_Autopistol",
@@ -98,13 +98,13 @@ internal static class CaptainWeaponFilter
 
     private static readonly HashSet<string> BlockedWeaponDefs = new(StringComparer.Ordinal)
     {
-        "AyameICCT_LingxingBR",
-        "AyameICCT_CSLR4_SniperRifle",
-        "AyameICCT_CSLR49_SniperRifle",
-        "AyameICCT_RedCannon105mm",
-        "AyameICCT_Gun_UltralightCIWS",
-        "AyameICCT_Gun_CoaxialLMG",
-        "AyameICCT_Gun_VOG40"
+        "UD_LingxingBR",
+        "UD_CSLR4_SniperRifle",
+        "UD_CSLR49_SniperRifle",
+        "UD_RedCannon105mm",
+        "UD_Gun_UltralightCIWS",
+        "UD_Gun_CoaxialLMG",
+        "UD_Gun_VOG40"
     };
 
     private static readonly HashSet<string> BlockedTags = new(StringComparer.Ordinal)
@@ -265,7 +265,7 @@ internal static class CaptainWeaponFilter
         if (def.destroyOnDrop || def.tradeability == Tradeability.None)
             return true;
 
-        if (BlockedWeaponDefs.Contains(def.defName) || def.defName.StartsWith("AyameICCT_MW", StringComparison.Ordinal))
+        if (BlockedWeaponDefs.Contains(def.defName) || def.defName.StartsWith("UD_MW", StringComparison.Ordinal))
             return true;
 
         if (def.Verbs != null)

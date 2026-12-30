@@ -64,7 +64,7 @@ namespace AyameICCT
             Text.Font = GameFont.Medium;
             float searchWidth = 240f;
             Widgets.Label(new Rect(inRect.x, curY, inRect.width - searchWidth - 16f, 34f),
-                "AyameICCT_Codex_Title".Translate());
+                "UD_Codex_Title".Translate());
             Text.Font = GameFont.Small;
 
             Rect searchRect = new Rect(inRect.xMax - searchWidth, curY + 4f, searchWidth, QuickSearchWidget.WidgetHeight);
@@ -73,8 +73,8 @@ namespace AyameICCT
 
             // Count line
             string countText = filteredEntries.Count == allEntries.Count
-                ? "AyameICCT_Codex_CountTotal".Translate(allEntries.Count)
-                : "AyameICCT_Codex_CountFiltered".Translate(filteredEntries.Count, allEntries.Count);
+                ? "UD_Codex_CountTotal".Translate(allEntries.Count)
+                : "UD_Codex_CountFiltered".Translate(filteredEntries.Count, allEntries.Count);
             GUI.color = ColoredText.SubtleGrayColor;
             Widgets.Label(new Rect(inRect.x, curY, inRect.width, 22f), countText);
             GUI.color = Color.white;
@@ -217,7 +217,7 @@ namespace AyameICCT
                 TextAnchor prevAnchor = Text.Anchor;
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = ColoredText.SubtleGrayColor;
-                Widgets.Label(rect, "AyameICCT_Codex_Empty".Translate());
+                Widgets.Label(rect, "UD_Codex_Empty".Translate());
                 GUI.color = Color.white;
                 Text.Anchor = prevAnchor;
                 return;
@@ -327,14 +327,14 @@ namespace AyameICCT
 
             // Description section
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(0f, curY, width, 28f), "AyameICCT_Codex_DescSection".Translate());
+            Widgets.Label(new Rect(0f, curY, width, 28f), "UD_Codex_DescSection".Translate());
             curY += 30f;
             Widgets.DrawLineHorizontal(0f, curY, width);
             curY += 10f;
             Text.Font = GameFont.Small;
 
             string description = string.IsNullOrWhiteSpace(def.description)
-                ? "AyameICCT_Codex_NoDescription".Translate().ToString()
+                ? "UD_Codex_NoDescription".Translate().ToString()
                 : def.description;
             float descHeight = Text.CalcHeight(description, width);
             Widgets.Label(new Rect(0f, curY, width, descHeight), description);
@@ -358,7 +358,7 @@ namespace AyameICCT
             Widgets.DrawBox(boxRect, 1);
 
             Rect innerRect = boxRect.ContractedBy(4f, 2f);
-            string linkText = "AyameICCT_Codex_OpenInfoCard".Translate(def.LabelCap);
+            string linkText = "UD_Codex_OpenInfoCard".Translate(def.LabelCap);
 
             if (Current.Game != null)
             {
@@ -371,7 +371,7 @@ namespace AyameICCT
                 DrawSafeMainMenuHyperlink(innerRect, def, linkText);
             }
 
-            TooltipHandler.TipRegion(boxRect, "AyameICCT_Codex_OpenInfoCardTip".Translate());
+            TooltipHandler.TipRegion(boxRect, "UD_Codex_OpenInfoCardTip".Translate());
             curY += rowHeight;
         }
 
@@ -413,7 +413,7 @@ namespace AyameICCT
             const string tierToken = "__AYAME_TIER__";
             string tierCode = CodexRegistry.TierCode(tier);
             string coloredTier = tierCode.Colorize(CodexRegistry.TierColor(tier));
-            string rulingText = "AyameICCT_Codex_TierRuling".Translate(tierToken).ToString()
+            string rulingText = "UD_Codex_TierRuling".Translate(tierToken).ToString()
                 .Replace(tierToken, coloredTier);
 
             float padX = 10f;
@@ -440,7 +440,7 @@ namespace AyameICCT
 
             Rect infoRect = new Rect(boxRect.xMax - padX - infoSize, boxRect.center.y - infoSize * 0.5f,
                 infoSize, infoSize);
-            TooltipHandler.TipRegion(infoRect, "AyameICCT_Codex_TierGuideTip".Translate());
+            TooltipHandler.TipRegion(infoRect, "UD_Codex_TierGuideTip".Translate());
             if (Widgets.ButtonImage(infoRect, TexButton.Info))
             {
                 Find.WindowStack.Add(new Dialog_CodexTierGuide());

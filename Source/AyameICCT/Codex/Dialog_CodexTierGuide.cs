@@ -34,14 +34,14 @@ namespace AyameICCT
             float y = 0f;
 
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(0f, y, inRect.width, 32f), "AyameICCT_Codex_TierGuideTitle".Translate());
+            Widgets.Label(new Rect(0f, y, inRect.width, 32f), "UD_Codex_TierGuideTitle".Translate());
             y += 34f;
 
             Widgets.DrawLineHorizontal(0f, y, inRect.width);
             y += 10f;
 
             Text.Font = GameFont.Small;
-            string intro = "AyameICCT_Codex_TierGuideIntro".Translate();
+            string intro = "UD_Codex_TierGuideIntro".Translate();
             float introHeight = Text.CalcHeight(intro, inRect.width);
             Widgets.Label(new Rect(0f, y, inRect.width, introHeight), intro);
             y += introHeight + 12f;
@@ -50,7 +50,7 @@ namespace AyameICCT
             {
                 CodexTier tier = OrderedTiers[i];
                 string code = CodexRegistry.TierCode(tier);
-                string desc = ("AyameICCT_Codex_TierDesc_" + CodexRegistry.TierKeySuffix(tier)).Translate();
+                string desc = ("UD_Codex_TierDesc_" + CodexRegistry.TierKeySuffix(tier)).Translate();
 
                 float badgeWidth = 42f;
                 float textX = badgeWidth + 12f;

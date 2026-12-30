@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_PikemanTree.label>Yangtze turtle hull</UD_PikemanTree.label>
+  <UD_SoldierTree.label>cosmoneer frame</UD_SoldierTree.label>
+  <UD_CaptainTree.label>captain hull</UD_CaptainTree.label>
+</LanguageData>

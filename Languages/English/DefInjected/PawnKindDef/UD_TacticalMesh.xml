@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData MayRequire="Ludeon.RimWorld.Biotech">
+  <UD_Mech_IndustrialPikeman.label>Yangtze turtle</UD_Mech_IndustrialPikeman.label>
+  <UD_Mech_RoboDog.label>modular robodog</UD_Mech_RoboDog.label>
+  <UD_Mech_HumanoidSoldier.label>cosmoneer</UD_Mech_HumanoidSoldier.label>
+  <UD_Mech_Captain.label>captain</UD_Mech_Captain.label>
+</LanguageData>

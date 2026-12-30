@@ -12,10 +12,10 @@ public sealed class JobGiver_TacticalCombat : ThinkNode_JobGiver
     {
         MechanitorControlGroup group = pawn.GetMechControlGroup();
         if (group == null || pawn.Drafted || pawn.InMentalState) return null;
-        bool assault = group.WorkMode.defName == "AyameICCT_Assault";
+        bool assault = group.WorkMode.defName == "UD_Assault";
         bool escort = group.WorkMode == MechWorkModeDefOf.Escort &&
             GameComponent_TacticalMesh.IsController(group.Tracker.Pawn);
-        if (!assault && !escort && group.WorkMode.defName != "AyameICCT_Overwatch") return null;
+        if (!assault && !escort && group.WorkMode.defName != "UD_Overwatch") return null;
 
         IntVec3 origin = pawn.Position;
         IntVec3 anchor = assault ? origin : GameComponent_TacticalMesh.Mesh.Anchor(pawn, group, escort);

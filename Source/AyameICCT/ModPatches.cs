@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
+using System.Xml.Linq;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.IO;
 using Verse;
 
 namespace AyameICCT
@@ -22,6 +25,9 @@ namespace AyameICCT
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(MetadataDescription)));
             harmony.Patch(AccessTools.PropertyGetter(typeof(ModContentPack), nameof(ModContentPack.Name)),
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(ContentName)));
+            harmony.Patch(AccessTools.Method(typeof(DefInjectionPackage), nameof(DefInjectionPackage.AddDataFromFile),
+                    new[] { typeof(VirtualFile), typeof(bool).MakeByRefType(), typeof(string) }),
+                prefix: new HarmonyMethod(typeof(ModPatches), nameof(FilterInactiveMayRequireDefInjections)));
             harmony.Patch(AccessTools.Method(typeof(PlayDataLoader), "ResetStaticDataPost"),
                 postfix: new HarmonyMethod(typeof(ModPatches), nameof(AfterDefsResolved)));
             harmony.Patch(AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.GetFoodKind), new[] { typeof(Thing) }),
@@ -122,25 +128,25 @@ namespace AyameICCT
 
         private static void MetadataName(ModMetaData __instance, ref string __result)
         {
-            if (__instance.packageIdLowerCase == AyameICCTMod.PackageId)
+            if (__instance != null && __instance.packageIdLowerCase == AyameICCTMod.PackageId)
             {
-                Localize("AyameICCT_ModName", ref __result);
+                Localize("UD_ModName", ref __result);
             }
         }
 
         private static void MetadataDescription(ModMetaData __instance, ref string __result)
         {
-            if (__instance.packageIdLowerCase == AyameICCTMod.PackageId)
+            if (__instance != null && __instance.packageIdLowerCase == AyameICCTMod.PackageId)
             {
-                Localize("AyameICCT_ModDescription", ref __result);
+                Localize("UD_ModDescription", ref __result);
             }
         }
 
         private static void ContentName(ModContentPack __instance, ref string __result)
         {
-            if (__instance.PackageId == AyameICCTMod.PackageId)
+            if (__instance != null && __instance.PackageId == AyameICCTMod.PackageId)
             {
-                Localize("AyameICCT_ModName", ref __result);
+                Localize("UD_ModName", ref __result);
             }
         }
 
@@ -148,11 +154,66 @@ namespace AyameICCT
         {
             // Never load or translate language data from metadata getters during startup.
             LoadedLanguage language = LanguageDatabase.activeLanguage;
-            if (language != null && language.keyedReplacements.TryGetValue(key, out LoadedLanguage.KeyedReplacement text)
-                && !text.isPlaceholder && !string.IsNullOrEmpty(text.value))
+            if (language?.keyedReplacements != null
+                && language.keyedReplacements.TryGetValue(key, out LoadedLanguage.KeyedReplacement text)
+                && text != null && !text.isPlaceholder && !string.IsNullOrEmpty(text.value))
             {
                 result = text.value;
             }
+        }
+
+        private static void FilterInactiveMayRequireDefInjections(ref string preloadedFileContents)
+        {
+            if (string.IsNullOrEmpty(preloadedFileContents)
+                || preloadedFileContents.IndexOf("MayRequire=", StringComparison.Ordinal) < 0)
+            {
+                return;
+            }
+            XDocument doc = VirtualFileInfoExt.LoadAsXDocument(preloadedFileContents);
+            XElement root = doc.Root;
+            if (root == null)
+            {
+                return;
+            }
+            string rootReq = root.Attribute("MayRequire")?.Value;
+            if (!string.IsNullOrEmpty(rootReq) && !AreAllRequiredModsActive(rootReq))
+            {
+                root.RemoveNodes();
+                preloadedFileContents = doc.ToString(SaveOptions.DisableFormatting);
+                return;
+            }
+            List<XElement> toRemove = null;
+            foreach (XElement child in root.Elements())
+            {
+                string req = child.Attribute("MayRequire")?.Value;
+                if (!string.IsNullOrEmpty(req) && !AreAllRequiredModsActive(req))
+                {
+                    toRemove ??= new List<XElement>();
+                    toRemove.Add(child);
+                }
+            }
+            if (toRemove != null)
+            {
+                for (int i = 0; i < toRemove.Count; i++)
+                {
+                    toRemove[i].Remove();
+                }
+                preloadedFileContents = doc.ToString(SaveOptions.DisableFormatting);
+            }
+        }
+
+        private static bool AreAllRequiredModsActive(string mayRequire)
+        {
+            string[] parts = mayRequire.Split(',');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string id = parts[i].Trim();
+                if (!string.IsNullOrEmpty(id) && ModLister.GetActiveModWithIdentifier(id, ignorePostfix: true) == null)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 }

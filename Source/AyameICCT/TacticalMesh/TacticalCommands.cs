@@ -108,7 +108,7 @@ internal static class TacticalCommands
         yield return Button("Transfer", "TransferOverseer", () => TransferMenu(p));
         if (p.GetMechControlGroup() is { } group)
         {
-            if (group.WorkMode.defName == "AyameICCT_Overwatch")
+            if (group.WorkMode.defName == "UD_Overwatch")
                 yield return Button("Anchor", "SetAnchor", () => Target(group, false));
             if (group.WorkMode == MechWorkModeDefOf.Escort && IsController(group.Tracker.Pawn))
                 yield return Button("Escort", "SetAnchor", () => Target(group, true));
@@ -155,7 +155,7 @@ internal static class TacticalCommands
             if (escort) order.pivot = target.Pawn;
             else { order.map = map; order.anchor = target.Cell; }
             group.SetWorkMode(escort ? MechWorkModeDefOf.Escort :
-                DefDatabase<MechWorkModeDef>.GetNamed("AyameICCT_Overwatch"));
+                DefDatabase<MechWorkModeDef>.GetNamed("UD_Overwatch"));
             foreach (Pawn member in group.MechsForReading.ToArray())
                 if (member.Spawned && !member.Drafted) member.jobs.CheckForJobOverride();
         });

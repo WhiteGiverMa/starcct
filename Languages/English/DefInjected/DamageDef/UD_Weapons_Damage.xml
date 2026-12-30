@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_CavityDamage.label>cavity trauma</UD_CavityDamage.label>
+  <UD_CavityDamage.deathMessage>{0} has been shot to death.</UD_CavityDamage.deathMessage>
+  <UD_RedCannonCone.label>Red Cannon high-explosive anti-tank aftereffect</UD_RedCannonCone.label>
+  <UD_RedCannonHE.label>Red Cannon high-explosive shell</UD_RedCannonHE.label>
+</LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <UD_ReprogramMech.reportString MayRequire="Ludeon.RimWorld.Biotech">reprogramming TargetA.</UD_ReprogramMech.reportString>
+  <UD_MaintainCSLR4.reportString>maintaining TargetA.</UD_MaintainCSLR4.reportString>
+  <UD_NewEnergyCharge.reportString MayRequire="Ludeon.RimWorld.Biotech">recharging at TargetA.</UD_NewEnergyCharge.reportString>
+</LanguageData>

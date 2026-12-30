@@ -71,9 +71,9 @@ namespace AyameICCT
             }
             ThingDef[] foods = DefDatabase<ThingDef>.AllDefs.Where(def => CanPack(def, settings)).ToArray();
             foreach (RecipeDef recipe in DefDatabase<RecipeDef>.AllDefs.Where(def =>
-                def.defName == "AyameICCT_Pack_Meal_5"
-                || def.defName == "AyameICCT_Pack_Meal_9"
-                || def.defName == "AyameICCT_Pack_Meal_13"))
+                def.defName == "UD_Pack_Meal_5"
+                || def.defName == "UD_Pack_Meal_9"
+                || def.defName == "UD_Pack_Meal_13"))
             {
                 ThingFilter foodFilter = recipe.ingredients[1].filter;
                 foreach (ThingDef def in foodFilter.AllowedThingDefs.ToArray())
