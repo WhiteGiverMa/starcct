@@ -81,28 +81,28 @@ internal static class Program
 
     private static void CheckLocalization(string root)
     {
-        string zhPath = Path.Combine(root, @"Languages\ChineseSimplified\Keyed\AyameICCT.xml");
-        string enPath = Path.Combine(root, @"Languages\English\Keyed\AyameICCT.xml");
+        string zhPath = Path.Combine(root, @"Languages\ChineseSimplified\Keyed\UD.xml");
+        string enPath = Path.Combine(root, @"Languages\English\Keyed\UD.xml");
         Dictionary<string, string> zh = ReadKeyedXml(zhPath);
         Dictionary<string, string> en = ReadKeyedXml(enPath);
 
         string[] expectedKeys =
         {
-            "AyameICCT_RecycleButton",
-            "AyameICCT_RecycleButtonRegistered",
-            "AyameICCT_RecycleTitle",
-            "AyameICCT_RecycleBody",
-            "AyameICCT_RecycleConfirm",
-            "AyameICCT_RecycleDefer",
-            "AyameICCT_RecycleRegisteredHint",
-            "AyameICCT_RecycleRegisteredMsg",
-            "AyameICCT_RecycleAlreadyRegistered",
-            "AyameICCT_RecycleNoEligibleUnits",
-            "AyameICCT_RecycleSettledNone",
-            "AyameICCT_RecycleSettledPendingGravship",
-            "AyameICCT_RecycleSettledPendingGeneral",
-            "AyameICCT_RecycleDeliveredLetterLabel",
-            "AyameICCT_RecycleDeliveredLetterText"
+            "UD_RecycleButton",
+            "UD_RecycleButtonRegistered",
+            "UD_RecycleTitle",
+            "UD_RecycleBody",
+            "UD_RecycleConfirm",
+            "UD_RecycleDefer",
+            "UD_RecycleRegisteredHint",
+            "UD_RecycleRegisteredMsg",
+            "UD_RecycleAlreadyRegistered",
+            "UD_RecycleNoEligibleUnits",
+            "UD_RecycleSettledNone",
+            "UD_RecycleSettledPendingGravship",
+            "UD_RecycleSettledPendingGeneral",
+            "UD_RecycleDeliveredLetterLabel",
+            "UD_RecycleDeliveredLetterText"
         };
 
         foreach (string k in expectedKeys)
@@ -111,12 +111,12 @@ internal static class Program
             Assert(en.ContainsKey(k) && !string.IsNullOrWhiteSpace(en[k]), "Missing en key: " + k);
         }
 
-        Assert(zh["AyameICCT_RecycleButton"] == "回收古代维生技术", "Unexpected entry label");
-        Assert(zh["AyameICCT_RecycleBody"] ==
+        Assert(zh["UD_RecycleButton"] == "回收古代维生技术", "Unexpected entry label");
+        Assert(zh["UD_RecycleBody"] ==
             "确认后将向星际有机公司科学院提供本地图的位置，离开地图时每剩余1个生命维持单元，茶餐厅都会在你进入新地图时回报你1个重构密钥",
             "Unexpected description copy");
-        Assert(zh["AyameICCT_RecycleConfirm"] == "确认", "Unexpected confirm label");
-        Assert(zh["AyameICCT_RecycleDefer"] == "推迟", "Unexpected defer label");
+        Assert(zh["UD_RecycleConfirm"] == "确认", "Unexpected confirm label");
+        Assert(zh["UD_RecycleDefer"] == "推迟", "Unexpected defer label");
         Pass("localization has all 15 bilingual keys and exact Chinese UI copy");
     }
 
@@ -224,7 +224,7 @@ internal static class Program
         };
         keyDef = new ThingDef
         {
-            defName = "AyameICCT_ReprogrammingKey",
+            defName = "UD_ReprogrammingKey",
             label = "reprogramming key",
             stackLimit = 10,
             thingClass = typeof(ThingWithComps)

@@ -61,27 +61,30 @@ internal static class LingxingBRQaProgram
 
     private static void TestXmlDefs()
     {
-        XDocument doc = LoadXDoc(@"Defs\ThingDefs\AyameICCT_Weapons_LingxingBR.xml");
+        XDocument doc = LoadXDoc(@"Defs\ThingDefs\UD_Weapons_LingxingBR.xml");
         List<XElement> defs = doc.Root.Elements("ThingDef").ToList();
         Assert(defs.Count == 2, "LingxingBR ThingDefs file defines exactly 2 ThingDefs (bullet + weapon)");
 
-        XElement bullet = defs.Single(x => x.Element("defName")?.Value == "AyameICCT_LingxingBR_Bullet");
-        XElement weapon = defs.Single(x => x.Element("defName")?.Value == "AyameICCT_LingxingBR");
+        XElement bullet = defs.Single(x => x.Element("defName")?.Value == "UD_LingxingBR_Bullet");
+        XElement weapon = defs.Single(x => x.Element("defName")?.Value == "UD_LingxingBR");
 
         Assert(bullet.Attribute("ParentName")?.Value == "BaseBullet", "bullet inherits BaseBullet");
         Assert(bullet.Element("label")?.Value == "Lingxing battle rifle bullet", "bullet English label");
         XElement proj = bullet.Element("projectile");
         Assert(proj.Element("damageDef")?.Value == "Bullet", "bullet damageDef is Bullet");
-        Assert(proj.Element("damageAmountBase")?.Value == "15", "bullet damage is 15");
-        Assert(proj.Element("armorPenetrationBase")?.Value == "0.36", "bullet AP is 0.36");
-        Assert(proj.Element("stoppingPower")?.Value == "1.0", "bullet stoppingPower is 1.0");
+        Assert(proj.Element("damageAmountBase")?.Value == "11", "bullet damage is 11");
+        Assert(proj.Element("armorPenetrationBase")?.Value == "0.28", "bullet AP is 0.28");
+        Assert(proj.Element("stoppingPower")?.Value == "2.0", "bullet stoppingPower is 2.0");
         Assert(proj.Element("speed")?.Value == "85", "bullet speed is 85");
 
-        Assert(weapon.Attribute("ParentName")?.Value == "BaseHumanMakeableGun", "weapon inherits BaseHumanMakeableGun");
+        Assert(weapon.Attribute("ParentName")?.Value == "BaseGunWithQuality", "weapon inherits BaseGunWithQuality");
         Assert(weapon.Element("label")?.Value == "Lingxing battle rifle", "weapon English label");
         string desc = weapon.Element("description")?.Value ?? "";
-        Assert(desc.Contains("QBU-88") && desc.Contains("RM-277") && desc.Contains("Information Fire Control") && desc.Contains("<color=#"),
-            "weapon English description preserves lore and highlighted special mechanics");
+        Assert(desc.Contains("QBU-88") && desc.Contains("RM-277") && desc.Contains("Information Fire Control")
+            && desc.Contains("cannot switch it on") && desc.Contains("<color=#"),
+            "weapon English description preserves lore, full-auto easter egg, and highlighted special mechanics");
+        Assert(!desc.Contains("Locked semi-auto") && !desc.Contains("Semi-auto mode"),
+            "weapon English description omits locked semi-auto mechanic entry");
 
         XElement gd = weapon.Element("graphicData");
         Assert(gd.Element("texPath")?.Value == "Things/Item/Equipment/WeaponRanged/LingxingBR"
@@ -90,25 +93,34 @@ internal static class LingxingBRQaProgram
             "weapon graphicData texPath, Graphic_Single, and calibrated drawSize 1.00");
 
         Assert(weapon.Element("soundInteract")?.Value == "Interact_Rifle", "weapon soundInteract is Interact_Rifle");
-        Assert(weapon.Element("comps").Elements("li").Single().Attribute("Class")?.Value == "AyameICCT.CompProperties_LingxingBR",
-            "weapon declares CompProperties_LingxingBR");
+        var compClasses = weapon.Element("comps").Elements("li").Select(x => x.Attribute("Class")?.Value).ToList();
+        Assert(compClasses.SequenceEqual(new[]
+            {
+                "CompProperties_Biocodable",
+                "AyameICCT.CompProperties_SecondaryDamageInfo",
+                "AyameICCT.CompProperties_PrecisionOverflow",
+                "AyameICCT.CompProperties_InformationFireControl",
+            }),
+            "weapon declares Biocodable + SecondaryDamageInfo + PrecisionOverflow + InformationFireControl (no CompProperties_LingxingBR)");
 
-        XElement rm = weapon.Element("recipeMaker");
-        Assert(rm.Element("researchPrerequisite")?.Value == "PrecisionRifling", "weapon requires PrecisionRifling");
-        Assert(rm.Element("skillRequirements")?.Element("Crafting")?.Value == "6", "weapon requires Crafting 6");
-        Assert(rm.Element("displayPriority")?.Value == "425", "weapon displayPriority is 425");
+        XDocument recipeDoc = LoadXDoc(@"Defs\RecipeDefs\UD_Recipes_Weapons.xml");
+        XElement recipe = recipeDoc.Root.Elements("RecipeDef").Single(x => x.Element("defName")?.Value == "UD_Make_LingxingBR");
+        Assert(recipe.Element("researchPrerequisites").Elements("li").Select(x => x.Value)
+            .SequenceEqual(new[] { "UD_NextGenInfantryWeapons", "PrecisionRifling" }),
+            "recipe requires NextGenInfantryWeapons + PrecisionRifling");
+        Assert(recipe.Element("skillRequirements")?.Element("Crafting")?.Value == "6", "recipe requires Crafting 6");
 
         var expectedStats = new Dictionary<string, string>
         {
-            ["WorkToMake"] = "52000",
+            ["WorkToMake"] = "43500",
             ["Mass"] = "3.1",
-            ["MaxHitPoints"] = "150",
-            ["Beauty"] = "4",
+            ["MaxHitPoints"] = "120",
+            ["Beauty"] = "3",
             ["SellPriceFactor"] = "0.8",
-            ["RangedWeapon_Cooldown"] = "0.55",
-            ["AccuracyTouch"] = "0.78",
-            ["AccuracyShort"] = "0.86",
-            ["AccuracyMedium"] = "0.88",
+            ["RangedWeapon_Cooldown"] = "0.32",
+            ["AccuracyTouch"] = "0.80",
+            ["AccuracyShort"] = "0.80",
+            ["AccuracyMedium"] = "0.75",
             ["AccuracyLong"] = "0.72",
         };
         foreach (var kv in expectedStats)
@@ -118,10 +130,11 @@ internal static class LingxingBRQaProgram
 
         var expectedCost = new Dictionary<string, string>
         {
-            ["Steel"] = "50",
+            ["Plasteel"] = "10",
+            ["Steel"] = "10",
             ["ComponentIndustrial"] = "8",
-            ["AyameICCT_PlasticGranule"] = "240",
-            ["Chemfuel"] = "8",
+            ["UD_PlasticGranule"] = "100",
+            ["Chemfuel"] = "10",
         };
         foreach (var kv in expectedCost)
         {
@@ -130,22 +143,22 @@ internal static class LingxingBRQaProgram
 
         XElement verb = weapon.Element("verbs").Elements("li").Single();
         Assert(verb.Element("verbClass")?.Value == "Verb_Shoot", "verbClass is Verb_Shoot");
-        Assert(verb.Element("defaultProjectile")?.Value == "AyameICCT_LingxingBR_Bullet", "defaultProjectile matches bullet");
-        Assert(verb.Element("warmupTime")?.Value == "0.65", "warmupTime is 0.65");
-        Assert(verb.Element("range")?.Value == "34", "range is 34");
+        Assert(verb.Element("defaultProjectile")?.Value == "UD_LingxingBR_Bullet", "defaultProjectile matches bullet");
+        Assert(verb.Element("warmupTime")?.Value == "0.45", "warmupTime is 0.45");
+        Assert(verb.Element("range")?.Value == "33", "range is 33");
         Assert(verb.Element("soundCast")?.Value == "Shot_AssaultRifle", "soundCast is Shot_AssaultRifle");
         Assert(verb.Element("soundCastTail")?.Value == "GunTail_Medium", "soundCastTail is GunTail_Medium");
         Assert(verb.Element("muzzleFlashScale")?.Value == "8", "muzzleFlashScale is 8");
 
         Assert(weapon.Element("weaponTags").Attribute("Inherit")?.Value == "False"
-            && weapon.Element("weaponTags").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "IndustrialGunAdvanced", "AssaultRifle" }),
-            "weaponTags are IndustrialGunAdvanced + AssaultRifle");
+            && weapon.Element("weaponTags").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "Gun", "IndustrialGunAdvanced", "AssaultRifle" }),
+            "weaponTags are Gun + IndustrialGunAdvanced + AssaultRifle");
     }
 
     private static void TestLocalization()
     {
-        XDocument zhDef = LoadXDoc(@"Languages\ChineseSimplified\DefInjected\ThingDef\AyameICCT_Weapons_LingxingBR.xml");
-        XDocument enDef = LoadXDoc(@"Languages\English\DefInjected\ThingDef\AyameICCT_Weapons_LingxingBR.xml");
+        XDocument zhDef = LoadXDoc(@"Languages\ChineseSimplified\DefInjected\ThingDef\UD_Weapons_LingxingBR.xml");
+        XDocument enDef = LoadXDoc(@"Languages\English\DefInjected\ThingDef\UD_Weapons_LingxingBR.xml");
         var zhDefKeys = zhDef.Root.Elements().Select(e => e.Name.LocalName).ToList();
         var enDefKeys = enDef.Root.Elements().Select(e => e.Name.LocalName).ToList();
         Assert(zhDefKeys.SequenceEqual(enDefKeys) && zhDefKeys.Count == 3, "DefInjected Chinese/English keys match exactly (3 keys)");
@@ -156,20 +169,17 @@ internal static class LingxingBRQaProgram
             Assert(!string.IsNullOrWhiteSpace(zhVal) && !string.IsNullOrWhiteSpace(enVal), "DefInjected non-empty for " + k);
             Assert(Placeholders(zhVal).SequenceEqual(Placeholders(enVal)), "DefInjected placeholders match for " + k);
         }
-        Assert(zhDef.Root.Element("AyameICCT_LingxingBR.label").Value == "凌星战斗步枪", "Chinese label is 凌星战斗步枪");
-        Assert(zhDef.Root.Element("AyameICCT_LingxingBR.description").Value.Contains("不知道为什么你打不开它"), "Chinese description preserves full-auto lore");
+        Assert(zhDef.Root.Element("UD_LingxingBR.label").Value == "凌星战斗步枪", "Chinese label is 凌星战斗步枪");
+        Assert(zhDef.Root.Element("UD_LingxingBR.description").Value.Contains("不知道为什么你打不开它"), "Chinese description preserves full-auto lore");
 
-        XDocument zhKeyed = LoadXDoc(@"Languages\ChineseSimplified\Keyed\AyameICCT.xml");
-        XDocument enKeyed = LoadXDoc(@"Languages\English\Keyed\AyameICCT.xml");
+        XDocument zhKeyed = LoadXDoc(@"Languages\ChineseSimplified\Keyed\UD.xml");
+        XDocument enKeyed = LoadXDoc(@"Languages\English\Keyed\UD.xml");
         var zhAll = zhKeyed.Root.Elements().Select(e => e.Name.LocalName).ToList();
         var enAll = enKeyed.Root.Elements().Select(e => e.Name.LocalName).ToList();
         Assert(zhAll.SequenceEqual(enAll), "Keyed AyameICCT.xml Chinese/English key lists match 100%");
-        foreach (string k in new[] { "AyameICCT_LingxingBR_SemiAuto", "AyameICCT_LingxingBR_SemiAutoDesc", "AyameICCT_LingxingBR_FullAutoLocked" })
+        foreach (string k in new[] { "UD_LingxingBR_SemiAuto", "UD_LingxingBR_SemiAutoDesc", "UD_LingxingBR_FullAutoLocked", "UD_LingxingBR_SemiAutoMechanic" })
         {
-            string zhVal = zhKeyed.Root.Element(k)?.Value;
-            string enVal = enKeyed.Root.Element(k)?.Value;
-            Assert(!string.IsNullOrWhiteSpace(zhVal) && !string.IsNullOrWhiteSpace(enVal), "Keyed non-empty for " + k);
-            Assert(Placeholders(zhVal).SequenceEqual(Placeholders(enVal)), "Keyed placeholders match for " + k);
+            Assert(zhKeyed.Root.Element(k) == null && enKeyed.Root.Element(k) == null, "Removed obsolete Keyed entry " + k);
         }
     }
 
@@ -216,25 +226,25 @@ internal static class LingxingBRQaProgram
 
     private static void TestMuzzleFlashPatch()
     {
-        XmlDocument patchDoc = LoadXmlDoc(@"Patches\AyameICCT_MuzzleFlash.xml");
+        XmlDocument patchDoc = LoadXmlDoc(@"Patches\UD_MuzzleFlash.xml");
         XmlNodeList ops = patchDoc.SelectNodes("Patch/Operation");
         XmlNode lxOp = null;
         foreach (XmlNode op in ops)
         {
-            if (op.InnerXml.Contains("AyameICCT_LingxingBR"))
+            if (op.InnerXml.Contains("UD_LingxingBR"))
             {
                 lxOp = op;
                 break;
             }
         }
-        Assert(lxOp != null, "MuzzleFlash patch contains operation for AyameICCT_LingxingBR");
+        Assert(lxOp != null, "MuzzleFlash patch contains operation for UD_LingxingBR");
 
         foreach (bool existing in new[] { false, true })
         {
             var doc = new XmlDocument();
             doc.LoadXml(existing
-                ? "<Defs><ThingDef><defName>AyameICCT_LingxingBR</defName><modExtensions><li Class=\"QA.Existing\" /></modExtensions></ThingDef></Defs>"
-                : "<Defs><ThingDef><defName>AyameICCT_LingxingBR</defName></ThingDef></Defs>");
+                ? "<Defs><ThingDef><defName>UD_LingxingBR</defName><modExtensions><li Class=\"QA.Existing\" /></modExtensions></ThingDef></Defs>"
+                : "<Defs><ThingDef><defName>UD_LingxingBR</defName></ThingDef></Defs>");
             SetMuzzleMod(true);
             PatchOperation patch = DirectXmlToObject.ObjectFromXml<PatchOperation>(lxOp, false);
             Assert(patch.Apply(doc), "LingxingBR MuzzleFlash patch applies with modExtensions " + (existing ? "present" : "absent"));
@@ -250,7 +260,7 @@ internal static class LingxingBRQaProgram
         }
 
         var inactiveDoc = new XmlDocument();
-        inactiveDoc.LoadXml("<Defs><ThingDef><defName>AyameICCT_LingxingBR</defName></ThingDef></Defs>");
+        inactiveDoc.LoadXml("<Defs><ThingDef><defName>UD_LingxingBR</defName></ThingDef></Defs>");
         string before = inactiveDoc.OuterXml;
         SetMuzzleMod(false);
         PatchOperation noModPatch = DirectXmlToObject.ObjectFromXml<PatchOperation>(lxOp, false);
@@ -262,7 +272,7 @@ internal static class LingxingBRQaProgram
     {
         var def = new ThingDef
         {
-            defName = comp is CompLingxingBR ? "AyameICCT_LingxingBR" : "AyameICCT_CSLR4_SniperRifle",
+            defName = comp is CompInformationFireControl ? "UD_LingxingBR" : "UD_CSLR4_SniperRifle",
             equipmentType = EquipmentType.Primary,
             statBases = new List<StatModifier>()
         };
@@ -293,15 +303,17 @@ internal static class LingxingBRQaProgram
         StatDefOf.AccuracyLong = MakeAccuracyStat("AccuracyLong");
         StatDef[] stats = { StatDefOf.AccuracyTouch, StatDefOf.AccuracyShort, StatDefOf.AccuracyMedium, StatDefOf.AccuracyLong };
 
-        var lxComp = new CompLingxingBR();
-        ThingWithComps lingxing = MakeWeaponWithComp(lxComp, stats, new[] { 0.78f, 0.86f, 0.88f, 0.72f });
+        var lxComp = new CompInformationFireControl();
+        ThingWithComps lingxing = MakeWeaponWithComp(lxComp, stats, new[] { 0.80f, 0.80f, 0.75f, 0.72f });
         var csComp = new CompCSLR4();
         ThingWithComps cslr4 = MakeWeaponWithComp(csComp, stats, new[] { 0.80f, 0.91f, 0.92f, 0.93f });
 
-        Assert(InformationFireControl.HasNetworkWeapon(lingxing), "InformationFireControl recognizes CompLingxingBR as a network weapon");
+        Assert(typeof(AyameICCTMod).Assembly.GetType("AyameICCT.CompLingxingBR") == null
+            && typeof(AyameICCTMod).Assembly.GetType("AyameICCT.LingxingBRIntegration") == null,
+            "Obsolete CompLingxingBR and LingxingBRIntegration types are removed");
+        Assert(InformationFireControl.HasNetworkWeapon(lingxing), "InformationFireControl recognizes LingxingBR via CompInformationFireControl");
         Assert(InformationFireControl.HasNetworkWeapon(cslr4), "InformationFireControl still recognizes CompCSLR4 as a network weapon");
 
-        // Verify disabled fire-selector gizmo for player pawn vs hidden for non-player pawn
         var playerFaction = (Faction)RuntimeHelpers.GetUninitializedObject(typeof(Faction));
         var enemyFaction = (Faction)RuntimeHelpers.GetUninitializedObject(typeof(Faction));
         AccessTools.Field(typeof(Faction), "loadID").SetValue(playerFaction, 1);
@@ -318,17 +330,6 @@ internal static class LingxingBRQaProgram
         Current.Game = game;
 
         Pawn playerPawn = MakePawn(playerFaction, lingxing, new IntVec3(0, 0, 0));
-        Pawn enemyPawn = MakePawn(enemyFaction, lingxing, new IntVec3(20, 0, 0));
-
-        MethodInfo appendMethod = AccessTools.Method(typeof(AyameICCTMod).Assembly.GetType("AyameICCT.LingxingBRIntegration"), "AppendGizmos");
-        var playerGizmos = ((IEnumerable<Gizmo>)appendMethod.Invoke(null, new object[] { playerPawn.equipment })).ToList();
-        Assert(playerGizmos.Count == 1, "player pawn holding LingxingBR gets 1 fire-selector gizmo");
-        var cmd = playerGizmos[0] as Command_Action;
-        Assert(cmd != null && cmd.Disabled && !string.IsNullOrEmpty(cmd.disabledReason),
-            "LingxingBR fire-selector gizmo is disabled with a locked-full-auto reason");
-
-        var enemyGizmos = ((IEnumerable<Gizmo>)appendMethod.Invoke(null, new object[] { enemyPawn.equipment })).ToList();
-        Assert(enemyGizmos.Count == 0, "non-player pawn holding LingxingBR gets 0 fire-selector gizmos");
 
         // Verify InformationFireControl sharing between CSLR4 (provider) and LingxingBR (shooter)
         var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
@@ -356,7 +357,7 @@ internal static class LingxingBRQaProgram
             $"LingxingBR shooter receives InformationFireControl bonus ({bonus:P2} vs {expected:P2}) from friendly CSLR4 provider");
 
         // Verify high-accuracy LingxingBR (e.g. Masterwork-boosted 0.98) can also act as provider for CSLR4 shooter
-        ThingWithComps lxHighAcc = MakeWeaponWithComp(new CompLingxingBR(), stats, new[] { 0.95f, 0.98f, 0.98f, 0.95f });
+        ThingWithComps lxHighAcc = MakeWeaponWithComp(new CompInformationFireControl(), stats, new[] { 0.95f, 0.98f, 0.98f, 0.95f });
         Pawn lxProvider = MakePawn(playerFaction, lxHighAcc, new IntVec3(0, 0, 0));
         AccessTools.Field(typeof(Thing), "mapIndexOrState").SetValue(lxProvider, (sbyte)0);
         var lxVerb = (Verb)RuntimeHelpers.GetUninitializedObject(typeof(Verb_Shoot));

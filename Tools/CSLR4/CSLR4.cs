@@ -45,8 +45,8 @@ internal static class CSLR4Qa
 {
     private const string Root = @"G:\dev\starcct";
     private const string GameRoot = @"A:\SteamLibrary\steamapps\common\RimWorld";
-    private const string WeaponName = "AyameICCT_CSLR4_SniperRifle";
-    private const string BulletName = "AyameICCT_CSLR4_Bullet";
+    private const string WeaponName = "UD_CSLR4_SniperRifle";
+    private const string BulletName = "UD_CSLR4_Bullet";
     private static Action<bool, string> check;
     private static int count;
     private static Faction player;
@@ -97,7 +97,7 @@ internal static class CSLR4Qa
         }
         Assert(true, "all runtime Def, localization and patch XML files are well formed");
 
-        XElement root = XDocument.Load(Path.Combine(Root, @"Defs\ThingDefs\AyameICCT_Weapons_CSLR4.xml")).Root;
+        XElement root = XDocument.Load(Path.Combine(Root, @"Defs\ThingDefs\UD_Weapons_CSLR4.xml")).Root;
         XElement bullet = root.Elements("ThingDef").Single(x => x.Element("defName")?.Value == BulletName);
         XElement weapon = root.Elements("ThingDef").Single(x => x.Element("defName")?.Value == WeaponName);
         Assert(bullet.Attribute("ParentName")?.Value == "BaseBullet" && weapon.Attribute("ParentName")?.Value == "BaseHumanMakeableGun", "weapon and projectile inherit the intended vanilla bases");
@@ -113,14 +113,14 @@ internal static class CSLR4Qa
         Assert(weapon.Element("comps").Elements("li").Single().Attribute("Class")?.Value == "AyameICCT.CompProperties_CSLR4", "self-contained fire-mode comp is declared without external mod classes");
         var statExpected = new Dictionary<string, string> { ["WorkToMake"] = "75000", ["Mass"] = "3.25", ["MaxHitPoints"] = "100", ["Beauty"] = "5", ["SellPriceFactor"] = "0.8", ["RangedWeapon_Cooldown"] = "1.3", ["AccuracyTouch"] = "0.80", ["AccuracyShort"] = "0.85", ["AccuracyMedium"] = "0.90", ["AccuracyLong"] = "0.80" };
         foreach (var pair in statExpected) Assert(weapon.Element("statBases").Element(pair.Key)?.Value == pair.Value, "weapon stat " + pair.Key + " = " + pair.Value);
-        var costs = new Dictionary<string, string> { ["Steel"] = "60", ["ComponentIndustrial"] = "11", ["AyameICCT_PlasticGranule"] = "320", ["Chemfuel"] = "10" };
+        var costs = new Dictionary<string, string> { ["Steel"] = "60", ["ComponentIndustrial"] = "11", ["UD_PlasticGranule"] = "80", ["Chemfuel"] = "10" };
         Assert(weapon.Element("costList").Elements().Count() == costs.Count, "exactly four recipe ingredients");
         foreach (var pair in costs) Assert(weapon.Element("costList").Element(pair.Key)?.Value == pair.Value, "recipe cost " + pair.Key + " = " + pair.Value);
         Assert(weapon.Element("costList").Element("ComponentSpacer") == null, "recipe cost omits ComponentSpacer");
-        Assert(weapon.Element("recipeMaker").Element("researchPrerequisite").Value == "PrecisionRifling" && weapon.Element("recipeMaker").Element("displayPriority").Value == "426" && weapon.Element("recipeMaker").Element("skillRequirements").Element("Crafting").Value == "7", "research, display priority and Crafting 7 requirement");
+        Assert(weapon.Element("recipeMaker").Element("researchPrerequisites").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "UD_NextGenInfantryWeapons", "PrecisionRifling" }) && weapon.Element("recipeMaker").Element("displayPriority").Value == "426" && weapon.Element("recipeMaker").Element("skillRequirements").Element("Crafting").Value == "7", "research, display priority and Crafting 7 requirement");
         Assert(weapon.Element("recipeMaker").Element("recipeUsers") == null, "machining-table recipe user is inherited rather than duplicated");
         XElement verb = weapon.Element("verbs").Element("li");
-        var verbExpected = new Dictionary<string, string> { ["verbClass"] = "Verb_Shoot", ["hasStandardCommand"] = "true", ["defaultProjectile"] = BulletName, ["warmupTime"] = "0.7", ["range"] = "37", ["soundCast"] = "AyameICCT_CSLR4_ScoutShot", ["soundCastTail"] = "GunTail_Heavy", ["muzzleFlashScale"] = "9" };
+        var verbExpected = new Dictionary<string, string> { ["verbClass"] = "Verb_Shoot", ["hasStandardCommand"] = "true", ["defaultProjectile"] = BulletName, ["warmupTime"] = "0.7", ["range"] = "37", ["soundCast"] = "UD_CSLR4_ScoutShot", ["soundCastTail"] = "GunTail_Heavy", ["muzzleFlashScale"] = "9" };
         foreach (var pair in verbExpected) Assert(verb.Element(pair.Key)?.Value == pair.Value, "primary verb " + pair.Key + " = " + pair.Value);
         Assert(weapon.Element("verbs").Elements("li").Count() == 1, "one persistent primary verb; mode switching never swaps verbProps");
         var tools = weapon.Element("tools").Elements("li").ToList();
@@ -128,16 +128,16 @@ internal static class CSLR4Qa
         Assert(tools.All(t => t.Element("power").Value == "9" && t.Element("cooldownTime").Value == "2"), "both melee tools have power 9 and cooldown 2");
         Assert(tools[0].Element("capacities").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "Blunt" }) && tools[1].Element("capacities").Elements("li").Select(x => x.Value).SequenceEqual(new[] { "Blunt", "Poke" }), "melee tool capacities match vanilla sniper rifle");
 
-        XElement jobs = XDocument.Load(Path.Combine(Root, @"Defs\JobDefs\AyameICCT_Jobs.xml")).Root.Elements("JobDef").Single(x => x.Element("defName")?.Value == "AyameICCT_MaintainCSLR4");
+        XElement jobs = XDocument.Load(Path.Combine(Root, @"Defs\JobDefs\UD_Jobs.xml")).Root.Elements("JobDef").Single(x => x.Element("defName")?.Value == "UD_MaintainCSLR4");
         Assert(jobs.Element("driverClass").Value == "AyameICCT.JobDriver_MaintainCSLR4" && jobs.Element("reportString").Value == "maintaining TargetA.", "manual maintenance JobDef and driver are declared");
-        Assert(!Directory.EnumerateFiles(Path.Combine(Root, "Defs"), "*.xml", SearchOption.AllDirectories).Any(file => XDocument.Load(file).Descendants("WorkGiverDef").Any(x => x.ToString().Contains("AyameICCT_MaintainCSLR4"))), "no WorkGiverDef can auto-assign maintenance");
+        Assert(!Directory.EnumerateFiles(Path.Combine(Root, "Defs"), "*.xml", SearchOption.AllDirectories).Any(file => XDocument.Load(file).Descendants("WorkGiverDef").Any(x => x.ToString().Contains("UD_MaintainCSLR4"))), "no WorkGiverDef can auto-assign maintenance");
         XElement about = XDocument.Load(Path.Combine(Root, @"About\About.xml")).Root;
         Assert(about.Element("loadAfter").Elements("li").Select(x => x.Value).Last() == "IssacZhuang.MuzzleFlash", "Muzzle Flash is soft load-after only");
         Assert(!about.Element("modDependencies").Elements("li").Any(x => x.Element("packageId").Value.Contains("Muzzle", StringComparison.OrdinalIgnoreCase)), "Muzzle Flash is not a hard dependency");
 
         const string chineseFlavor = "一种古老的军用狙击步枪设计，采用浮动式枪管、栓动式、弹匣供弹设计。\n它最初被戏称为「26式」，因传言称这套武器系统的总造价在26万人民币左右。据说曾经这把枪因在某部电视剧中，被一位公安厅长选用，而在互联网上火了起来。\n\n作为一种过渡性的设计，在解放军正式列装20式枪族前它在治安和竞赛领域已有良好的表现。经过数千年星际殖民史的磨砺，如今的常见版本已将成本压缩到极致，结合边缘世界的实际，使用特种聚合物枪身减轻战斗全重，简易的光电火控系统保证其基础精度。在这里西部快枪手的年代似乎还没有结束，人们更常把它当作某种侦察步枪使用。";
-        var cnThing = XDocument.Load(Path.Combine(Root, @"Languages\ChineseSimplified\DefInjected\ThingDef\AyameICCT_Weapons_CSLR4.xml")).Root;
-        var enThing = XDocument.Load(Path.Combine(Root, @"Languages\English\DefInjected\ThingDef\AyameICCT_Weapons_CSLR4.xml")).Root;
+        var cnThing = XDocument.Load(Path.Combine(Root, @"Languages\ChineseSimplified\DefInjected\ThingDef\UD_Weapons_CSLR4.xml")).Root;
+        var enThing = XDocument.Load(Path.Combine(Root, @"Languages\English\DefInjected\ThingDef\UD_Weapons_CSLR4.xml")).Root;
         string cnDesc = cnThing.Element(WeaponName + ".description").Value.Replace("\r\n", "\n");
         string enDesc = enThing.Element(WeaponName + ".description").Value.Replace("\r\n", "\n");
         string baseDesc = weapon.Element("description").Value.Replace("\r\n", "\n");
@@ -145,19 +145,19 @@ internal static class CSLR4Qa
         Assert(cnDesc.StartsWith(chineseFlavor, StringComparison.Ordinal), "Chinese flavor paragraphs and drama reference are exact and complete");
         Assert(cnDesc.Contains("<color=#E6E64D>特殊机制</color>") && cnDesc.Contains("精益求精") && cnDesc.Contains("精密设备"), "Chinese description documents highlighted special mechanics");
         Assert(enThing.Element(WeaponName + ".label").Value == weapon.Element("label").Value && enDesc == baseDesc && enThing.Element(BulletName + ".label").Value == bullet.Element("label").Value, "English DefInjected text matches base defs exactly");
-        foreach (string relative in new[] { @"DefInjected\JobDef\AyameICCT_Jobs.xml", @"DefInjected\ThingDef\AyameICCT_Weapons_CSLR4.xml", @"Keyed\AyameICCT.xml" })
+        foreach (string relative in new[] { @"DefInjected\JobDef\UD_Jobs.xml", @"DefInjected\ThingDef\UD_Weapons_CSLR4.xml", @"Keyed\UD.xml" })
         {
             XElement cn = XDocument.Load(Path.Combine(Root, "Languages", "ChineseSimplified", relative)).Root;
             XElement en = XDocument.Load(Path.Combine(Root, "Languages", "English", relative)).Root;
             Assert(cn.Elements().Select(x => x.Name.LocalName).OrderBy(x => x).SequenceEqual(en.Elements().Select(x => x.Name.LocalName).OrderBy(x => x)), relative + " has bilingual key parity");
             Assert(cn.Elements().All(x => Placeholders(x.Value).SequenceEqual(Placeholders(en.Element(x.Name).Value))), relative + " has bilingual placeholder parity");
         }
-        XElement cnKeyed = XDocument.Load(Path.Combine(Root, @"Languages\ChineseSimplified\Keyed\AyameICCT.xml")).Root;
-        XElement enKeyed = XDocument.Load(Path.Combine(Root, @"Languages\English\Keyed\AyameICCT.xml")).Root;
-        Assert(cnKeyed.Element("AyameICCT_CSLR4_ScoutShot").Value == "侦察射击" && cnKeyed.Element("AyameICCT_CSLR4_PrecisionShot").Value == "精确射击", "Chinese fire-mode names");
-        Assert(enKeyed.Element("AyameICCT_CSLR4_ScoutShot").Value == "Scout shot" && enKeyed.Element("AyameICCT_CSLR4_PrecisionShot").Value == "Precision shot", "English fire-mode names");
-        Assert(cnKeyed.Element("AyameICCT_CSLR4_PrecisionOverflow").Value == "精益求精" && enKeyed.Element("AyameICCT_CSLR4_PrecisionOverflow").Value == "Precision overflow", "dedicated overflow readout label is localized");
-        Assert(cnKeyed.Element("AyameICCT_CSLR4_Maintain").Value == "维护 {0}" && enKeyed.Element("AyameICCT_CSLR4_Maintain").Value == "Maintain {0}", "maintenance option labels are exact");
+        XElement cnKeyed = XDocument.Load(Path.Combine(Root, @"Languages\ChineseSimplified\Keyed\UD.xml")).Root;
+        XElement enKeyed = XDocument.Load(Path.Combine(Root, @"Languages\English\Keyed\UD.xml")).Root;
+        Assert(cnKeyed.Element("UD_CSLR4_ScoutShot").Value == "侦察射击" && cnKeyed.Element("UD_CSLR4_PrecisionShot").Value == "精确射击", "Chinese fire-mode names");
+        Assert(enKeyed.Element("UD_CSLR4_ScoutShot").Value == "Scout shot" && enKeyed.Element("UD_CSLR4_PrecisionShot").Value == "Precision shot", "English fire-mode names");
+        Assert(cnKeyed.Element("UD_CSLR4_PrecisionOverflow").Value == "精益求精" && enKeyed.Element("UD_CSLR4_PrecisionOverflow").Value == "Precision overflow", "dedicated overflow readout label is localized");
+        Assert(cnKeyed.Element("UD_CSLR4_Maintain").Value == "维护 {0}" && enKeyed.Element("UD_CSLR4_Maintain").Value == "Maintain {0}", "maintenance option labels are exact");
     }
 
     private static IEnumerable<string> Placeholders(string text) => System.Text.RegularExpressions.Regex.Matches(text, "\\{\\d+[^}]*\\}").Cast<System.Text.RegularExpressions.Match>().Select(x => x.Value).OrderBy(x => x);
@@ -241,6 +241,7 @@ internal static class CSLR4Qa
         LanguageDatabase.activeLanguage = english;
         PrepareDefReferencesAndWeapon();
         PreparePawnAndTerrainDefs();
+        Field(typeof(ModsConfig), "activeModsHashSet").SetValue(null, new HashSet<string>());
         AccessTools.Method(typeof(AyameICCTMod).Assembly.GetType("AyameICCT.ModPatches"), "Install").Invoke(null, null);
         Assert(Harmony.GetPatchInfo(AccessTools.Method(typeof(ShotReport), nameof(ShotReport.HitReportFor))).Postfixes.Any(p => p.owner == AyameICCTMod.PackageId), "real Harmony ShotReport postfix is installed");
         Assert(Harmony.GetPatchInfo(AccessTools.Method(typeof(ShotReport), nameof(ShotReport.GetTextReadout))).Prefixes.Any(p => p.owner == AyameICCTMod.PackageId) && Harmony.GetPatchInfo(AccessTools.Method(typeof(ShotReport), nameof(ShotReport.GetTextReadout))).Postfixes.Any(p => p.owner == AyameICCTMod.PackageId), "real Harmony readout prefix and postfix are installed");
@@ -321,15 +322,16 @@ internal static class CSLR4Qa
         if (DefDatabase<ThingCategoryDef>.GetNamedSilentFail("WeaponsRanged") == null) DefDatabase<ThingCategoryDef>.Add(new ThingCategoryDef { defName = "WeaponsRanged" });
         if (DefDatabase<ShaderTypeDef>.GetNamedSilentFail("Transparent") == null) DefDatabase<ShaderTypeDef>.Add(new ShaderTypeDef { defName = "Transparent" });
         if (DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PrecisionRifling") == null) DefDatabase<ResearchProjectDef>.Add(new ResearchProjectDef { defName = "PrecisionRifling", label = "precision rifling" });
+        if (DefDatabase<ResearchProjectDef>.GetNamedSilentFail("UD_NextGenInfantryWeapons") == null) DefDatabase<ResearchProjectDef>.Add(new ResearchProjectDef { defName = "UD_NextGenInfantryWeapons", label = "next-gen infantry weapons" });
         if (DefDatabase<DamageDef>.GetNamedSilentFail("Bullet") == null) DefDatabase<DamageDef>.Add(new DamageDef { defName = "Bullet", harmsHealth = true, armorCategory = new DamageArmorCategoryDef { defName = "Sharp" } });
-        foreach (string name in new[] { "Steel", "ComponentIndustrial", "AyameICCT_PlasticGranule", "Chemfuel", "ComponentSpacer", "TableMachining", "UnfinishedGun" })
+        foreach (string name in new[] { "Steel", "ComponentIndustrial", "UD_PlasticGranule", "Chemfuel", "ComponentSpacer", "TableMachining", "UnfinishedGun" })
         {
             if (DefDatabase<ThingDef>.GetNamedSilentFail(name) == null) DefDatabase<ThingDef>.Add(new ThingDef { defName = name, label = name, thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false });
         }
-        foreach (string name in new[] { "Interact_Rifle", "Shot_SniperRifle", "AyameICCT_CSLR4_ScoutShot", "GunTail_Heavy" }) if (DefDatabase<SoundDef>.GetNamedSilentFail(name) == null) DefDatabase<SoundDef>.Add(new SoundDef { defName = name, isUndefined = false });
+        foreach (string name in new[] { "Interact_Rifle", "Shot_SniperRifle", "UD_CSLR4_ScoutShot", "GunTail_Heavy" }) if (DefDatabase<SoundDef>.GetNamedSilentFail(name) == null) DefDatabase<SoundDef>.Add(new SoundDef { defName = name, isUndefined = false });
         XmlInheritance.Clear();
         var nodes = new List<XmlNode>();
-        foreach (string file in new[] { Path.Combine(GameRoot, @"Data\Core\Defs\ThingDefs_Misc\Weapons\BaseWeapons.xml"), Path.Combine(Root, @"Defs\ThingDefs\AyameICCT_Weapons_CSLR4.xml") })
+        foreach (string file in new[] { Path.Combine(GameRoot, @"Data\Core\Defs\ThingDefs_Misc\Weapons\BaseWeapons.xml"), Path.Combine(Root, @"Defs\ThingDefs\UD_Weapons_CSLR4.xml") })
         {
             var doc = new XmlDocument(); doc.Load(file);
             foreach (XmlNode node in doc.DocumentElement.ChildNodes)
@@ -353,7 +355,7 @@ internal static class CSLR4Qa
         }
         Assert(weaponDef != null && weaponDef.thingClass == typeof(ThingWithComps) && weaponDef.Verbs.Count == 1, "native XML inheritance produces one complete ThingWithComps weapon");
         Assert(weaponDef.comps.Any(x => x.compClass == typeof(CompCSLR4)) && weaponDef.comps.Any(x => x.compClass == typeof(CompEquippable)) && weaponDef.comps.Any(x => x.compClass == typeof(CompQuality)), "resolved weapon comps include CSLR4, equippable and quality: " + string.Join(",", weaponDef.comps.Select(x => x.compClass?.FullName)));
-        Assert(weaponDef.recipeMaker.researchPrerequisite.defName == "PrecisionRifling" && weaponDef.recipeMaker.recipeUsers.Single().defName == "TableMachining", "native cross-reference resolution retains research and inherited machining table");
+        Assert(weaponDef.recipeMaker.researchPrerequisites != null && weaponDef.recipeMaker.researchPrerequisites.Select(x => x.defName).SequenceEqual(new[] { "UD_NextGenInfantryWeapons", "PrecisionRifling" }) && weaponDef.recipeMaker.recipeUsers.Single().defName == "TableMachining", "native cross-reference resolution retains research and inherited machining table");
         Assert(weaponDef.Verbs[0].defaultProjectile.defName == BulletName && weaponDef.Verbs[0].defaultProjectile.projectile.GetDamageAmount(null) == 24 && Near(weaponDef.Verbs[0].defaultProjectile.projectile.GetArmorPenetration(null), 0.40f), "native projectile reference resolves damage and 40% armor penetration");
         weaponDef.PostLoad();
         weaponDef.Verbs[0].defaultProjectile.PostLoad();
@@ -362,11 +364,11 @@ internal static class CSLR4Qa
         Assert(!char.IsNumber(weaponDef.defName[weaponDef.defName.Length - 1]) && !char.IsNumber(weaponDef.Verbs[0].defaultProjectile.defName[weaponDef.Verbs[0].defaultProjectile.defName.Length - 1]), "ThingDef defNames do not end with a numerical digit");
         Assert(weaponErrors.Count == 0, "native ThingDef.ConfigErrors() clean for weapon: " + string.Join("; ", weaponErrors));
         Assert(bulletErrors.Count == 0, "native ThingDef.ConfigErrors() clean for bullet: " + string.Join("; ", bulletErrors));
-        Assert(weaponDef.costList.Count == 4 && weaponDef.costList.Single(x => x.thingDef.defName == "AyameICCT_PlasticGranule").count == 320 && weaponDef.costList.Single(x => x.thingDef.defName == "ComponentIndustrial").count == 11 && weaponDef.costList.All(x => x.thingDef.defName != "ComponentSpacer"), "native cost resolution includes 320 food-grade plastic granules, 11 industrial components, and no advanced component");
+        Assert(weaponDef.costList.Count == 4 && weaponDef.costList.Single(x => x.thingDef.defName == "UD_PlasticGranule").count == 80 && weaponDef.costList.Single(x => x.thingDef.defName == "ComponentIndustrial").count == 11 && weaponDef.costList.All(x => x.thingDef.defName != "ComponentSpacer"), "native cost resolution includes 80 food-grade plastic granules, 11 industrial components, and no advanced component");
         Assert(StatDefOf.WorkToMake != null && DefDatabase<StatDef>.GetNamedSilentFail("WorkToMake") != null, "WorkToMake StatDef is loaded before native evaluation: count=" + DefDatabase<StatDef>.DefCount + "; " + string.Join(",", DefDatabase<StatDef>.AllDefsListForReading.Where(x => x.defName.Contains("Work")).Select(x => x.defName)));
         Assert(Near(weaponDef.GetStatValueAbstract(StatDefOf.WorkToMake), 75000f) && Near(weaponDef.GetStatValueAbstract(StatDefOf.WorkToMake) / 60f, 1250f), "WorkToMake 75000 ticks displays as 1250 work");
         Assert(weaponDef.GetStatValueAbstract(StatDefOf.WorkToMake).ToStringWorkAmount() == "1250", "native ToStringWorkAmount text is exactly 1250");
-        JobDef maintain = DirectXmlToObject.ObjectFromXml<JobDef>(XmlFile(Path.Combine(Root, @"Defs\JobDefs\AyameICCT_Jobs.xml")).SelectSingleNode("Defs/JobDef[defName='AyameICCT_MaintainCSLR4']"), false);
+        JobDef maintain = DirectXmlToObject.ObjectFromXml<JobDef>(XmlFile(Path.Combine(Root, @"Defs\JobDefs\UD_Jobs.xml")).SelectSingleNode("Defs/JobDef[defName='UD_MaintainCSLR4']"), false);
         if (DefDatabase<JobDef>.GetNamedSilentFail(maintain.defName) == null) DefDatabase<JobDef>.Add(maintain);
     }
 
@@ -498,8 +500,8 @@ internal static class CSLR4Qa
         weapon.HitPoints = 50;
         StatRequest request = StatRequest.For(weapon);
         string explanation = StatDefOf.AccuracyLong.Worker.GetExplanationFull(request, ToStringNumberSense.Absolute, weapon.GetStatValue(StatDefOf.AccuracyLong));
-        Assert(explanation.Contains("AyameICCT_CSLR4_PrecisionShot".Translate()) || explanation.Contains("Precision shot") || explanation.Contains("精确射击"), "info-card explanation names the current fire mode");
-        Assert(explanation.Contains(((string)"AyameICCT_CSLR4_DurabilityAccuracyFactor".Translate()).Split('{')[0]) || explanation.Contains("Precision machinery") || explanation.Contains("精密设备"), "info-card explanation includes durability penalty");
+        Assert(explanation.Contains("UD_CSLR4_PrecisionShot".Translate()) || explanation.Contains("Precision shot") || explanation.Contains("精确射击"), "info-card explanation names the current fire mode");
+        Assert(explanation.Contains(((string)"UD_CSLR4_DurabilityAccuracyFactor".Translate()).Split('{')[0]) || explanation.Contains("Precision machinery") || explanation.Contains("精密设备"), "info-card explanation includes durability penalty");
         Assert(explanation.Contains("StatsReport_QualityMultiplier".Translate()), "info-card explanation retains native quality multiplier");
         Assert(Near(CompCSLR4.UnclampedAccuracy(weapon, 2f), Unclamped(weapon, StatDefOf.AccuracyTouch)), "unclamped interpolation uses Touch through 3 cells");
         float at10 = CompCSLR4.UnclampedAccuracy(weapon, 10f);
@@ -535,7 +537,7 @@ internal static class CSLR4Qa
         Verb verb = weapon.GetComp<CompEquippable>().PrimaryVerb;
         var gizmos = ((IEnumerable<Gizmo>)InvokeIntegration("EquipmentGizmos", Enumerable.Empty<Gizmo>(), pawn.equipment)).ToList();
         var command = gizmos.OfType<Command_Action>().Single();
-        Assert(command.defaultLabel == "AyameICCT_CSLR4_ScoutShot".Translate(), "equipped gizmo shows current Scout label");
+        Assert(command.defaultLabel == "UD_CSLR4_ScoutShot".Translate(), "equipped gizmo shows current Scout label");
         Assert(command.groupKey == 814207 && command.defaultDesc.Contains("37"), "Scout gizmo has stable group key and current/next stats; PNG icon paths are checked separately");
         ThingWithComps otherWeapon = NewWeapon();
         Pawn enemy = NewPawn(map, new IntVec3(6, 0, 6), new Faction { def = new FactionDef { defName = "QA_CSLR4_Enemy", label = "enemy", isPlayer = false }, loadID = 99 });
@@ -550,7 +552,7 @@ internal static class CSLR4Qa
         secondPawn.equipment.Notify_EquipmentAdded(second);
         var secondCommand = ((IEnumerable<Gizmo>)InvokeIntegration("EquipmentGizmos", Enumerable.Empty<Gizmo>(), secondPawn.equipment)).OfType<Command_Action>().Single();
         Assert(secondCommand.groupKey != command.groupKey, "different modes use different group keys; same modes share the key");
-        Assert(secondCommand.defaultLabel == "AyameICCT_CSLR4_PrecisionShot".Translate() && secondCommand.defaultDesc.Contains("52"), "Precision gizmo label and description update");
+        Assert(secondCommand.defaultLabel == "UD_CSLR4_PrecisionShot".Translate() && secondCommand.defaultDesc.Contains("52"), "Precision gizmo label and description update");
         LocalTargetInfo target = new LocalTargetInfo(new IntVec3(3, 0, 12));
         Assert(verb.TryStartCastOn(target), "Scout shot starts a real native warmup");
         Assert(pawn.stances.curStance is Stance_Warmup scoutWarmup && scoutWarmup.ticksLeft == 42, "0.7 s Scout warmup becomes 42 ticks through Verb.TryStartCastOn");
@@ -578,7 +580,7 @@ internal static class CSLR4Qa
         Scribe.ExitNode();
         Scribe.loader.FinalizeLoading();
         Assert(comp.Mode == CSLR4FireMode.Precision, "Scribe roundtrip restores the saved fire mode");
-        Assert(XDocument.Load(path).Root.Element("comp").Element("AyameICCT_cslr4Mode").Value == "Precision", "Scribe field name is stable for old saves");
+        Assert(XDocument.Load(path).Root.Element("comp").Element("UD_cslr4Mode").Value == "Precision", "Scribe field name is stable for old saves");
     }
 
     private static CSLR4FireMode compMode(ThingWithComps weapon) => weapon.GetComp<CompCSLR4>().Mode;
@@ -633,7 +635,7 @@ internal static class CSLR4Qa
             SetIdeology(false);
             ShotReport controlReport = ShotReport.HitReportFor(pawn, controlVerb, target);
             string controlText = controlReport.GetTextReadout();
-            Assert(Near(controlReport.TotalEstimatedHitChance, Mathf.Clamp01(Mathf.Max(0.0201f, ShotReport.HitFactorFromShooter(pawn, 40f)))) && !controlText.Contains("AyameICCT_CSLR4_PrecisionOverflow".Translate()), "non-CSLR4 weapon receives neither bonus nor overflow readout line");
+            Assert(Near(controlReport.TotalEstimatedHitChance, Mathf.Clamp01(Mathf.Max(0.0201f, ShotReport.HitFactorFromShooter(pawn, 40f)))) && !controlText.Contains("UD_CSLR4_PrecisionOverflow".Translate()), "non-CSLR4 weapon receives neither bonus nor overflow readout line");
             weaponDef.SetStatBaseValue(StatDefOf.AccuracyLong, .80f);
         }
         finally
@@ -658,7 +660,7 @@ internal static class CSLR4Qa
         Assert(Near(report.TotalEstimatedHitChance, expectedTotal), $"Ideology={ideology}, darkness={pureDarkness:P0}: total hit chance includes pure darkness and overflow; actual={report.TotalEstimatedHitChance}, expected={expectedTotal}, shooter={Field(typeof(ShotReport), "factorFromShooterAndDist").GetValue(report)}, equipment={Field(typeof(ShotReport), "factorFromEquipment").GetValue(report)}, size={Field(typeof(ShotReport), "factorFromTargetSize").GetValue(report)}, offset={Field(typeof(ShotReport), "offsetFromDarkness").GetValue(report)}, distance={Field(typeof(ShotReport), "distance").GetValue(report)}");
         Assert(Near(CompCSLR4.PrecisionOverflowBonus(verb.EquipmentSource, 40f), expectedBonus), $"Ideology={ideology}, darkness={pureDarkness:P0}: bonus formula remains {expectedBonus:P0}");
         string text = report.GetTextReadout();
-        string overflowLabel = "AyameICCT_CSLR4_PrecisionOverflow".Translate();
+        string overflowLabel = "UD_CSLR4_PrecisionOverflow".Translate();
         Assert(text.Contains(overflowLabel + ": +1.0%"), $"Ideology={ideology}, darkness={pureDarkness:P0}: dedicated +1.0% overflow readout line");
         Assert(text.StartsWith(expectedTotal.ToStringPercent(), StringComparison.Ordinal), $"Ideology={ideology}, darkness={pureDarkness:P0}: top-line total is not reduced by readout separation");
         string darknessLabel = StatDefOf.ShootingAccuracyOutdoorsLitOffset.LabelCap;
@@ -718,12 +720,12 @@ internal static class CSLR4Qa
         Assert(Near(pawn.GetStatValue(StatDefOf.GeneralLaborSpeed), 1f), "maintenance fixture has exactly 100% native general labor speed");
         CompCSLR4 comp = weapon.GetComp<CompCSLR4>();
         FloatMenuOption option = comp.CompFloatMenuOptions(pawn).Single();
-        Assert(!option.Disabled && option.Label == "AyameICCT_CSLR4_Maintain".Translate(weapon.LabelCap), "damaged spawned rifle offers enabled manual maintenance to a capable player pawn");
+        Assert(!option.Disabled && option.Label == "UD_CSLR4_Maintain".Translate(weapon.LabelCap), "damaged spawned rifle offers enabled manual maintenance to a capable player pawn");
         var scheduler = new Harmony("qa.cslr4.no-auto-jobs");
         scheduler.Patch(AccessTools.Method(typeof(Pawn_JobTracker), "CheckForJobOverride"), prefix: new HarmonyMethod(typeof(CSLR4Qa), nameof(SkipJobOverride)));
         option.action();
         Job ordered = pawn.CurJob ?? pawn.jobs.jobQueue.First().job;
-        Assert(ordered.def.defName == "AyameICCT_MaintainCSLR4" && ordered.targetA.Thing == weapon, "clicking the real float-menu action orders the maintenance JobDef");
+        Assert(ordered.def.defName == "UD_MaintainCSLR4" && ordered.targetA.Thing == weapon, "clicking the real float-menu action orders the maintenance JobDef");
         pawn.jobs.curJob = ordered;
         pawn.jobs.curDriver = ordered.MakeDriver(pawn);
         AccessTools.Method(typeof(JobDriver), "SetupToils").Invoke(pawn.jobs.curDriver, null);
@@ -763,7 +765,7 @@ internal static class CSLR4Qa
         PawnCapacityDefOf.Manipulation.minForCapable = oldMinimum;
         pawn.health.capacities.Clear();
         Pawn other = NewPawn(map, new IntVec3(7, 0, 7));
-        Job reservation = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("AyameICCT_MaintainCSLR4"), weapon);
+        Job reservation = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("UD_MaintainCSLR4"), weapon);
         Assert(other.Reserve(weapon, reservation), "another pawn can reserve the rifle for reservation-edge testing");
         FloatMenuOption reserved = comp.CompFloatMenuOptions(pawn).Single();
         Assert(reserved.Disabled && reserved.Label.Contains("ReservedBy".Translate(other.LabelShort, other)), "already-reserved rifle shows disabled option and reserver");
@@ -784,13 +786,13 @@ internal static class CSLR4Qa
 
     private static void TestMuzzleFlashPatch()
     {
-        XmlNode operation = XmlFile(Path.Combine(Root, @"Patches\AyameICCT_MuzzleFlash.xml")).SelectSingleNode("Patch/Operation");
+        XmlNode operation = XmlFile(Path.Combine(Root, @"Patches\UD_MuzzleFlash.xml")).SelectSingleNode("Patch/Operation");
         foreach (bool existing in new[] { false, true })
         {
             var doc = new XmlDocument();
             doc.LoadXml(existing
-                ? "<Defs><ThingDef><defName>AyameICCT_CSLR4_SniperRifle</defName><modExtensions><li Class=\"QA.Existing\"/></modExtensions></ThingDef></Defs>"
-                : "<Defs><ThingDef><defName>AyameICCT_CSLR4_SniperRifle</defName></ThingDef></Defs>");
+                ? "<Defs><ThingDef><defName>UD_CSLR4_SniperRifle</defName><modExtensions><li Class=\"QA.Existing\"/></modExtensions></ThingDef></Defs>"
+                : "<Defs><ThingDef><defName>UD_CSLR4_SniperRifle</defName></ThingDef></Defs>");
             SetMuzzleMod(true);
             PatchOperation patch = DirectXmlToObject.ObjectFromXml<PatchOperation>(operation, false);
             Assert(patch.Apply(doc), "Muzzle Flash FindMod patch applies with modExtensions " + (existing ? "present" : "absent"));
@@ -798,7 +800,7 @@ internal static class CSLR4Qa
             Assert(props != null && props["type"].InnerText == "All" && props["def"].InnerText == "MF_StandardMuzzleFalsh" && props["drawSize"].InnerText == "(1.5,1)" && props["offsets"].FirstChild.InnerText == "(0.65,0.02)", "Muzzle Flash props, size and barrel offset are exact with modExtensions " + (existing ? "present" : "absent"));
             Assert(!existing || doc.SelectSingleNode("Defs/ThingDef/modExtensions/li[@Class='QA.Existing']") != null, "existing third-party modExtensions entries are preserved");
         }
-        var absent = new XmlDocument(); absent.LoadXml("<Defs><ThingDef><defName>AyameICCT_CSLR4_SniperRifle</defName></ThingDef></Defs>");
+        var absent = new XmlDocument(); absent.LoadXml("<Defs><ThingDef><defName>UD_CSLR4_SniperRifle</defName></ThingDef></Defs>");
         string before = absent.OuterXml;
         SetMuzzleMod(false);
         Assert(DirectXmlToObject.ObjectFromXml<PatchOperation>(operation, false).Apply(absent) && absent.OuterXml == before, "Muzzle Flash patch is a successful no-op when the optional mod is absent");

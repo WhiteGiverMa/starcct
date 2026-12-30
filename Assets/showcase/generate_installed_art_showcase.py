@@ -556,7 +556,7 @@ def composite_pikeman(
 
 def composite_cosmoneer(facing: str = "south", geared: bool = True) -> Image.Image:
     """
-    Exact reproduction of AyameICCT_SoldierTree + SoldierApparel:
+    Exact reproduction of UD_SoldierTree + SoldierApparel:
     Head offset on 512px body canvas is dy = -116 (verified 0.0000 alpha diff vs Icon_Bare).
     TacticalCommsRig has <dataNorth><layer>88</layer></dataNorth>, rendering over Head/Helmet on North.
     """
@@ -589,7 +589,7 @@ def composite_cosmoneer(facing: str = "south", geared: bool = True) -> Image.Ima
 
 def composite_standing_holo(facing: str = "south", ppu: int = 220) -> Image.Image:
     """
-    Exact world-space map composite of AyameICCT_HoloSignboard:
+    Exact world-space map composite of UD_HoloSignboard:
     Base drawSize = (2.4, 1.6) [swapped to (1.6, 2.4) for east/west].
     Hologram drawSize = (3.8, 3.8), drawOffsetSouth/North = (0, 0, +0.73).
     """
@@ -615,7 +615,7 @@ def composite_standing_holo(facing: str = "south", ppu: int = 220) -> Image.Imag
 
 def composite_wall_holo_map(facing: str = "north", ppu: int = 220) -> Image.Image:
     """
-    Exact world-space map composite of AyameICCT_WallHoloSignboard with clean architectural wall slab:
+    Exact world-space map composite of UD_WallHoloSignboard with clean architectural wall slab:
     Room cell at (0, 0); supporting wall at CardinalDirections[facing];
     Base drawSize=(1,1) offset 0.9 toward wall; Hologram drawSize=(2.6,2.6) offset 0.72 toward wall.
     """
@@ -1082,13 +1082,13 @@ def place_gizmo_chip(
 # BOARD 01: Core Arsenal & Heavy Ordnance (7 Core Weapons + Full Scale Lineup)
 # ---------------------------------------------------------------------------
 CURATED_WEAPON_DEFS = {
-    "AyameICCT_RedCannon105mm",
-    "AyameICCT_Gun_UltralightCIWS",
-    "AyameICCT_CSLR4_SniperRifle",
-    "AyameICCT_LingxingBR",
-    "AyameICCT_CSLR49_SniperRifle",
-    "AyameICCT_BolivarSMG",
-    "AyameICCT_VectorPDW",
+    "UD_RedCannon105mm",
+    "UD_Gun_UltralightCIWS",
+    "UD_CSLR4_SniperRifle",
+    "UD_LingxingBR",
+    "UD_CSLR49_SniperRifle",
+    "UD_BolivarSMG",
+    "UD_VectorPDW",
 }
 
 
@@ -1174,7 +1174,7 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
         accent=PAL["accent_red"],
     )
 
-    rc = catalog.things["AyameICCT_RedCannon105mm"]
+    rc = catalog.things["UD_RedCannon105mm"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1256,7 +1256,7 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
     y += 436 + GAP
 
     # 1B. 14.5mm Ultralight CIWS
-    ciws = catalog.things["AyameICCT_Gun_UltralightCIWS"]
+    ciws = catalog.things["UD_Gun_UltralightCIWS"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1321,7 +1321,7 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
     )
 
     half_w = (CONTENT_W - GAP) // 2
-    cslr4 = catalog.things["AyameICCT_CSLR4_SniperRifle"]
+    cslr4 = catalog.things["UD_CSLR4_SniperRifle"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1357,7 +1357,7 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
         "UI/Icons/CSLR4_Mode_Precision.png", "精确射击",
     )
 
-    lx = catalog.things["AyameICCT_LingxingBR"]
+    lx = catalog.things["UD_LingxingBR"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1389,7 +1389,7 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
     )
     y += 266 + GAP
 
-    lr49 = catalog.things["AyameICCT_CSLR49_SniperRifle"]
+    lr49 = catalog.things["UD_CSLR49_SniperRifle"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1426,8 +1426,8 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
         accent=PAL["accent_amber"],
     )
 
-    bol = catalog.things["AyameICCT_BolivarSMG"]
-    vec = catalog.things["AyameICCT_VectorPDW"]
+    bol = catalog.things["UD_BolivarSMG"]
+    vec = catalog.things["UD_VectorPDW"]
     bol_w = 1310
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
@@ -1492,8 +1492,8 @@ def render_board_01_weapons(catalog: RepoCatalog) -> Tuple[Path, Dict[str, objec
         ("105mm 红炮", rc.draw_size[0], load_rgba("Things/Item/Equipment/WeaponRanged/ZTZ100_105mm_ParadeCamo.png")),
     ]
     # Include representative MW 20mm Autocannon in scale comparison if installed!
-    if "AyameICCT_MWSAC_Autocannon" in catalog.things:
-        mw20 = catalog.things["AyameICCT_MWSAC_Autocannon"]
+    if "UD_MWSAC_Autocannon" in catalog.things:
+        mw20 = catalog.things["UD_MWSAC_Autocannon"]
         scale_entries.append(("20mm 半自动机炮", mw20.draw_size[0], load_rgba(mw20.png_files[0])))
     scale_entries.extend([
         ("14.5mm 近防炮", ciws.draw_size[0], load_rgba("Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron.png")),
@@ -1802,11 +1802,11 @@ def render_board_02_mechs(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]
     y = draw_section_banner(
         canvas, auditor, y,
         "扬子龟超轻型坦克 · 四涂装车顶挂炮合成与驻定/行进双姿态",
-        "YANGTZE TURTLE (AyameICCT_Mech_IndustrialPikeman) · 4 LIVERIES × TURRET SOCKET COMPOSITE & DUAL STANCES",
+        "YANGTZE TURTLE (UD_Mech_IndustrialPikeman) · 4 LIVERIES × TURRET SOCKET COMPOSITE & DUAL STANCES",
         accent=PAL["accent_red"],
     )
 
-    pike = catalog.things["AyameICCT_Mech_IndustrialPikeman"]
+    pike = catalog.things["UD_Mech_IndustrialPikeman"]
     bx0, by0, bx1, by1 = draw_card_shell(
         canvas,
         auditor,
@@ -1890,11 +1890,11 @@ def render_board_02_mechs(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]
     y = draw_section_banner(
         canvas, auditor, y,
         "宇宙员人形作战机械体 · 裸机与战术护具穿戴合成",
-        "COSMONEER (AyameICCT_Mech_HumanoidSoldier) · BARE FRAME VS. FULL TACTICAL APPAREL COMPOSITE",
+        "COSMONEER (UD_Mech_HumanoidSoldier) · BARE FRAME VS. FULL TACTICAL APPAREL COMPOSITE",
         accent=PAL["accent_cyan"],
     )
 
-    sol = catalog.things["AyameICCT_Mech_HumanoidSoldier"]
+    sol = catalog.things["UD_Mech_HumanoidSoldier"]
     half_w = (CONTENT_W - GAP) // 2
 
     # Left: Bare Cosmoneer (Icon_Bare + 3-view + Raw Head/Body layers)
@@ -1987,9 +1987,9 @@ def render_board_02_mechs(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]
         accent=PAL["accent_amber"],
     )
 
-    dog = catalog.things["AyameICCT_Mech_RoboDog"]
-    helm = catalog.things["AyameICCT_Apparel_TacticalFastHelmet"]
-    rig = catalog.things["AyameICCT_Apparel_TacticalCommsRig"]
+    dog = catalog.things["UD_Mech_RoboDog"]
+    helm = catalog.things["UD_Apparel_TacticalFastHelmet"]
+    rig = catalog.things["UD_Apparel_TacticalCommsRig"]
 
     w_dog = 560
     w_app = 856
@@ -2095,7 +2095,7 @@ def render_board_02_mechs(catalog: RepoCatalog) -> Tuple[Path, Dict[str, object]
         canvas,
         auditor,
         y,
-        "注：扬子龟挂炮与宇宙员穿戴均严格遵循游戏内 PikemanHullWorker.Socket 及 AyameICCT_SoldierTree 渲染层级与坐标偏移实时合成。",
+        "注：扬子龟挂炮与宇宙员穿戴均严格遵循游戏内 PikemanHullWorker.Socket 及 UD_SoldierTree 渲染层级与坐标偏移实时合成。",
     )
     final_h = y + 42
     canvas = canvas.crop((0, 0, BOARD_W, final_h))
@@ -2136,10 +2136,10 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         accent=PAL["accent_cyan"],
     )
 
-    bench = catalog.things["AyameICCT_TacticalCommandBench"]
-    chg = catalog.things["AyameICCT_NewEnergyCharger"]
-    bnode = catalog.things["AyameICCT_TacticalBandNode"]
-    wbnode = catalog.things["AyameICCT_WallTacticalBandNode"]
+    bench = catalog.things["UD_TacticalCommandBench"]
+    chg = catalog.things["UD_NewEnergyCharger"]
+    bnode = catalog.things["UD_TacticalBandNode"]
+    wbnode = catalog.things["UD_WallTacticalBandNode"]
     w_bench = 1280
     w_chg = CONTENT_W - w_bench - GAP
     b_h = 310
@@ -2257,8 +2257,8 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
 
     holo_h = 528
     half_w = (CONTENT_W - GAP) // 2
-    hs = catalog.things["AyameICCT_HoloSignboard"]
-    whs = catalog.things["AyameICCT_WallHoloSignboard"]
+    hs = catalog.things["UD_HoloSignboard"]
+    whs = catalog.things["UD_WallHoloSignboard"]
 
     # 2A. Standing Holographic Signboard
     bx0, by0, bx1, by1 = draw_card_shell(
@@ -2346,9 +2346,9 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         accent=PAL["accent_amber"],
     )
 
-    cf = catalog.things["AyameICCT_Changfen"]
-    zcf = catalog.things["AyameICCT_ZhuChangfen"]
-    rkey = catalog.things["AyameICCT_ReprogrammingKey"]
+    cf = catalog.things["UD_Changfen"]
+    zcf = catalog.things["UD_ZhuChangfen"]
+    rkey = catalog.things["UD_ReprogrammingKey"]
 
     w_cf = 780
     w_zcf = 600
@@ -2428,8 +2428,8 @@ def render_board_03_buildings_items(catalog: RepoCatalog) -> Tuple[Path, Dict[st
         accent=PAL["accent_cyan"],
     )
 
-    pg = catalog.things["AyameICCT_PlasticGranule"]
-    ps = catalog.things["AyameICCT_PlasticSheet"]
+    pg = catalog.things["UD_PlasticGranule"]
+    ps = catalog.things["UD_PlasticSheet"]
     plas_h = 418
 
     for side_idx, (thing, folder, stem, std_tag) in enumerate([

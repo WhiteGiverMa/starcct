@@ -24,8 +24,8 @@ $text = $text.Replace('<ItemGroup>', '<ItemGroup><Compile Include="' + (Join-Pat
 Set-Content $project $text -Encoding utf8
 $program = Join-Path $WorkDir 'Program.cs'
 $text = (Get-Content $program -Raw).Replace('        Console.WriteLine("QA passed:', "        TestChangfen();`n        Console.WriteLine(`"QA passed:")
-$text = $text.Replace('defName = "AyameICCT_PlasticSheet", label = "食品级塑料片", thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false, stackLimit = 75',
-    'defName = "AyameICCT_PlasticSheet", label = "食品级塑料片", thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false, stackLimit = 320')
+$text = $text.Replace('defName = "UD_PlasticSheet", label = "食品级塑料片", thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false, stackLimit = 75',
+    'defName = "UD_PlasticSheet", label = "食品级塑料片", thingClass = typeof(ThingWithComps), category = ThingCategory.Item, useHitPoints = false, stackLimit = 320')
 Set-Content $program $text -Encoding utf8
 $shop = Join-Path $WorkDir 'Shop.cs'
 $text = Get-Content $shop -Raw

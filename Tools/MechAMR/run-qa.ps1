@@ -15,9 +15,9 @@ function Assert-Num([string]$ActualText, [double]$Expected, [string]$Message) {
     Assert-Check ([Math]::Abs($val - $Expected) -lt 1e-6) "$Message (expected $Expected, got $val)"
 }
 
-# 1. Verify Defs/ThingDefs/AyameICCT_Weapons_MechAMR.xml
-$weaponFile = Join-Path $root 'Defs\ThingDefs\AyameICCT_Weapons_MechAMR.xml'
-Assert-Check (Test-Path $weaponFile) 'AyameICCT_Weapons_MechAMR.xml exists'
+# 1. Verify Defs/ThingDefs/UD_Weapons_MechAMR.xml
+$weaponFile = Join-Path $root 'Defs\ThingDefs\UD_Weapons_MechAMR.xml'
+Assert-Check (Test-Path $weaponFile) 'UD_Weapons_MechAMR.xml exists'
 [xml]$wDoc = Get-Content $weaponFile -Raw -Encoding utf8
 
 $bullets = @{}
@@ -25,7 +25,7 @@ $weapons = @{}
 foreach ($td in $wDoc.SelectNodes('/Defs/ThingDef')) {
     $dn = $td.SelectSingleNode('defName')?.InnerText?.Trim()
     if ([string]::IsNullOrEmpty($dn)) { continue }
-    if ($dn -like 'AyameICCT_Bullet_*') {
+    if ($dn -like 'UD_Bullet_*') {
         $bullets[$dn] = $td
     } else {
         $weapons[$dn] = $td
@@ -36,9 +36,9 @@ Assert-Check ($bullets.Count -eq 3) "Exactly 3 MechAMR bullet ThingDefs (got $($
 Assert-Check ($weapons.Count -eq 6) "Exactly 6 MechAMR weapon ThingDefs (got $($weapons.Count))"
 
 $expectedBullets = @{
-    'AyameICCT_Bullet_127x108mm' = @{ damage = 28; stop = 4; ap = 0.48 }
-    'AyameICCT_Bullet_145x114mm' = @{ damage = 32; stop = 5; ap = 0.52 }
-    'AyameICCT_Bullet_20x102mm'  = @{ damage = 38; stop = 6; ap = 0.55 }
+    'UD_Bullet_127x108mm' = @{ damage = 28; stop = 4; ap = 0.48 }
+    'UD_Bullet_145x114mm' = @{ damage = 32; stop = 5; ap = 0.52 }
+    'UD_Bullet_20x102mm'  = @{ damage = 38; stop = 6; ap = 0.55 }
 }
 foreach ($kv in $expectedBullets.GetEnumerator()) {
     $b = $bullets[$kv.Key]
@@ -50,12 +50,12 @@ foreach ($kv in $expectedBullets.GetEnumerator()) {
 }
 
 $expectedWeaponSpecs = @(
-    @{ def='AyameICCT_MWM_AMR'; mounted=$false; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
-    @{ def='AyameICCT_MWM_AMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
-    @{ def='AyameICCT_MWH_HeavyAMR'; mounted=$false; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
-    @{ def='AyameICCT_MWH_HeavyAMR_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
-    @{ def='AyameICCT_MWSAC_Autocannon'; mounted=$false; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 },
-    @{ def='AyameICCT_MWSAC_Autocannon_Mounted'; mounted=$true; bullet='AyameICCT_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 }
+    @{ def='UD_MWM_AMR'; mounted=$false; bullet='UD_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
+    @{ def='UD_MWM_AMR_Mounted'; mounted=$true; bullet='UD_Bullet_127x108mm'; mass=14.8; hp=200; cd=1.8; accT=0.40; accS=0.85; accM=0.85; accL=0.85; range=46; warmup=2.2; drawSize=1.90; recoil=0.09375; returnTicks=18; req=$false; work=84000 },
+    @{ def='UD_MWH_HeavyAMR'; mounted=$false; bullet='UD_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
+    @{ def='UD_MWH_HeavyAMR_Mounted'; mounted=$true; bullet='UD_Bullet_145x114mm'; mass=18.9; hp=200; cd=1.9; accT=0.38; accS=0.89; accM=0.89; accL=0.89; range=48; warmup=2.4; drawSize=2.10; recoil=0.109375; returnTicks=20; req=$true; minBody=1.1; minMov=1.10; minMan=1.10; work=90000 },
+    @{ def='UD_MWSAC_Autocannon'; mounted=$false; bullet='UD_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 },
+    @{ def='UD_MWSAC_Autocannon_Mounted'; mounted=$true; bullet='UD_Bullet_20x102mm'; mass=22; hp=200; cd=2.0; accT=0.36; accS=0.93; accM=0.93; accL=0.93; range=50; warmup=2.8; drawSize=2.30; recoil=0.1171875; returnTicks=24; req=$true; minBody=1.4; minMov=1.25; minMan=1.25; work=102000 }
 )
 
 foreach ($spec in $expectedWeaponSpecs) {
@@ -113,7 +113,7 @@ foreach ($spec in $expectedWeaponSpecs) {
 }
 
 # 2. Verify Styles (18 ThingStyleDefs for the 6 weapons x 3 liveries) & 54 formal PNGs
-[xml]$styleDoc = Get-Content (Join-Path $root 'Defs\ThingStyleDefs\AyameICCT_WeaponStyles.xml') -Raw -Encoding utf8
+[xml]$styleDoc = Get-Content (Join-Path $root 'Defs\ThingStyleDefs\UD_WeaponStyles.xml') -Raw -Encoding utf8
 $styleMap = @{}
 foreach ($sd in $styleDoc.SelectNodes('/Defs/ThingStyleDef')) {
     $dn = $sd.SelectSingleNode('defName')?.InnerText?.Trim()
@@ -130,7 +130,7 @@ foreach ($spec in $expectedWeaponSpecs) {
     Assert-Check ($paints.Count -eq 3) "$($spec.def) exposes 3 livery paints"
     foreach ($pk in $paints) {
         $sref = $prefix + $pk
-        Assert-Check ($styleMap.ContainsKey($sref)) "Style $sref exists in AyameICCT_WeaponStyles.xml"
+        Assert-Check ($styleMap.ContainsKey($sref)) "Style $sref exists in UD_WeaponStyles.xml"
         $tp = $styleMap[$sref].SelectSingleNode('graphicData/texPath').InnerText.Trim()
         foreach ($suffix in @('', '_Chassis', '_Barrel')) {
             $pngPath = Join-Path $texRoot (($tp + $suffix).Replace('/', '\') + '.png')
@@ -168,16 +168,16 @@ $pyOut = & python -c $pyCheck (Join-Path $root 'Textures\Things\Item\Equipment\W
 Assert-Check ($LASTEXITCODE -eq 0) "Python AA hygiene check: $pyOut"
 
 # 4. Verify Recipes (3 craftable handheld recipes, 0 recipes for Mounted variants)
-[xml]$recDoc = Get-Content (Join-Path $root 'Defs\RecipeDefs\AyameICCT_Recipes_Weapons.xml') -Raw -Encoding utf8
+[xml]$recDoc = Get-Content (Join-Path $root 'Defs\RecipeDefs\UD_Recipes_Weapons.xml') -Raw -Encoding utf8
 $recipeMap = @{}
 foreach ($rd in $recDoc.SelectNodes('/Defs/RecipeDef')) {
     $dn = $rd.SelectSingleNode('defName')?.InnerText?.Trim()
     if ($dn) { $recipeMap[$dn] = $rd }
 }
 $expectedRecipes = @{
-    'AyameICCT_Make_MWM_AMR'          = @{ product='AyameICCT_MWM_AMR'; work=84000 }
-    'AyameICCT_Make_MWH_HeavyAMR'     = @{ product='AyameICCT_MWH_HeavyAMR'; work=90000 }
-    'AyameICCT_Make_MWSAC_Autocannon' = @{ product='AyameICCT_MWSAC_Autocannon'; work=102000 }
+    'UD_Make_MWM_AMR'          = @{ product='UD_MWM_AMR'; work=84000 }
+    'UD_Make_MWH_HeavyAMR'     = @{ product='UD_MWH_HeavyAMR'; work=90000 }
+    'UD_Make_MWSAC_Autocannon' = @{ product='UD_MWSAC_Autocannon'; work=102000 }
 }
 foreach ($kv in $expectedRecipes.GetEnumerator()) {
     $rd = $recipeMap[$kv.Key]
@@ -197,7 +197,7 @@ foreach ($rd in $recDoc.SelectNodes('/Defs/RecipeDef')) {
 }
 
 # 5. Verify MuzzleFlash patch covers all 6 new weapons
-[xml]$mfDoc = Get-Content (Join-Path $root 'Patches\AyameICCT_MuzzleFlash.xml') -Raw -Encoding utf8
+[xml]$mfDoc = Get-Content (Join-Path $root 'Patches\UD_MuzzleFlash.xml') -Raw -Encoding utf8
 $mfXpaths = @($mfDoc.SelectNodes('//xpath') | ForEach-Object { $_.InnerText.Trim() })
 foreach ($spec in $expectedWeaponSpecs) {
     Assert-Check (($mfXpaths | Where-Object { $_ -like "*$($spec.def)*" }).Count -ge 1) "MuzzleFlash patch covers $($spec.def)"

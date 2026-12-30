@@ -3,10 +3,10 @@
 Deterministic flat-plane procedural texture generator for StarCCT Tactical Command Mesh band nodes,
 redesigned in restrained RimWorld vanilla / DMS large-clean-plane industrial aesthetic (matching
 TacticalCommandBench & NewEnergyCharger):
-  1. AyameICCT_TacticalBandNode (战术频带基站, 1x1 upright relay pylon, 3 bandwidth + anti-flare battery)
+  1. UD_TacticalBandNode (战术频带基站, 1x1 upright relay pylon, 3 bandwidth + anti-flare battery)
      - Textures/Things/Building/TacticalBandNode/TacticalBandNode.png (512x512, <drawSize>(1.85, 1.85)</drawSize>)
      - Textures/Things/Building/TacticalBandNode/TacticalBandNode_MenuIcon.png (256x256)
-  2. AyameICCT_WallTacticalBandNode (壁挂战术频带节点, 1x1 wall-mounted relay box, 2 bandwidth + anti-flare battery)
+  2. UD_WallTacticalBandNode (壁挂战术频带节点, 1x1 wall-mounted relay box, 2 bandwidth + anti-flare battery)
      - Textures/Things/Building/WallTacticalBandNode/WallTacticalBandNode_{north,south,east,west}.png
        (256x256 @ 8x SSAA, <drawSize>(1.2, 1.2)</drawSize>, exact RimWorld 1.7 wall-hugging geometry)
      - Textures/Things/Building/WallTacticalBandNode/WallTacticalBandNode_MenuIcon.png (256x256)
@@ -398,7 +398,7 @@ def make_menu_icon_from_hires(
 
 
 # ===========================================================================
-# PART 1: 1x1 Floor Tactical Band Node — AyameICCT_TacticalBandNode (512x512)
+# PART 1: 1x1 Floor Tactical Band Node — UD_TacticalBandNode (512x512)
 # ===========================================================================
 def build_floor_tactical_band_node() -> tuple[Image.Image, Image.Image]:
     """
@@ -509,7 +509,7 @@ def build_floor_tactical_band_node() -> tuple[Image.Image, Image.Image]:
 
 
 # ===========================================================================
-# PART 2: 1x1 Wall-Mounted Band Node — AyameICCT_WallTacticalBandNode (256x256)
+# PART 2: 1x1 Wall-Mounted Band Node — UD_WallTacticalBandNode (256x256)
 # ===========================================================================
 def wall_pt(lx: float, lz: float) -> tuple[int, int]:
     c = (HI_PX - 1) * 0.5

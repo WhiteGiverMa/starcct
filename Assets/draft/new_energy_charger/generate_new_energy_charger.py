@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic flat-plane procedural generator for AyameICCT_NewEnergyCharger (新能源充电桩).
+Deterministic flat-plane procedural generator for UD_NewEnergyCharger (新能源充电桩).
 Redesigned in restrained RimWorld vanilla / DMS large-clean-plane industrial aesthetic:
   - <size>(1, 1)</size>, <drawSize>(1.45, 1.45)</drawSize> on 512x512 RGBA canvas (1 tile = 353.1034 px)
   - h=0 baseplate center strictly anchored at (256, 256)
@@ -623,7 +623,7 @@ def build_qa_board(sprite: Image.Image, menu_icon: Image.Image) -> Image.Image:
 
     draw.text(
         (36, 22),
-        "新能源充电桩 (AyameICCT_NewEnergyCharger) · 环世界原版 / DMS 极简大净面平涂工业风 QA",
+        "新能源充电桩 (UD_NewEnergyCharger) · 环世界原版 / DMS 极简大净面平涂工业风 QA",
         fill=(236, 240, 246, 255),
         font=f_title,
     )

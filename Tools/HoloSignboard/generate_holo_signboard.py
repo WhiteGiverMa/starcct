@@ -50,7 +50,7 @@ WALL_BASE_SIZE = (256, 256)
 BASE_SCALE = 4
 HOLO_SCALE = 3
 
-# XML contracts (Defs/ThingDefs/AyameICCT_Buildings_HoloSignboard.xml).
+# XML contracts (Defs/ThingDefs/UD_Buildings_HoloSignboard.xml).
 STAND_BASE_DRAW = (2.4, 1.6)
 STAND_HOLO_DRAW = 3.8
 STAND_HOLO_OFFSET = 0.73

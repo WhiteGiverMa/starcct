@@ -109,26 +109,26 @@
 
 新增立式与挂壁两款可旋转、**可打包卸载安装（`MinifiedThing`）**的茶餐厅电子招牌（均归属 `Misc` 建造分类，研究前置 `MicroelectronicsBasics`，均不设地面操作圈 `hasInteractionCell`）：
 
-1. **立式 2×1：「全息茶餐厅加盟招牌」（`AyameICCT_HoloSignboard`）**
+1. **立式 2×1：「全息茶餐厅加盟招牌」（`UD_HoloSignboard`）**
    - 造价 `80 钢铁 + 2 工业零部件`，耗电 `200W`，带半径 `3` 的亮绿 `CompGlower`。
    - **全息渲染与槽口衔接修复**：底座采用 `Graphic_Multi`（`drawSize (2.4, 1.6)`），全息投影层由 `CompHoloSignboard` 以 `TransparentPostLight` 着色器叠加绘制（`drawSize (3.8, 3.8)`，南北偏移 `(0, 0, 0.73)`），并将绘制高度 `y` 提升至 `AltitudeLayer.MoteOverhead`，彻底解决贴北墙放置时被北墙截断的问题；全息面板底部增加深入底座黑色发射槽（`y = 676~743`）的发散梯形光束与半透明扫描线涂层，不再悬空脱节。
    - **菜单画面**：亮绿全息底色配夕阳红「茶餐厅」艺术字，主体为「**番茄炒蛋盖浇饭**」与「**咖喱猪排盖浇饭**」双栏菜单。
 
-2. **挂壁 1×1：「壁挂全息茶餐厅加盟招牌」（`AyameICCT_WallHoloSignboard`）**
+2. **挂壁 1×1：「壁挂全息茶餐厅加盟招牌」（`UD_WallHoloSignboard`）**
    - 仿原版壁灯 `WallLamp` 贴墙机制（`isAttachment`、`Placeworker_AttachedToWall`、`BuildingOnTop`、`Standable`），造价 `40 钢铁 + 1 工业零部件`，耗电 `100W`。
    - **顶视窄幅投影与刚性四向旋转**：由 `Tools/HoloSignboard/generate_holo_signboard.py` 生成 9 张 RGBA PNG。`WallHoloSignboard_UI.png` 为完整正面「**黯然销魂饭**」（港式公鸡碗、五片厚切蜜汁叉烧、流心太阳煎蛋、广式菜心与甜豉油米饭）菜单与底座合成图标；地图内四方向贴图（`WallHoloSignboardBase_*` 与 `WallHoloSignboardHologram_*`）采用顶视角（Top-down）窄投影光幕（画面深约 `0.16` 格，含发射光束约 `0.23` 格），以北向（`0°`）为唯一基准，经顺时针 `90°`（东）、`180°`（南）、`270°`（西）刚性旋转生成，确保建筑旋转时底座与全息画面严丝合缝同步旋转。
 
 3. **双路径点单与崩溃艺术家实时心情 Debuff**
    - **Gizmo 直接点单**：选中己方通电的立式或壁挂招牌，点击底部「联系星际茶餐厅」按钮即可免小人直接打开商店界面购买塑料或重构密钥；失电或太阳耀斑时自动置灰。
    - **小人右键交互**：移除地面固定操作点大白圈，选中小人右键两款招牌改为 `PathEndMode.Touch` 走至任意相邻可接触格后打开商店（原版通讯台仍走其 `InteractionCell`）。
-   - **崩溃艺术家心情（`AyameICCT_SawStrangeSignboard`）**：拥有 `TorturedArtist` 特质的小人在醒着、未失明、处于任意通电亮起的立式或壁挂招牌 `10` 格内且 `GenSight.LineOfSight` 视线畅通时，获得 `-6` 情境心情「看到奇怪的茶餐厅招牌」（悬停简介：「红绿配，赛狗屁。」）；离开范围、视线被墙体阻挡或招牌断电熄灭时立即失效。
+   - **崩溃艺术家心情（`UD_SawStrangeSignboard`）**：拥有 `TorturedArtist` 特质的小人在醒着、未失明、处于任意通电亮起的立式或壁挂招牌 `10` 格内且 `GenSight.LineOfSight` 视线畅通时，获得 `-6` 情境心情「看到奇怪的茶餐厅招牌」（悬停简介：「红绿配，赛狗屁。」）；离开范围、视线被墙体阻挡或招牌断电熄灭时立即失效。
 
 4. **验证与部署**
    - 运行 `pwsh -File Tools/HoloSignboard/run-qa.ps1`：**939 项离线验证全部通过**（含像素级刚性旋转与窄幅尺寸校验）；全部运行资源已同步部署至 `Mods/starcct`（DLL SHA256 `4CA0A11748B07AD2623A7E34FC588C831EDE002558A5E2CA1E25B4215C3E3184`）。
 
 ## 肠粉条与猪肠粉（2026-11-13）
 
-新增 `AyameICCT_Changfen`（肠粉条）与 `AyameICCT_ZhuChangfen`（猪肠粉），默认堆叠上限分别为 **75** 与 **300**，可在电力灶和燃料灶使用 4 种普通／批量配方制作；`AyameICCT_PlasticSheet`（食品级塑料片材）的默认堆叠上限同步调整为 **320**。生产入口只接受 `RawPotatoes`、`RawToxipotato`、`RawCorn`、`RawRice` 与软兼容的 `DMSE_Carbohydrate` 五种淀粉原料，不允许把肠粉再次做成肠粉。
+新增 `UD_Changfen`（肠粉条）与 `UD_ZhuChangfen`（猪肠粉），默认堆叠上限分别为 **75** 与 **300**，可在电力灶和燃料灶使用 4 种普通／批量配方制作；`UD_PlasticSheet`（食品级塑料片材）的默认堆叠上限同步调整为 **320**。生产入口只接受 `RawPotatoes`、`RawToxipotato`、`RawCorn`、`RawRice` 与软兼容的 `DMSE_Carbohydrate` 五种淀粉原料，不允许把肠粉再次做成肠粉。
 
 两种成品均可直接作为简单餐食食用，固定食物中毒率与原版熟食一样为 0，同时保留厨房卫生与厨师失败导致的中毒机制；它们也属于 `PlantFoodRaw` 素食烹饪原料，可再烹饪、包装为 `MealSurvivalPack`，或用于 `DMSE_Make_Carbohydrate` 提取碳水化合物，形成「碳水化合物 → 肠粉 → 碳水化合物」彩蛋路径。两者通过 `<thingCategories Inherit="False"><li>PlantFoodRaw</li></thingCategories>` 取代父类的 `FoodMeals` 分类列表，使 `FirstThingCategory` 为 `PlantFoodRaw`：OgreStack 将其归入「素食／RawFoodPlant」而非「烹饪食品／Meal」，并避免在 `Foods` 下重复计数。`StockGenerator_BuyExpensiveSimple` 的窄范围补丁让两者与原版包装生存食品一样可被商人收购。
 
@@ -156,7 +156,7 @@
 
 ## CS/LR4 狙击步枪（2026-12-01）
 
-新增 `AyameICCT_CSLR4_SniperRifle`（弹丸 `AyameICCT_CSLR4_Bullet`）：60 钢铁＋11 工业零部件＋320 食品级塑料粒＋10 化合燃料（无高级零部件），精准步枪研究、机械加工台 Crafting 7，工作量 1250（XML `WorkToMake=75000`）。弹丸伤害 24、穿甲 40%、抑止 1.5，重量 3.25 kg、耐久 100、远程冷却 1.3 s。
+新增 `UD_CSLR4_SniperRifle`（弹丸 `UD_CSLR4_Bullet`）：60 钢铁＋11 工业零部件＋320 食品级塑料粒＋10 化合燃料（无高级零部件），精准步枪研究、机械加工台 Crafting 7，工作量 1250（XML `WorkToMake=75000`）。弹丸伤害 24、穿甲 40%、抑止 1.5，重量 3.25 kg、耐久 100、远程冷却 1.3 s。
 
 - **双模式共用一个 primary verb**：默认「侦察射击」精度 80%／85%／90%／80%、瞄准 0.7 s、射程 37；「精确射击」精度 80%／91%／92%／93%、瞄准 3.75 s、射程 52。装备己方小人时出现切换按钮，切换会取消本武器正在进行的瞄准，不能先用侦察瞄准再零代价切到精确射击；模式随物品 Scribe 保存。
 - **精益求精**：按目标距离插值未封顶精度，超过 100% 的部分以 1/4 转为最终命中率加成，最多 +5%。模式偏移先于品质倍率，最终命中判定和悬浮读数共用同一加成；读数将纯黑暗战斗偏移与「精益求精」分行显示，不依赖 Ideology。

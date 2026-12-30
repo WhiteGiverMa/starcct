@@ -51,4 +51,4 @@ if ($one -ne $two) { throw 'Non-deterministic image' }
 
 ## 与游戏的关系
 
-运行贴图路径为 `Textures/Things/Item/Special/ReprogrammingKey.png`，对应 `Defs/ThingDefs/AyameICCT_Items_Reprogramming.xml` 的 `<texPath>Things/Item/Special/ReprogrammingKey</texPath>` 与 `Graphic_Single`。这是单图物品，不需要堆叠档位或 `_m` 遮罩。
+运行贴图路径为 `Textures/Things/Item/Special/ReprogrammingKey.png`，对应 `Defs/ThingDefs/UD_Items_Reprogramming.xml` 的 `<texPath>Things/Item/Special/ReprogrammingKey</texPath>` 与 `Graphic_Single`。这是单图物品，不需要堆叠档位或 `_m` 遮罩。

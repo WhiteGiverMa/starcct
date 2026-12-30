@@ -20,7 +20,7 @@ py -3.15 -m pip install Pillow==13.0.0 numpy==2.5.5 scipy==1.18.1 opencv-python=
 
 ## 分档与选图
 
-[两项 ThingDef](../../Defs/ThingDefs/AyameICCT_Items_Plastic.xml) 使用 [AyameICCT.Graphic_StackCountRandom](../../Source/AyameICCT/Graphic_StackCountRandom.cs)。当前上限分别为 500 和 320，表中区间包含两端。
+[两项 ThingDef](../../Defs/ThingDefs/UD_Items_Plastic.xml) 使用 [AyameICCT.Graphic_StackCountRandom](../../Source/AyameICCT/Graphic_StackCountRandom.cs)。当前上限分别为 500 和 320，表中区间包含两端。
 
 | 档位 | 颗粒数量 | 颗粒外观 | 薄片数量 | 薄片外观 |
 | ---- | -------- | -------- | -------- | -------- |

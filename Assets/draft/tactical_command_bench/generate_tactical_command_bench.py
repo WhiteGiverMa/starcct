@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic flat-plane procedural generator for AyameICCT_TacticalCommandBench (战术装配与司令总台).
+Deterministic flat-plane procedural generator for UD_TacticalCommandBench (战术装配与司令总台).
 Redesigned in restrained RimWorld vanilla / DMS large-clean-plane industrial aesthetic:
   - <size>(3, 2)</size>, <drawSize>(4, 4)</drawSize> on 512x512 RGBA canvas (1 tile = 128.0 px)
   - Four independent 2.5D high-oblique views (_north, _south, _east, _west) with universal top-left lighting
@@ -796,7 +796,7 @@ def build_qa_board(sprites: dict[str, Image.Image], menu_icon: Image.Image) -> I
 
     draw.text(
         (36, 22),
-        "战术装配与司令总台 (AyameICCT_TacticalCommandBench) · 环世界原版 / DMS 两分区大净面平涂工业风 QA",
+        "战术装配与司令总台 (UD_TacticalCommandBench) · 环世界原版 / DMS 两分区大净面平涂工业风 QA",
         fill=(236, 240, 246, 255),
         font=f_title,
     )

@@ -1,6 +1,6 @@
 # Asset & Intellectual Property License / 美术与知识产权许可
 
-本模组（**星际茶餐厅 / Interstellar Cha Chaan Teng**）为非营利、不开设任何打赏或收费渠道的 RimWorld 社区模组。本仓库采用 **代码与原创内容分层授权**，并对第三方引用素材作明确排除与来源标注。
+本模组（**无人智胜：次世代外贸武备与战术网 / Unmanned Dominance: Next-Gen Export Armory**，`packageId: whitegiver.ud`，原开发代号 **星际茶餐厅 / Interstellar Cha Chaan Teng**）为非营利、不开设任何打赏或收费渠道的 RimWorld 社区模组。本仓库采用 **代码与原创内容分层授权**，并对第三方引用素材作明确排除与来源标注。
 
 ## 1. 代码许可（MIT）
 
@@ -19,7 +19,7 @@
 - 协议全文：https://creativecommons.org/licenses/by/4.0/legalcode
 - 协议摘要：https://creativecommons.org/licenses/by/4.0/
 
-在遵守署名要求（注明原作者 **Ayame / WhiteGiverMa** 与原项目名称及链接，并说明是否作了修改）的前提下，你可以自由共享、修改和二次创作上述原创资产。
+在遵守署名要求（注明原作者 **WhiteGiver (Ayame / WhiteGiverMa)** 与原项目名称及链接，并说明是否作了修改）的前提下，你可以自由共享、修改和二次创作上述原创资产。
 
 ## 3. 明确排除项（不适用 MIT 与 CC BY 4.0）
 

@@ -7,13 +7,13 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
 
     Write-Output '=== 2. Validate XML files ==='
+    if (Test-Path 'Defs\MainButtonDefs\UD_CodexButton.xml') {
+        throw 'Obsolete bottom-bar MainButtonDef should be removed: Defs\MainButtonDefs\UD_CodexButton.xml'
+    }
     $xmlFiles = @(
-        'Defs\CodexDefs\AyameICCT_CodexRatings.xml',
-        'Defs\MainButtonDefs\AyameICCT_CodexButton.xml',
-        'Languages\ChineseSimplified\Keyed\AyameICCT_Codex.xml',
-        'Languages\English\Keyed\AyameICCT_Codex.xml',
-        'Languages\ChineseSimplified\DefInjected\MainButtonDef\AyameICCT_CodexButton.xml',
-        'Languages\English\DefInjected\MainButtonDef\AyameICCT_CodexButton.xml'
+        'Defs\CodexDefs\UD_CodexRatings.xml',
+        'Languages\ChineseSimplified\Keyed\UD_Codex.xml',
+        'Languages\English\Keyed\UD_Codex.xml'
     )
     foreach ($f in $xmlFiles) {
         [xml]$doc = Get-Content -Raw -Encoding UTF8 $f
@@ -69,7 +69,10 @@ for e in html_entries:
 
     Write-Output '=== 4. Verify XML-referenced C# types in Assemblies\AyameICCT.dll ==='
     $types = ilspycmd -l c Assemblies\AyameICCT.dll
-    foreach ($t in @('AyameICCT.CodexRatingConfigDef', 'AyameICCT.CodexRatingEntry', 'AyameICCT.DefModExtension_CodexExcluded', 'AyameICCT.MainButtonWorker_OpenCodex', 'AyameICCT.CodexRegistry', 'AyameICCT.Dialog_Codex', 'AyameICCT.Dialog_CodexTierGuide')) {
+    if ($types | Select-String -SimpleMatch 'AyameICCT.MainButtonWorker_OpenCodex') {
+        throw 'Removed MainButtonWorker_OpenCodex should not remain in AyameICCT.dll'
+    }
+    foreach ($t in @('AyameICCT.CodexRatingConfigDef', 'AyameICCT.CodexRatingEntry', 'AyameICCT.DefModExtension_CodexExcluded', 'AyameICCT.CodexRegistry', 'AyameICCT.Dialog_Codex', 'AyameICCT.Dialog_CodexTierGuide')) {
         if (-not ($types | Select-String -SimpleMatch $t)) {
             throw "Expected compiled type missing from AyameICCT.dll: $t"
         }

@@ -21,9 +21,9 @@ internal static partial class Program
         Faction.OfPlayer.ideos ??= new FactionIdeosTracker(Faction.OfPlayer);
         Find.World.ideoManager ??= new IdeoManager();
         const string root = @"G:\dev\starcct\";
-        string defName = wallMounted ? "AyameICCT_WallHoloSignboard" : "AyameICCT_HoloSignboard";
+        string defName = wallMounted ? "UD_WallHoloSignboard" : "UD_HoloSignboard";
         string texture = wallMounted ? "WallHoloSignboard" : "HoloSignboard";
-        XElement xml = XDocument.Load(root + @"Defs\ThingDefs\AyameICCT_Buildings_HoloSignboard.xml").Root!.Elements("ThingDef").Single(x => x.Element("defName")!.Value == defName);
+        XElement xml = XDocument.Load(root + @"Defs\ThingDefs\UD_Buildings_HoloSignboard.xml").Root!.Elements("ThingDef").Single(x => x.Element("defName")!.Value == defName);
         Check(xml.Element("hasInteractionCell") == null && xml.Element("interactionCellOffset") == null, defName + " has no operation marker");
         Check(xml.Element("minifiedDef")!.Value == "MinifiedThing" && xml.Element("thingCategories")!.Elements("li").Any(), defName + " minification XML");
         foreach (var pair in new Dictionary<string, string>
@@ -87,17 +87,17 @@ internal static partial class Program
         }
         foreach (string language in new[] { "ChineseSimplified", "English" })
         {
-            var injected = XDocument.Load(root + $@"Languages\{language}\DefInjected\ThingDef\AyameICCT_Buildings_HoloSignboard.xml").Root!;
+            var injected = XDocument.Load(root + $@"Languages\{language}\DefInjected\ThingDef\UD_Buildings_HoloSignboard.xml").Root!;
             Check(!string.IsNullOrWhiteSpace(injected.Element(defName + ".label")!.Value), language + " sign label");
             Check(injected.Element(defName + ".description")!.Value.Contains(@"\n"), language + " two-paragraph sign description");
-            var thoughtLanguage = XDocument.Load(root + $@"Languages\{language}\DefInjected\ThoughtDef\AyameICCT_HoloSignboard.xml").Root!;
+            var thoughtLanguage = XDocument.Load(root + $@"Languages\{language}\DefInjected\ThoughtDef\UD_HoloSignboard.xml").Root!;
             Check(thoughtLanguage.Elements().Count() == 2, language + " thought translations");
-            Check(XDocument.Load(root + $@"Languages\{language}\Keyed\AyameICCT_HoloSignboard.xml").Root!.Element("AyameICCT_HoloSignboardContactDesc") != null, language + " direct contact tooltip");
+            Check(XDocument.Load(root + $@"Languages\{language}\Keyed\UD_HoloSignboard.xml").Root!.Element("UD_HoloSignboardContactDesc") != null, language + " direct contact tooltip");
         }
-        var chinese = XDocument.Load(root + @"Languages\ChineseSimplified\DefInjected\ThingDef\AyameICCT_Buildings_HoloSignboard.xml").Root!;
-        Check(chinese.Element("AyameICCT_WallHoloSignboard.label")!.Value == "壁挂全息茶餐厅加盟招牌"
-            && chinese.Element("AyameICCT_WallHoloSignboard.description")!.Value == @"星际茶餐厅加盟店的壁挂式电子招牌，在这里可以线上点单并与茶餐厅联系。\n招牌上循环展示着主厨首推的「黯然销魂饭」，虽然依然是边缘世界流浪艺术家深恶痛绝的红绿配色，但浓郁的叉烧香气仿佛能穿透全息光幕。", "exact wall sign Chinese localization");
-        Check(chinese.Element("AyameICCT_HoloSignboard.description")!.Value == @"星际茶餐厅加盟店的电子招牌，在这里可以线上点单并与茶餐厅联系。\n这个招牌的烟火气让人放心，但也偶尔会有行走于边缘世界的流浪艺术家吐槽它的审美。", "exact requested Chinese sign description");
+        var chinese = XDocument.Load(root + @"Languages\ChineseSimplified\DefInjected\ThingDef\UD_Buildings_HoloSignboard.xml").Root!;
+        Check(chinese.Element("UD_WallHoloSignboard.label")!.Value == "壁挂全息茶餐厅加盟招牌"
+            && chinese.Element("UD_WallHoloSignboard.description")!.Value == @"星际茶餐厅加盟店的壁挂式电子招牌，在这里可以线上点单并与茶餐厅联系。\n招牌上循环展示着主厨首推的「黯然销魂饭」，虽然依然是边缘世界流浪艺术家深恶痛绝的红绿配色，但浓郁的叉烧香气仿佛能穿透全息光幕。", "exact wall sign Chinese localization");
+        Check(chinese.Element("UD_HoloSignboard.description")!.Value == @"星际茶餐厅加盟店的电子招牌，在这里可以线上点单并与茶餐厅联系。\n这个招牌的烟火气让人放心，但也偶尔会有行走于边缘世界的流浪艺术家吐槽它的审美。", "exact requested Chinese sign description");
 
         // Use an isolated actual map and actual production building/comp/job classes.
         var map = NewBlankMap(64);
@@ -146,7 +146,7 @@ internal static partial class Program
         void Power(bool on) => Field(typeof(CompPowerTrader), "powerOnInt").SetValue(sign.GetComp<CompPowerTrader>(), on);
         void Flick(bool on) => Field(typeof(CompFlickable), "switchOnInt").SetValue(sign.GetComp<CompFlickable>(), on);
         bool Context(Pawn? actor = null) => (bool)ShopPurchaseType.GetMethod("IsContextValid", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, new object?[] { sign, actor })!;
-        Command_Action Command() => sign.GetGizmos().OfType<Command_Action>().Single(c => c.defaultLabel == "AyameICCT_ContactRestaurant".Translate());
+        Command_Action Command() => sign.GetGizmos().OfType<Command_Action>().Single(c => c.defaultLabel == "UD_ContactRestaurant".Translate());
         var terminalType = typeof(Building_HoloSignboard).Assembly.GetType("AyameICCT.RestaurantTerminal")!;
         bool Lit() => (bool)terminalType.GetMethod("IsIlluminated", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, new object[] { sign })!;
         Power(true); Flick(true);
@@ -222,7 +222,7 @@ internal static partial class Program
         map.gameConditionManager.ActiveConditions.Remove(flare);
         Check(Context() && !(bool)Field(typeof(Gizmo), "disabled").GetValue(Command())!, "sign recovers when solar flare ends");
         sign.SetFactionDirect(new Faction { def = new FactionDef { defName = "QA_SignEnemy" }, loadID = 99117 });
-        Check(!sign.GetGizmos().OfType<Command_Action>().Any(c => c.defaultLabel == "AyameICCT_ContactRestaurant".Translate()) && !Context(), "enemy sign has no contact Gizmo and cannot buy");
+        Check(!sign.GetGizmos().OfType<Command_Action>().Any(c => c.defaultLabel == "UD_ContactRestaurant".Translate()) && !Context(), "enemy sign has no contact Gizmo and cannot buy");
         sign.SetFactionDirect(Faction.OfPlayer);
 
         Command().action();
@@ -248,7 +248,7 @@ internal static partial class Program
 
         var pawn = QaWorkerOn(map, sign.Position + new IntVec3(-1, 0, -1));
         PrepareMenuOrdering(pawn);
-        var option = sign.GetFloatMenuOptions(pawn).Single(o => o.Label == "AyameICCT_ContactRestaurant".Translate());
+        var option = sign.GetFloatMenuOptions(pawn).Single(o => o.Label == "UD_ContactRestaurant".Translate());
         Check(option.action != null, "sign right-click contact is reachable and enabled");
         before = ShopWindows().Count; option.action!();
         Check(ShopWindows().Count == before, "right-click still orders movement instead of directly opening");
@@ -270,7 +270,7 @@ internal static partial class Program
         Check(!Context(pawn), "actor-bound purchase requires immediate Touch rather than distant reachability");
         ReleaseAllReservations(pawn);
 
-        var thoughtXml = XDocument.Load(root + @"Defs\ThoughtDefs\AyameICCT_HoloSignboard.xml").Root!.Element("ThoughtDef")!;
+        var thoughtXml = XDocument.Load(root + @"Defs\ThoughtDefs\UD_HoloSignboard.xml").Root!.Element("ThoughtDef")!;
         Check(thoughtXml.Element("workerClass")!.Value == typeof(ThoughtWorker_SawStrangeSignboard).FullName
             && thoughtXml.Element("thoughtClass")!.Value == nameof(Thought_Situational)
             && thoughtXml.Element("validWhileDespawned")!.Value == "false", "sign thought is situational, not a memory");

@@ -15,7 +15,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFS_DIR = REPO_ROOT / "Defs"
 ZH_THINGDEF_DIR = REPO_ROOT / "Languages" / "ChineseSimplified" / "DefInjected" / "ThingDef"
-RATINGS_XML = DEFS_DIR / "CodexDefs" / "AyameICCT_CodexRatings.xml"
+RATINGS_XML = DEFS_DIR / "CodexDefs" / "UD_CodexRatings.xml"
 OUTPUT_HTML = REPO_ROOT / "Tools" / "codex_tier_editor.html"
 
 CATEGORY_META = [
@@ -202,7 +202,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星际茶餐厅图鉴 · 超模等级填写表</title>
+<title>无人智胜图鉴 · 超模等级填写表</title>
 <style>
   :root {
     --bg: #111418;
@@ -534,7 +534,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div>
-      <h1>星际茶餐厅图鉴 · 超模等级填写表</h1>
+      <h1>无人智胜图鉴 · 超模等级填写表</h1>
       <div class="subtitle">与 C# 图鉴自动收集逻辑（<code>CodexRegistry</code>）保持一致 · 离线可用 · 自动暂存浏览器本地</div>
     </div>
     <div class="stats-pill" id="statsPill">已评级 0 / __TOTAL__</div>
@@ -582,7 +582,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <aside class="export-card">
       <h2>XML 导出预览</h2>
-      <p class="export-hint">目标文件：<code>Defs/CodexDefs/AyameICCT_CodexRatings.xml</code>（留空条目不输出，游戏内自动隐藏裁定行）</p>
+      <p class="export-hint">目标文件：<code>Defs/CodexDefs/UD_CodexRatings.xml</code>（留空条目不输出，游戏内自动隐藏裁定行）</p>
       <div class="export-actions">
         <button class="btn primary" id="copySnippetBtn">复制 &lt;ratings&gt; 片段</button>
         <button class="btn" id="copyFullBtn">复制完整 XML</button>
@@ -591,7 +591,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <button class="btn danger" id="clearAllBtn">清空全部</button>
       </div>
       <div class="import-box" id="importBox">
-        <textarea id="importArea" placeholder="粘贴现有的 &lt;ratings&gt; XML 片段或完整 AyameICCT_CodexRatings.xml…"></textarea>
+        <textarea id="importArea" placeholder="粘贴现有的 &lt;ratings&gt; XML 片段或完整 UD_CodexRatings.xml…"></textarea>
         <div style="margin-top:6px;display:flex;gap:8px;">
           <button class="btn primary" id="applyImportBtn">应用导入</button>
           <button class="btn" id="cancelImportBtn">取消</button>
@@ -688,7 +688,7 @@ function buildFullXml() {
     '<?xml version="1.0" encoding="utf-8"?>',
     "<Defs>",
     "  <AyameICCT.CodexRatingConfigDef>",
-    "    <defName>AyameICCT_CodexRatings</defName>",
+    "    <defName>UD_CodexRatings</defName>",
     buildRatingsSnippet(),
     "  </AyameICCT.CodexRatingConfigDef>",
     "</Defs>",
@@ -804,15 +804,15 @@ async function copyText(text, okMsg) {
 }
 
 document.getElementById("copySnippetBtn").onclick = () => copyText(buildRatingsSnippet(), "已复制 <ratings> XML 片段");
-document.getElementById("copyFullBtn").onclick = () => copyText(buildFullXml(), "已复制完整 AyameICCT_CodexRatings.xml");
+document.getElementById("copyFullBtn").onclick = () => copyText(buildFullXml(), "已复制完整 UD_CodexRatings.xml");
 document.getElementById("downloadBtn").onclick = () => {
   const blob = new Blob([buildFullXml()], { type: "application/xml;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "AyameICCT_CodexRatings.xml";
+  a.download = "UD_CodexRatings.xml";
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast("已开始下载 AyameICCT_CodexRatings.xml");
+  showToast("已开始下载 UD_CodexRatings.xml");
 };
 document.getElementById("clearAllBtn").onclick = () => {
   if (!confirm("确定清空所有已选择的超模等级吗？")) return;

@@ -39,7 +39,7 @@ Assert-Check ($patchFiles.Count -ge 1) 'Compat/DMS/Patches contains at least one
 $mergedDefs = New-Object System.Xml.XmlDocument
 $defsRoot = $mergedDefs.CreateElement('Defs')
 [void]$mergedDefs.AppendChild($defsRoot)
-foreach ($defFile in Get-ChildItem (Join-Path $root 'Defs\ThingDefs') -Filter 'AyameICCT_Weapons_*.xml' -File) {
+foreach ($defFile in Get-ChildItem (Join-Path $root 'Defs\ThingDefs') -Filter 'UD_Weapons_*.xml' -File) {
     $doc = New-Object System.Xml.XmlDocument
     $doc.Load($defFile.FullName)
     foreach ($node in $doc.DocumentElement.ChildNodes) {
@@ -50,17 +50,17 @@ foreach ($defFile in Get-ChildItem (Join-Path $root 'Defs\ThingDefs') -Filter 'A
 }
 
 $expectedWeapons = @(
-    'AyameICCT_VectorPDW',
-    'AyameICCT_BolivarSMG',
-    'AyameICCT_LingxingBR',
-    'AyameICCT_CSLR4_SniperRifle',
-    'AyameICCT_CSLR49_SniperRifle',
-    'AyameICCT_MWM_AMR',
-    'AyameICCT_MWM_AMR_Mounted',
-    'AyameICCT_MWH_HeavyAMR',
-    'AyameICCT_MWH_HeavyAMR_Mounted',
-    'AyameICCT_MWSAC_Autocannon',
-    'AyameICCT_MWSAC_Autocannon_Mounted'
+    'UD_VectorPDW',
+    'UD_BolivarSMG',
+    'UD_LingxingBR',
+    'UD_CSLR4_SniperRifle',
+    'UD_CSLR49_SniperRifle',
+    'UD_MWM_AMR',
+    'UD_MWM_AMR_Mounted',
+    'UD_MWH_HeavyAMR',
+    'UD_MWH_HeavyAMR_Mounted',
+    'UD_MWSAC_Autocannon',
+    'UD_MWSAC_Autocannon_Mounted'
 )
 
 $patchedWeapons = @{}
@@ -73,7 +73,7 @@ foreach ($pf in $patchFiles) {
         $cls = $op.GetAttribute('Class')
         Assert-Check ($cls -eq 'PatchOperationAdd') "$($pf.Name) operation uses PatchOperationAdd"
         $xpath = $op.SelectSingleNode('xpath').InnerText.Trim()
-        Assert-Check (-not $xpath.Contains('AyameICCT_RedCannon105mm')) "Patch does not target RedCannon105mm ($xpath)"
+        Assert-Check (-not $xpath.Contains('UD_RedCannon105mm')) "Patch does not target RedCannon105mm ($xpath)"
         $targets = $mergedDefs.SelectNodes('/' + $xpath)
         Assert-Check ($targets.Count -eq 1) "XPath hits exactly 1 node: $xpath"
         $targetNode = $targets[0]
@@ -131,11 +131,11 @@ if (Test-Path $dmsRaceDir) {
         return ($matched | Sort-Object)
     }
 
-    $lingxingMechs = Get-MatchedMechs 'AyameICCT_LingxingBR'
+    $lingxingMechs = Get-MatchedMechs 'UD_LingxingBR'
     Assert-Check ($lingxingMechs -contains 'DMS_Mech_Soldat' -and $lingxingMechs -contains 'DMS_Mech_Sergeant' -and $lingxingMechs -contains 'DMS_Mech_BattleFrame') 'LingxingBR is equippable by mainline infantry mechs (Soldat, Sergeant, BattleFrame)'
-    $cslr4Mechs = Get-MatchedMechs 'AyameICCT_CSLR4_SniperRifle'
+    $cslr4Mechs = Get-MatchedMechs 'UD_CSLR4_SniperRifle'
     Assert-Check ($cslr4Mechs -contains 'DMS_Mech_Sniper' -and $cslr4Mechs -contains 'DMS_Mech_Jaeger' -and $cslr4Mechs -contains 'DMS_Mech_Pioneer') 'CSLR4 is equippable by sniper/marksman/pioneer mechs (Sniper, Jaeger, Pioneer)'
-    $cslr49Mechs = Get-MatchedMechs 'AyameICCT_CSLR49_SniperRifle'
+    $cslr49Mechs = Get-MatchedMechs 'UD_CSLR49_SniperRifle'
     Assert-Check ($cslr49Mechs -contains 'DMS_Mech_Sniper' -and $cslr49Mechs -contains 'DMS_Mech_Jaeger' -and $cslr49Mechs -contains 'DMS_Mech_Pioneer') 'CSLR49 is equippable by sniper/marksman/pioneer mechs (Sniper, Jaeger, Pioneer)'
 }
 

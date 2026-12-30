@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 [CmdletBinding()]
 param([string]$GameRoot = 'A:\SteamLibrary\steamapps\common\RimWorld')
 $ErrorActionPreference = 'Stop'
@@ -54,10 +54,10 @@ foreach ($dir in "$GameRoot/Data/Core/Defs","$GameRoot/Data/Biotech/Defs","$root
         }
         if (!$dir.StartsWith($root)) { continue }
         $documents[$f.FullName] = $doc
-        if ($f.Name -eq 'AyameICCT_TacticalMesh.xml') { $patch = $doc }
+        if ($f.Name -eq 'UD_TacticalMesh.xml') { $patch = $doc }
         foreach ($attr in $doc.SelectNodes('//@Class')) {
             # Optional legacy integration, loaded only by its own PatchOperationFindMod.
-            if ($attr.Value -eq 'MuzzleFlash.MuzzleFlashProps' -and $f.Name -eq 'AyameICCT_MuzzleFlash.xml') { continue }
+            if ($attr.Value -eq 'MuzzleFlash.MuzzleFlashProps' -and $f.Name -eq 'UD_MuzzleFlash.xml') { continue }
             [void]$types.Add($attr.Value)
         }
         foreach ($field in $doc.SelectNodes('//*[not(*)]')) {
@@ -169,7 +169,7 @@ foreach ($n in $tactical) {
     foreach ($entry in $n.SelectNodes('tools/li')) { Assert-MeshFields $entry (Resolve-MeshType Tool) }
     foreach ($entry in $n.SelectNodes('root//children/li[not(@Class)]')) { Assert-MeshFields $entry (Resolve-MeshType PawnRenderNodeProperties) }
     if ($n.LocalName -eq 'RecipeDef') {
-        Assert-Mesh ($n.ingredients.li.Count -gt 0 -and $n.recipeUsers.li -eq 'AyameICCT_TacticalCommandBench') "Bad recipe $($n.defName)"
+        Assert-Mesh ($n.ingredients.li.Count -gt 0 -and $n.recipeUsers.li -eq 'UD_TacticalCommandBench') "Bad recipe $($n.defName)"
         foreach ($item in $n.SelectNodes('ingredients/li')) {
             Assert-Mesh ([float]$item.SelectSingleNode('count').InnerText -gt 0) "Invalid count in $($n.defName)"
             foreach ($def in $item.SelectNodes('filter/thingDefs/li|filter/categories/li')) {
@@ -177,7 +177,7 @@ foreach ($n in $tactical) {
             }
         }
         if ($n.workerClass -eq 'AyameICCT.AssemblyWorker') {
-            if ($n.defName -eq 'AyameICCT_Refurbish_ReprogrammedMech') {
+            if ($n.defName -eq 'UD_Refurbish_ReprogrammedMech') {
                 foreach ($path in 'ingredients/li/filter','fixedIngredientFilter','defaultIngredientFilter') {
                     Assert-Mesh ($n.SelectSingleNode("$path/specialFiltersToAllow/li[text()='AllowCorpsesMechFriendly']")) "Friendly corpses blocked by $path"
                 }
@@ -198,11 +198,11 @@ foreach ($xp in $patch.SelectNodes('//xpath')) {
 }
 Assert-Mesh ($patch.SelectSingleNode('//li[@Class="PatchOperationInsert" and order="Prepend"]/value/li[@Class="AyameICCT.JobGiver_TacticalCombat"]')) 'Missing tactical job giver'
 Assert-MeshRef ThingDef $patch.SelectSingleNode('//li[@Class="PatchOperationAdd"]/value/li[not(@Class)]').InnerText
-foreach ($name in 'AyameICCT_Gun_UltralightCIWS','AyameICCT_Apparel_TacticalFastHelmet','AyameICCT_Apparel_TacticalCommsRig') { Assert-MeshRef ThingDef $name }
+foreach ($name in 'UD_Gun_UltralightCIWS','UD_Apparel_TacticalFastHelmet','UD_Apparel_TacticalCommsRig') { Assert-MeshRef ThingDef $name }
 "Cross-references OK ($($tactical.Count) tactical defs, 6 patch targets)"
 
-$dog = $local['ThingDef/AyameICCT_Mech_RoboDog']
-$soldier = $local['ThingDef/AyameICCT_Mech_HumanoidSoldier']
+$dog = $local['ThingDef/UD_Mech_RoboDog']
+$soldier = $local['ThingDef/UD_Mech_HumanoidSoldier']
 Assert-Mesh ($dog.statBases.MoveSpeed -eq '5' -and $dog.statBases.CarryingCapacity -eq '120' -and
     $dog.race.mechFixedSkillLevel -eq '6' -and ($dog.race.mechEnabledWorkTypes.li -join ',') -eq 'Hauling') 'Incorrect robodog stats'
 Assert-Mesh (($soldier.race.mechEnabledWorkTypes.li -join ',') -eq 'Hauling,Cleaning,BasicWorker,Crafting') 'Incorrect cosmoneer work types'
@@ -227,10 +227,10 @@ $plans = @{
     Captain = '85,200,240,18,1,0'
     Captain_Subcore = '85,140,240,12,0,1'
 }
-$materials = 'Plasteel','Steel','AyameICCT_PlasticGranule','ComponentIndustrial','ComponentSpacer','SubcoreRegular'
+$materials = 'Plasteel','Steel','UD_PlasticGranule','ComponentIndustrial','ComponentSpacer','SubcoreRegular'
 foreach ($key in $plans.Keys) {
-    $recipe = $local["RecipeDef/AyameICCT_Assemble_$key"]
-    Assert-Mesh ($recipe.modExtensions.li.kind -ceq ('AyameICCT_Mech_' + $key.Split('_')[0]) -and
+    $recipe = $local["RecipeDef/UD_Assemble_$key"]
+    Assert-Mesh ($recipe.modExtensions.li.kind -ceq ('UD_Mech_' + $key.Split('_')[0]) -and
         $recipe.allowMixingIngredients -eq 'true') "Invalid assembly plan $key"
     $counts = foreach ($material in $materials) {
         [int]$recipe.SelectSingleNode("ingredients/li[filter/thingDefs/li='$material']/count").InnerText
@@ -240,12 +240,12 @@ foreach ($key in $plans.Keys) {
         Assert-Mesh ($recipe.SelectSingleNode("$filter/thingDefs[li='Plasteel']/li[@MayRequire='Aoba.DeadManSwitch.Core' and text()='Tungsteel']")) "Missing steel alternative in $key"
     }
 }
-$gun = $local['ThingDef/AyameICCT_Gun_UltralightCIWS']
+$gun = $local['ThingDef/UD_Gun_UltralightCIWS']
 $verb = $gun.verbs.li
 Assert-Mesh ($gun.ParentName -eq 'BaseGun' -and !$gun.recipeMaker -and $gun.tradeability -eq 'None' -and
     $gun.smeltable -eq 'false' -and $gun.destroyOnDrop -eq 'true' -and $gun.statBases.Mass -eq '120' -and
     $gun.graphicData.texPath -ceq 'Things/Item/Equipment/WeaponRanged/UltralightCIWS145_BlackIron' -and
-    $gun.graphicData.drawSize -eq '2.05' -and $gun.weaponTags.li -ceq $local['PawnKindDef/AyameICCT_Mech_IndustrialPikeman'].weaponTags.li) 'Invalid CIWS mount'
+    $gun.graphicData.drawSize -eq '2.05' -and $gun.weaponTags.li -ceq $local['PawnKindDef/UD_Mech_IndustrialPikeman'].weaponTags.li) 'Invalid CIWS mount'
 Assert-Mesh ($verb.verbClass -ceq 'AyameICCT.Verb_ShootCIWS' -and $verb.range -eq '40' -and $verb.warmupTime -eq '0.45' -and
     $verb.burstShotCount -eq '3' -and $verb.ticksBetweenBurstShots -eq '9' -and $gun.statBases.RangedWeapon_Cooldown -eq '3' -and
     [double]$gun.statBases.AccuracyTouch -eq 0.60 -and [double]$gun.statBases.AccuracyShort -eq 0.75 -and
@@ -258,11 +258,11 @@ Assert-Mesh ($ap.damageDef -eq 'Bullet' -and $prox.damageDef -eq 'Bomb' -and
     $prox.ParentNode.thingClass -ceq 'AyameICCT.Projectile_CIWSProximity' -and $ap.damageAmountBase -eq '32' -and [double]$ap.armorPenetrationBase -eq 0.60 -and [double]$ap.stoppingPower -eq 4 -and
     $prox.damageAmountBase -eq '20' -and [double]$prox.armorPenetrationBase -eq 0.25 -and [double]$prox.explosionRadius -eq 1.49 -and
     [double]$prox.speed -le 100) 'Invalid CIWS ammunition'
-$tree = $local['PawnRenderTreeDef/AyameICCT_PikemanTree']
+$tree = $local['PawnRenderTreeDef/UD_PikemanTree']
 Assert-Mesh ($tree.SelectSingleNode('.//li[nodeClass="AyameICCT.PikemanHull" and workerClass="AyameICCT.PikemanHullWorker"]') -and
     !$tree.SelectSingleNode('.//workerClass[text()="PawnRenderNodeWorker_Carried"]')) 'Invalid roof turret renderer'
 $socket = (Resolve-MeshType AyameICCT.PikemanHullWorker).GetMethod('Socket',$flags)
-$hullSize = [double]$local['PawnKindDef/AyameICCT_Mech_IndustrialPikeman'].lifeStages.li.bodyGraphicData.drawSize
+$hullSize = [double]$local['PawnKindDef/UD_Mech_IndustrialPikeman'].lifeStages.li.bodyGraphicData.drawSize
 foreach ($point in @([Verse.Rot4]::South,256,184),@([Verse.Rot4]::North,256,182),@([Verse.Rot4]::East,244,166),@([Verse.Rot4]::West,268,166)) {
     $offset = $socket.Invoke($null,[object[]]@($point[0]))
     Assert-Mesh ([math]::Abs($offset.x - ($point[1] - 256) * $hullSize / 512) -lt 0.0001 -and
@@ -270,23 +270,23 @@ foreach ($point in @([Verse.Rot4]::South,256,184),@([Verse.Rot4]::North,256,182)
 }
 'Assembly plans, mech work types and CIWS OK'
 
-$captain = $local['ThingDef/AyameICCT_Mech_Captain']
+$captain = $local['ThingDef/UD_Mech_Captain']
 Assert-Mesh ([double]$captain.statBases.BandwidthCost -eq 3 -and [double]$captain.statBases.ArmorRating_Sharp -eq 1.20 -and
     [double]$captain.statBases.ArmorRating_Blunt -eq 0.90 -and [double]$captain.race.baseBodySize -eq 1.35 -and
-    $captain.race.renderTree -ceq 'AyameICCT_CaptainTree' -and
-    $captain.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="vog40" and weaponDef="AyameICCT_Gun_VOG40"]')) 'Invalid Captain mech def'
-$captainTree = $local['PawnRenderTreeDef/AyameICCT_CaptainTree']
+    $captain.race.renderTree -ceq 'UD_CaptainTree' -and
+    $captain.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="vog40" and weaponDef="UD_Gun_VOG40"]')) 'Invalid Captain mech def'
+$captainTree = $local['PawnRenderTreeDef/UD_CaptainTree']
 Assert-Mesh ($captainTree.SelectSingleNode('.//li[nodeClass="AyameICCT.CaptainHull" and workerClass="AyameICCT.CaptainHullWorker"]') -and
     !$captainTree.SelectSingleNode('.//workerClass[text()="PawnRenderNodeWorker_Carried"]')) 'Invalid Captain renderer'
-$vog = $local['ThingDef/AyameICCT_Gun_VOG40']
+$vog = $local['ThingDef/UD_Gun_VOG40']
 $vogVerb = $vog.verbs.li
 Assert-Mesh ($vog.destroyOnDrop -eq 'true' -and $vog.tradeability -eq 'None' -and $vog.useHitPoints -eq 'false' -and
     !$vog.weaponTags -and $vogVerb.verbClass -ceq 'AyameICCT.Verb_ShootVOG40' -and [double]$vogVerb.range -eq 19 -and
-    $vogVerb.defaultProjectile -ceq 'AyameICCT_VOG40_Frag' -and
-    $vog.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_VOG40Ammo" and empProjectile="AyameICCT_VOG40_EMP"]')) 'Invalid VOG40 launcher def'
-$coax = $local['ThingDef/AyameICCT_Gun_CoaxialLMG']
+    $vogVerb.defaultProjectile -ceq 'UD_VOG40_Frag' -and
+    $vog.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_VOG40Ammo" and empProjectile="UD_VOG40_EMP"]')) 'Invalid VOG40 launcher def'
+$coax = $local['ThingDef/UD_Gun_CoaxialLMG']
 $coaxVerb = $coax.verbs.li
-$coaxBullet = $local['ThingDef/AyameICCT_CoaxialLMG_Bullet']
+$coaxBullet = $local['ThingDef/UD_CoaxialLMG_Bullet']
 Assert-Mesh ($coax.destroyOnDrop -eq 'true' -and $coax.tradeability -eq 'None' -and $coax.useHitPoints -eq 'false' -and
     !$coax.weaponTags -and [double]$coaxVerb.range -eq 30 -and [int]$coaxVerb.burstShotCount -eq 8 -and
     [double]$coaxVerb.warmupTime -eq 0.2 -and [double]$coax.statBases.RangedWeapon_Cooldown -eq 3 -and
@@ -297,11 +297,11 @@ Assert-Mesh ($coax.destroyOnDrop -eq 'true' -and $coax.tradeability -eq 'None' -
     $coaxBullet.thingClass -ceq 'AyameICCT.Projectile_SecondaryDamageBullet' -and
     [int]$coaxBullet.projectile.damageAmountBase -eq 10 -and [double]$coaxBullet.projectile.stoppingPower -eq 0.5 -and
     $coaxBullet.SelectSingleNode('modExtensions/li[@Class="AyameICCT.SecondaryDamageExtension" and secondaryDamageAmount=2 and secondaryStoppingPowerMultiplier=2]')) 'Invalid Coaxial LMG def'
-Assert-Mesh ($local['ThingDef/AyameICCT_Mech_IndustrialPikeman'].SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="coaxial" and weaponDef="AyameICCT_Gun_CoaxialLMG"]')) 'Missing Pikeman coaxial slot'
+Assert-Mesh ($local['ThingDef/UD_Mech_IndustrialPikeman'].SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_MultiWeapon"]/slots/li[slotId="coaxial" and weaponDef="UD_Gun_CoaxialLMG"]')) 'Missing Pikeman coaxial slot'
 'Multi-weapon, Captain JBL-40D, VOG40 and Coaxial LMG OK'
 
 $chargerPath = 'Things/Building/NewEnergyCharger/NewEnergyCharger'
-$charger = $local['ThingDef/AyameICCT_NewEnergyCharger']
+$charger = $local['ThingDef/UD_NewEnergyCharger']
 Assert-Mesh ($charger.thingClass -ceq 'AyameICCT.Building_NewEnergyCharger' -and $charger.size -eq '(1,1)' -and
     $charger.rotatable -eq 'false' -and $charger.minifiedDef -eq 'MinifiedThing' -and $charger.passability -eq 'PassThroughOnly' -and
     $charger.drawerType -eq 'MapMeshAndRealTime') 'Invalid charging post footprint or class'
@@ -312,42 +312,54 @@ foreach ($comp in 'Power','Flickable','Breakdownable','Forbiddable') {
 }
 Assert-Mesh ($charger.SelectSingleNode('comps/li[compClass="CompPowerTrader" and basePowerConsumption>0]') -and
     !$charger.SelectSingleNode('comps/li[@Class="CompProperties_WasteProducer"]')) 'Invalid charging post power or waste'
-Assert-Mesh ($local['JobDef/AyameICCT_NewEnergyCharge'].driverClass -eq 'AyameICCT.JobDriver_NewEnergyCharge') 'Charging job missing'
+Assert-Mesh ($local['JobDef/UD_NewEnergyCharge'].driverClass -eq 'AyameICCT.JobDriver_NewEnergyCharge') 'Charging job missing'
 Assert-Mesh ($patch.SelectSingleNode('//li[@Class="PatchOperationInsert" and order="Prepend" and contains(xpath,"ThinkNode_ConditionalRecharging")]/value/li[@Class="AyameICCT.JobGiver_NewEnergyCharge"]')) 'Charging priority missing'
 Assert-Mesh ($patch.SelectSingleNode('//li[@Class="PatchOperationAdd" and contains(xpath,"WastepacksPerRecharge")]/value/li[@Class="AyameICCT.StatPart_NewEnergyWaste"]')) 'Waste stat part missing'
 $part = [Activator]::CreateInstance((Resolve-MeshType AyameICCT.StatPart_NewEnergyWaste))
 $factory = (Resolve-MeshType StatRequest).GetMethod('For', [type[]]@((Resolve-MeshType BuildableDef),
         (Resolve-MeshType ThingDef), (Resolve-MeshType QualityCategory)))
-foreach ($race in 'AyameICCT_Mech_RoboDog','AyameICCT_Mech_HumanoidSoldier','AyameICCT_Mech_IndustrialPikeman','AyameICCT_Mech_Captain','Mech_Lifter','Mech_Pikeman') {
+foreach ($race in 'UD_Mech_RoboDog','UD_Mech_HumanoidSoldier','UD_Mech_IndustrialPikeman','UD_Mech_Captain','Mech_Lifter','Mech_Pikeman') {
     Assert-MeshRef ThingDef $race
     $def = [Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject((Resolve-MeshType ThingDef))
     (Resolve-MeshType Def).GetField('defName',$flags).SetValue($def, $race)
     $request = $factory.Invoke($null, [object[]]@($def, $null, [RimWorld.QualityCategory]::Normal))
     $value = [float]5
     $part.TransformValue($request, [ref]$value)
-    $expected = if ($race.StartsWith('AyameICCT_')) { 0 } else { 5 }
+    $expected = if ($race.StartsWith('UD_')) { 0 } else { 5 }
     Assert-Mesh ($value -eq $expected) "Unexpected waste factor for $race"
 }
 'Charging post and waste factors OK (4 tactical and 2 vanilla mechs)'
 
+$unmannedResearch = $local['ResearchProjectDef/UD_UnmannedWarfare']
+Assert-Mesh ($unmannedResearch -and $unmannedResearch.MayRequire -eq 'Ludeon.RimWorld.Biotech' -and
+    $unmannedResearch.techLevel -eq 'Industrial' -and $unmannedResearch.tab -eq 'UD_ResearchTab' -and
+    ($unmannedResearch.prerequisites.li -join ',') -eq 'MicroelectronicsBasics') 'Invalid UD_UnmannedWarfare research def'
+foreach ($bldgName in 'UD_TacticalCommandBench','UD_TacticalBandNode','UD_WallTacticalBandNode','UD_NewEnergyCharger') {
+    Assert-Mesh (($local["ThingDef/$bldgName"].researchPrerequisites.li -join ',') -eq 'UD_UnmannedWarfare' -and
+        $local["ThingDef/$bldgName"].designationCategory -eq 'Biotech') "Building $bldgName must require UD_UnmannedWarfare and Biotech designationCategory"
+}
+foreach ($recNode in ($tactical | Where-Object { $_.LocalName -eq 'RecipeDef' })) {
+    Assert-Mesh (($recNode.researchPrerequisites.li -join ',') -eq 'UD_UnmannedWarfare') "Recipe $($recNode.defName) must require UD_UnmannedWarfare"
+}
+
 $bandNodePath = 'Things/Building/TacticalBandNode/TacticalBandNode'
-$bandNode = $local['ThingDef/AyameICCT_TacticalBandNode']
+$bandNode = $local['ThingDef/UD_TacticalBandNode']
 Assert-Mesh ($bandNode.size -eq '(1,1)' -and $bandNode.rotatable -eq 'false' -and $bandNode.minifiedDef -eq 'MinifiedThing' -and
-    $bandNode.designationCategory -eq 'Production' -and $bandNode.drawerType -eq 'MapMeshAndRealTime' -and $bandNode.tickerType -eq 'Normal') 'Invalid tactical band node footprint or ticker'
-Assert-Mesh ($bandNode.costList.Steel -eq '90' -and $bandNode.costList.ComponentIndustrial -eq '3' -and $bandNode.costList.AyameICCT_PlasticGranule -eq '60') 'Invalid tactical band node cost'
-Assert-Mesh (($bandNode.researchPrerequisites.li -join ',') -eq 'MicroelectronicsBasics') 'Invalid tactical band node research'
+    $bandNode.designationCategory -eq 'Biotech' -and $bandNode.drawerType -eq 'MapMeshAndRealTime' -and $bandNode.tickerType -eq 'Normal') 'Invalid tactical band node footprint or ticker'
+Assert-Mesh ($bandNode.costList.Steel -eq '90' -and $bandNode.costList.ComponentIndustrial -eq '3' -and $bandNode.costList.UD_PlasticGranule -eq '60') 'Invalid tactical band node cost'
+Assert-Mesh (($bandNode.researchPrerequisites.li -join ',') -eq 'UD_UnmannedWarfare') 'Invalid tactical band node research'
 Assert-Mesh ($bandNode.graphicData.texPath -ceq $bandNodePath -and $bandNode.graphicData.graphicClass -eq 'Graphic_Single' -and
     $bandNode.graphicData.drawSize -eq '(1.85, 1.85)' -and $bandNode.uiIconPath -ceq ($bandNodePath + '_MenuIcon')) 'Tactical band node graphics mismatch'
 Assert-Mesh ($bandNode.SelectSingleNode('comps/li[@Class="AyameICCT.CompProperties_TacticalBandNode" and bandwidth=3 and maxBufferTicks=60000 and drawBufferBar="true"]')) 'Invalid tactical band node comp'
 
 $wallBandNodePath = 'Things/Building/WallTacticalBandNode/WallTacticalBandNode'
-$wallBandNode = $local['ThingDef/AyameICCT_WallTacticalBandNode']
+$wallBandNode = $local['ThingDef/UD_WallTacticalBandNode']
 Assert-Mesh ($wallBandNode.rotatable -eq 'true' -and $wallBandNode.minifiedDef -eq 'MinifiedThing' -and $wallBandNode.overrideMinifiedRot -eq 'North' -and
-    $wallBandNode.designationCategory -eq 'Production' -and $wallBandNode.altitudeLayer -eq 'BuildingOnTop' -and $wallBandNode.passability -eq 'Standable' -and
+    $wallBandNode.designationCategory -eq 'Biotech' -and $wallBandNode.altitudeLayer -eq 'BuildingOnTop' -and $wallBandNode.passability -eq 'Standable' -and
     $wallBandNode.pathCost -eq '0' -and $wallBandNode.tickerType -eq 'Normal' -and $wallBandNode.building.isEdifice -eq 'false' -and
     $wallBandNode.building.isAttachment -eq 'true' -and $wallBandNode.placeWorkers.li -ceq 'Placeworker_AttachedToWall') 'Invalid wall tactical band node placement or attachment'
-Assert-Mesh ($wallBandNode.costList.Steel -eq '60' -and $wallBandNode.costList.ComponentIndustrial -eq '2' -and $wallBandNode.costList.AyameICCT_PlasticGranule -eq '40') 'Invalid wall tactical band node cost'
-Assert-Mesh (($wallBandNode.researchPrerequisites.li -join ',') -eq 'MicroelectronicsBasics') 'Invalid wall tactical band node research'
+Assert-Mesh ($wallBandNode.costList.Steel -eq '60' -and $wallBandNode.costList.ComponentIndustrial -eq '2' -and $wallBandNode.costList.UD_PlasticGranule -eq '40') 'Invalid wall tactical band node cost'
+Assert-Mesh (($wallBandNode.researchPrerequisites.li -join ',') -eq 'UD_UnmannedWarfare') 'Invalid wall tactical band node research'
 Assert-Mesh ($wallBandNode.graphicData.texPath -ceq $wallBandNodePath -and $wallBandNode.graphicData.graphicClass -eq 'Graphic_Multi' -and
     $wallBandNode.graphicData.drawSize -eq '(1.2, 1.2)' -and $wallBandNode.graphicData.drawRotated -eq 'false' -and $wallBandNode.graphicData.allowFlip -eq 'false' -and
     $wallBandNode.graphicData.drawOffsetNorth -eq '(0, 0, 0.68)' -and $wallBandNode.graphicData.drawOffsetSouth -eq '(0, 0, -0.44)' -and
@@ -374,8 +386,8 @@ foreach ($path in $pending) { [void]$paths.Add($path) }
 foreach ($n in $tactical) {
     foreach ($p in $n.SelectNodes('.//texPath|.//wornGraphicPath|.//iconPath|.//uiIconPath')) {
         # Projectiles reuse the core bullet graphics supplied by the game asset pack.
-        if ($n.defName -in 'AyameICCT_CIWS145_AP','AyameICCT_CIWS145_Prox','AyameICCT_VOG40_Frag','AyameICCT_VOG40_EMP' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Big') { continue }
-        if ($n.defName -ceq 'AyameICCT_CoaxialLMG_Bullet' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Small') { continue }
+        if ($n.defName -in 'UD_CIWS145_AP','UD_CIWS145_Prox','UD_VOG40_Frag','UD_VOG40_EMP' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Big') { continue }
+        if ($n.defName -ceq 'UD_CoaxialLMG_Bullet' -and $p.InnerText -ceq 'Things/Projectile/Bullet_Small') { continue }
         if ($p.LocalName -eq 'wornGraphicPath' -or $p.ParentNode.graphicClass -eq 'Graphic_Multi' -or $p.ParentNode.workerClass -eq 'PawnRenderNodeWorker_Body') {
             Add-MeshDirections $p.InnerText
         } else { [void]$paths.Add($p.InnerText) }
@@ -451,7 +463,7 @@ foreach ($n in $tactical) {
     }
 }
 foreach ($key in $plans.Keys) {
-    $recipe = $local["RecipeDef/AyameICCT_Assemble_$key"]
+    $recipe = $local["RecipeDef/UD_Assemble_$key"]
     $index = $recipe.SelectNodes('ingredients/li[filter/customSummary]/preceding-sibling::li').Count
     $summary = "RecipeDef/$($recipe.defName).ingredients.$index.filter.customSummary"
     Assert-Mesh ($lang.ChineseSimplified[$summary] -ceq '航天级钢材' -and $lang.English[$summary] -ceq 'aerospace-grade steel') "Missing $summary"
@@ -465,6 +477,6 @@ foreach ($k in 'MeshName','MeshStatus','BandNodeStatus','BandNodeBuffer','BandNo
 foreach ($locale in $lang.Keys) {
     Assert-Mesh ($lang[$locale]['Keyed/ICCT_NewEnergyWaste'] -cmatch 'x0%') "Missing $locale waste factor"
 }
-Assert-Mesh ($lang.ChineseSimplified['Keyed/AyameICCT_KeyCompleted'].Contains('将 {1} 的归属')) 'Key completion spacing'
+Assert-Mesh ($lang.ChineseSimplified['Keyed/UD_KeyCompleted'].Contains('将 {1} 的归属')) 'Key completion spacing'
 "Localization OK ($($lang.English.Count) matching English and ChineseSimplified keys)"
 'Tactical Mesh offline QA passed.'

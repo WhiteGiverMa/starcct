@@ -118,8 +118,8 @@ def get_bbox_w_ratio(tex_rel):
     xs = np.where(arr[..., 3] > 0)[1]
     return (int(xs.max()) - int(xs.min()) + 1) / im.size[0]
 
-ds_lx = get_draw_size("Defs/ThingDefs/AyameICCT_Weapons_LingxingBR.xml", "AyameICCT_LingxingBR")
-ds_cs = get_draw_size("Defs/ThingDefs/AyameICCT_Weapons_CSLR4.xml", "AyameICCT_CSLR4_SniperRifle")
+ds_lx = get_draw_size("Defs/ThingDefs/UD_Weapons_LingxingBR.xml", "UD_LingxingBR")
+ds_cs = get_draw_size("Defs/ThingDefs/UD_Weapons_CSLR4.xml", "UD_CSLR4_SniperRifle")
 eff_lx = ds_lx * get_bbox_w_ratio("Textures/Things/Item/Equipment/WeaponRanged/LingxingBR.png")
 eff_cs = ds_cs * get_bbox_w_ratio("Textures/Things/Item/Equipment/WeaponRanged/CSLR4.png")
 ratio = eff_lx / eff_cs

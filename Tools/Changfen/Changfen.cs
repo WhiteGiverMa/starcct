@@ -19,11 +19,11 @@ internal static partial class Program
     }
 
     private const string ChangfenRoot = @"G:\dev\starcct\";
-    private static readonly string[] ChangfenNames = { "AyameICCT_Changfen", "AyameICCT_ZhuChangfen" };
+    private static readonly string[] ChangfenNames = { "UD_Changfen", "UD_ZhuChangfen" };
     private static readonly string[] ChangfenRecipeNames =
     {
-        "AyameICCT_Make_Changfen", "AyameICCT_Make_Changfen_Bulk",
-        "AyameICCT_Make_ZhuChangfen", "AyameICCT_Make_ZhuChangfen_Bulk"
+        "UD_Make_Changfen", "UD_Make_Changfen_Bulk",
+        "UD_Make_ZhuChangfen", "UD_Make_ZhuChangfen_Bulk"
     };
     private static readonly string[] StarchNames = { "RawPotatoes", "RawToxipotato", "RawCorn", "RawRice", "DMSE_Carbohydrate" };
 
@@ -31,7 +31,7 @@ internal static partial class Program
     {
         EnsureChangfenStatDefs();
         var allDefinitions = LoadDefinitions();
-        var itemDocument = XDocument.Load(ChangfenRoot + @"Defs\ThingDefs\AyameICCT_Items_Changfen.xml");
+        var itemDocument = XDocument.Load(ChangfenRoot + @"Defs\ThingDefs\UD_Items_Changfen.xml");
         var itemXml = itemDocument.Root!.Elements("ThingDef").ToDictionary(x => x.Element("defName")!.Value);
         Check(itemXml.Count == 2 && ChangfenNames.All(itemXml.ContainsKey), "exactly the two requested Changfen ThingDefs exist");
         var changfen = ReadChangfenItem(itemXml[ChangfenNames[0]], allDefinitions);
@@ -189,7 +189,7 @@ internal static partial class Program
     private static void TestChangfenItemXml(XElement xml, ThingDef def, List<XElement> allDefinitions)
     {
         string name = def.defName;
-        bool plain = name == "AyameICCT_Changfen";
+        bool plain = name == "UD_Changfen";
         var expectedStats = new Dictionary<string, float>
         {
             ["MaxHitPoints"] = 50f,
@@ -252,7 +252,7 @@ internal static partial class Program
     private static List<RecipeDef> ReadChangfenRecipes(ThingDef[] foods)
     {
         var result = new List<RecipeDef>();
-        var root = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\AyameICCT_Recipes_Changfen.xml").Root!;
+        var root = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\UD_Recipes_Changfen.xml").Root!;
         foreach (XElement xml in root.Elements("RecipeDef"))
         {
             XElement product = xml.Element("products")!.Elements().Single();
@@ -305,7 +305,7 @@ internal static partial class Program
     private static void TestChangfenRecipeXml(List<RecipeDef> recipes, ThingDef[] starch, ThingDef rice, ThingDef carbohydrate, ThingDef[] foods)
     {
         Check(recipes.Count == 4 && recipes.Select(r => r.defName).SequenceEqual(ChangfenRecipeNames), "exactly four ordered Changfen recipes");
-        var root = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\AyameICCT_Recipes_Changfen.xml").Root!;
+        var root = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\UD_Recipes_Changfen.xml").Root!;
         foreach (RecipeDef recipe in recipes)
         {
             XElement xml = root.Elements("RecipeDef").Single(x => x.Element("defName")!.Value == recipe.defName);
@@ -316,7 +316,7 @@ internal static partial class Program
             int output = plain ? (bulk ? 10 : 1) : (bulk ? 100 : 10);
             Check(recipe.ingredients.Count == 1 && recipe.ingredients[0].GetBaseCount() == nutrition
                 && recipe.workAmount == work && recipe.products.Single().count == output, recipe.defName + " nutrition, work and output");
-            Check(recipe.products.Single().thingDef.defName == (plain ? "AyameICCT_Changfen" : "AyameICCT_ZhuChangfen"), recipe.defName + " correct product");
+            Check(recipe.products.Single().thingDef.defName == (plain ? "UD_Changfen" : "UD_ZhuChangfen"), recipe.defName + " correct product");
             Check(recipe.allowMixingIngredients && recipe.IngredientValueGetter is IngredientValueGetter_Nutrition
                 && xml.Element("ingredientValueGetterClass")!.Value == "IngredientValueGetter_Nutrition", recipe.defName + " native nutrition getter and mixing");
             foreach (string field in new[] { "workSpeedStat", "workSkill", "effectWorking", "soundWorking", "requiredGiverWorkType" })
@@ -422,7 +422,7 @@ internal static partial class Program
             var hungry = QaWorker();
             hungry.needs.food = new Need_Food(hungry) { CurLevel = 0f };
             int actual = FoodUtility.WillIngestStackCountOf(hungry, def, def.GetStatValueAbstract(StatDefOf.Nutrition));
-            int expected = def.defName == "AyameICCT_Changfen" ? 2 : 20;
+            int expected = def.defName == "UD_Changfen" ? 2 : 20;
             Check(actual == expected, def.defName + " hungry pawn ingests multiple units in one meal session");
         }
     }
@@ -432,7 +432,7 @@ internal static partial class Program
         PackagingSettings settings = AyameICCTMod.Settings;
         settings.AllowRepackaging = false;
         PackagingFoodFilter.Apply(settings);
-        var packagingRecipes = DefDatabase<RecipeDef>.AllDefs.Where(r => r.defName.StartsWith("AyameICCT_Pack_Meal_", StringComparison.Ordinal)).ToArray();
+        var packagingRecipes = DefDatabase<RecipeDef>.AllDefs.Where(r => r.defName.StartsWith("UD_Pack_Meal_", StringComparison.Ordinal)).ToArray();
         Check(packagingRecipes.Length == 3, "all three existing packaging recipes remain registered");
         foreach (ThingDef def in foods)
         {
@@ -623,18 +623,18 @@ internal static partial class Program
         const string zhuChinese = "初步加工的猪肠粉，没有馅料、配菜和酱料。粉质白如雪、薄如纸、像少女肌肤一样嫩滑。\\n它可以被进一步加工成其他食物，蘸着辣椒豉油或者甜口的酱料都很适合。\\n它也可以热热直接吃，虽然这样味道一般。\\n作为一种精制碳水加工食品，它也是商人乐意收购的硬通货。";
         Check(itemXml[ChangfenNames[0]].Element("description")!.Value == plainEnglish && itemXml[ChangfenNames[1]].Element("description")!.Value == zhuEnglish,
             "ThingDef English fallback descriptions exactly match the draft translation");
-        var recipeXml = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\AyameICCT_Recipes_Changfen.xml").Root!.Elements("RecipeDef").ToDictionary(x => x.Element("defName")!.Value);
+        var recipeXml = XDocument.Load(ChangfenRoot + @"Defs\RecipeDefs\UD_Recipes_Changfen.xml").Root!.Elements("RecipeDef").ToDictionary(x => x.Element("defName")!.Value);
         var chineseLabels = new[] { "制作斋肠粉", "批量制作斋肠粉", "制作猪肠粉", "批量制作猪肠粉" };
         var englishLabels = new[] { "make plain rice noodle rolls", "make plain rice noodle rolls x10", "make chee cheong fun x10", "make chee cheong fun x100" };
         foreach (string language in new[] { "ChineseSimplified", "English" })
         {
-            var things = XDocument.Load(ChangfenRoot + $@"Languages\{language}\DefInjected\ThingDef\AyameICCT_Items_Changfen.xml").Root!;
-            var translatedRecipes = XDocument.Load(ChangfenRoot + $@"Languages\{language}\DefInjected\RecipeDef\AyameICCT_Recipes_Changfen.xml").Root!;
+            var things = XDocument.Load(ChangfenRoot + $@"Languages\{language}\DefInjected\ThingDef\UD_Items_Changfen.xml").Root!;
+            var translatedRecipes = XDocument.Load(ChangfenRoot + $@"Languages\{language}\DefInjected\RecipeDef\UD_Recipes_Changfen.xml").Root!;
             string[] labels = language == "English" ? englishLabels : chineseLabels;
-            Check(things.Element("AyameICCT_Changfen.label")!.Value == (language == "English" ? "plain rice noodle rolls" : "肠粉条")
-                && things.Element("AyameICCT_ZhuChangfen.label")!.Value == (language == "English" ? "chee cheong fun" : "猪肠粉"), language + " exact Changfen item labels");
-            Check(things.Element("AyameICCT_Changfen.description")!.Value == (language == "English" ? plainEnglish : plainChinese)
-                && things.Element("AyameICCT_ZhuChangfen.description")!.Value == (language == "English" ? zhuEnglish : zhuChinese), language + " exact four-paragraph item descriptions");
+            Check(things.Element("UD_Changfen.label")!.Value == (language == "English" ? "plain rice noodle rolls" : "肠粉条")
+                && things.Element("UD_ZhuChangfen.label")!.Value == (language == "English" ? "chee cheong fun" : "猪肠粉"), language + " exact Changfen item labels");
+            Check(things.Element("UD_Changfen.description")!.Value == (language == "English" ? plainEnglish : plainChinese)
+                && things.Element("UD_ZhuChangfen.description")!.Value == (language == "English" ? zhuEnglish : zhuChinese), language + " exact four-paragraph item descriptions");
             for (int i = 0; i < ChangfenRecipeNames.Length; i++)
             {
                 string name = ChangfenRecipeNames[i];

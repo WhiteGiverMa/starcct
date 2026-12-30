@@ -4,7 +4,7 @@
 
 ## 中英本地化
 
-`Languages/ChineseSimplified` 与 `Languages/English` 分别存放静态单语名称、模组说明、设置、全部物品、研究与配方的文本。基础 Def 和 About 采用英文回退。启用后模组列表与设置标题随游戏语言显示「星际茶餐厅」或「Interstellar Cha Chaan Teng」，不再合写。
+`Languages/ChineseSimplified` 与 `Languages/English` 分别存放静态单语名称、模组说明、设置、全部物品、研究与配方的文本。基础 Def 和 `About/About.xml` 采用纯英文名称（`Unmanned Dominance: Next-Gen Export Armory`）与英文说明回退。启用后模组列表、研究面板底部来源行与模组设置标题随游戏语言分别单语显示「无人智胜：次世代外贸武备与战术网」或「Unmanned Dominance: Next-Gen Export Armory」，不再中英并列合写。
 
 原版没有 About 名称的语言注入入口，因此本地化部分仅对本模组的元数据 getter 使用 Harmony。启动语言尚未加载、模组未启用或缺少译文时回退 About 英文；getter 不加载语言、不调用翻译器，避免启动期间的语言递归。食品范围刷新及实验性饮食分类另有各自的窄范围钩子，心情传递不 patch 原版心情查询方法。
 

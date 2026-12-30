@@ -19,8 +19,8 @@ internal static partial class Program
 {
     private const string PlasteelRoot = @"G:\dev\starcct";
     private const string WorkshopRoot = @"A:\SteamLibrary\steamapps\workshop\content\294100";
-    private const string WasteRecipeName = "AyameICCT_Process_Wastepack_Plasteel";
-    private static readonly string[] SynthesisNames = { "AyameICCT_Make_Plasteel", "AyameICCT_Make_Plasteel_Bulk", WasteRecipeName };
+    private const string WasteRecipeName = "UD_Process_Wastepack_Plasteel";
+    private static readonly string[] SynthesisNames = { "UD_Make_Plasteel", "UD_Make_Plasteel_Bulk", WasteRecipeName };
     private static readonly List<Thing> Dissolved = new();
     private static readonly List<(Map? map, IntVec3 cell, int count)> DissolutionNotifications = new();
     private static int dissolutionFlecks;
@@ -80,7 +80,7 @@ internal static partial class Program
 
     private static void TestPlasteelProtectedContent()
     {
-        string plastic = File.ReadAllText(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\AyameICCT_Recipes_Plastic.xml")).Replace("\r\n", "\n", StringComparison.Ordinal);
+        string plastic = File.ReadAllText(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\UD_Recipes_Plastic.xml")).Replace("\r\n", "\n", StringComparison.Ordinal);
         string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)));
         Check(Hash(plastic) == "2E385CC719B165FD82EDEF80F1B020275BB8D62176E892DF7D57A471EBFD5573"
             && XDocument.Parse(plastic).Root!.Elements("RecipeDef").Count() == 14,
@@ -99,8 +99,8 @@ internal static partial class Program
 
     private static void TestPlasteelResearch()
     {
-        XElement xml = XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\ResearchProjectDefs\AyameICCT_ResearchProjects.xml")).Root!.Elements().Single();
-        Check(xml.Name == "ResearchProjectDef" && xml.Element("defName")!.Value == "AyameICCT_PlasteelSynthesis", "plasteel: independent research def requires fresh research");
+        XElement xml = XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\ResearchProjectDefs\UD_ResearchProjects.xml")).Root!.Elements().Single();
+        Check(xml.Name == "ResearchProjectDef" && xml.Element("defName")!.Value == "UD_PlasteelSynthesis", "plasteel: independent research def requires fresh research");
         Check(xml.Element("baseCost")!.Value == "2000" && xml.Element("techLevel")!.Value == "Spacer", "plasteel: research costs 2000 and is Spacer tech");
         Check(xml.Element("prerequisites")!.Elements().Select(x => x.Value).SequenceEqual(new[] { "BiofuelRefining", "Machining" }), "plasteel: research has exactly biofuel refining and machining prerequisites");
         var packs = new[] { "Core", "Royalty", "Ideology", "Biotech", "Anomaly", "Odyssey" };
@@ -165,7 +165,7 @@ internal static partial class Program
         }
         Check(original.SelectNodes("Defs/ResearchProjectDef")!.Count == 1 && original.SelectNodes("Defs/RecipeDef")!.Count == 5,
             "plasteel: real installed Craftable Plasteel sample contains one research and five recipes");
-        XmlNode operation = XmlFile(@"Patches\AyameICCT_CraftablePlasteel.xml").SelectSingleNode("Patch/Operation")!;
+        XmlNode operation = XmlFile(@"Patches\UD_CraftablePlasteel.xml").SelectSingleNode("Patch/Operation")!;
         foreach (var active in new[] { ("godlyannihilator.craftableplasteel", "Craftable Plasteel 1.6"), ("torann.craftableplasteel", "Craftable Plasteel") })
         {
             SetPlasteelMods(QaMod(active.Item1, active.Item2));
@@ -224,7 +224,7 @@ internal static partial class Program
         chemfuelDef = ReadPlasteelResource("Chemfuel", manufactured);
         slagDef = ReadPlasteelResource("ChunkSlagSteel", Path.Combine(GameRoot, @"Data\Core\Defs\ThingDefs_Misc\Various_Stone.xml"));
         wastepackDef = ReadPlasteelResource("Wastepack", Path.Combine(GameRoot, @"Data\Biotech\Defs\ThingDefs_Items\Items_Resource_Manufactured.xml"));
-        granuleDef = DefDatabase<ThingDef>.GetNamed("AyameICCT_PlasticGranule");
+        granuleDef = DefDatabase<ThingDef>.GetNamed("UD_PlasticGranule");
         granuleDef.shortHash = ++plasteelHash;
         ThingDefOf.Plasteel = plasteelDef; ThingDefOf.Steel = steelDef; ThingDefOf.Wastepack = wastepackDef;
         XElement wasteXml = XDocument.Load(Path.Combine(GameRoot, @"Data\Biotech\Defs\ThingDefs_Items\Items_Resource_Manufactured.xml"))
@@ -264,7 +264,7 @@ internal static partial class Program
             hasInteractionCell = true, interactionCellOffset = new IntVec3(0, 0, -1), useHitPoints = false });
         Field(typeof(ModsConfig), "biotechActive").SetValue(null, biotech);
         XmlInheritance.Clear();
-        LoadedModManager.ParseAndProcessXML(XmlFile(@"Defs\RecipeDefs\AyameICCT_Recipes_Plasteel.xml"), new Dictionary<XmlNode, LoadableXmlAsset>());
+        LoadedModManager.ParseAndProcessXML(XmlFile(@"Defs\RecipeDefs\UD_Recipes_Plasteel.xml"), new Dictionary<XmlNode, LoadableXmlAsset>());
         var result = ((List<Def>)Field(typeof(LoadedModManager), "patchedDefs").GetValue(null)!).Cast<RecipeDef>().ToList();
         DirectXmlCrossRefLoader.ResolveAllWantedCrossReferences(FailMode.LogErrors);
         DirectXmlCrossRefLoader.Clear();
@@ -289,7 +289,7 @@ internal static partial class Program
 
     private static void TestPlasteelRecipeContracts(List<RecipeDef> recipes)
     {
-        var xml = XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\AyameICCT_Recipes_Plasteel.xml")).Root!.Elements("RecipeDef").ToArray();
+        var xml = XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\UD_Recipes_Plasteel.xml")).Root!.Elements("RecipeDef").ToArray();
         XElement sun = XDocument.Load(Path.Combine(WorkshopRoot, @"3256974620\1.6\Defs\ThingDefs_Buildings\Buildings_Production.xml")).Root!
             .Elements("ThingDef").Single(n => n.Element("defName")?.Value == "Milira_SunBlastFurnace");
         Check(sun.Element("thingClass")!.Value == "Milira.Building_SunBlastFurnace" && sun.Element("hasInteractionCell")!.Value == "True",
@@ -297,7 +297,7 @@ internal static partial class Program
         for (int i = 0; i < recipes.Count; i++)
         {
             RecipeDef recipe = recipes[i];
-            var expected = i == 2 ? new[] { ("Wastepack", 15), ("Steel", 70), ("AyameICCT_PlasticGranule", 70), ("Chemfuel", 60) }
+            var expected = i == 2 ? new[] { ("Wastepack", 15), ("Steel", 70), ("UD_PlasticGranule", 70), ("Chemfuel", 60) }
                 : new[] { ("Steel", i == 0 ? 60 : 240), ("Chemfuel", i == 0 ? 60 : 240) };
             Check(recipe.workAmount == (i == 1 ? 8000f : 3000f), recipe.defName + " exact work amount");
             Check(recipe.ingredients.Count == expected.Length, recipe.defName + " exact ingredient slot count");
@@ -1128,18 +1128,18 @@ internal static partial class Program
         foreach (string language in new[] { "ChineseSimplified", "English" })
         {
             string root = Path.Combine(PlasteelRoot, "Languages", language);
-            var recipes = XDocument.Load(Path.Combine(root, @"DefInjected\RecipeDef\AyameICCT_Recipes_Plasteel.xml")).Root!.Elements().ToDictionary(n => n.Name.LocalName, n => n.Value);
-            var research = XDocument.Load(Path.Combine(root, @"DefInjected\ResearchProjectDef\AyameICCT_ResearchProjects.xml")).Root!.Elements().ToDictionary(n => n.Name.LocalName, n => n.Value);
+            var recipes = XDocument.Load(Path.Combine(root, @"DefInjected\RecipeDef\UD_Recipes_Plasteel.xml")).Root!.Elements().ToDictionary(n => n.Name.LocalName, n => n.Value);
+            var research = XDocument.Load(Path.Combine(root, @"DefInjected\ResearchProjectDef\UD_ResearchProjects.xml")).Root!.Elements().ToDictionary(n => n.Name.LocalName, n => n.Value);
             Check(recipes.Keys.ToHashSet().SetEquals(expected) && recipes.Values.All(v => !string.IsNullOrWhiteSpace(v)), "plasteel: " + language + " has all nine recipe texts");
-            Check(research.Keys.ToHashSet().SetEquals(new[] { "AyameICCT_PlasteelSynthesis.label", "AyameICCT_PlasteelSynthesis.description" }) && research.Values.All(v => !string.IsNullOrWhiteSpace(v)), "plasteel: " + language + " has both research texts");
+            Check(research.Keys.ToHashSet().SetEquals(new[] { "UD_PlasteelSynthesis.label", "UD_PlasteelSynthesis.description" }) && research.Values.All(v => !string.IsNullOrWhiteSpace(v)), "plasteel: " + language + " has both research texts");
             var keyed = Directory.EnumerateFiles(Path.Combine(root, "Keyed"), "*.xml").SelectMany(file => XDocument.Load(file).Root!.Elements()).ToDictionary(n => n.Name.LocalName, n => n.Value);
-            Check(keyed["AyameICCT_ModDescription"].Contains(language == "English" ? "plasteel" : "玻璃钢", StringComparison.Ordinal)
-                && keyed["AyameICCT_ModDescription"].Contains(language == "English" ? "waste" : "垃圾", StringComparison.Ordinal), "plasteel: " + language + " mod description includes synthesis and waste treatment");
+            Check(keyed["UD_ModDescription"].Contains(language == "English" ? "plasteel" : "玻璃钢", StringComparison.Ordinal)
+                && keyed["UD_ModDescription"].Contains(language == "English" ? "waste" : "垃圾", StringComparison.Ordinal), "plasteel: " + language + " mod description includes synthesis and waste treatment");
             if (previous != null) Check(keyed.Keys.ToHashSet().SetEquals(previous.Keys), "plasteel: all bilingual Keyed key sets match");
             previous = keyed;
             if (language == "English")
             {
-                foreach (XElement xml in XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\AyameICCT_Recipes_Plasteel.xml")).Root!.Elements())
+                foreach (XElement xml in XDocument.Load(Path.Combine(PlasteelRoot, @"Defs\RecipeDefs\UD_Recipes_Plasteel.xml")).Root!.Elements())
                 foreach (string field in new[] { "label", "description", "jobString" })
                     Check(recipes[xml.Element("defName")!.Value + "." + field] == xml.Element(field)!.Value, "plasteel: English fallback matches injected " + xml.Element("defName")!.Value + "." + field);
             }
